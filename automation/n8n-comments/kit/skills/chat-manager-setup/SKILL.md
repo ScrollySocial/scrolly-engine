@@ -12,7 +12,7 @@ the buyer needs is here, in `guide/` and in the helpers.
 
 Run every command from the kit folder (the one with `docker-compose.yml`) with the Bash sandbox off (the helpers use
 the network, `ssh`, `tar` and `ssh-keygen`, all built into Windows 10+, macOS and Linux). Helper lines start with
-**OK**, **WAIT**, **NEEDS YOU** or **FAILED**.
+**OK**, **NOTE**, **WAIT**, **NEEDS YOU** or **FAILED**.
 
 ## Always
 
@@ -110,9 +110,12 @@ Read the traps aloud at the step where they happen (they are all in the guide in
 3. My Apps → Create app. **"There's a new way to create apps"** popup: Create app. Name: "<brand> Chat Manager".
    Use case: **"Manage messaging & content on Instagram"**. Business portfolio: **the one that owns their Page**
    (not "I don't want to connect a business portfolio yet"). They click Create (and re-enter their password if asked).
-4. Use cases → Instagram → Customize → API setup → **Configure webhooks**: Callback URL
+4. The app's main page for all of this is Use cases → **Engage with customers on Messenger from Meta** → Customize → **Instagram settings**: webhook box,
+   "Add or remove Pages", per-Page Subscribe buttons and the Webhook debugger. **If the app doesn't list that use case,
+   add it** (Use cases → Add use case; our own app has it and needed no review). Meta moves these pages: if a
+   label differs, find the closest match and tell the buyer what you found. **Webhooks**: Callback URL
    `https://<host>/webhook/instagram`; Verify token: they paste it from `node setup/keys.mjs --show META_VERIFY_TOKEN`;
-   Verify and save. **Webhook fields: only `comments`** (plus `messages` if DMs are on). **Meta pre-ticks several
+   Verify and save → Edit Subscriptions. **Webhook fields: only `comments`** (plus `messages` if DMs are on). **Meta pre-ticks several
    message fields: turn the others off.**
 5. App settings → Basic (all five are needed to publish): Contact email; **Privacy policy URL**
    `https://<host>/privacy`; **Terms of Service URL** `https://<host>/terms` (easy to miss); **User data deletion:
@@ -123,22 +126,28 @@ Read the traps aloud at the step where they happen (they are all in the guide in
 6. **Publish** (left menu): the page links to "Customize use case" with "+ Add" buttons (Human Agent, Instagram
    Public Content Access…). **Don't add any**: extra permissions can send the app to App Review. They click the blue
    **Publish** button. Webhooks only arrive once the app is published.
-7. **System user** (business.facebook.com/settings → Users → System users → Add, name "Chat Manager", role Admin) →
+7. **System user** (business.facebook.com/settings → Users → System users → Add, name "Chat Manager", role Admin: tested; Employee untested) →
    **Assign assets: full control of the app, the Facebook Page and the Instagram account** → Save. **Open it again and
    check all three are listed** (Meta once didn't save this with no warning). **Generate token**: their app, expiry
    **Never**, permissions `instagram_basic`, `instagram_manage_comments`, `instagram_manage_messages`,
-   `pages_show_list`, `pages_manage_metadata`. They copy it. "Almost done… verify your account" may come first; if
+   `instagram_content_publish` (the tested set; the last is probably not needed). Optional: `pages_show_list` +
+   `pages_manage_metadata`, only so `instagram-setup.mjs` can check the Page itself. **Never
+   `pages_read_engagement`** (it made Meta ask for new terms; DMs don't need Page permissions). They copy it. "Almost done… verify your account" may come first; if
    Meta's page errors, wait a few minutes and generate again.
    `node setup/keys.mjs IG_ACCESS_TOKEN META_APP_SECRET`.
 8. **Connect the Page (without this, people's DM replies never arrive, and nothing shows an error):**
-   developers.facebook.com → the app → Use cases → **Messenger** → Customize → **Instagram settings** →
+   developers.facebook.com → the app → Use cases → **Engage with customers on Messenger from Meta** → Customize → **Instagram settings** →
    **Add or remove Pages**. It opens a pop-up: if your click doesn't open it, the buyer clicks it. **Opt in to current
    Pages only** → only their Page → **current Instagram accounts only** → only their account → every permission on →
    Save → Got it. Then in **Webhooks** on the same page, click **Subscribe** on their Page's row; it must show
    **comments, messages**, never "0 fields". Optional: the **Webhook debugger** at the bottom (their Page ID →
    everything green, "Manage Messaging" On).
 9. `node scripts/instagram-setup.mjs` (add `--with-dms` when DMs are on). It checks the token, its permissions, the
-   Page, both subscriptions, and saves their account ID and Page ID. Fix every **NEEDS YOU** line before moving on.
+   app secret, the Page (only when the token has `pages_show_list`), both subscriptions, and saves their account ID.
+   Fix every **NEEDS YOU** / **FAILED** line before moving on. A **NOTE** that the Page wasn't checked is fine as
+   long as you saw "comments, messages" on the Page's row in step 8 (and the Ask-first reply test in 7.4 passes).
+   Without `pages_show_list` the script needs `IG_USER_ID`: read the number under their account on that page and
+   run with `IG_USER_ID=<number>`.
 
 ## 4. YouTube (only if they picked it)
 

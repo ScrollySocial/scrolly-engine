@@ -26,8 +26,9 @@ const CHECK_ONLY = process.argv.includes('--check');
 const DMS = process.argv.includes('--with-dms') || /^true$/i.test(process.env.DMS_ENABLED || keys?.DMS_ENABLED || '');
 
 let problems = 0;
+// OK = fine, NOTE = worth a look but not a problem, NEEDS YOU / FAILED = something to fix.
 const say = (tag, text) => {
-  if (tag !== 'OK') problems++;
+  if (tag !== 'OK' && tag !== 'NOTE') problems++;
   console.log(`${tag} ${text}`);
 };
 const done = () => {
@@ -86,47 +87,75 @@ if (me.error) {
 }
 say('OK', `Token works (${me.name}), Facebook login for business`);
 
-// 1. Permissions the token was generated with.
+// 1. Permissions the token was generated with. Tested set (stranger DMs working, December 2026):
+// instagram_basic, instagram_manage_comments, instagram_manage_messages (+ instagram_content_publish, probably
+// not needed). Page permissions are NOT needed for DMs (the Page is connected in the app's "Add or remove Pages"
+// pop-up); pages_show_list + pages_manage_metadata only let this script look at the Page. Never pages_read_engagement:
+// ticking it made Meta ask to accept new terms.
 const perms = await get('/me/permissions');
 const granted = (perms.data || []).filter((p) => p.status === 'granted').map((p) => p.permission);
-const need = ['instagram_basic', 'instagram_manage_comments', 'pages_show_list', 'pages_manage_metadata', ...(DMS ? ['instagram_manage_messages'] : [])];
+const need = ['instagram_basic', 'instagram_manage_comments', ...(DMS ? ['instagram_manage_messages'] : [])];
 const lacking = need.filter((p) => !granted.includes(p));
+const seesPages = granted.includes('pages_show_list');
 if (lacking.length)
   say('NEEDS YOU', `The token is missing: ${lacking.join(', ')}. Make a new one (Business settings → System users → the Chat Manager user → Generate token) with these ticked, then node setup/keys.mjs IG_ACCESS_TOKEN`);
 else say('OK', `Token permissions: ${need.join(', ')}`);
 
-// 2. The Facebook Page linked to the Instagram account (and so the account itself).
-const wantIg = process.env.IG_USER_ID || keys?.IG_USER_ID || '';
-const pages = await get('/me/accounts?fields=id,name,access_token,instagram_business_account{id,username}&limit=100');
-const linked = (pages.data || []).filter((p) => p.instagram_business_account);
-let page = linked.find((p) => p.instagram_business_account.id === wantIg) || (!wantIg && linked.length === 1 ? linked[0] : null);
-let igId = page?.instagram_business_account.id || wantIg;
-if (pages.error) say('FAILED', `Facebook Pages: ${pages.error.message}`);
-else if (!page && linked.length > 1)
-  say('NEEDS YOU', `Several Pages have an Instagram account (${linked.map((p) => `${p.name} = @${p.instagram_business_account.username} ${p.instagram_business_account.id}`).join('; ')}). Set IG_USER_ID to the right number and run again`);
-else if (!page)
-  say('NEEDS YOU', `The token can't see a Facebook Page linked to ${wantIg ? `Instagram account ${wantIg}` : 'an Instagram account'}. In Business settings → System users → the Chat Manager user → Assign assets: give it full control of the Facebook Page AND the Instagram account (and the app), save, then make a new token. No Page yet? Create one and link it to Instagram (Page settings → Linked accounts → Instagram).`);
-else {
-  say('OK', `Page: ${page.name} ↔ @${page.instagram_business_account.username}`);
-  console.log(`IG_USER_ID=${igId}`);
-  save({ IG_USER_ID: String(igId), IG_USERNAME: page.instagram_business_account.username, PAGE_ID: String(page.id), GRAPH_BASE: GRAPH, IG_TOKEN_REFRESH: 'false' });
+// 2. The app secret belongs to this app (a wrong one makes the bot ignore every webhook as forged).
+const secret = process.env.META_APP_SECRET || keys?.META_APP_SECRET || '';
+const app = await get('/app?fields=id,name');
+if (secret && app.id) {
+  const dbg = await (await fetch(`${GRAPH}/debug_token?input_token=${encodeURIComponent(token)}&access_token=${encodeURIComponent(`${app.id}|${secret}`)}`)).json();
+  const d = dbg.data || {};
+  if (dbg.error || d.error) say('FAILED', `App secret: Meta says it doesn't match the ${app.name} app. App settings → Basic → App secret → Show, then node setup/keys.mjs META_APP_SECRET`);
+  else say('OK', `App secret matches ${app.name}; token ${d.expires_at === 0 ? 'never expires' : `expires ${new Date(d.expires_at * 1000).toDateString()}`}`);
 }
-if (!igId) done();
 
-// 3. The Instagram account's subscription.
+// 3. The Facebook Page linked to the Instagram account (only visible with pages_show_list).
+let igId = process.env.IG_USER_ID || keys?.IG_USER_ID || '';
+let page = null;
+if (seesPages) {
+  const pages = await get('/me/accounts?fields=id,name,access_token,instagram_business_account{id,username}&limit=100');
+  const linked = (pages.data || []).filter((p) => p.instagram_business_account);
+  page = linked.find((p) => p.instagram_business_account.id === igId) || (!igId && linked.length === 1 ? linked[0] : null);
+  if (pages.error) say('FAILED', `Facebook Pages: ${pages.error.message}`);
+  else if (!page && linked.length > 1)
+    say('NEEDS YOU', `Several Pages have an Instagram account (${linked.map((p) => `${p.name} = @${p.instagram_business_account.username} ${p.instagram_business_account.id}`).join('; ')}). Set IG_USER_ID to the right number and run again`);
+  else if (!page)
+    say('NEEDS YOU', `The token can't see a Facebook Page linked to ${igId ? `Instagram account ${igId}` : 'an Instagram account'}. Business settings → System users → the Chat Manager user → Assign assets: full control of the Facebook Page AND the Instagram account (and the app). No Page yet? Create one and link it to Instagram (Page settings → Linked accounts → Instagram).`);
+  else {
+    igId = page.instagram_business_account.id;
+    say('OK', `Page: ${page.name} ↔ @${page.instagram_business_account.username}`);
+  }
+}
+if (!igId) {
+  say('NEEDS YOU', 'Which Instagram account? Set IG_USER_ID: the number under the account in the Meta app (Use cases → Engage with customers on Messenger from Meta → Customize → Instagram settings), or add pages_show_list to the token so this script finds it');
+  done();
+}
+const ig = await get(`/${igId}?fields=id,username`);
+if (ig.error) {
+  say('FAILED', `Instagram account ${igId}: ${ig.error.message}`);
+  done();
+}
+console.log(`IG_USER_ID=${igId}`);
+save({ IG_USER_ID: String(igId), IG_USERNAME: ig.username, ...(page ? { PAGE_ID: String(page.id) } : {}), GRAPH_BASE: GRAPH, IG_TOKEN_REFRESH: 'false' });
+
+// 4. The Instagram account's subscription.
 await accountSubscription(igId);
 
-// 4. The Page's subscription: the one Meta leaves at "0 fields". Without it no DM ever arrives.
+// 5. The Page's subscription: the one Meta leaves at "0 fields". Without it no DM reply ever arrives.
+const WHERE = 'developers.facebook.com → your app → Use cases → Engage with customers on Messenger from Meta → Customize → Instagram settings';
+if (DMS && !page)
+  say('NOTE', `Page not checked from here (the token has no Page permissions, which is fine). Look once: ${WHERE} → Webhooks: your Page's row must show "comments, messages", not 0 fields. Or test: a second account replies to an Ask-first DM and the reply shows in the inbox.`);
 if (DMS && page) {
-  const app = await get('/app?fields=id,name');
   const subs = await get(`/${page.id}/subscribed_apps`, page.access_token);
   const ours = (subs.data || []).find((a) => String(a.id) === String(app.id));
   const have = ours?.subscribed_fields || [];
   if (subs.error) say('FAILED', `Page notifications: ${subs.error.message}`);
   else if (!ours)
-    say('NEEDS YOU', `The app isn't connected to the ${page.name} Page. developers.facebook.com → your app → Use cases → Messenger (Customize) → Instagram settings → "Add or remove Pages" (a pop-up: the buyer clicks it) → Opt in to current Pages only → tick ${page.name} and the Instagram account → keep every permission on → Save. Then click Subscribe on the Page's row.`);
+    say('NEEDS YOU', `The app isn't connected to the ${page.name} Page. ${WHERE} → "Add or remove Pages" (a pop-up: the buyer clicks it) → Opt in to current Pages only → tick ${page.name} and the Instagram account → keep every permission on → Save. Then click Subscribe on the Page's row.`);
   else if (!have.length)
-    say('NEEDS YOU', `The ${page.name} Page is connected but subscribed to 0 fields, so Meta drops every DM. developers.facebook.com → your app → Use cases → Messenger (Customize) → Instagram settings → Webhooks → click Subscribe on the ${page.name} row (it should then show comments, messages).`);
+    say('NEEDS YOU', `The ${page.name} Page is connected but subscribed to 0 fields, so Meta drops every DM reply. ${WHERE} → Webhooks → click Subscribe on the ${page.name} row (it should then show comments, messages).`);
   else say('OK', `Page notifications: ${have.join(', ')}`);
 }
 done();

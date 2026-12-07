@@ -76,7 +76,7 @@
 
 <h2 id="meta">4. Instagram (Meta app)</h2>
 <p>This is the longest part. You're making a small app that only works with your own Instagram account and your own Facebook Page, so there's no App Review and no business verification.</p>
-<div class="trap"><strong>Meta changed how new apps work in autumn 2026.</strong> Older guides (and older versions of this one) say to pick "API setup with Instagram login". New apps don't get that choice any more: they use <strong>Facebook login for business</strong>, which needs a Facebook Page and a business portfolio. The steps below are the new way, tested end to end on a brand-new app in December 2026, with a stranger's DM reply reaching the bot and no App Review.</div>
+<div class="trap"><strong>Meta changed how new apps work in autumn 2026.</strong> Older guides (and older versions of this one) say to pick "API setup with Instagram login". New apps don't get that choice any more: they use <strong>Facebook login for business</strong>, which needs a Facebook Page and a business portfolio. The steps below are the new way. We tested them on our own new app in December 2026: a stranger's DM reply reached the bot, with no App Review. Where we're not sure yet, the step says so.</div>
 
 <h3>Before you start: account, Page and portfolio</h3>
 <ol class="steps">
@@ -105,8 +105,9 @@
 </ol>
 
 <h3>Webhook, app settings and Publish</h3>
+<p>Most of what follows happens on one page: Use cases → <strong>Engage with customers on Messenger from Meta</strong> → Customize → <strong>Instagram settings</strong>. It holds the webhook box, your Pages and a webhook debugger. If your app doesn't list that use case, add it: Use cases → <strong>Add use case</strong> → Engage with customers on Messenger from Meta (that's how Meta passes Instagram DMs on; it needed no review for us). Meta moves these pages around: if something isn't where we say, tell Claude what you see.</p>
 <ol class="steps">
-  <li>Use cases → Instagram → <strong>Customize</strong> → API setup → <strong>Configure webhooks</strong>: Callback URL <code>https://yourname.duckdns.org/webhook/instagram</code>. Verify token: Claude shows it on your computer with a Copy button. Click <strong>Verify and save</strong>.</li>
+  <li>Use cases → <strong>Engage with customers on Messenger from Meta</strong> → Customize → <strong>Instagram settings</strong> → <strong>Webhooks</strong>: Callback URL <code>https://yourname.duckdns.org/webhook/instagram</code>. Verify token: Claude shows it on your computer with a Copy button. Click <strong>Verify and save</strong>, then <strong>Edit Subscriptions</strong>.</li>
 </ol>
 <div class="trap"><strong>Only <code>comments</code> subscribed</strong> (and <code>messages</code> if you turned DMs on). Meta pre-ticks several message fields: turn the others off.</div>
 <ol class="steps" start="2">
@@ -136,19 +137,20 @@
 <h3>The Chat Manager's own login (system user and token)</h3>
 <p>Chat Manager signs in to Meta as a "system user": a robot login inside your business portfolio. Its token never expires, so nothing needs renewing.</p>
 <ol class="steps">
-  <li><a href="https://business.facebook.com/settings">business.facebook.com/settings</a> → Users → <strong>System users</strong> → <strong>Add</strong>. Name it "Chat Manager", role <strong>Admin</strong>.</li>
+  <li><a href="https://business.facebook.com/settings">business.facebook.com/settings</a> → Users → <strong>System users</strong> → <strong>Add</strong>. Name it "Chat Manager", role <strong>Admin</strong> (that's the one we tested; Employee may work but we haven't tried it).</li>
   <li><strong>Assign assets</strong>: give it <strong>full control</strong> of three things: your <strong>app</strong>, your <strong>Facebook Page</strong> and your <strong>Instagram account</strong>. Save.</li>
 </ol>
 <div class="trap"><strong>Check that the assets really saved.</strong> Open the system user again: all three should be listed. Ours didn't save the first time, and nothing warned us.</div>
 <ol class="steps" start="3">
-  <li><strong>Generate token</strong>: pick your app, expiry <strong>Never</strong>, and tick these permissions: <code>instagram_basic</code>, <code>instagram_manage_comments</code>, <code>instagram_manage_messages</code>, <code>pages_show_list</code>, <code>pages_manage_metadata</code>. Copy the token and paste it on the key page.</li>
+  <li><strong>Generate token</strong>: pick your app, expiry <strong>Never</strong>, and tick these permissions: <code>instagram_basic</code>, <code>instagram_manage_comments</code>, <code>instagram_manage_messages</code> and <code>instagram_content_publish</code> (the set we tested; the last one probably isn't needed, but it's harmless). Optional: <code>pages_show_list</code> and <code>pages_manage_metadata</code>, which only let Claude's check look at your Page for you. Copy the token and paste it on the key page.</li>
 </ol>
+<div class="trap"><strong>Don't tick <code>pages_read_engagement</code></strong> or other Page permissions: it made Meta ask us to accept new terms, and DMs don't need it.</div>
 <div class="trap"><strong>"Almost done… verify your account"</strong> may appear before the token shows. Finish it; if Meta's page errors out, wait a few minutes and generate the token again.</div>
 
 <h3>Connect your Page to the app (the step that makes DMs work)</h3>
 <p>Without this, comments work and Chat Manager can send DMs, but <strong>replies people send back never arrive</strong>, with no error anywhere. Meta connects the Page with "0 fields" unless you click Subscribe.</p>
 <ol class="steps">
-  <li>developers.facebook.com → your app → Use cases → <strong>Messenger</strong> → Customize → <strong>Instagram settings</strong>.</li>
+  <li>developers.facebook.com → your app → Use cases → <strong>Engage with customers on Messenger from Meta</strong> → Customize → <strong>Instagram settings</strong>.</li>
   <li>Click <strong>Add or remove Pages</strong>. A pop-up opens (you click this one yourself: browsers only allow pop-ups from your own click). Choose <strong>Opt in to current Pages only</strong>, tick only your Page, Continue.</li>
 </ol>
 <figure><img src="img/meta-08-pages-opt-in.jpg" alt="Meta pop-up Choose the Pages you want the app to access, with Opt in to all current and future Pages and Opt in to current Pages only" loading="lazy"><figcaption>Pick "Opt in to current Pages only", then tick your Page on the next screen.</figcaption></figure>
