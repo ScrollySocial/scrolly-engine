@@ -33,7 +33,7 @@ const PRODUCTS = {
   'chat-manager': {
     name: 'Chat Manager',
     line: 'Your own comment-to-DM automation on your own server. Claude sets it up with you.',
-    price: '$97 founding beta, first 10 buyers',
+    price: '$50 in December, goes up to $75 on January 1',
     url: '/chat-manager/',
     btn: 'See Chat Manager',
     slim: 'Want this without building it from scratch? Chat Manager is the same setup as a kit.',

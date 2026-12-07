@@ -16,9 +16,12 @@ import { s3shell } from '../lib.mjs';
 export const id = 1767; // WP page, published 2026-10-26 (founding beta)
 export const title = 'Chat Manager, The Ambition Department';
 
-const PRICE = '$97';
+// 2026-12-07 Mercedes: $50 through December, $75 from January 1 (Woo sale price ends 2026-12-31 on its own;
+// the page wording must be switched to $75 on January 1).
+const PRICE = '$50';
+const PRICE_NOTE = 'in December (goes up to $75 on January 1)';
 const BUY_URL = '/?add-to-cart=1764'; // WooCommerce product 1764 (private until the page is approved)
-const BETA = 'Founding beta price · first 10 buyers';
+const BETA = 'December price · goes up to $75 on January 1';
 const DEMO_URL = 'https://demo.scrollyseo.com/inbox';
 
 // Line icons (48x48, stroke only), drawn like the Product Reels page icons.
@@ -107,7 +110,7 @@ const BRING = [
 // lists the feature (2026-10-26); otherwise "Not listed".
 const TOOLS = ['Chat Manager', 'ManyChat', 'LinkDM', 'CreatorFlow', 'Inro'];
 const COMPARE = [
-  ['What you pay', `${PRICE} once + about $6 a month`, 'Free for 25 people a month, then from $17 a month', 'Free for 1,000 DMs a month, then $19 a month', 'Free for 500 DMs a month, then $15 a month', 'Free for 100 contacts a month, then from €12.99 a month'],
+  ['What you pay', `${PRICE} once ${PRICE_NOTE} + about $6 a month`, 'Free for 25 people a month, then from $17 a month', 'Free for 1,000 DMs a month, then $19 a month', 'Free for 500 DMs a month, then $15 a month', 'Free for 100 contacts a month, then from €12.99 a month'],
   ['Price tied to how many people message you', 'No', 'Yes', 'Yes', 'Yes', 'Yes'],
   ['Instagram comment and DM keywords', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes'],
   ['Story reply keywords', 'Yes', 'Yes', 'Yes', 'Yes', 'Not listed'],
@@ -189,7 +192,7 @@ const tierChart = `
  </div>`).join('')}
 </div>
 <div class="cm-key" aria-hidden="true">${SERIES.map(([name, cls]) => `<span class="${cls}">${name}</span>`).join('')}</div>
-<p class="cm-keynote">Monthly cost to run. Chat Manager is ${PRICE} once, then about $6 a month for hosting.</p>`;
+<p class="cm-keynote">Monthly cost to run. Chat Manager is ${PRICE} once ${PRICE_NOTE}, then about $6 a month for hosting.</p>`;
 
 // "It's your software": what owning the code looks like, as a chat with Claude.
 const yoursChat = `
@@ -398,7 +401,7 @@ export function build() {
 <section class="cm-end s3-sec" id="buy"><div class="s3-wrap">
  <p class="cm-beta">${BETA}</p>
  <h2 class="s3-h2">Your keywords, your list, your software.</h2>
- <p class="s3-lede">${PRICE} one-time. Download it, open it in Claude and say “set up my Chat Manager”.</p>
+ <p class="s3-lede">${PRICE} one-time until December 31. It goes up to $75 on January 1. Download it, open it in Claude and say “set up my Chat Manager”.</p>
  ${buyBtn()}
 </div></section>`;
   return s3shell(body, CSS);
