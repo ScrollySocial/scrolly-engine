@@ -1,6 +1,6 @@
 ---
 name: chat-manager-setup
-description: Set up, check or update Chat Manager (comment and DM keywords, freebie signups, one inbox for Instagram, YouTube and TikTok) on the buyer's own $6 server. Asks a few plain questions, then either clicks through Meta, Google, DigitalOcean and DuckDNS with Claude in Chrome while the buyer signs in, pastes keys and approves, or walks them through the guide; everything with an API (server, address, install, email list, workflow, tests) runs on its own. Use when someone says "set up my Chat Manager", "install Chat Manager", "update my Chat Manager", "check my Chat Manager", "connect my email list", or a helper prints NEEDS YOU.
+description: Set up, check or update Chat Manager (comment and DM keywords, freebie signups, one inbox for Instagram, YouTube and TikTok) on the buyer's own $6 server. Asks a few plain questions, then either clicks through Meta, Google, DigitalOcean and DuckDNS in the Claude desktop app's Browser pane (or Claude in Chrome) while the buyer signs in, pastes keys and approves, or walks them through the guide; everything with an API (server, address, install, email list, workflow, tests) runs on its own. Use when someone says "set up my Chat Manager", "install Chat Manager", "update my Chat Manager", "check my Chat Manager", "connect my email list", or a helper prints NEEDS YOU.
 ---
 
 # Set up my Chat Manager
@@ -34,15 +34,23 @@ Run `node setup/cm.mjs check` if `.secrets/server.json` exists. If everything sa
 "Using it" section or an update. Otherwise pick up at the first step that isn't done (each step below says how to
 tell). If the buyer said "update my Chat Manager", jump to **Update**.
 
+**When Claude clicks (Browser pane or Chrome):** the buyer signs in to each site inside that browser themselves
+(Facebook, Google, DigitalOcean, DuckDNS) and Claude waits ("tell me when you're in"). Name a sign-in page by the
+address shown, not by what the page says. Two things only their own click can do: **pop-up windows** (Meta's "Add or
+remove Pages", some Google sign-ins) open only from the buyer's click, so point at the button and let them click it;
+and identity checks ("Use Google to confirm it's you", "verify your account", codes). If Meta errors on one of those,
+wait a few minutes and retry. Read each page as text before clicking; take a screenshot when a layout is unclear.
+
 ## 1. Questions (write `config/profile.json`)
 
 Copy `config/profile.example.json` to `config/profile.json` and fill it in from these answers. Keep `_note`.
 
 1. **How should we do the clicking?**
-   - *Claude does the clicking (recommended if you have Claude in Chrome):* Claude opens each page in Chrome and
-     clicks through it; you sign in, paste keys and press the approve buttons. Needs the Claude in Chrome extension
-     connected (check with the Chrome tools; if they're missing, say how to install it from claude.ai/chrome or
-     offer the other mode).
+   - *Claude does the clicking in the side panel (recommended in the Claude desktop app):* Claude opens each page
+     in the app's **Browser pane** next to the chat and clicks through it; you sign in there, paste keys and press
+     the approve buttons. Nothing to install. (Use the built-in browser tools; open the pane for them if it's hidden.)
+   - *Claude does the clicking in Chrome:* the same in their own Chrome, with the Claude in Chrome extension (check
+     with the Chrome tools; if they're missing, say how to install it from claude.ai/chrome or offer another mode).
    - *I'll do it myself:* Claude opens the matching page of the guide (`guide/index.html`) at each step, with
      screenshots, and checks each step with the helpers. They can switch at any step.
 2. Their first name → `owner`. Their brand or business name → `brand`. Instagram username → `handle`.
@@ -73,7 +81,7 @@ Show a short plain summary of what you saved (no JSON).
 Done when `node setup/cm.mjs check` shows "HTTPS and dashboard" OK.
 
 1. **DigitalOcean account** (buyer): sign up at digitalocean.com with their card. Guide page: `guide/index.html#digitalocean`.
-   Chrome mode: open the sign-up page; they do the rest. Then open cloud.digitalocean.com/account/api/tokens →
+   Clicking modes: open the sign-up page; they do the rest. Then open cloud.digitalocean.com/account/api/tokens →
    "Generate New Token", name "Chat Manager", Full Access; **they** click Generate and copy it.
    `node setup/keys.mjs DO_TOKEN` → they paste it → `node setup/cm.mjs check-token`.
 2. Ask which city is closest (New York `nyc1`, San Francisco `sfo3`, Toronto `tor1`, London `lon1`, Amsterdam

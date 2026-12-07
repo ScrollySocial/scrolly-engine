@@ -9,8 +9,8 @@ answer.
 1. Open this folder in Claude Code (the desktop app's Code tab, or `claude` in a terminal here).
 2. Say: **set up my Chat Manager**.
 
-Claude asks a few questions, then either clicks through the Meta, Google and DigitalOcean pages with you (Claude in
-Chrome) or opens the step-by-step guide (`guide/index.html`). You sign in, paste keys into a page on your own
+Claude asks a few questions, then either clicks through the Meta, Google and DigitalOcean pages with you (in the
+Claude desktop app's side-panel browser, or Claude in Chrome) or opens the step-by-step guide (`guide/index.html`). You sign in, paste keys into a page on your own
 computer and press the approve buttons; Claude does the rest. Plan on about an hour.
 
 ## What you need
