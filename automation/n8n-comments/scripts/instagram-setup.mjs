@@ -1,10 +1,17 @@
-// One-time Instagram setup check, run on the laptop after the Meta app exists:
-//   IG_ACCESS_TOKEN=... node scripts/instagram-setup.mjs
-// (or put {"accessToken": "..."} in .secrets/instagram.json; the Chat Manager kit uses
-// IG_ACCESS_TOKEN in .secrets/keys.json, CM_SECRETS overrides the folder). It prints the
-// account's IG_USER_ID and turns on comment notifications for the app
-// (POST /me/subscribed_apps?subscribed_fields=comments; add --with-dms for
-// comments,messages). Prints no secrets.
+// Instagram setup check, run on the laptop after the Meta app exists (and any time later):
+//   node scripts/instagram-setup.mjs              checks everything, turns on the account's notifications
+//   node scripts/instagram-setup.mjs --with-dms   the same with DM notifications (once the privacy page covers DMs)
+//   node scripts/instagram-setup.mjs --check      checks only, changes nothing (exit code 1 if anything is wrong)
+// Token: IG_ACCESS_TOKEN env, or IG_ACCESS_TOKEN in .secrets/keys.json (the kit; CM_SECRETS overrides the
+// folder), or {"accessToken": "..."} in .secrets/instagram.json. Prints no secrets.
+//
+// Two kinds of Meta app exist (see the kit guide, "Instagram"):
+// - Instagram login (older apps, e.g. the Ambition Department's): token starts with IG, graph.instagram.com.
+//   One subscription, on the Instagram account.
+// - Facebook login for business (every app made since autumn 2026): a system-user token
+//   (starts with EAA, never expires), graph.facebook.com. DMs need TWO subscriptions: the Instagram account
+//   AND the Facebook Page linked to it. Meta connects the Page with "0 fields" and then drops every incoming DM
+//   with no error anywhere (seen December 2026). This script checks the Page too.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,35 +22,111 @@ const file = join(secrets, 'instagram.json');
 const keysFile = join(secrets, 'keys.json');
 const keys = existsSync(keysFile) ? JSON.parse(readFileSync(keysFile, 'utf8')) : null;
 const token = process.env.IG_ACCESS_TOKEN || keys?.IG_ACCESS_TOKEN || (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).accessToken : '');
-const GRAPH = process.env.GRAPH_BASE || 'https://graph.instagram.com/v26.0';
+const CHECK_ONLY = process.argv.includes('--check');
+const DMS = process.argv.includes('--with-dms') || /^true$/i.test(process.env.DMS_ENABLED || keys?.DMS_ENABLED || '');
+
+let problems = 0;
+const say = (tag, text) => {
+  if (tag !== 'OK') problems++;
+  console.log(`${tag} ${text}`);
+};
+const done = () => {
+  console.log(problems ? `\n${problems} thing(s) to fix above.` : '\nEverything Meta needs is in place.');
+  process.exit(problems ? 1 : 0);
+};
 if (!token) {
-  console.error('No token: set IG_ACCESS_TOKEN or create .secrets/instagram.json');
-  process.exit(1);
+  say('NEEDS YOU', 'No Instagram token yet: node setup/keys.mjs IG_ACCESS_TOKEN (or set IG_ACCESS_TOKEN)');
+  done();
 }
 
-// Facebook login (graph.facebook.com, e.g. Sudsy Day's system-user token): /me is the system user,
-// so the Instagram account is named by IG_USER_ID and has no account_type field.
-const FB = GRAPH.includes('graph.facebook.com');
-const igId = process.env.IG_USER_ID || keys?.IG_USER_ID || '';
-if (FB && !igId) {
-  console.error('Facebook login: set IG_USER_ID too (the number under the account in the Meta app)');
-  process.exit(1);
+// Which kind of app: GRAPH_BASE wins if set, otherwise the token tells (Instagram-login tokens start with IG).
+const FB = (process.env.GRAPH_BASE || keys?.GRAPH_BASE || '').includes('graph.facebook.com') || (!process.env.GRAPH_BASE && !keys?.GRAPH_BASE && !token.startsWith('IG'));
+const GRAPH = process.env.GRAPH_BASE || keys?.GRAPH_BASE || (FB ? 'https://graph.facebook.com/v26.0' : 'https://graph.instagram.com/v26.0');
+const get = async (path, tok = token) => (await fetch(`${GRAPH}${path}${path.includes('?') ? '&' : '?'}access_token=${encodeURIComponent(tok)}`)).json();
+const post = async (path, tok = token) => (await fetch(`${GRAPH}${path}${path.includes('?') ? '&' : '?'}access_token=${encodeURIComponent(tok)}`, { method: 'POST' })).json();
+const fields = DMS ? ['comments', 'messages'] : ['comments'];
+const save = (extra) => {
+  if (keys && !CHECK_ONLY) writeFileSync(keysFile, JSON.stringify({ ...keys, ...extra }, null, 2) + '\n');
+};
+
+// The Instagram account's own subscription (both kinds of app).
+async function accountSubscription(node) {
+  if (!CHECK_ONLY) {
+    const sub = await post(`/${node}/subscribed_apps?subscribed_fields=${fields.join(',')}`);
+    if (!sub.success) return say('FAILED', `Instagram account notifications: ${sub.error?.message || JSON.stringify(sub)}`);
+  }
+  const now = await get(`/${node}/subscribed_apps`);
+  const have = (now.data || []).flatMap((a) => a.subscribed_fields || []);
+  const missing = fields.filter((f) => !have.includes(f));
+  if (now.error) say('FAILED', `Instagram account notifications: ${now.error.message}`);
+  else if (missing.length) say('FAILED', `Instagram account notifications are missing: ${missing.join(', ')} (run without --check to turn them on)`);
+  else say('OK', `Instagram account notifications: ${have.join(', ')}`);
 }
-const me = FB
-  ? { ...(await (await fetch(`${GRAPH}/${igId}?fields=id,username&access_token=${encodeURIComponent(token)}`)).json()), user_id: igId, account_type: 'BUSINESS' }
-  : await (await fetch(`${GRAPH}/me?fields=user_id,username,account_type&access_token=${encodeURIComponent(token)}`)).json();
+
+if (!FB) {
+  const me = await get('/me?fields=user_id,username,account_type');
+  if (me.error) {
+    say('FAILED', `Token check: ${me.error.message}`);
+    done();
+  }
+  say('OK', `Account: @${me.username} (${me.account_type}), Instagram login`);
+  console.log(`IG_USER_ID=${me.user_id}`);
+  save({ IG_USER_ID: String(me.user_id), IG_USERNAME: me.username });
+  if (!['BUSINESS', 'MEDIA_CREATOR', 'CREATOR'].includes(String(me.account_type).toUpperCase()))
+    say('NEEDS YOU', 'Switch the Instagram account to Professional (Creator or Business) first');
+  await accountSubscription('me');
+  done();
+}
+
+// ---- Facebook login for business ----
+const me = await get('/me?fields=id,name');
 if (me.error) {
-  console.error('Token check failed:', me.error.message);
-  process.exit(1);
+  say('FAILED', `Token check: ${me.error.message}`);
+  done();
 }
-console.log(`Account: @${me.username} (${me.account_type})`);
-console.log(`IG_USER_ID=${me.user_id}`);
-if (keys) writeFileSync(keysFile, JSON.stringify({ ...keys, IG_USER_ID: String(me.user_id), IG_USERNAME: me.username }, null, 2) + '\n');
-if (!['BUSINESS', 'MEDIA_CREATOR', 'CREATOR'].includes(String(me.account_type).toUpperCase())) console.log('NEEDS YOU switch the Instagram account to Professional (Creator or Business) first');
+say('OK', `Token works (${me.name}), Facebook login for business`);
 
-// --with-dms also turns on DM notifications (only once the privacy page covers DMs).
-const fields = process.argv.includes('--with-dms') ? 'comments,messages' : 'comments';
-const sub = await (
-  await fetch(`${GRAPH}/${FB ? igId : 'me'}/subscribed_apps?subscribed_fields=${fields}&access_token=${encodeURIComponent(token)}`, { method: 'POST' })
-).json();
-console.log(sub.success ? `Notifications ON for: ${fields}` : `Notifications failed: ${JSON.stringify(sub.error || sub)}`);
+// 1. Permissions the token was generated with.
+const perms = await get('/me/permissions');
+const granted = (perms.data || []).filter((p) => p.status === 'granted').map((p) => p.permission);
+const need = ['instagram_basic', 'instagram_manage_comments', 'pages_show_list', 'pages_manage_metadata', ...(DMS ? ['instagram_manage_messages'] : [])];
+const lacking = need.filter((p) => !granted.includes(p));
+if (lacking.length)
+  say('NEEDS YOU', `The token is missing: ${lacking.join(', ')}. Make a new one (Business settings → System users → the Chat Manager user → Generate token) with these ticked, then node setup/keys.mjs IG_ACCESS_TOKEN`);
+else say('OK', `Token permissions: ${need.join(', ')}`);
+
+// 2. The Facebook Page linked to the Instagram account (and so the account itself).
+const wantIg = process.env.IG_USER_ID || keys?.IG_USER_ID || '';
+const pages = await get('/me/accounts?fields=id,name,access_token,instagram_business_account{id,username}&limit=100');
+const linked = (pages.data || []).filter((p) => p.instagram_business_account);
+let page = linked.find((p) => p.instagram_business_account.id === wantIg) || (!wantIg && linked.length === 1 ? linked[0] : null);
+let igId = page?.instagram_business_account.id || wantIg;
+if (pages.error) say('FAILED', `Facebook Pages: ${pages.error.message}`);
+else if (!page && linked.length > 1)
+  say('NEEDS YOU', `Several Pages have an Instagram account (${linked.map((p) => `${p.name} = @${p.instagram_business_account.username} ${p.instagram_business_account.id}`).join('; ')}). Set IG_USER_ID to the right number and run again`);
+else if (!page)
+  say('NEEDS YOU', `The token can't see a Facebook Page linked to ${wantIg ? `Instagram account ${wantIg}` : 'an Instagram account'}. In Business settings → System users → the Chat Manager user → Assign assets: give it full control of the Facebook Page AND the Instagram account (and the app), save, then make a new token. No Page yet? Create one and link it to Instagram (Page settings → Linked accounts → Instagram).`);
+else {
+  say('OK', `Page: ${page.name} ↔ @${page.instagram_business_account.username}`);
+  console.log(`IG_USER_ID=${igId}`);
+  save({ IG_USER_ID: String(igId), IG_USERNAME: page.instagram_business_account.username, PAGE_ID: String(page.id), GRAPH_BASE: GRAPH, IG_TOKEN_REFRESH: 'false' });
+}
+if (!igId) done();
+
+// 3. The Instagram account's subscription.
+await accountSubscription(igId);
+
+// 4. The Page's subscription: the one Meta leaves at "0 fields". Without it no DM ever arrives.
+if (DMS && page) {
+  const app = await get('/app?fields=id,name');
+  const subs = await get(`/${page.id}/subscribed_apps`, page.access_token);
+  const ours = (subs.data || []).find((a) => String(a.id) === String(app.id));
+  const have = ours?.subscribed_fields || [];
+  if (subs.error) say('FAILED', `Page notifications: ${subs.error.message}`);
+  else if (!ours)
+    say('NEEDS YOU', `The app isn't connected to the ${page.name} Page. developers.facebook.com → your app → Use cases → Messenger (Customize) → Instagram settings → "Add or remove Pages" (a pop-up: the buyer clicks it) → Opt in to current Pages only → tick ${page.name} and the Instagram account → keep every permission on → Save. Then click Subscribe on the Page's row.`);
+  else if (!have.length)
+    say('NEEDS YOU', `The ${page.name} Page is connected but subscribed to 0 fields, so Meta drops every DM. developers.facebook.com → your app → Use cases → Messenger (Customize) → Instagram settings → Webhooks → click Subscribe on the ${page.name} row (it should then show comments, messages).`);
+  else say('OK', `Page notifications: ${have.join(', ')}`);
+}
+done();

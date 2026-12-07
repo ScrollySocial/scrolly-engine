@@ -17,7 +17,8 @@ computer and press the approve buttons; Claude does the rest. Plan on about an h
 
 - Claude Code on a paid Claude plan.
 - A DigitalOcean account with a card: the server is $6 a month.
-- An Instagram Professional account (Creator or Business) and a Facebook login for Meta's developer site.
+- An Instagram Professional account (Creator or Business), a Facebook Page linked to it (a quiet one is fine; Meta
+  passes DMs on through it) and a Facebook login for Meta's developer site.
 - Optional: a Google account with your YouTube channel, a free Apify account for TikTok, your email tool.
 
 ## Later

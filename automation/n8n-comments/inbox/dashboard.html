@@ -277,7 +277,7 @@ function showLogin(passwordSet) {
 let stats = null;
 let HEALTH = null;
 let ME = {};
-// Words the owner sells with (profile.words): Sudsy Day has an "offer" and a "shop link", not a freebie.
+// Words the owner sells with (profile.words): a shop can say "offer" and "shop link" instead of "freebie".
 const say = (s) => {
   const w = (ME && ME.profile && ME.profile.words) || {};
   const cap = (m, r) => (m[0] === m[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r);

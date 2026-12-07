@@ -171,7 +171,7 @@ function cleanKeyword(k) {
     if (followGate.on && !ask.on) throw new Error(`${keyword}: "only for followers" needs "ask them to reply first" switched on`);
     if (followGate.on && !followGate.text) throw new Error(`${keyword}: write the "follow me first" message`);
     if (publicReply.on && !publicReply.text) throw new Error(`${keyword}: write at least one reply for under the comment`);
-    // The DM after signup may skip {url} (Mercedes 2026-11-28: Sudsy Day's code comes by email, the DM is just shopping tips).
+    // The DM after signup may skip {url} (e.g. a discount code that comes by email, with a DM of just shopping tips).
     if (reminder.on && (!reminder.text || !reminder.text.includes('{link}'))) throw new Error(`${keyword}: the reminder needs its text, with {link} in it`);
   }
   return out;
@@ -376,7 +376,7 @@ function signupPage(k, action, state = {}) {
   // "Free tote bag pattern" reads as "Get your free tote bag pattern", never "free Free".
   const headline = k?.signup?.headline || `Get your free ${String(k?.freebie || "freebie").replace(/^free\s+/i, "")}`;
   const text = k?.signup?.text || 'Pop in your email and you can open it right away.';
-  // Sudsy Day (profile.signup.doneHeadline/doneText/doneButton/submitButton): a code by email and a shop button, not a freebie.
+  // A shop (profile.signup.doneHeadline/doneText/doneButton/submitButton): a code by email and a shop button, not a freebie.
   const doneHead = pr.signup.doneHeadline || `Here's your ${k?.freebie || 'freebie'}`;
   const body = state.demo
     ? `<h1>That's the demo</h1><p>In your own Chat Manager, their email goes to your list and the freebie opens right here.</p>`
@@ -761,6 +761,19 @@ async function health() {
     else if (sig.length) add('instagram', 'Instagram', 'bad', 'Instagram messages are being ignored: the app secret check failed.', 'Ask Claude: "check my Meta app secret".');
     else if (dms.length) add('instagram', 'Instagram', 'warn', `${dms.length} DM${dms.length === 1 ? '' : 's'} didn't send this week. Last reason: ${dms[0].error}`, 'Instagram only allows DMs within 24 hours of their last message; other reasons: ask Claude.');
     else add('instagram', 'Instagram', 'ok', lastDm ? `Working. Last keyword DM ${agoText(lastDm)}.` : 'Working. No keyword DMs yet.');
+    // 2b. DM replies going quiet. Meta can stop passing on people's DMs with no error anywhere (a new app's
+    // Facebook Page left subscribed to "0 fields", seen December 2026). Comments and our own DMs
+    // keep working, so the only sign is "Ask first" DMs going out and nobody ever answering. Three or more
+    // asks in the last week (each over an hour old), none answered, and no DM of any kind received since
+    // the first of them: that's not people ignoring us, it's Meta.
+    const asks = db.flows.filter((f) => f.platform === 'Instagram' && f.askedAt && f.askedAt >= since(7 * 24) && f.askedAt <= since(1));
+    if (asks.length >= 3) {
+      const first = asks.map((f) => f.askedAt).sort()[0];
+      const answered = asks.some((f) => f.step !== 'asked');
+      const anyDm = db.rows.some((r) => r.kind === 'dm' && r.platform === 'Instagram' && (r.receivedAt || '') >= first);
+      if (!answered && !anyDm)
+        add('instagram-dms', 'Instagram DM replies', 'bad', `${asks.length} people got your "reply to get it" DM in the last ${agoText(first).replace(' ago', '')} and not one reply arrived. Meta has probably stopped passing DMs on.`, 'Ask Claude: "check my Chat Manager". It checks Meta\'s side (usually: click Subscribe on your Facebook Page in the Meta app\'s Messenger → Instagram settings).');
+    }
     // 3. YouTube (checked every 30 minutes) and TikTok (daily), when connected.
     const feed = (id, name, checkedAt, re, maxHours, fixText) => {
       const err = latest(re, 48)[0];

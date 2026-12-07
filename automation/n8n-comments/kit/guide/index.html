@@ -54,7 +54,7 @@
 <p>Open the Chat Manager folder in Claude Code and say:</p>
 <p class="say"><code>set up my Chat Manager</code></p>
 <p>Claude asks a few questions (your brand, your colors, which platforms, where emails go) and writes your settings. When a step needs a key, Claude opens a small page on your computer where you paste it. Your keys stay in the <code>.secrets</code> folder on your computer and on your own server, so you never paste one into the chat.</p>
-<p>You'll need: a card for DigitalOcean ($6 a month), your Instagram login, a Facebook login for Meta's developer site, and for YouTube the Google account that owns your channel. Plan on about an hour.</p>
+<p>You'll need: a card for DigitalOcean ($6 a month), your Instagram login, a Facebook login for Meta's developer site, a Facebook Page linked to your Instagram (a quiet one is fine), and for YouTube the Google account that owns your channel. Plan on about an hour.</p>
 
 <h2 id="digitalocean">2. Your server (DigitalOcean)</h2>
 <ol class="steps">
@@ -75,19 +75,22 @@
 <p>On your dashboard's first visit, Claude shows your one-time setup code on your computer. Type it, then choose your password and save it in your password manager.</p>
 
 <h2 id="meta">4. Instagram (Meta app)</h2>
-<p>This is the longest part. You're making a small app that only works with your own Instagram account, so there's no App Review and no business verification.</p>
+<p>This is the longest part. You're making a small app that only works with your own Instagram account and your own Facebook Page, so there's no App Review and no business verification.</p>
+<div class="trap"><strong>Meta changed how new apps work in autumn 2026.</strong> Older guides (and older versions of this one) say to pick "API setup with Instagram login". New apps don't get that choice any more: they use <strong>Facebook login for business</strong>, which needs a Facebook Page and a business portfolio. The steps below are the new way, tested end to end on a brand-new app in December 2026, with a stranger's DM reply reaching the bot and no App Review.</div>
 
-<h3>Your Instagram account</h3>
+<h3>Before you start: account, Page and portfolio</h3>
 <ol class="steps">
-  <li>It must be <strong>Professional</strong> (Creator or Business): Instagram → Settings → Account type and tools → Switch to professional account.</li>
+  <li>Your Instagram must be <strong>Professional</strong> (Creator or Business): Instagram → Settings → Account type and tools → Switch to professional account.</li>
   <li>Instagram → Settings → Messages and story replies → Message controls → <strong>Connected tools → Allow access to messages</strong>.</li>
+  <li>You need a <strong>Facebook Page</strong> linked to that Instagram account. No Page yet? Create one on Facebook (it can stay quiet; nobody needs to follow it), then Page settings → <strong>Linked accounts → Instagram</strong> → connect your account.</li>
+  <li>You need a <strong>business portfolio</strong> at <a href="https://business.facebook.com">business.facebook.com</a> (free) that owns the Page and the Instagram account. If you've ever run an ad or used Meta Business Suite, you probably have one already.</li>
 </ol>
 
 <h3>Make the app</h3>
 <ol class="steps">
   <li>Go to <a href="https://developers.facebook.com">developers.facebook.com</a> and log in with Facebook.</li>
 </ol>
-<div class="trap"><strong>"Account confirmation needed… unusual activity"</strong> on your first visit is normal for a new developer account. Click <strong>Confirm Account</strong> and follow the steps.</div>
+<div class="trap"><strong>"Account confirmation needed… unusual activity"</strong> on your first visit is normal for a new developer account. Click <strong>Confirm Account</strong> and follow the steps. Meta may also ask you to "Use Google to confirm it's you": that's Meta's own check, finish it in the same window.</div>
 <figure><img src="img/meta-01-account-confirmation.jpg" alt="Meta's Account confirmation needed box with a Confirm Account button" loading="lazy"><figcaption>Click Confirm Account.</figcaption></figure>
 <ol class="steps" start="2">
   <li><strong>My Apps → Create app.</strong> A popup says <strong>"There's a new way to create apps"</strong>: click <strong>Create app</strong>.</li>
@@ -98,41 +101,15 @@
 </ol>
 <figure><img src="img/meta-03-use-case.jpg" alt="List of Meta use cases with Manage messaging and content on Instagram ticked" loading="lazy"></figure>
 <ol class="steps" start="4">
-  <li>Business portfolio: <strong>I don't want to connect a business portfolio yet</strong>. Then create the app (Meta may ask for your Facebook password again).</li>
+  <li>Business portfolio: <strong>pick the portfolio that owns your Page</strong> (not "I don't want to connect a business portfolio yet": the new way needs it). Create the app (Meta may ask for your Facebook password again).</li>
 </ol>
-<figure><img src="img/meta-04-no-business-portfolio.jpg" alt="Business portfolio step with I don't want to connect a business portfolio yet selected" loading="lazy"></figure>
 
-<h3>Add your Instagram account as a tester</h3>
-<div class="trap"><strong>Do this before "Add account".</strong> Give your Instagram account the <strong>Instagram Tester</strong> role, then accept the invite in Instagram. Pick Instagram Tester, which is a different role from Administrator, Developer and Tester.</div>
+<h3>Webhook, app settings and Publish</h3>
 <ol class="steps">
-  <li>App roles → Roles → <strong>Add people</strong> → under "Additional roles" pick <strong>Instagram Tester</strong> → type your Instagram username → Add.</li>
+  <li>Use cases → Instagram → <strong>Customize</strong> → API setup → <strong>Configure webhooks</strong>: Callback URL <code>https://yourname.duckdns.org/webhook/instagram</code>. Verify token: Claude shows it on your computer with a Copy button. Click <strong>Verify and save</strong>.</li>
 </ol>
-<figure><img src="img/meta-05-instagram-tester.jpg" alt="Add people to your app dialog with Instagram Tester selected and a username typed" loading="lazy"></figure>
+<div class="trap"><strong>Only <code>comments</code> subscribed</strong> (and <code>messages</code> if you turned DMs on). Meta pre-ticks several message fields: turn the others off.</div>
 <ol class="steps" start="2">
-  <li>Accept it in Instagram: <a href="https://www.instagram.com/accounts/manage_access/">instagram.com/accounts/manage_access</a> → <strong>Tester invites</strong> → <strong>Accept</strong>.</li>
-</ol>
-<figure><img src="img/meta-06-accept-tester-invite.jpg" alt="Instagram Apps and websites settings on the Tester invites tab with an Accept button" loading="lazy"></figure>
-
-<h3>Token, secret and webhook</h3>
-<ol class="steps">
-  <li>Use cases → <strong>Customize</strong> → <strong>API setup with Instagram login</strong>.</li>
-</ol>
-<figure><img src="img/meta-07-api-setup-instagram-login.jpg" alt="Customize use case page with API setup with Instagram login selected" loading="lazy"></figure>
-<ol class="steps" start="2">
-  <li>Step 2 "Generate access tokens": <strong>Add account</strong>, sign in to Instagram and click <strong>Allow</strong>, then <strong>Generate token</strong> and copy it.</li>
-</ol>
-<figure><img src="img/meta-08-instagram-allow.jpg" alt="Instagram window asking to allow the app to access comments and messages" loading="lazy"></figure>
-<ol class="steps" start="3">
-  <li>At the top: <strong>Instagram app secret → Show</strong>, copy it. Paste the token and the secret on the key page.</li>
-  <li>Step 3 "Configure webhooks": Callback URL <code>https://yourname.duckdns.org/webhook/instagram</code>. Verify token: Claude shows it on your computer with a Copy button. Click <strong>Verify and save</strong>.</li>
-</ol>
-<figure><img src="img/meta-09-webhook-callback.jpg" alt="Configure webhooks with the callback URL and a hidden verify token filled in" loading="lazy"></figure>
-<div class="trap"><strong>Only <code>comments</code> subscribed</strong> (and <code>messages</code> if you turned DMs on). Meta pre-ticks several message fields: turn the others off. Then turn on your account's <strong>Webhook Subscription</strong> switch.</div>
-<figure><img src="img/meta-10-only-comments-subscribed.jpg" alt="Webhook fields list with only comments subscribed" loading="lazy"></figure>
-<div class="trap"><strong>Skip step 4 "Set up Instagram business login" and step 5 "Complete app review".</strong> You don't need either for your own account.</div>
-
-<h3>App settings and Publish</h3>
-<ol class="steps">
   <li>App settings → <strong>Basic</strong>. Fill in all of these:
     <ul>
       <li>Contact email</li>
@@ -144,18 +121,47 @@
       <li>App domains: <code>yourname.duckdns.org</code></li>
     </ul>
     Skip "Data Protection Officer". Click <strong>Save changes</strong> and wait for the green "Changes saved".</li>
+  <li>Same page, <strong>App secret → Show</strong> (Meta asks for your password), copy it and paste it on the key page.</li>
 </ol>
 <figure><img src="img/meta-11-basic-settings.jpg" alt="Meta App settings Basic page filled in with privacy, terms, data deletion URL, icon and category" loading="lazy"><figcaption>Our example with our own website's pages; yours point to your DuckDNS address.</figcaption></figure>
 <div class="trap"><strong>The Meta app icon starts no review.</strong> (Google's logo does: see the YouTube part.)</div>
-<ol class="steps" start="2">
+<ol class="steps" start="4">
   <li>Left menu → <strong>Publish</strong>.</li>
 </ol>
 <div class="trap"><strong>Don't add anything on "Customize use case".</strong> The Publish page links to a list with "+ Add" buttons (Human Agent, Instagram Public Content Access, ads_management…). Extra permissions can send your app to App Review. Go back and click the blue <strong>Publish</strong> button.</div>
 <figure><img src="img/meta-12-dont-add-features.jpg" alt="Permissions and features list with Add buttons that you should leave alone" loading="lazy"><figcaption>Leave every "+ Add" here alone.</figcaption></figure>
 <figure><img src="img/meta-13-publish.jpg" alt="Publish page with the blue Publish button at the bottom right" loading="lazy"></figure>
 <figure><img src="img/meta-14-published.jpg" alt="Your app was successfully published message" loading="lazy"><figcaption>Webhooks only arrive once the app is published.</figcaption></figure>
-<p>Claude then turns on comment (and DM) notifications for your account and saves your account ID.</p>
-<div class="trap"><strong>Two app IDs.</strong> The App ID on the dashboard is different from the Instagram app ID in API setup. Use the one a step asks for.</div>
+
+<h3>The Chat Manager's own login (system user and token)</h3>
+<p>Chat Manager signs in to Meta as a "system user": a robot login inside your business portfolio. Its token never expires, so nothing needs renewing.</p>
+<ol class="steps">
+  <li><a href="https://business.facebook.com/settings">business.facebook.com/settings</a> → Users → <strong>System users</strong> → <strong>Add</strong>. Name it "Chat Manager", role <strong>Admin</strong>.</li>
+  <li><strong>Assign assets</strong>: give it <strong>full control</strong> of three things: your <strong>app</strong>, your <strong>Facebook Page</strong> and your <strong>Instagram account</strong>. Save.</li>
+</ol>
+<div class="trap"><strong>Check that the assets really saved.</strong> Open the system user again: all three should be listed. Ours didn't save the first time, and nothing warned us.</div>
+<ol class="steps" start="3">
+  <li><strong>Generate token</strong>: pick your app, expiry <strong>Never</strong>, and tick these permissions: <code>instagram_basic</code>, <code>instagram_manage_comments</code>, <code>instagram_manage_messages</code>, <code>pages_show_list</code>, <code>pages_manage_metadata</code>. Copy the token and paste it on the key page.</li>
+</ol>
+<div class="trap"><strong>"Almost done… verify your account"</strong> may appear before the token shows. Finish it; if Meta's page errors out, wait a few minutes and generate the token again.</div>
+
+<h3>Connect your Page to the app (the step that makes DMs work)</h3>
+<p>Without this, comments work and Chat Manager can send DMs, but <strong>replies people send back never arrive</strong>, with no error anywhere. Meta connects the Page with "0 fields" unless you click Subscribe.</p>
+<ol class="steps">
+  <li>developers.facebook.com → your app → Use cases → <strong>Messenger</strong> → Customize → <strong>Instagram settings</strong>.</li>
+  <li>Click <strong>Add or remove Pages</strong>. A pop-up opens (you click this one yourself: browsers only allow pop-ups from your own click). Choose <strong>Opt in to current Pages only</strong>, tick only your Page, Continue.</li>
+</ol>
+<figure><img src="img/meta-08-pages-opt-in.jpg" alt="Meta pop-up Choose the Pages you want the app to access, with Opt in to all current and future Pages and Opt in to current Pages only" loading="lazy"><figcaption>Pick "Opt in to current Pages only", then tick your Page on the next screen.</figcaption></figure>
+<ol class="steps" start="3">
+  <li><strong>Opt in to current Instagram accounts only</strong>, tick your account, Continue. Leave every permission switched <strong>on</strong> (especially messages) and click <strong>Save</strong>, then <strong>Got it</strong>.</li>
+</ol>
+<figure><img src="img/meta-09-instagram-opt-in.jpg" alt="Meta pop-up Choose the Instagram accounts, with Opt in to current Instagram accounts only and one account ticked" loading="lazy"><figcaption>Only your Chat Manager account ticked.</figcaption></figure>
+<ol class="steps" start="4">
+  <li>Back on Instagram settings, in <strong>Webhooks</strong>, find your Page's row and click <strong>Subscribe</strong>. It should then say <strong>comments, messages</strong>. If it says 0 fields, DMs won't arrive.</li>
+  <li>Optional double check: the <strong>Webhook debugger</strong> at the bottom of the same page. Type your Page ID, Submit: everything should be green, with "Manage Messaging" On.</li>
+</ol>
+<p>Claude then runs a check that looks at every piece above (token, permissions, Page, both subscriptions) and names anything missing. It also turns on your account's notifications and saves your account ID.</p>
+<div class="trap"><strong>Several Pages?</strong> Only connect and subscribe the Page linked to this Instagram account. Others connected by accident do nothing; remove them under Add or remove Pages if you like.</div>
 
 <h2 id="google">5. YouTube (Google Cloud)</h2>
 <p>Only if you want YouTube comments in your inbox and YouTube keywords. Nothing here needs billing.</p>
@@ -245,12 +251,12 @@
   <li>Google: untick "Use this client for an AI-powered agent". Never "Submit for verification".</li>
   <li>Google: "hasn't verified this app" at sign-in is expected: Advanced → Go to.</li>
   <li>Meta: "Account confirmation needed" on a first visit is normal.</li>
-  <li>Meta: Instagram Tester role first, and accept the invite in Instagram.</li>
-  <li>Meta: only <code>comments</code> (and <code>messages</code>) subscribed, and the Webhook Subscription switch on.</li>
-  <li>Meta: skip "business login" and "app review" steps.</li>
+  <li>Meta: new apps have no "Instagram login" any more; you need a Facebook Page linked to Instagram and a business portfolio.</li>
+  <li>Meta: only <code>comments</code> (and <code>messages</code>) subscribed.</li>
   <li>Meta: all five Basic fields, including Terms of Service and "Data deletion instructions URL".</li>
   <li>Meta: no "+ Add" features before Publish.</li>
-  <li>Meta: two different app IDs.</li>
+  <li>Meta: check the system user's three assets (app, Page, Instagram) really saved.</li>
+  <li>Meta: <strong>click Subscribe on your Page</strong> in Messenger → Instagram settings, or DM replies never arrive (no error anywhere).</li>
   <li>DigitalOcean: the $6 server, never the $4 one.</li>
 </ul>
 <p class="lead">Stuck? Tell Claude what you see (a screenshot helps). <code>check my Chat Manager</code> points at the part that needs attention.</p>

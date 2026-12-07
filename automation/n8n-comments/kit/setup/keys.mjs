@@ -13,8 +13,8 @@ const FIELDS = {
   DO_TOKEN: ['DigitalOcean API token', 'DigitalOcean → API (left menu) → Generate New Token → Full Access, expiry 30 days is fine (only needed during setup and updates).'],
   DUCKDNS_TOKEN: ['DuckDNS token', 'duckdns.org, after signing in: the long "token" at the top of the page.'],
   DUCKDNS_NAME: ['DuckDNS name', 'The name you picked, without .duckdns.org (for bloomstudio.duckdns.org type bloomstudio).', 'text'],
-  IG_ACCESS_TOKEN: ['Instagram access token', 'Meta app → Instagram → API setup with Instagram login → Generate token next to your account.'],
-  META_APP_SECRET: ['Instagram app secret', 'Meta app → Instagram → API setup with Instagram login → step 3, "Instagram app secret" → Show.'],
+  IG_ACCESS_TOKEN: ['Instagram access token', 'business.facebook.com/settings → Users → System users → Chat Manager → Generate token (your app, expiry Never, the five permissions in the guide). Older apps with "API setup with Instagram login": Generate token next to your account.'],
+  META_APP_SECRET: ['Meta app secret', 'developers.facebook.com → your app → App settings → Basic → App secret → Show. Older apps with "API setup with Instagram login": the "Instagram app secret" there.'],
   YT_API_KEY: ['YouTube API key', 'Google Cloud → APIs & Services → Credentials → your API key → Show key.'],
   YT_CLIENT_ID: ['Google OAuth client ID', 'Google Cloud → Google Auth Platform → Clients → your Desktop client → Client ID.', 'text'],
   YT_CLIENT_SECRET: ['Google OAuth client secret', 'Same client page → Client secret.'],
@@ -30,7 +30,7 @@ const FIELDS = {
 };
 // Values the kit made that the buyer pastes somewhere else; shown on this computer only.
 const SHOWABLE = {
-  META_VERIFY_TOKEN: ['Verify token', 'Paste it into Meta: Instagram → API setup with Instagram login → Configure webhooks → Verify token.'],
+  META_VERIFY_TOKEN: ['Verify token', 'Paste it into Meta: your app → Use cases → Instagram → Customize → API setup → Configure webhooks → Verify token.'],
   INBOX_SETUP_CODE: ['Dashboard setup code', "Paste it on your dashboard's first visit, then choose your password."],
 };
 const showing = process.argv.includes('--show');

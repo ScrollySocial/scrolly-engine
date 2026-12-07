@@ -7,7 +7,7 @@
 //   node setup/cm.mjs install              uploads the kit, starts it, imports + publishes the workflow
 //   node setup/cm.mjs push-env             sends a changed .env (new key, DMs on, test mode off) and restarts
 //   node setup/cm.mjs push-config          sends config/ (profile, pages) without a restart
-//   node setup/cm.mjs check                HTTPS, dashboard, n8n status, test mode, last errors
+//   node setup/cm.mjs check                HTTPS, dashboard, n8n status, test mode, last errors, Meta setup
 //   node setup/cm.mjs update               backs up, uploads new code, keeps your data and keys, checks
 //   node setup/cm.mjs backup               copies settings, keys and the inbox to .secrets/backups
 //   node setup/cm.mjs editor               opens an SSH tunnel to the n8n editor (localhost:5678)
@@ -254,6 +254,15 @@ async function check() {
     const errors = st.errors || [];
     return `test mode ${st.testMode ? 'ON (nothing is sent)' : 'off'}${errors.length ? `, ${errors.length} recent error(s), last: ${String(errors.at(-1)?.error || '').slice(0, 160)}` : ', no errors'}`;
   });
+  // Meta's side (token, permissions, Page, both subscriptions): read-only, so it's safe on every check.
+  // Catches the silent "Page subscribed to 0 fields" problem that drops every DM reply.
+  if (k.IG_ACCESS_TOKEN)
+    await step('Meta setup (token, Page, notifications)', async () => {
+      const dms = String(readServer().settings?.DMS_ENABLED ?? k.DMS_ENABLED ?? '') === 'true';
+      const r = run(process.execPath, [join(ROOT, 'scripts', 'instagram-setup.mjs'), '--check', ...(dms ? ['--with-dms'] : [])], { env: { ...process.env, CM_SECRETS: SECRETS } });
+      if (r.status !== 0) throw new Error(r.stdout.split('\n').filter((l) => /^(NEEDS YOU|FAILED)/.test(l)).join(' | ') || r.stderr);
+      return dms ? 'comments and DMs' : 'comments';
+    });
   if (bad) process.exitCode = 1;
 }
 

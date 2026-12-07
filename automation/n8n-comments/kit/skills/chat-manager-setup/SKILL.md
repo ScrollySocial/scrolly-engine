@@ -89,42 +89,56 @@ Done when `node setup/cm.mjs check` shows "HTTPS and dashboard" OK.
 
 ## 3. Instagram (Meta app)
 
-Guide: `guide/index.html#meta`. Done when `node scripts/instagram-setup.mjs` prints their account and
-"Notifications ON".
+Guide: `guide/index.html#meta`. Done when `node scripts/instagram-setup.mjs` (add `--with-dms` when DMs are on)
+ends with "Everything Meta needs is in place". That script checks every piece below and names what's missing; run it
+after any step you're unsure of, and always before saying Instagram is done.
+
+**Meta changed this in autumn 2026:** new apps no longer offer "API setup with Instagram login". They use Facebook
+login for business: a Facebook Page linked to the Instagram account, a business portfolio, and a system-user token
+(never expires; `instagram-setup.mjs` sets `GRAPH_BASE=https://graph.facebook.com/v26.0` and
+`IG_TOKEN_REFRESH=false` in the keys for you). If an older app of theirs still shows "Instagram login", that works
+too: the script recognises the token and checks it the old way.
 
 Read the traps aloud at the step where they happen (they are all in the guide in bold):
 
-1. **Instagram account must be Professional** (Creator or Business): Instagram app → Settings → Account type and
-   tools → Switch to professional account. **Turn on** Settings → Messages and story replies → Message controls →
-   Connected tools → Allow access to messages.
-2. developers.facebook.com → they log in with Facebook. **"Account confirmation needed… unusual activity"** on a first
-   visit is normal: Confirm Account and follow the steps.
+1. **Before Meta:** Instagram account **Professional** (Creator or Business); Instagram → Settings → Messages and
+   story replies → Message controls → Connected tools → **Allow access to messages** on. A **Facebook Page linked to
+   that Instagram** (no Page: they create a quiet one, then Page settings → Linked accounts → Instagram). A
+   **business portfolio** (business.facebook.com) that owns the Page and the Instagram account.
+2. developers.facebook.com → they log in with Facebook. **"Account confirmation needed… unusual activity"** and
+   **"Use Google to confirm it's you"** on a first visit are normal: they finish them.
 3. My Apps → Create app. **"There's a new way to create apps"** popup: Create app. Name: "<brand> Chat Manager".
-   Use case: **"Manage messaging & content on Instagram"**. Business portfolio: **"I don't want to connect a business
-   portfolio yet"**. They click Create (and re-enter their Facebook password if asked).
-4. App roles → Roles → Add people → **Instagram Tester** → their Instagram username. **Then accept the invite in
-   Instagram:** instagram.com/accounts/manage_access → Tester invites → Accept. (Not Administrator, Developer or
-   Tester.)
-5. Use cases → Customize → **API setup with Instagram login**:
-   - Step 1 "Generate access tokens": Add account → they sign in to Instagram and allow → **Generate token** → copy.
-   - Step 3: **Instagram app secret** → Show → copy.
-   `node setup/keys.mjs IG_ACCESS_TOKEN META_APP_SECRET`.
-   - Step 2 "Configure webhooks": Callback URL `https://<host>/webhook/instagram`; Verify token: they paste it from
-     `node setup/keys.mjs --show META_VERIFY_TOKEN`; Verify and save. Then **Webhook fields: only `comments`** (plus
-     `messages` if DMs are on). **Meta pre-ticks several message fields: turn the others off.** Turn on the account's
-     **Webhook Subscription** switch.
-   - **Skip step 4 "Set up Instagram business login" and step 5 "Complete app review"**: not needed for your own account.
-6. App settings → Basic (all five are needed to publish): Contact email; **Privacy policy URL**
+   Use case: **"Manage messaging & content on Instagram"**. Business portfolio: **the one that owns their Page**
+   (not "I don't want to connect a business portfolio yet"). They click Create (and re-enter their password if asked).
+4. Use cases → Instagram → Customize → API setup → **Configure webhooks**: Callback URL
+   `https://<host>/webhook/instagram`; Verify token: they paste it from `node setup/keys.mjs --show META_VERIFY_TOKEN`;
+   Verify and save. **Webhook fields: only `comments`** (plus `messages` if DMs are on). **Meta pre-ticks several
+   message fields: turn the others off.**
+5. App settings → Basic (all five are needed to publish): Contact email; **Privacy policy URL**
    `https://<host>/privacy`; **Terms of Service URL** `https://<host>/terms` (easy to miss); **User data deletion:
    pick "Data deletion instructions URL"** (not the callback) → `https://<host>/privacy#delete-your-data`; **App icon
    1024 × 1024 PNG** (their logo on a square; Canva → Custom size 1024 × 1024 → Download PNG; unlike Google, this
    starts no review); **Category: Business and pages**; App domains: their host. Skip "Data Protection Officer".
-   **Save changes** and wait for the green "Changes saved".
-7. **Publish** (left menu): the page links to "Customize use case" with "+ Add" buttons (Human Agent, Instagram
+   **Save changes** and wait for the green "Changes saved". Then **App secret → Show** (they type their password).
+6. **Publish** (left menu): the page links to "Customize use case" with "+ Add" buttons (Human Agent, Instagram
    Public Content Access…). **Don't add any**: extra permissions can send the app to App Review. They click the blue
    **Publish** button. Webhooks only arrive once the app is published.
-8. `node scripts/instagram-setup.mjs` (add `--with-dms` when DMs are on). It saves their account ID.
-   **Two app IDs:** the dashboard's App ID differs from the Instagram app ID in API setup; use the one a step asks for.
+7. **System user** (business.facebook.com/settings → Users → System users → Add, name "Chat Manager", role Admin) →
+   **Assign assets: full control of the app, the Facebook Page and the Instagram account** → Save. **Open it again and
+   check all three are listed** (Meta once didn't save this with no warning). **Generate token**: their app, expiry
+   **Never**, permissions `instagram_basic`, `instagram_manage_comments`, `instagram_manage_messages`,
+   `pages_show_list`, `pages_manage_metadata`. They copy it. "Almost done… verify your account" may come first; if
+   Meta's page errors, wait a few minutes and generate again.
+   `node setup/keys.mjs IG_ACCESS_TOKEN META_APP_SECRET`.
+8. **Connect the Page (without this, people's DM replies never arrive, and nothing shows an error):**
+   developers.facebook.com → the app → Use cases → **Messenger** → Customize → **Instagram settings** →
+   **Add or remove Pages**. It opens a pop-up: if your click doesn't open it, the buyer clicks it. **Opt in to current
+   Pages only** → only their Page → **current Instagram accounts only** → only their account → every permission on →
+   Save → Got it. Then in **Webhooks** on the same page, click **Subscribe** on their Page's row; it must show
+   **comments, messages**, never "0 fields". Optional: the **Webhook debugger** at the bottom (their Page ID →
+   everything green, "Manage Messaging" On).
+9. `node scripts/instagram-setup.mjs` (add `--with-dms` when DMs are on). It checks the token, its permissions, the
+   Page, both subscriptions, and saves their account ID and Page ID. Fix every **NEEDS YOU** line before moving on.
 
 ## 4. YouTube (only if they picked it)
 
@@ -177,7 +191,9 @@ Menus move; if a path above doesn't match, find "API" in the tool's settings and
    "I approve these messages", switch it on.
 4. **Test in test mode** from a second Instagram account (a friend's, or a spare one; it needs no role on the app):
    comment the keyword on a post. The inbox shows what would have been sent. A question comment lands as
-   "Needs reply".
+   "Needs reply". **With Ask first on, the test must include the reply:** the second account replies with the
+   reply word, and the inbox must show that reply arriving. Comments arriving proves nothing about DMs (that's
+   exactly how the Page-subscription problem hides).
 5. **Test mode off, with their OK:** `node setup/cm.mjs set COMMENTS_DRY_RUN=false`, `node setup/cm.mjs push-env`, and
    repeat the test: the DM arrives for real, the signup page works, the email shows in the Email list (and their
    email tool).
@@ -206,6 +222,9 @@ for updates). Running cost: $6 a month for the server.
   duckdns.org or the token is wrong.
 - Meta "The callback URL or verify token couldn't be validated": the workflow isn't published yet (`check` → the
   "Instagram webhook check" line) or the verify token was pasted with a space.
+- **Comments work but DM replies never arrive (no error anywhere):** the Page isn't subscribed. Run
+  `node scripts/instagram-setup.mjs --with-dms --check`; it names the missing piece (usually step 3.8, "0 fields").
+  The dashboard also warns when Ask-first DMs go out but no replies come back.
 - n8n editor (rarely needed): `node setup/cm.mjs editor`, then http://localhost:5678. It's never public.
 - The `.secrets` folder is the only copy of their keys and server key: suggest they copy it to a USB stick or their
   password manager's file storage.

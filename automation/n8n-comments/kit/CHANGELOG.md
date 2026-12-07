@@ -1,6 +1,12 @@
 # Chat Manager changes
 
 ## Unreleased
+- Instagram setup for new Meta apps: Meta no longer offers "Instagram login" to new apps, so the guide and setup now use
+  Facebook login for business (a Facebook Page linked to your Instagram, a business portfolio, and a token that never
+  expires). Older apps keep working as before.
+- The setup check now looks at Meta's side too: token, permissions, your Page and both notification switches. It
+  catches the silent problem where comments work but DM replies never arrive (your Page subscribed to "0 fields").
+- Dashboard warning when Ask-first DMs go out but no replies come back.
 - "Here or by email": two buttons on the first DM, "Send it here" (link by DM) or "By email" (signup link).
 - Flows tab: every keyword drawn as connected step cards with its numbers from the last 30 days.
 - Click tracking: freebie links in DMs go through your own server, so the Flows tab shows how many people opened them.
