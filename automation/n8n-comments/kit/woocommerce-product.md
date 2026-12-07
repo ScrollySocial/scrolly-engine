@@ -1,6 +1,6 @@
 # Chat Manager: WooCommerce product 1764 (live)
 
-Live since 2026-10-26. Current download: "Chat Manager 1.1.0" (media 2257, uploaded 2026-12-07; download id
+Live since 2026-10-26. Current download: "Chat Manager 1.1.0" (media 2267, uploaded 2026-12-07, README says 30% commission; download id
 c3d8ad20-d51e-4154-938c-5379c7b680f0 never changes, so past buyers get each new zip). Same pattern as the Reel Engine: a downloadable
 product, no shipping, no setup calls.
 

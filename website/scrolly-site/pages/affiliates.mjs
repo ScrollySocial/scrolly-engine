@@ -31,10 +31,10 @@ const signup = wrap(`${head('Earn with Chat Manager', 'Already using Chat Manage
 <div class="s3-prose af-body">
 <h2>How it works</h2>
 <table><thead><tr><th>Your sales</th><th>You earn per sale</th></tr></thead>
-<tbody><tr><td>1st and 2nd sale</td><td>$30</td></tr><tr><td>3rd sale onward</td><td>$40</td></tr></tbody></table>
+<tbody><tr><td>Every sale</td><td>30% of what the buyer pays</td></tr></tbody></table>
 <ul>
 <li>A sale counts when someone buys within 60 days of clicking your link.</li>
-<li>Each commission is held for 30 days, then paid by PayPal in the monthly payout once you've earned $30.</li>
+<li>Each commission is held for 30 days, then paid by PayPal in the monthly payout once you've earned $15.</li>
 <li>The program is open to Chat Manager buyers. Mercedes reviews every application by hand.</li>
 </ul>
 <p>Read the <a href="/affiliate-terms/">Affiliate Terms</a> before you apply. Already an affiliate? <a href="/affiliate-account/">Go to your account</a>.</p>
@@ -54,8 +54,8 @@ const terms = wrap(`${head('Chat Manager Affiliate Terms', 'Effective November 2
 <p>The program is open to people who have bought Chat Manager. We review every application and may decline any.</p>
 <h2>What you earn</h2>
 <table><thead><tr><th>Your sales</th><th>Commission per sale</th></tr></thead>
-<tbody><tr><td>1st and 2nd sale</td><td>$30</td></tr><tr><td>3rd sale onward</td><td>$40</td></tr></tbody></table>
-<p>Commissions are a fixed dollar amount per Chat Manager order. We may change the rates with email notice; a change never lowers a commission you have already earned.</p>
+<tbody><tr><td>Every sale</td><td>30% of what the buyer pays</td></tr></tbody></table>
+<p>Commissions are 30% of what the buyer pays for each Chat Manager order (before tax). We may change the rates with email notice; a change never lowers a commission you have already earned.</p>
 <h2>How a sale is credited to you</h2>
 <ul>
 <li>Someone clicks your affiliate link and buys Chat Manager within 60 days.</li>
@@ -66,7 +66,7 @@ const terms = wrap(`${head('Chat Manager Affiliate Terms', 'Effective November 2
 <h2>When you get paid</h2>
 <ul>
 <li>A commission counts once the order is complete.</li>
-<li>Each commission is held for 30 days, then paid in our monthly PayPal payout once your balance reaches $30. A smaller balance carries over to the next month.</li>
+<li>Each commission is held for 30 days, then paid in our monthly PayPal payout once your balance reaches $15. A smaller balance carries over to the next month.</li>
 <li>We pay to the PayPal email in your affiliate account. Keep it up to date.</li>
 <li>If an order is refunded or disputed, its commission is removed. If it was already paid, we take it off your next payout.</li>
 </ul>

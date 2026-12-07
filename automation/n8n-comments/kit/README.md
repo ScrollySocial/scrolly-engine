@@ -36,5 +36,5 @@ Please don't resell the kit or give it to someone else to set up for themselves.
 
 ## Earn with Chat Manager
 
-Share it with a friend and earn $30 a sale, rising to $40 from your third sale. Apply here:
+Share it with a friend and earn 30% of every sale. Apply here:
 https://theambitiondepartment.com/affiliates/
