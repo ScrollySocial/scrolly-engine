@@ -1,0 +1,15 @@
+{
+  "_about": "Sudsy Day's Instagram on Mercedes's Chat Manager server (same n8n, own inbox). Build: node workflow/build.mjs sudsy -> sudsy-comments.json. Settings are the usual ones with SUDSY_ in front (in the same .env). Never part of the kit.",
+  "hook": "sudsy-",
+  "id": "SudsyComments1",
+  "name": "Sudsy Day comments",
+  "file": "sudsy-comments.json",
+  "seed": "sudsy-comments",
+  "swaps": [
+    ["const v = $env[key];", "const v = $env['SUDSY_' + key];"],
+    ["/home/node/.n8n/scrolly-comments-state.json", "/home/node/.n8n/sudsy-comments-state.json"],
+    ["'http://inbox:3000'", "'http://inbox-sudsy:3000'"],
+    ["'/data/config/", "'/data/config-sudsy/"]
+  ],
+  "note": "## Sudsy Day comments\nThe Scrolly comments workflow for Sudsy Day's Instagram (node workflow/build.mjs sudsy, settings in workflow/brand-sudsy.json).\nReads only SUDSY_* settings, keeps its own state file (sudsy-comments-state.json), config (/data/config-sudsy) and inbox (inbox-sudsy, hooks.sudsyday.com/inbox). Webhooks start with sudsy-.\n\nTest mode is on until SUDSY_COMMENTS_DRY_RUN=false.\nCode lives in automation/n8n-comments/workflow/src, shared with Scrolly comments: edit there, rebuild both, re-import both."
+}

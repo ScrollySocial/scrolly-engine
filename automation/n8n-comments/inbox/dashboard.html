@@ -277,6 +277,15 @@ function showLogin(passwordSet) {
 let stats = null;
 let HEALTH = null;
 let ME = {};
+// Words the owner sells with (profile.words): Sudsy Day has an "offer" and a "shop link", not a freebie.
+const say = (s) => {
+  const w = (ME && ME.profile && ME.profile.words) || {};
+  const cap = (m, r) => (m[0] === m[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r);
+  let out = String(s);
+  if (w.link) out = out.replace(/freebie link/gi, (m) => cap(m, w.link));
+  if (w.offer) out = out.replace(/freebies/gi, (m) => cap(m, w.offers || w.offer + 's')).replace(/freebie/gi, (m) => cap(m, w.offer));
+  return out;
+};
 // The owner's name in the tab title, their colors and fonts (config/profile.json via /api/me).
 let profileApplied = false;
 function applyProfile(me) {
@@ -524,7 +533,7 @@ let kwCache = [];
 async function showKeywords(body) {
   ({ keywords: kwCache } = await api('/api/keywords'));
   body.append(h('div', { class: 'row between' },
-    h('p', { class: 'hint', text: 'People comment or DM a keyword and get your freebie.' }),
+    h('p', { class: 'hint', text: say('People comment or DM a keyword and get your freebie.') }),
     h('button', { class: 'primary', text: '+ New keyword', on: { click: () => (location.hash = 'k/new') } })));
   body.append(await welcomeCard());
   if (!kwCache.length) return body.append(h('div', { class: 'list' }, h('p', { class: 'empty', text: 'No keywords yet.' })));
@@ -537,7 +546,7 @@ async function showKeywords(body) {
       h('span', { class: 'dot', 'aria-hidden': 'true', style: on ? 'background:#1d6b40' : '' }),
       h('span', { class: 'from', style: 'font-weight:600', text: k.keyword }),
       h('span', { class: on ? 'pill on' : 'pill', text: on ? 'On' : k.live && !k.dmApproved ? 'Waiting for your OK' : 'Off' }),
-      h('span', { class: 'preview', text: k.freebie || '(no freebie yet)' }),
+      h('span', { class: 'preview', text: k.freebie || say('(no freebie yet)') }),
       h('span', { class: 'tags' },
         h('span', { class: 'pill', text: k.choice?.on ? 'Here or by email' : k.delivery === 'email' ? 'Email signup' : 'Link in DM' }),
         k.ask?.on ? h('span', { class: 'pill', text: `Asks for "${k.ask.word || 'READY'}"` }) : null,
@@ -579,11 +588,11 @@ async function welcomeCard() {
 const blankKeyword = () => ({ keyword: '', freebie: '', url: '', live: false, dmApproved: false, delivery: 'direct', where: { igComments: true, igDms: true, ytComments: false }, ask: { on: false, text: '', word: 'READY' }, dm: 'Here you go: {url}', linkText: 'Here you go! Pop in your email and I\'ll send it straight over: {link}', signup: {}, reminder: { on: false, minutes: 60, text: 'Just checking you got this. Your link is still here: {link}' }, yt: { text: '' }, afterSignup: { dm: '' }, publicReply: { on: true, text: PUBLIC_REPLY_DEFAULT }, choice: { on: false, here: 'Send it here', email: 'By email' }, questions: [] });
 const PUBLIC_REPLY_DEFAULT = ['Sent it to your DMs! 💌', 'Just sent you a DM, check your inbox!', 'It\'s in your DMs now 🙌'].join('\n');
 const TEMPLATES = [
-  { id: 'email', title: 'Freebie by email (recommended)', text: 'They reply READY, get their own signup link, type their email and see the freebie. Grows your email list, with one reminder if they forget.',
+  { id: 'email', title: say('Freebie by email (recommended)'), text: say('They reply READY, get their own signup link, type their email and see the freebie. Grows your email list, with one reminder if they forget.'),
     make: (k) => Object.assign(k, { delivery: 'email', ask: { on: true, text: 'Want it? Reply READY and I\'ll send it over.', word: 'READY' }, linkText: 'Here you go! Pop in your email and it opens right away: {link}', reminder: { on: true, minutes: 60, text: 'Just checking you got this. Your link is still here: {link}' }, afterSignup: { dm: 'Here it is, as promised: {url}' } }) },
   { id: 'choose', title: 'Here or by email', text: 'Two buttons in the first DM: "Send it here" gets the link right in Instagram, "By email" gets their signup link. People pick, and your list still grows.',
     make: (k) => Object.assign(k, { delivery: 'email', ask: { on: true, text: 'Want it right here, or by email so it\'s saved in your inbox?', word: 'READY' }, choice: { on: true, here: 'Send it here', email: 'By email' }, dm: 'Here you go! {url}', linkText: 'Here you go! Pop in your email and it opens right away: {link}', reminder: { on: true, minutes: 60, text: 'Just checking you got this. Your link is still here: {link}' }, afterSignup: { dm: 'Here it is, as promised: {url}' } }) },
-  { id: 'link', title: 'Freebie link', text: 'The DM carries the link straight away. The quickest for them, but you don\'t get their email.',
+  { id: 'link', title: say('Freebie link'), text: 'The DM carries the link straight away. The quickest for them, but you don\'t get their email.',
     make: (k) => Object.assign(k, { delivery: 'direct', dm: 'Here you go! {url}' }) },
   { id: 'offer', title: 'Product or offer', text: 'Someone comments a word like PRICE or INFO and gets the page with the details, price and how to buy.',
     make: (k) => Object.assign(k, { delivery: 'direct', dm: 'Thanks for asking! Here\'s everything about it, with the price and how to get it: {url}' }) },
@@ -628,7 +637,7 @@ async function showKeyword(body, name) {
   const mins = (m) => (m % 60 ? `${m} min` : `${m / 60} h`);
   const groupPanel = h('div');
   const newTargetButton = () => (L.canCreate ? h('button', { text: `+ New ${L.label} for this keyword`, on: { click: async () => {
-    const name = prompt(`Name for the new ${L.name} ${L.label}`, `Freebie: ${k.keyword || k.freebie || 'new'}`);
+    const name = prompt(`Name for the new ${L.name} ${L.label}`, say(`Freebie: ${k.keyword || k.freebie || 'new'}`));
     if (!name) return;
     try {
       const t = await api('/api/lists/targets', { method: 'POST', body: { name } });
@@ -656,7 +665,7 @@ async function showKeyword(body, name) {
             h('strong', { text: `Email sequence: ${a.name}` }),
             `\n${a.enabled ? 'On' : 'Off'} · ${a.emails} email${a.emails === 1 ? '' : 's'} · ${a.sent} sent${a.openRate != null ? ` · ${a.openRate} opened` : ''}`,
             h('div', { class: 'row' }, h('a', { class: 'button', href: a.url, target: '_blank', rel: 'noopener noreferrer', text: `Open sequence in ${L.name}` }))))
-        : [h('p', { class: 'hint', text: "No email sequence starts from this group. That's fine: the freebie shows on the signup page right away. A welcome sequence is optional." })]),
+        : [h('p', { class: 'hint', text: say("No email sequence starts from this group. That's fine: the freebie shows on the signup page right away. A welcome sequence is optional.") })]),
       h('div', { class: 'row' }, newTargetButton()));
   };
   // "Ready to go live?": everything a keyword needs to work end to end, ticked off live.
@@ -664,7 +673,7 @@ async function showKeyword(body, name) {
   const drawChecklist = () => {
     const usesDms = k.ask.on || k.where.igDms;
     const items = [
-      [!!k.url, 'Freebie link added'],
+      [!!k.url, say('Freebie link added')],
       [k.where.igComments || k.where.igDms || k.where.ytComments, 'Where it works: at least one place picked'],
     ];
     if (k.delivery === 'email') {
@@ -692,7 +701,7 @@ async function showKeyword(body, name) {
   const ytSection = h('div');
   const drawYt = () => {
     ytSection.replaceChildren(...(k.where.ytComments
-      ? text(k.yt, 'text', 'YouTube reply', { area: true, placeholder: k.delivery === 'email' ? 'Here you go! Grab it here: {link}' : 'Here you go: {url}', hint: k.delivery === 'email' ? '{link} becomes the shared signup page for this keyword (public, so not personal).' : '{url} becomes the freebie link.', onInput: () => drawPreviews() })
+      ? text(k.yt, 'text', 'YouTube reply', { area: true, placeholder: k.delivery === 'email' ? 'Here you go! Grab it here: {link}' : 'Here you go: {url}', hint: k.delivery === 'email' ? '{link} becomes the shared signup page for this keyword (public, so not personal).' : say('{url} becomes the freebie link.'), onInput: () => drawPreviews() })
       : []).filter(Boolean));
   };
 
@@ -715,7 +724,7 @@ async function showKeyword(body, name) {
   // comment under a post, a YouTube comment and reply), one tab per place the keyword works.
   const previews = h('div');
   let previewTab = '';
-  const fill = (t, link) => String(t || '').replace('{url}', k.url || '(freebie link)').replace('{link}', link);
+  const fill = (t, link) => String(t || '').replace('{url}', k.url || say('(freebie link)')).replace('{link}', link);
   const drawPreviews = () => {
     const word = k.keyword || 'KEYWORD';
     const link = `${HOST()}/inbox/f/…`;
@@ -762,7 +771,7 @@ async function showKeyword(body, name) {
       if (choosing) thread.push(sys(`If they tapped "${here}"`), me(fill(k.dm)), sys(`If they tapped "${answer}"`));
       thread.push(me(k.delivery === 'email' ? fill(k.linkText, link) : fill(k.dm)));
       if (k.delivery === 'email') {
-        thread.push(sys(`They tap the link, type their email (added to ${listWhere()}) and see the freebie right away`));
+        thread.push(sys(say(`They tap the link, type their email (added to ${listWhere()}) and see the freebie right away`)));
         if (k.afterSignup?.dm) thread.push(me(fill(k.afterSignup.dm, link)));
         if (k.reminder.on) thread.push(sys(`If they haven't signed up after ${mins(k.reminder.minutes)}`), me(fill(k.reminder.text, link)));
       }
@@ -793,23 +802,23 @@ async function showKeyword(body, name) {
     };
     const parts = [
       h('div', { class: 'radio' },
-        radio('direct', 'Link in the DM', 'The DM carries the freebie link. Quick, but you don\'t get their email.'),
-        radio('email', 'Email signup (recommended)', `The DM carries their personal link; they type their email (added to ${listWhere()}) and see the freebie right away.`),
-        radio('choose', 'Let them choose: here or by email', 'Two buttons on the first DM. "Send it here" gets the freebie link in Instagram; "By email" gets their signup link. Uses "Ask first".')),
+        radio('direct', 'Link in the DM', say('The DM carries the freebie link. Quick, but you don\'t get their email.')),
+        radio('email', 'Email signup (recommended)', say(`The DM carries their personal link; they type their email (added to ${listWhere()}) and see the freebie right away.`)),
+        radio('choose', 'Let them choose: here or by email', say('Two buttons on the first DM. "Send it here" gets the freebie link in Instagram; "By email" gets their signup link. Uses "Ask first".'))),
     ];
     if (k.choice.on) parts.push(
       h('h3', { style: 'margin-top:16px', text: 'The two buttons' }),
       text(k.choice, 'here', 'Button 1 (gets it in Instagram)', { placeholder: 'Send it here', hint: 'Up to 20 characters each (Instagram cuts longer ones).', onInput: drawPreviews }),
       text(k.choice, 'email', 'Button 2 (gets it by email)', { placeholder: 'By email', onInput: drawPreviews }),
-      text(k, 'dm', 'DM for button 1', { area: true, hint: '{url} becomes the freebie link.', onInput: drawPreviews }),
+      text(k, 'dm', 'DM for button 1', { area: true, hint: say('{url} becomes the freebie link.'), onInput: drawPreviews }),
       h('p', { class: 'hint', text: 'Typing works too: HERE or EMAIL (or your reply word, for email) count as a tap.' }),
       h('h3', { style: 'margin-top:16px', text: 'For button 2 (email)' }));
-    if (k.delivery === 'direct') parts.push(text(k, 'dm', 'DM text', { area: true, hint: '{url} becomes the freebie link.', onInput: drawPreviews }));
+    if (k.delivery === 'direct') parts.push(text(k, 'dm', 'DM text', { area: true, hint: say('{url} becomes the freebie link.'), onInput: drawPreviews }));
     else {
       parts.push(text(k, 'linkText', 'DM text', { area: true, hint: '{link} becomes their personal signup link.', onInput: drawPreviews }));
-      parts.push(text(k.signup, 'headline', 'Signup page headline', { placeholder: `Get your free ${String(k.freebie || 'freebie').replace(/^free\s+/i, '')}` }));
+      parts.push(text(k.signup, 'headline', 'Signup page headline', { placeholder: say(`Get your free ${String(k.freebie || 'freebie').replace(/^free\s+/i, '')}`) }));
       parts.push(text(k.signup, 'text', 'Signup page text', { placeholder: 'Pop in your email and you can open it right away.' }));
-      parts.push(text(k.afterSignup, 'dm', 'DM after they sign up (optional)', { area: true, placeholder: `Here's your ${k.freebie || 'freebie'}, as promised: {url}`, hint: '{url} becomes the freebie link. Only reaches people who DMed you (Instagram\'s rule), so it pairs with "Ask first".', onInput: drawPreviews }));
+      parts.push(text(k.afterSignup, 'dm', 'DM after they sign up (optional)', { area: true, placeholder: say(`Here's your ${k.freebie || 'freebie'}, as promised: {url}`), hint: say('Add {url} if you want the freebie link in it (optional). Only reaches people who DMed you (Instagram\'s rule), so it pairs with "Ask first".'), onInput: drawPreviews }));
       if (!L.needsTarget) {
         parts.push(h('p', { class: 'hint', style: 'margin-top:12px', text: L.id === 'webhook' ? 'Each signup goes to your webhook and stays in your Email list too.' : 'Signups go to your Email list (tab at the top), ready to download as a CSV.' }));
       } else if (targets.connected) {
@@ -838,8 +847,8 @@ async function showKeyword(body, name) {
       k.ask.on ? [text(k.ask, 'text', 'First DM', { area: true, placeholder: k.choice.on ? 'Want it right here, or by email?' : 'Want the free calculator? Reply READY and I\'ll send it over.', hint: k.choice.on ? 'Your two buttons show under it (set them in Step 2).' : '', onInput: drawPreviews }), text(k.ask, 'word', 'The word they reply', { placeholder: 'READY', onInput: drawPreviews })] : null,
       k.ask.on ? [
         h('h3', { style: 'margin-top:16px', text: 'Only for followers (optional)' }),
-        toggle(k.followGate, 'on', 'Send the freebie only to people who follow you', () => { if (k.followGate.on && !k.followGate.text) k.followGate.text = followGateDefault(); drawAsk(); drawPreviews(); }),
-        h('p', { class: 'hint', text: 'When they reply, Instagram tells us whether they follow you. If not, they get the message below, and the freebie goes out once they follow and reply again. Every freebie wins a follower, though a few people may not finish.' }),
+        toggle(k.followGate, 'on', say('Send the freebie only to people who follow you'), () => { if (k.followGate.on && !k.followGate.text) k.followGate.text = followGateDefault(); drawAsk(); drawPreviews(); }),
+        h('p', { class: 'hint', text: say('When they reply, Instagram tells us whether they follow you. If not, they get the message below, and the freebie goes out once they follow and reply again. Every freebie wins a follower, though a few people may not finish.') }),
         k.followGate.on ? text(k.followGate, 'text', 'Follow-first message', { area: true, onInput: drawPreviews }) : null,
       ] : null,
     ].flat(3).filter(Boolean));
@@ -857,13 +866,13 @@ async function showKeyword(body, name) {
   const drawQuestions = () => {
     if (!k.ask.on) return qSection.replaceChildren(h('p', { class: 'hint', text: 'Switch on "Ask them to reply first" (Step 1) to ask questions.' }));
     const redraw = () => { drawQuestions(); drawPreviews(); };
-    const parts = [h('p', { class: 'hint', text: 'Up to 3 questions before the freebie goes out. Each answer is a button (up to 20 characters); what they pick is saved with them, in the Inbox and on your Email list and its CSV. An answer can send a different freebie.' })];
+    const parts = [h('p', { class: 'hint', text: say('Up to 3 questions before the freebie goes out. Each answer is a button (up to 20 characters); what they pick is saved with them, in the Inbox and on your Email list and its CSV. An answer can send a different freebie.') })];
     k.questions.forEach((q, qi) => {
       parts.push(h('h3', { style: 'margin-top:16px', text: `Question ${qi + 1}` }), ...text(q, 'text', `Question ${qi + 1}`, { placeholder: qi ? 'How big is your list?' : 'What do you sell?', onInput: drawPreviews }));
       parts.push(...text(q, 'field', `Name in your email tool (question ${qi + 1})`, { placeholder: qi ? 'list_size' : 'sells', hint: fieldHint(q.field || (qi ? 'list_size' : 'sells'), q.answers[0]?.label || 'Clothes') }));
       q.answers.forEach((a, ai) => parts.push(h('div', { class: 'answer-row' },
         h('div', {}, ...text(a, 'label', `Answer ${ai + 1} (question ${qi + 1})`, { placeholder: ['Clothes', 'Food', 'Services'][ai] || 'Answer', onInput: drawPreviews })),
-        h('div', {}, ...text(a, 'url', `Its own freebie link (optional, answer ${ai + 1}, question ${qi + 1})`, { type: 'url', placeholder: 'Empty: the usual freebie' })),
+        h('div', {}, ...text(a, 'url', say(`Its own freebie link (optional, answer ${ai + 1}, question ${qi + 1})`), { type: 'url', placeholder: say('Empty: the usual freebie') })),
         q.answers.length > 2 ? h('button', { class: 'danger', type: 'button', text: 'Remove', 'aria-label': `Remove answer ${ai + 1} of question ${qi + 1}`, on: { click: () => { q.answers.splice(ai, 1); redraw(); } } }) : h('span'))));
       parts.push(h('div', { class: 'row' },
         q.answers.length < 6 ? h('button', { type: 'button', text: '+ Add answer', on: { click: () => { q.answers.push({ label: '', url: '' }); redraw(); } } }) : null,
@@ -908,10 +917,10 @@ async function showKeyword(body, name) {
       ytSection,
       replySection,
       h('p', { class: 'hint', text: 'TikTok doesn\'t allow automated replies, so TikTok keywords land in your inbox to answer by hand.' })),
-    h('div', { class: 'card' }, h('h3', { text: 'Freebie' }),
+    h('div', { class: 'card' }, h('h3', { text: say('Freebie') }),
       text(k, 'freebie', 'Name', { placeholder: '$1K Math calculator' }),
-      text(k, 'url', 'Link to the freebie', { type: 'url', placeholder: 'https://…', onInput: drawPreviews }),
-      h('div', { class: 'row' }, h('button', { text: 'Open freebie', on: { click: () => (k.url ? window.open(k.url, '_blank', 'noopener') : toast('Add the link first.')) } }))),
+      text(k, 'url', say('Link to the freebie'), { type: 'url', placeholder: 'https://…', onInput: drawPreviews }),
+      h('div', { class: 'row' }, h('button', { text: say('Open freebie'), on: { click: () => (k.url ? window.open(k.url, '_blank', 'noopener') : toast('Add the link first.')) } }))),
     h('div', { class: 'card' }, h('h3', { text: 'Step 1: Ask first (optional)' }), askSection),
     h('div', { class: 'card' }, h('h3', { text: 'Questions (optional)' }), qSection),
     h('div', { class: 'card' }, h('h3', { text: `Step ${k.ask.on ? 2 : 1}: How they get it` }), deliverySection),
@@ -920,7 +929,7 @@ async function showKeyword(body, name) {
     !isNew ? h('div', { class: 'card' }, h('h3', { text: 'Last 30 days' }),
       s ? h('div', { class: 'funnel' },
         [[s.comments, 'used it'], [f?.asked ?? 0, 'asked to reply'], ...(k.followGate?.on || f?.followGated ? [[f?.followGated ?? 0, 'asked to follow first']] : []), ...(k.choice?.on || f?.sentHere ? [[f?.sentHere ?? 0, 'chose "here"']] : []), [f?.linkSent ?? s.dmsSent, k.choice?.on ? 'chose email' : 'got the link'], [f?.clicked ?? 0, 'opened it'], [f?.signedUp ?? 0, 'signed up'], [f?.reminded ?? 0, 'reminded']]
-          .concat(s.links ? [[Object.values(s.links).reduce((n, x) => n + x.clicked, 0), 'opened the freebie link']] : [])
+          .concat(s.links ? [[Object.values(s.links).reduce((n, x) => n + x.clicked, 0), say('opened the freebie link')]] : [])
           .map(([n, l]) => h('div', {}, h('div', { class: 'big', text: String(n) }), h('div', { class: 'hint', text: l }))))
         : h('p', { class: 'hint', text: 'Nobody has used it yet.' }),
       ...Object.entries(s?.answers || {}).map(([q, counts]) => h('p', { class: 'hint', style: 'margin-top:10px' }, h('strong', { text: `${q} ` }), Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([a, n]) => `${a} ${n}`).join(' · ')))) : '',
@@ -956,7 +965,7 @@ async function showEmailList(body) {
       } } }))));
   if (stuck.length) body.append(h('div', { class: 'card' },
     h('h3', { text: `${stuck.length} signup${stuck.length === 1 ? '' : 's'} didn't reach ${tool || 'your email tool'} yet` }),
-    h('p', { class: 'hint', text: `They got their freebie and are safe here. Last reason: ${stuck[0].error || 'unknown'}. It tries again every 15 minutes.` }),
+    h('p', { class: 'hint', text: say(`They got their freebie and are safe here. Last reason: ${stuck[0].error || 'unknown'}. It tries again every 15 minutes.`) }),
     h('div', { class: 'row' }, h('button', { class: 'primary', text: 'Try again now', on: { click: async () => {
       try { const r = await api('/api/subscribers/retry', { method: 'POST' }); toast(r.waiting ? `${r.waiting} still waiting.` : 'All sent.'); route(); } catch (e) { toast(e.message); }
     } } }))));
@@ -1037,7 +1046,7 @@ async function showStats(body) {
       tile(t.contacts, 'contacts (all time)'),
       tile(t.newContacts, 'new contacts', 'newContacts'),
       tile(t.keywordUses, 'keyword uses', 'keywordUses'),
-      tile(t.dmsSent, 'freebie DMs / replies', 'dmsSent'),
+      tile(t.dmsSent, say('freebie DMs / replies'), 'dmsSent'),
       tile(t.signups, 'email signups', 'signups'),
       tile(t.conversion == null ? '-' : `${t.conversion}%`, 'got the link → signed up', 'conversion'))));
   // Daily bar charts. Each bar's label is read out for screen readers.
@@ -1093,7 +1102,7 @@ function flowGraph(k, s) {
   const edges = [];
   const add = (n) => (nodes.push(n), (n.id = `n${nodes.length}`), n);
   const link = (from, to, port, cls) => edges.push({ from: from.id, to: to.id, port, cls });
-  const fill = (t, l) => String(t || '').replace('{url}', k.url || '(freebie link)').replace('{link}', l || `${HOST()}/inbox/f/…`);
+  const fill = (t, l) => String(t || '').replace('{url}', k.url || say('(freebie link)')).replace('{link}', l || `${HOST()}/inbox/f/…`);
   const mins = (m) => (m % 60 ? `${m} min` : `${m / 60} h`);
   const where = [k.where?.igComments !== false && `comments ${k.keyword} on a post or Reel`, k.where?.igDms !== false && `DMs ${k.keyword} or replies to a Story`, k.where?.ytComments && `comments ${k.keyword} on YouTube`].filter(Boolean);
   const trigger = add({ col: 1, row: 1, cls: 'trigger', icon: 'Instagram', type: 'Trigger', title: 'When someone…', lines: where, stats: [[s?.comments ?? 0, 'used it']] });
@@ -1122,7 +1131,7 @@ function flowGraph(k, s) {
     for (const [qi, q] of questions.entries()) {
       const counts = s?.answers?.[q.text] || {};
       const qn = add({ col: col++, row: 1, icon: 'Instagram', type: `Question ${qi + 1}`, title: q.text || '(no question yet)', wait: 'Waiting for their answer', lines: ['Each answer is saved with them.'],
-        ports: q.answers.map((a, i) => [`a${i}`, `${a.label || '(answer)'}: ${counts[a.label] || 0}${a.url ? ' · own freebie' : ''}`, 'btn']) });
+        ports: q.answers.map((a, i) => [`a${i}`, say(`${a.label || '(answer)'}: ${counts[a.label] || 0}${a.url ? ' · own freebie' : ''}`), 'btn']) });
       sendTo(qn);
       from = q.answers.map((_, i) => [qn, `a${i}`]);
     }
@@ -1136,7 +1145,7 @@ function flowGraph(k, s) {
     }
   }
   if (!igOnly && k.delivery !== 'email') {
-    const dm = add({ col: col++, row: 1, cls: 'end', icon: 'Instagram', type: 'Send message', title: 'The freebie', bubble: fill(k.dm), stats: [[L.direct?.sent ?? (f.linkSent || s?.dmsSent || 0), 'sent'], [L.direct?.clicked ?? 0, 'opened']] });
+    const dm = add({ col: col++, row: 1, cls: 'end', icon: 'Instagram', type: 'Send message', title: say('The freebie'), bubble: fill(k.dm), stats: [[L.direct?.sent ?? (f.linkSent || s?.dmsSent || 0), 'sent'], [L.direct?.clicked ?? 0, 'opened']] });
     sendTo(dm);
   } else if (!igOnly) {
     const r = emailRow;
@@ -1145,7 +1154,7 @@ function flowGraph(k, s) {
     sendTo(msg);
     const list = ME.list && !['builtin', 'webhook'].includes(ME.list.id) ? `${ME.list.name}${k.list?.name ? ` (${k.list.name})` : ''}` : 'your email list';
     const rate = f.linkSent ? `${Math.round(((f.signedUp ?? 0) / f.linkSent) * 100)}%` : '-';
-    const page = add({ col: col++, row: r, cls: k.afterSignup?.dm ? '' : 'end', icon: 'Email', type: 'Signup page', title: k.signup?.headline || `Get your free ${String(k.freebie || 'freebie').replace(/^free\s+/i, '')}`, lines: ['They type their email and see the freebie right away.', `Added to ${list}.`], stats: [[f.signedUp ?? 0, 'signed up'], [rate, 'of links sent']] });
+    const page = add({ col: col++, row: r, cls: k.afterSignup?.dm ? '' : 'end', icon: 'Email', type: 'Signup page', title: k.signup?.headline || say(`Get your free ${String(k.freebie || 'freebie').replace(/^free\s+/i, '')}`), lines: [say('They type their email and see the freebie right away.'), `Added to ${list}.`], stats: [[f.signedUp ?? 0, 'signed up'], [rate, 'of links sent']] });
     link(msg, page, k.reminder?.on ? 'next' : null);
     if (k.afterSignup?.dm) {
       const after = add({ col: col++, row: r, cls: 'end', icon: 'Instagram', type: 'Send message', title: 'After they sign up', bubble: fill(k.afterSignup.dm), stats: [[f.delivered ?? 0, 'sent'], [L.after?.clicked ?? 0, 'opened']] });
@@ -1226,7 +1235,7 @@ async function showFlows(body) {
     const on = k.live && k.dmApproved;
     body.append(h('div', { class: 'card' },
       h('div', { class: 'section-head' },
-        h('div', {}, h('h2', { text: k.keyword }), h('p', { class: 'hint', text: k.freebie || '(no freebie yet)' })),
+        h('div', {}, h('h2', { text: k.keyword }), h('p', { class: 'hint', text: k.freebie || say('(no freebie yet)') })),
         h('div', { class: 'row', style: 'margin:0' },
           h('span', { class: on ? 'pill on' : 'pill', text: on ? 'On' : k.live && !k.dmApproved ? 'Waiting for your OK' : 'Off' }),
           h('button', { text: 'Edit messages', on: { click: () => (location.hash = `k/${k.keyword}`) } }))),

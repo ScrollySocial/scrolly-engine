@@ -1,0 +1,20 @@
+
+# Sudsy Day (docker-compose.sudsy.yml). Mercedes's server only, appended to the live Caddyfile
+# like Caddyfile.demo; never part of the kit. Caddy gets the certificate once the DNS record for
+# SUDSY_N8N_HOST (hooks.sudsyday.com) points at this server. Only Sudsy Day's own webhooks.
+{$SUDSY_HOST} {
+	encode gzip
+	handle /webhook/sudsy-* {
+		reverse_proxy n8n:5678
+	}
+	handle /inbox* {
+		reverse_proxy inbox-sudsy:3000
+	}
+	@pages path / /privacy /privacy/ /terms /terms/
+	handle @pages {
+		reverse_proxy inbox-sudsy:3000
+	}
+	handle {
+		respond "Not found" 404
+	}
+}

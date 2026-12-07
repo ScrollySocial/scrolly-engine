@@ -80,6 +80,37 @@ API at the mock; `test/config/keywords.json` has a test keyword PINS.
 - `scripts/instagram-setup.mjs`: prints IG_USER_ID and turns on comment notifications for the app.
 - `scripts/youtube-auth.mjs`: one-time Google sign-in, saves the refresh token to `.secrets/youtube-token.json`.
 
+## Sudsy Day (second Instagram, same server; set up 2026-11-24)
+
+Sudsy Day's Instagram runs on this droplet too, with no second droplet and no second n8n (a 1 GB droplet has
+~285 MB free; a second n8n needs ~325 MB). The same n8n runs a second workflow, **Sudsy Day comments**
+(`workflow/sudsy-comments.json`, from `node workflow/build.mjs sudsy` with `workflow/brand-sudsy.json`), and a
+second small inbox (`inbox-sudsy`, ~15 MB) serves **hooks.sudsyday.com/inbox**.
+
+- Same code as Scrolly comments (`workflow/src`): after any edit, rebuild **both** and re-import both.
+- Settings are the usual names with `SUDSY_` in front, in the same `.env` (e.g. `SUDSY_IG_ACCESS_TOKEN`). The Sudsy
+  workflow reads only `SUDSY_*`, so it can't use the Ambition Department's token. Test mode stays on until
+  `SUDSY_COMMENTS_DRY_RUN=false`.
+- Its own state file (`sudsy-comments-state.json`), config folder (`config-sudsy/`: profile, keywords) and
+  webhooks: `/webhook/sudsy-instagram`, `sudsy-comments-run`, `sudsy-comments-status`.
+- Its own Meta app (so its own app secret and webhook URL); comments can't cross between the two accounts.
+- Files: `docker-compose.sudsy.yml` (`.env` gets `COMPOSE_FILE=docker-compose.yml:docker-compose.sudsy.yml`) and
+  `Caddyfile.sudsy` (appended to the live Caddyfile). The kit never ships any of it (`kit/build-package.mjs`
+  skips and leak-checks "sudsy").
+- Test: `BRAND=sudsy` in front of `test/run-inbox.sh`, `test/fresh-container.sh` and `node test/run-test.mjs`.
+  The test container gets the Ambition settings as `WRONG-...` decoys, so the Sudsy workflow fails the test if it
+  reads them.
+
+Go-live, in order:
+1. Mercedes: Sudsy Day Instagram as a Business or Creator account; a new Meta app (Instagram API with Instagram
+   Login) with that account added; DNS A record `hooks` → 157.245.142.39 at Namecheap (sudsyday.com).
+2. Server: back up, upload `docker-compose.sudsy.yml`, `Caddyfile.sudsy` (append), `config-sudsy/`,
+   `workflow/sudsy-comments.json`; add the `SUDSY_*` settings and `COMPOSE_FILE` to `.env`; `docker compose up -d`;
+   import + publish `SudsyComments1`.
+3. Meta app webhook: `https://hooks.sudsyday.com/webhook/sudsy-instagram`, verify token = `SUDSY_META_VERIFY_TOKEN`;
+   `scripts/instagram-setup.mjs` with the Sudsy token.
+4. Test mode run with a real comment, then `SUDSY_COMMENTS_DRY_RUN=false` once Mercedes OKs the keyword DMs.
+
 ## Old domain redirect (2026-10-26)
 
 scrollyseo.com and www point (A records) at this server so old links keep working after the rename to

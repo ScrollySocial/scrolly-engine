@@ -20,7 +20,8 @@ const copy = (from, to = from, filter) => cpSync(join(SRC, from), join(out, to),
 // The running system
 for (const f of ['Caddyfile', 'docker-compose.yml', '.env.example']) copy(f);
 copy('inbox', 'inbox', (p) => !p.endsWith('.tmp'));
-copy('workflow');
+// Not Mercedes's second brand (workflow/brand-sudsy.json, sudsy-comments.json)
+copy('workflow', 'workflow', (p) => !/sudsy/i.test(p));
 copy('scripts/instagram-setup.mjs');
 copy('scripts/youtube-auth.mjs');
 copy('config/profile.example.json');
@@ -64,6 +65,7 @@ const FORBIDDEN = [
   [/UCUQpezffVegv9QMsruSuG8g/, 'her YouTube channel ID'],
   [/202163156140688566/, 'her MailerLite group'],
   [/scrollysocial@outlook\.com/, 'her Google account'],
+  [/sudsy/i, 'her other brand (Sudsy Day)'],
   [/\b(sk-ant-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|IGA[A-Za-z0-9]{40,}|dop_v1_[a-f0-9]{40,})/, 'a real-looking key'],
   [/eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\./, 'a token'],
 ];

@@ -1,0 +1,31 @@
+{
+  "_note": "Sudsy Day's Chat Manager profile (docker-compose.sudsy.yml, hooks.sudsyday.com/inbox). Colours are the website's own (theme css: text #222222, sun #FFD23F, sunsoft #FFF3B0). Fredoka for both: Sudsy Day Custom isn't a web font here. Fill in handle once the Instagram account exists. No keys here.",
+  "brand": "Sudsy Day",
+  "handle": "sudsyday",
+  "owner": "Mercedes",
+  "about": "Sudsy Day makes small-batch handmade soap bars, sold at sudsyday.com, with wholesale for shops. Mercedes makes them.",
+  "privacyUrl": "https://sudsyday.com/privacy-policy/",
+  "look": {
+    "background": "#FFF3B0",
+    "card": "#FFFFFF",
+    "text": "#222222",
+    "muted": "#222222",
+    "button": "#FFD23F",
+    "buttonText": "#222222",
+    "headingFont": "Fredoka",
+    "bodyFont": "Fredoka",
+    "fontsUrl": "https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap"
+  },
+  "signup": {
+    "consent": "Add me to Sudsy Day's emails too (new bars and offers). I can unsubscribe anytime.",
+    "submitButton": "Send my code",
+    "doneHeadline": "You're in! 💌",
+    "doneText": "Your 15% off code is on its way to {email}. Check your inbox (and your spam folder, just in case).",
+    "doneButton": "Shop now"
+  },
+  "words": {
+    "offer": "offer",
+    "offers": "offers",
+    "link": "shop link"
+  }
+}

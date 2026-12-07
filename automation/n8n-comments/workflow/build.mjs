@@ -8,14 +8,31 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// `node workflow/build.mjs <brand>` builds a second copy of the same workflow from
+// brand-<brand>.json, for another Instagram account run by the same n8n (Mercedes only;
+// the kit never ships brand files). The brand file gives the workflow its own id, name,
+// file, webhook prefix and text swaps: its settings get a prefix (so it can never read the
+// main account's token or app secret), and it gets its own state file, config folder and
+// inbox. After the build, none of the swapped-out text may be left.
 const here = dirname(fileURLToPath(import.meta.url));
+const BRAND = process.argv[2] || 'scrolly';
+const B =
+  BRAND === 'scrolly'
+    ? { hook: '', id: 'ScrollyComments1', name: 'Scrolly comments', file: 'scrolly-comments.json', seed: 'scrolly-comments', swaps: [] }
+    : JSON.parse(readFileSync(join(here, `brand-${BRAND}.json`), 'utf8'));
+const swapped = new Set();
+const swap = (text) => {
+  for (const [from, to] of B.swaps) if (text.includes(from)) (text = text.split(from).join(to)), swapped.add(from);
+  return text;
+};
+
 const lib = readFileSync(join(here, 'src', '_lib.js'), 'utf8');
 // Each node's own code runs inside an async function so the shared state is
 // saved after it returns, whichever return it took.
 const code = (file) =>
-  `${lib}\nconst __result = await (async () => {\n${readFileSync(join(here, 'src', file), 'utf8')}\n})();\nsaveState();\nreturn __result;\n`;
+  swap(`${lib}\nconst __result = await (async () => {\n${readFileSync(join(here, 'src', file), 'utf8')}\n})();\nsaveState();\nreturn __result;\n`);
 const uuid = (seed) => {
-  const h = createHash('sha256').update(`scrolly-comments:${seed}`).digest('hex');
+  const h = createHash('sha256').update(`${B.seed}:${seed}`).digest('hex');
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
 };
 
@@ -25,14 +42,14 @@ const add = (name, type, typeVersion, position, parameters, extra = {}) =>
 const codeNode = (name, file, position) =>
   add(name, 'n8n-nodes-base.code', 2, position, { mode: 'runOnceForAllItems', language: 'javaScript', jsCode: code(file) });
 const webhook = (name, method, path, position, responseMode, extraParams = {}) =>
-  add(name, 'n8n-nodes-base.webhook', 2, position, { httpMethod: method, path, responseMode, options: {}, ...extraParams }, { webhookId: uuid(`webhook:${name}`) });
+  add(name, 'n8n-nodes-base.webhook', 2, position, { httpMethod: method, path: B.hook + path, responseMode, options: {}, ...extraParams }, { webhookId: uuid(`webhook:${name}`) });
 const schedule = (name, interval, position) =>
   add(name, 'n8n-nodes-base.scheduleTrigger', 1.2, position, { rule: { interval: [interval] } });
 
 add('About this workflow', 'n8n-nodes-base.stickyNote', 1, [-420, -260], {
   width: 420,
   height: 300,
-  content:
+  content: B.note ||
     '## Scrolly comments\nInstagram comment with a keyword → freebie DM (automatic).\nEvery Instagram, YouTube and TikTok comment → sorted by free word rules → the comment inbox (hooks.scrollyseo.com/inbox) as Needs draft.\nClaude (subscription) writes the drafts; approve in the dashboard → posted right away or within 10 minutes (TikTok: reply by hand).\nOptional: CLAUDE_API_DRAFTS=true drafts with the paid Claude API instead.\n\nTest mode is on until COMMENTS_DRY_RUN=false.\nCode lives in automation/n8n-comments/workflow/src (edit there, rebuild, re-import).',
 });
 
@@ -93,8 +110,8 @@ const connections = {
 };
 
 const workflow = {
-  id: 'ScrollyComments1',
-  name: 'Scrolly comments',
+  id: B.id,
+  name: B.name,
   active: false,
   nodes,
   connections,
@@ -102,5 +119,8 @@ const workflow = {
   pinData: {},
   meta: { builtBy: 'automation/n8n-comments/workflow/build.mjs' },
 };
-writeFileSync(join(here, 'scrolly-comments.json'), JSON.stringify(workflow, null, 2) + '\n');
-console.log(`built scrolly-comments.json: ${nodes.length} nodes`);
+for (const [from] of B.swaps) if (!swapped.has(from)) throw new Error(`${BRAND}: nothing to swap for ${from} (did src/ change?)`);
+const json = JSON.stringify(workflow, null, 2) + '\n';
+for (const [from] of B.swaps) if (json.includes(from)) throw new Error(`${BRAND}: ${from} is still in the build`);
+writeFileSync(join(here, B.file), json);
+console.log(`built ${B.file}: ${nodes.length} nodes`);

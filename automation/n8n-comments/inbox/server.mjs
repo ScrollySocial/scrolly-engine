@@ -171,7 +171,7 @@ function cleanKeyword(k) {
     if (followGate.on && !ask.on) throw new Error(`${keyword}: "only for followers" needs "ask them to reply first" switched on`);
     if (followGate.on && !followGate.text) throw new Error(`${keyword}: write the "follow me first" message`);
     if (publicReply.on && !publicReply.text) throw new Error(`${keyword}: write at least one reply for under the comment`);
-    if (afterSignup.dm && !afterSignup.dm.includes('{url}')) throw new Error(`${keyword}: the DM after signup needs {url} in it`);
+    // The DM after signup may skip {url} (Mercedes 2026-11-28: Sudsy Day's code comes by email, the DM is just shopping tips).
     if (reminder.on && (!reminder.text || !reminder.text.includes('{link}'))) throw new Error(`${keyword}: the reminder needs its text, with {link} in it`);
   }
   return out;
@@ -376,23 +376,25 @@ function signupPage(k, action, state = {}) {
   // "Free tote bag pattern" reads as "Get your free tote bag pattern", never "free Free".
   const headline = k?.signup?.headline || `Get your free ${String(k?.freebie || "freebie").replace(/^free\s+/i, "")}`;
   const text = k?.signup?.text || 'Pop in your email and you can open it right away.';
+  // Sudsy Day (profile.signup.doneHeadline/doneText/doneButton/submitButton): a code by email and a shop button, not a freebie.
+  const doneHead = pr.signup.doneHeadline || `Here's your ${k?.freebie || 'freebie'}`;
   const body = state.demo
     ? `<h1>That's the demo</h1><p>In your own Chat Manager, their email goes to your list and the freebie opens right here.</p>`
     : state.expired
     ? `<h1>This link has expired</h1><p>Comment the keyword again and you'll get a fresh one.</p>`
     : state.done
-    ? `<h1>Here's your ${esc(k?.freebie || 'freebie')}</h1><p><a class="btn" href="${esc(state.url || k?.url || '#')}" target="_blank" rel="noopener">Open it</a></p><p>You're on the list with <strong>${esc(state.email)}</strong>. Save this page or the link so you can come back to it anytime.</p>`
+    ? `<h1>${esc(doneHead)}</h1><p><a class="btn" href="${esc(state.url || k?.url || '#')}" target="_blank" rel="noopener">${esc(pr.signup.doneButton || 'Open it')}</a></p><p>${pr.signup.doneText ? esc(pr.signup.doneText).replace('{email}', `<strong>${esc(state.email)}</strong>`) : `You're on the list with <strong>${esc(state.email)}</strong>. Save this page or the link so you can come back to it anytime.`}</p>`
     : `<h1>${esc(headline)}</h1><p>${esc(text)}</p>
        <form method="post" action="${esc(action)}">
          <label for="email">Your email</label>
          <input id="email" name="email" type="email" required autocomplete="email" value="${esc(state.email || '')}">
          <label class="consent"><input type="checkbox" name="consent" value="yes" required> ${esc(pr.signup.consent)}</label>
          ${state.error ? `<p class="error" role="alert">${esc(state.error)}</p>` : ''}
-         <button type="submit">Get it now</button>
+         <button type="submit">${esc(pr.signup.submitButton || 'Get it now')}</button>
        </form>
        <p class="small">See the <a href="${esc(pr.privacyUrl)}">privacy policy</a>.</p>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>${esc(state.done ? `Here's your ${k?.freebie || 'freebie'}` : state.expired ? 'Link expired' : headline)} · ${esc(brand)}</title>
+<title>${esc(state.done ? doneHead : state.expired ? 'Link expired' : headline)} · ${esc(brand)}</title>
 <meta name="description" content="${esc(state.done || state.expired ? brand : text)}">
 <meta property="og:title" content="${esc(state.done || state.expired ? brand : headline)}">
 <meta property="og:description" content="${esc(state.done || state.expired ? brand : text)}">
@@ -713,7 +715,8 @@ const DEMO_HEALTH = {
     { id: 'instagram', name: 'Instagram', state: 'ok', text: 'Working. Last keyword DM 12 min ago.', fix: '' },
     { id: 'youtube', name: 'YouTube', state: 'ok', text: 'Working. Last checked 9 min ago.', fix: '' },
     { id: 'tiktok', name: 'TikTok', state: 'off', text: 'Not connected.', fix: '' },
-    { id: 'email', name: 'Email list', state: 'ok', text: 'Built-in list: signups are kept here (Email list tab).', fix: '' },
+    { id: 'email', name: 'Email list', state: 'ok', text: 'Built-in list: signups are kept here (Email list tab).', fix: '' },
+
   ],
   errors: [],
 };

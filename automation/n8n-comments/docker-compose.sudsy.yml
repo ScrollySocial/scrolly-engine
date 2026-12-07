@@ -1,0 +1,51 @@
+# Sudsy Day's Instagram on the same server (Mercedes only, never in the kit). Adds to
+# docker-compose.yml: the same n8n runs a second workflow (sudsy-comments.json, settings
+# SUDSY_* in the same .env), and a second small inbox serves hooks.sudsyday.com/inbox.
+# No second n8n: the 1 GB droplet has no room for one (2026-11-24: ~285 MB free).
+#
+# On the server, .env has  COMPOSE_FILE=docker-compose.yml:docker-compose.sudsy.yml  so a
+# plain `docker compose up -d` starts both. Caddyfile.sudsy is appended to the live Caddyfile.
+services:
+  n8n:
+    volumes:
+      - ./config-sudsy:/data/config-sudsy:ro
+
+  inbox-sudsy:
+    image: node:22.11.0-alpine
+    container_name: inbox-sudsy
+    restart: unless-stopped
+    command: ["node", "/app/server.mjs"]
+    environment:
+      - INBOX_API_SECRET=${SUDSY_INBOX_API_SECRET}
+      - INBOX_SETUP_CODE=${SUDSY_INBOX_SETUP_CODE}
+      - RUN_SECRET=${SUDSY_RUN_SECRET}
+      - N8N_HOST=${SUDSY_N8N_HOST}
+      - N8N_RUN_URL=http://n8n:5678/webhook/sudsy-comments-run
+      - N8N_STATUS_URL=http://n8n:5678/webhook/sudsy-comments-status
+      - EMAIL_LIST=${SUDSY_EMAIL_LIST:-}
+      - MAILERLITE_API_KEY=${SUDSY_MAILERLITE_API_KEY:-}
+      - KIT_API_KEY=${SUDSY_KIT_API_KEY:-}
+      - MAILCHIMP_API_KEY=${SUDSY_MAILCHIMP_API_KEY:-}
+      - BEEHIIV_API_KEY=${SUDSY_BEEHIIV_API_KEY:-}
+      - FLODESK_API_KEY=${SUDSY_FLODESK_API_KEY:-}
+      - LIST_WEBHOOK_URL=${SUDSY_LIST_WEBHOOK_URL:-}
+      - LIST_WEBHOOK_SECRET=${SUDSY_LIST_WEBHOOK_SECRET:-}
+      - DMS_ENABLED=${SUDSY_DMS_ENABLED:-false}
+      - YOUTUBE_KEEP_DAYS=${SUDSY_YOUTUBE_KEEP_DAYS:-21}
+      - TZ=${TZ:-America/Chicago}
+    volumes:
+      - ./inbox:/app:ro
+      - inbox_sudsy_data:/data
+      - ./config-sudsy:/config
+    expose:
+      - "3000"
+    mem_limit: 128m
+
+  caddy:
+    environment:
+      - SUDSY_HOST=${SUDSY_N8N_HOST}
+    depends_on:
+      - inbox-sudsy
+
+volumes:
+  inbox_sudsy_data:

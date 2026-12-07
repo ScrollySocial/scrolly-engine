@@ -5,6 +5,8 @@
 import { createHmac } from 'node:crypto';
 
 const N8N = process.env.N8N_URL || 'http://localhost:5688';
+// BRAND=sudsy runs the same checks against the Sudsy Day copy (webhooks start with sudsy-).
+const HOOK = process.env.BRAND === 'sudsy' ? 'sudsy-' : '';
 const MOCK = process.env.MOCK_URL || 'http://localhost:5690';
 const INBOX = process.env.INBOX_URL || 'http://localhost:5691';
 const SECRET = 'test-app-secret';
@@ -51,18 +53,18 @@ function dmEvent(messages) {
 }
 async function postIg(body, secret = SECRET) {
   const sig = 'sha256=' + createHmac('sha256', secret).update(body).digest('hex');
-  return fetch(`${N8N}/webhook/instagram`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Hub-Signature-256': sig }, body });
+  return fetch(`${N8N}/webhook/${HOOK}instagram`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Hub-Signature-256': sig }, body });
 }
-const runJob = (job) => fetch(`${N8N}/webhook/comments-run`, { method: 'POST', headers: RUN, body: JSON.stringify({ job }) });
+const runJob = (job) => fetch(`${N8N}/webhook/${HOOK}comments-run`, { method: 'POST', headers: RUN, body: JSON.stringify({ job }) });
 
 await fetch(`${MOCK}/reset`, { method: 'POST' });
 // The test keyword list lives in test/config (n8n reads it); the dashboard's keyword
 // editor is tested against the inbox's own temp config folder in section 12.
 
 // 1. Meta's webhook check
-let r = await fetch(`${N8N}/webhook/instagram?hub.mode=subscribe&hub.verify_token=test-verify&hub.challenge=4242`);
+let r = await fetch(`${N8N}/webhook/${HOOK}instagram?hub.mode=subscribe&hub.verify_token=test-verify&hub.challenge=4242`);
 check('Meta check answers the challenge', r.status === 200 && (await r.text()) === '4242');
-r = await fetch(`${N8N}/webhook/instagram?hub.mode=subscribe&hub.verify_token=wrong&hub.challenge=4242`);
+r = await fetch(`${N8N}/webhook/${HOOK}instagram?hub.mode=subscribe&hub.verify_token=wrong&hub.challenge=4242`);
 check('Meta check refuses a wrong token', r.status === 403, String(r.status));
 
 // 2. Forged event (wrong signature) does nothing
@@ -153,11 +155,11 @@ log = await mockLog();
 check('After refresh, DMs use the new token', sentDms(log).pop()?.auth === 'Bearer refreshed-token');
 
 // 8. Status webhook
-r = await fetch(`${N8N}/webhook/comments-status`, { headers: RUN });
+r = await fetch(`${N8N}/webhook/${HOOK}comments-status`, { headers: RUN });
 const status = await r.json().catch(() => ({}));
 check('Status webhook answers', r.status === 200 && status.testMode === false && status.dmsSent === 3, JSON.stringify(status).slice(0, 400));
 check('Status shows only the forged-signature error', (status.errors || []).every((e) => e.where === 'instagram-signature'), JSON.stringify(status.errors));
-r = await fetch(`${N8N}/webhook/comments-status`);
+r = await fetch(`${N8N}/webhook/${HOOK}comments-status`);
 check('Status refuses without the secret', JSON.stringify(await r.json().catch(() => ({}))).includes('forbidden'));
 
 // 9. Finishing replies safely (the failed row update below is logged as an error on purpose)
@@ -190,7 +192,7 @@ await waitFor(async () => !(await row(oldYt.id)));
 check('Cleanup deletes YouTube rows older than 21 days', !(await row(oldYt.id)));
 check('Cleanup keeps newer YouTube rows', !!(await row(newYt.id)));
 check('Cleanup leaves Instagram rows alone, however old', !!(await row(oldIg.id)));
-r = await fetch(`${N8N}/webhook/comments-status`, { headers: RUN });
+r = await fetch(`${N8N}/webhook/${HOOK}comments-status`, { headers: RUN });
 const afterCleanup = await r.json().catch(() => ({}));
 check('Status shows the cleanup run', afterCleanup.lastRuns?.cleanup?.rowsRemoved === 1, JSON.stringify(afterCleanup.lastRuns?.cleanup));
 
@@ -364,7 +366,10 @@ await fetch(link, { headers: { 'User-Agent': 'facebookexternalhit/1.1 (+http://w
 check('Instagram\'s link-preview robot doesn\'t count as opening the link', ((await inbox('/flows?personId=666')).flows || [])[0]?.step === 'linkSent');
 let page = await fetch(link);
 let html = await page.text();
-check('Signup page title reads as a signup (what the DM preview card shows)', /<title>Get your free guide · Scrolly<\/title>/.test(html) && html.includes('og:description'));
+// The brand comes from the profile test/run-inbox.sh copied (Sudsy Day's for BRAND=sudsy).
+const { readFileSync } = await import('node:fs');
+const brandName = JSON.parse(readFileSync(new URL(HOOK ? '../config-sudsy/profile.json' : '../config/profile.json', import.meta.url), 'utf8')).brand;
+check('Signup page title reads as a signup (what the DM preview card shows)', html.includes(`<title>Get your free guide · ${brandName}</title>`) && html.includes('og:description'), html.match(/<title>.*<\/title>/)?.[0]);
 check('Signup page opens with an email form', page.status === 200 && html.includes('type="email"') && /free guide/i.test(html));
 flows = (await inbox('/flows?personId=666')).flows || [];
 check('Opening the link is recorded', flows[0]?.step === 'clicked', flows[0]?.step);

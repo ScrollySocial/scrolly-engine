@@ -21,7 +21,17 @@ if (!token) {
   process.exit(1);
 }
 
-const me = await (await fetch(`${GRAPH}/me?fields=user_id,username,account_type&access_token=${encodeURIComponent(token)}`)).json();
+// Facebook login (graph.facebook.com, e.g. Sudsy Day's system-user token): /me is the system user,
+// so the Instagram account is named by IG_USER_ID and has no account_type field.
+const FB = GRAPH.includes('graph.facebook.com');
+const igId = process.env.IG_USER_ID || keys?.IG_USER_ID || '';
+if (FB && !igId) {
+  console.error('Facebook login: set IG_USER_ID too (the number under the account in the Meta app)');
+  process.exit(1);
+}
+const me = FB
+  ? { ...(await (await fetch(`${GRAPH}/${igId}?fields=id,username&access_token=${encodeURIComponent(token)}`)).json()), user_id: igId, account_type: 'BUSINESS' }
+  : await (await fetch(`${GRAPH}/me?fields=user_id,username,account_type&access_token=${encodeURIComponent(token)}`)).json();
 if (me.error) {
   console.error('Token check failed:', me.error.message);
   process.exit(1);
@@ -34,6 +44,6 @@ if (!['BUSINESS', 'MEDIA_CREATOR', 'CREATOR'].includes(String(me.account_type).t
 // --with-dms also turns on DM notifications (only once the privacy page covers DMs).
 const fields = process.argv.includes('--with-dms') ? 'comments,messages' : 'comments';
 const sub = await (
-  await fetch(`${GRAPH}/me/subscribed_apps?subscribed_fields=${fields}&access_token=${encodeURIComponent(token)}`, { method: 'POST' })
+  await fetch(`${GRAPH}/${FB ? igId : 'me'}/subscribed_apps?subscribed_fields=${fields}&access_token=${encodeURIComponent(token)}`, { method: 'POST' })
 ).json();
 console.log(sub.success ? `Notifications ON for: ${fields}` : `Notifications failed: ${JSON.stringify(sub.error || sub)}`);

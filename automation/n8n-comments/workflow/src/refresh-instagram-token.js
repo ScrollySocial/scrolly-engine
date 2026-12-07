@@ -1,6 +1,8 @@
 // Instagram long-lived tokens last 60 days; refreshing weekly keeps them alive.
 // The new token is kept in the state file (igToken() reads it first).
 if (!isMyJob('token')) return [];
+// Facebook-login system-user tokens (Sudsy Day, IG_TOKEN_REFRESH=false) never expire and can't be refreshed.
+if (cfg('IG_TOKEN_REFRESH') === 'false') return [];
 if (!igToken()) return [];
 try {
   const res = await http({
