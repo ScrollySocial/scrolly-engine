@@ -50,10 +50,11 @@ const ICON_BY_SLUG = {
 };
 
 // Same three Clubs and copy as the homepage.
+// 2026-12-07: $10K/$24K retired; same lineup as the homepage. [big label, small label, line, link, button]
 const CLUBS = [
-  ['$1K', 'Make your first $1,000.', '/1k-club/', 'Start here'],
-  ['$10K', 'Reach $10K months.', '/10k-club/', 'Grow here'],
-  ['$24K', 'Hit $24K months.', '/24k-club/', 'Scale here'],
+  ['$1K', 'Club', 'Make your first $1,000.', '/1k-club/', 'Start here'],
+  ['$1K', 'Challenge', '30 consecutive days to earn the shirt.', '/1k-club/#join', 'Join here'],
+  ['Chat', 'Manager', 'Skip the ManyChat bill.', '/chat-manager/', 'See it here'],
 ];
 
 const CSS = fs.readFileSync(path.join(here, '..', 'calculators.css'), 'utf8');
@@ -94,9 +95,9 @@ const BRIDGE = `
  <div>
   <h2 class="s3-h2" id="cdir-bridge-h">Numbers aren’t a <em class="or">plan.</em></h2>
   <p class="s3-lede">You know how many sales you need. Now build the business that gets them.</p>
-  <a class="s3-btn inline" href="/#clubs">Explore the Clubs <span aria-hidden="true">→</span></a>
+  <a class="s3-btn inline" href="/#clubs">See it all <span aria-hidden="true">→</span></a>
  </div>
- <ul class="cdir-clubs">${CLUBS.map(([amt, line, h, cta]) => `<li><div class="amt">${amt}<small>Club</small></div><p>${line}</p><a class="s3-link" href="${h}" aria-label="${cta}: ${amt} Club"><span class="tx">${cta}</span> <span aria-hidden="true">→</span></a></li>`).join('')}</ul>
+ <ul class="cdir-clubs">${CLUBS.map(([amt, sm, line, h, cta]) => `<li><div class="amt">${amt}<small>${sm}</small></div><p>${line}</p><a class="s3-link" href="${h}" aria-label="${cta}: ${amt} ${sm}"><span class="tx">${cta}</span> <span aria-hidden="true">→</span></a></li>`).join('')}</ul>
 </div></section>`;
 
 // A calculator can swap the Clubs section for its own product (manychat-cost: Chat Manager).

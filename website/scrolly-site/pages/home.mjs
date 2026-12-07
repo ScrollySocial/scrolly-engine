@@ -41,10 +41,13 @@ const EARNED_ART = ['earned-soft-s2-card.webp', 'earned-soft-s2-top.webp', 'earn
 const MEDIA = JSON.parse(fs.readFileSync(path.join(here, '..', 'media-map.json'), 'utf8'));
 const artUrl = (n) => MEDIA[n]?.url || `https://theambitiondepartment.com/wp-content/uploads/2026/10/scrolly-${n}`;
 
+// 2026-12-07 (Mercedes): $10K/$24K Clubs retired. The three tiles are now the lineup: $1K Club, $1K Challenge, Chat Manager.
+// The tiger images and doodles stay (brand freeze); the doodle key is the image's original tier.
+// [doodle, heading, image, alt, link, button, product name for the button's label]
 const CLUBS = [
-  ['$1K', 'Make your first $1,000.', 'hp3-club-1k-tiger.webp', 'Tiger walking', '/1k-club/', 'Start here.'],
-  ['$10K', 'Make $10,000 organically.', 'hp3-club-10k-tiger.webp', 'Tiger running', '/10k-club/', 'Grow here.'],
-  ['$24K', 'Make $24,000 and beyond.', 'hp3-club-24k-tiger.webp', 'Tiger leaping', '/24k-club/', 'Scale here.'],
+  ['$1K', 'Make your first $1,000.', 'hp3-club-1k-tiger.webp', 'Tiger walking', '/1k-club/', 'Start here.', '$1K Club'],
+  ['$10K', 'Take the $1K Challenge.', 'hp3-club-10k-tiger.webp', 'Tiger running', '/1k-club/#join', 'Earn the shirt.', '$1K Challenge'],
+  ['$24K', 'Skip the ManyChat bill.', 'hp3-club-24k-tiger.webp', 'Tiger leaping', '/chat-manager/', 'See it here.', 'Chat Manager'],
 ];
 
 const pic = (name, alt, cls, extra = '') => {
@@ -108,7 +111,7 @@ export function build() {
 <section class="hp-clubs" id="clubs" aria-labelledby="hp-clubs-h"><div class="wrap">
  <h2 id="hp-clubs-h">Make your next move.</h2>
  <div class="grid">
-  ${CLUBS.map(([amt, head, f, alt, href, cta]) => `<article class="hp-club"><h3>${head}</h3><div class="tg">${pic(f, alt, '', ' loading="lazy"')}${doodle(amt)}</div><div class="cta"><a class="btn" href="${href}" aria-label="${cta.replace('.', '')}: ${amt} Club">${cta} <span aria-hidden="true">→</span></a></div></article>`).join('')}
+  ${CLUBS.map(([amt, head, f, alt, href, cta, name]) => `<article class="hp-club"><h3>${head}</h3><div class="tg">${pic(f, alt, '', ' loading="lazy"')}${doodle(amt)}</div><div class="cta"><a class="btn" href="${href}" aria-label="${cta.replace('.', '')}: ${name}">${cta} <span aria-hidden="true">→</span></a></div></article>`).join('')}
  </div>
 </div></section>
 
@@ -116,7 +119,7 @@ export function build() {
  <div class="copy">
   <h2><span>Some things can’t be bought.</span> <span><em class="or">They’re earned.</em></span></h2>
   <p>Reach your verified Challenge goal and earn the exclusive Club T-shirt.</p>
-  <nav class="tabs" aria-label="Challenges"><a href="/1k-club/#join">$1K Club</a><a href="/10k-club/">$10K Club</a><a href="/24k-club/">$24K Club</a></nav>
+  <nav class="tabs" aria-label="Challenges"><a href="/1k-club/#join">See the $1K Challenge</a></nav>
  </div>
  <!-- 2026-10-26: the chambray "Dared to Succeed" earned shirt (framed model photo) replaced the graphite one. -->
  <div class="shot-col"><img class="cut framed" src="${artUrl('shirt-1k-dared-model.webp')}" alt="A woman wearing the chambray $1K Challenge earned shirt: a knight riding a leaping tiger above Dared to Succeed." width="1200" height="1200" loading="lazy" style="border:12px solid #fff;border-radius:6px;box-shadow:0 24px 50px rgba(10,25,48,.35);transform:rotate(2.5deg);aspect-ratio:1/1;object-fit:cover;width:100%;max-width:420px;height:auto"></div>

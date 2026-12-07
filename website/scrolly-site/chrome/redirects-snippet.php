@@ -11,8 +11,10 @@ add_action( 'template_redirect', function () {
 	}
 	$map = array(
 		303 => '/1k-club/#join',  // /1k-challenge/
-		305 => '/10k-club/#join', // /10k-challenge/
-		307 => '/24k-club/#join', // /24k-challenge/
+		304 => '/1k-club/',       // /10k-club/ (retired 2026-12-07)
+		305 => '/1k-club/#join',  // /10k-challenge/
+		306 => '/1k-club/',       // /24k-club/ (retired 2026-12-07)
+		307 => '/1k-club/#join',  // /24k-challenge/
 		314 => '/#clubs',         // /clubs/
 		315 => '/#clubs',         // /challenges/
 	);
