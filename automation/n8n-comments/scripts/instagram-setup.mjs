@@ -46,6 +46,11 @@ const GRAPH = process.env.GRAPH_BASE || keys?.GRAPH_BASE || (FB ? 'https://graph
 const get = async (path, tok = token) => (await fetch(`${GRAPH}${path}${path.includes('?') ? '&' : '?'}access_token=${encodeURIComponent(tok)}`)).json();
 const post = async (path, tok = token) => (await fetch(`${GRAPH}${path}${path.includes('?') ? '&' : '?'}access_token=${encodeURIComponent(tok)}`, { method: 'POST' })).json();
 const fields = DMS ? ['comments', 'messages'] : ['comments'];
+// A Meta permission refusal on a token that has the three listed permissions: try instagram_content_publish too.
+const permHint = (e) =>
+  e && (e.code === 10 || e.code === 200 || /permission/i.test(e.message || ''))
+    ? '. Try a new token with instagram_content_publish ticked as well (Business settings → System users → Generate token)'
+    : '';
 const save = (extra) => {
   if (keys && !CHECK_ONLY) writeFileSync(keysFile, JSON.stringify({ ...keys, ...extra }, null, 2) + '\n');
 };
@@ -54,12 +59,12 @@ const save = (extra) => {
 async function accountSubscription(node) {
   if (!CHECK_ONLY) {
     const sub = await post(`/${node}/subscribed_apps?subscribed_fields=${fields.join(',')}`);
-    if (!sub.success) return say('FAILED', `Instagram account notifications: ${sub.error?.message || JSON.stringify(sub)}`);
+    if (!sub.success) return say('FAILED', `Instagram account notifications: ${sub.error?.message || JSON.stringify(sub)}${permHint(sub.error)}`);
   }
   const now = await get(`/${node}/subscribed_apps`);
   const have = (now.data || []).flatMap((a) => a.subscribed_fields || []);
   const missing = fields.filter((f) => !have.includes(f));
-  if (now.error) say('FAILED', `Instagram account notifications: ${now.error.message}`);
+  if (now.error) say('FAILED', `Instagram account notifications: ${now.error.message}${permHint(now.error)}`);
   else if (missing.length) say('FAILED', `Instagram account notifications are missing: ${missing.join(', ')} (run without --check to turn them on)`);
   else say('OK', `Instagram account notifications: ${have.join(', ')}`);
 }
@@ -88,8 +93,8 @@ if (me.error) {
 say('OK', `Token works (${me.name}), Facebook login for business`);
 
 // 1. Permissions the token was generated with. Tested set (stranger DMs working, December 2026):
-// instagram_basic, instagram_manage_comments, instagram_manage_messages (+ instagram_content_publish, probably
-// not needed). Page permissions are NOT needed for DMs (the Page is connected in the app's "Add or remove Pages"
+// instagram_basic, instagram_manage_comments, instagram_manage_messages (+ instagram_content_publish, which the
+// guide leaves off: it's for posting, which the bot never does; it's the fallback if Meta refuses with a permission error). Page permissions are NOT needed for DMs (the Page is connected in the app's "Add or remove Pages"
 // pop-up); pages_show_list + pages_manage_metadata only let this script look at the Page. Never pages_read_engagement:
 // ticking it made Meta ask to accept new terms.
 const perms = await get('/me/permissions');

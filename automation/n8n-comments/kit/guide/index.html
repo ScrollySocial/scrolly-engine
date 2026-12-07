@@ -142,7 +142,7 @@
 </ol>
 <div class="trap"><strong>Check that the assets really saved.</strong> Open the system user again: all three should be listed. Ours didn't save the first time, and nothing warned us.</div>
 <ol class="steps" start="3">
-  <li><strong>Generate token</strong>: pick your app, expiry <strong>Never</strong>, and tick these permissions: <code>instagram_basic</code>, <code>instagram_manage_comments</code>, <code>instagram_manage_messages</code> and <code>instagram_content_publish</code> (the set we tested; the last one probably isn't needed, but it's harmless). Optional: <code>pages_show_list</code> and <code>pages_manage_metadata</code>, which only let Claude's check look at your Page for you. Copy the token and paste it on the key page.</li>
+  <li><strong>Generate token</strong>: pick your app, expiry <strong>Never</strong>, and tick these permissions: <code>instagram_basic</code>, <code>instagram_manage_comments</code>, and <code>instagram_manage_messages</code>. Leave <code>instagram_content_publish</code> unticked: it lets an app post to your feed, which Chat Manager never does. (If Claude's check later hits a Meta permission error, it has you make a new token with that one added.) Optional: <code>pages_show_list</code> and <code>pages_manage_metadata</code>, which only let Claude's check look at your Page for you. Copy the token and paste it on the key page.</li>
 </ol>
 <div class="trap"><strong>Don't tick <code>pages_read_engagement</code></strong> or other Page permissions: it made Meta ask us to accept new terms, and DMs don't need it.</div>
 <div class="trap"><strong>"Almost done… verify your account"</strong> may appear before the token shows. Finish it; if Meta's page errors out, wait a few minutes and generate the token again.</div>

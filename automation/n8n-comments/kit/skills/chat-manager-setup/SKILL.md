@@ -129,8 +129,11 @@ Read the traps aloud at the step where they happen (they are all in the guide in
 7. **System user** (business.facebook.com/settings → Users → System users → Add, name "Chat Manager", role Admin: tested; Employee untested) →
    **Assign assets: full control of the app, the Facebook Page and the Instagram account** → Save. **Open it again and
    check all three are listed** (Meta once didn't save this with no warning). **Generate token**: their app, expiry
-   **Never**, permissions `instagram_basic`, `instagram_manage_comments`, `instagram_manage_messages`,
-   `instagram_content_publish` (the tested set; the last is probably not needed). Optional: `pages_show_list` +
+   **Never**, permissions `instagram_basic`, `instagram_manage_comments`, `instagram_manage_messages`. **Leave
+   `instagram_content_publish` off** (it's for posting to the feed; Chat Manager never posts). Our working app's token
+   also had it, so it's the first fallback: if `instagram-setup.mjs` or the test DM in 7.4 fails with a Meta
+   permission error (codes #10, #200 or "permission"), generate a new token with `instagram_content_publish` added,
+   save it with `node setup/keys.mjs IG_ACCESS_TOKEN`, and run the check again. Optional: `pages_show_list` +
    `pages_manage_metadata`, only so `instagram-setup.mjs` can check the Page itself. **Never
    `pages_read_engagement`** (it made Meta ask for new terms; DMs don't need Page permissions). They copy it. "Almost done… verify your account" may come first; if
    Meta's page errors, wait a few minutes and generate again.
