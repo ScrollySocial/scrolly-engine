@@ -103,8 +103,12 @@ Read the traps aloud at the step where they happen (they are all in the guide in
 
 1. **Before Meta:** Instagram account **Professional** (Creator or Business); Instagram → Settings → Messages and
    story replies → Message controls → Connected tools → **Allow access to messages** on. A **Facebook Page linked to
-   that Instagram** (no Page: they create a quiet one, then Page settings → Linked accounts → Instagram). A
-   **business portfolio** (business.facebook.com) that owns the Page and the Instagram account.
+   that Instagram** (no Page: facebook.com/pages/create, a quiet one is fine, then the Page's Settings → Linked
+   accounts → Instagram → Connect). A **business portfolio** that owns the Page and the Instagram account: check
+   business.facebook.com/settings (they may already have one from ads or Meta Business Suite). None: Create a
+   business portfolio (name, their name, business email). Then in its settings → Accounts → **Pages → Add → Add a
+   Page** (theirs) and **Instagram accounts → Add** (they log in to Instagram). Menus here move often: follow the
+   closest label and say what you see.
 2. developers.facebook.com → they log in with Facebook. **"Account confirmation needed… unusual activity"** and
    **"Use Google to confirm it's you"** on a first visit are normal: they finish them.
 3. My Apps → Create app. **"There's a new way to create apps"** popup: Create app. Name: "<brand> Chat Manager".
