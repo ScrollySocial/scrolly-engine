@@ -1,6 +1,6 @@
 # Chat Manager changes
 
-## Unreleased
+## 1.1.0 (December 2026)
 - Instagram setup for new Meta apps: Meta no longer offers "Instagram login" to new apps, so the guide and setup now use
   Facebook login for business (a Facebook Page linked to your Instagram, a business portfolio, and a token that never
   expires). Older apps keep working as before.

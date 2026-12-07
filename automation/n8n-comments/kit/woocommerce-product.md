@@ -1,6 +1,7 @@
-# Chat Manager: WooCommerce product (draft, not created)
+# Chat Manager: WooCommerce product 1764 (live)
 
-Create only with Mercedes's OK, after the from-zero test passes. Same pattern as the Reel Engine: a downloadable
+Live since 2026-10-26. Current download: "Chat Manager 1.1.0" (media 2257, uploaded 2026-12-07; download id
+c3d8ad20-d51e-4154-938c-5379c7b680f0 never changes, so past buyers get each new zip). Same pattern as the Reel Engine: a downloadable
 product, no shipping, no setup calls.
 
 | Field | Value |
@@ -18,5 +19,6 @@ product, no shipping, no setup calls.
 ## Updating buyers
 
 1. Bump `kit/VERSION`, add a `kit/CHANGELOG.md` entry, `node kit/build-package.mjs`.
-2. Replace the file on the product (same download name, so existing buyers get the new zip in My Account).
+2. Upload the zip as new WP media (random suffix in the file name) and PUT it on product 1764 keeping the same
+   download **id**; rename the download to "Chat Manager <version>". Existing buyers get it in My Account.
 3. Buyers unzip it over their folder and say "update my Chat Manager".
