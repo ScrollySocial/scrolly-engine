@@ -59,20 +59,39 @@
 <h2 id="digitalocean">2. Your server (DigitalOcean)</h2>
 <ol class="steps">
   <li>Sign up at <a href="https://www.digitalocean.com">digitalocean.com</a> and add your card. New accounts sometimes ask for a quick identity check; that's normal.</li>
-  <li>Go to <strong>API</strong> in the left menu (or <a href="https://cloud.digitalocean.com/account/api/tokens">cloud.digitalocean.com/account/api/tokens</a>) → <strong>Generate New Token</strong>. Name it "Chat Manager", <strong>Full Access</strong>, 30 days is fine. Copy it.</li>
-  <li>Paste it on the key page Claude opens. Claude checks it, then makes the server for you: the $6 plan (1 GB), in the city closest to you, with a firewall and everything Chat Manager needs.</li>
+  <li>Go to <strong>API</strong> in the left menu (or <a href="https://cloud.digitalocean.com/account/api/tokens">cloud.digitalocean.com/account/api/tokens</a>) → <strong>Generate New Token</strong>.</li>
 </ol>
+<figure><img src="img/do-01-tokens.jpg" alt="DigitalOcean Personal Access Tokens page with a Generate New Token button" loading="lazy"></figure>
+<ol class="steps" start="3">
+  <li>Name it "Chat Manager", expiry <strong>30 days</strong> is fine (it's only needed during setup and updates), and pick <strong>Full Access</strong> (DigitalOcean starts on "Custom Scopes"). Click <strong>Generate Token</strong> and copy it right away: DigitalOcean shows it only once.</li>
+</ol>
+<figure><img src="img/do-02-full-access.jpg" alt="New token form with Full Access selected and the green Generate Token button" loading="lazy"><figcaption>Full Access, then Generate Token.</figcaption></figure>
+<ol class="steps" start="4">
+  <li>Paste it on the key page Claude opens and click <strong>Save</strong>. Claude checks it, then makes the server for you: the $6 plan (1 GB), in the city closest to you, with a firewall and everything Chat Manager needs.</li>
+</ol>
+<figure><img src="img/do-03-key-page.jpg" alt="Chat Manager key page on your computer with the DigitalOcean API token pasted as dots and a Save button" loading="lazy"><figcaption>The key page runs on your own computer. Your token shows as dots.</figcaption></figure>
 <div class="trap"><strong>The $4 server is too small.</strong> Chat Manager needs the $6 one (1 GB). Claude picks it for you.</div>
 
 <h2 id="duckdns">3. Your web address (DuckDNS)</h2>
 <p>Meta and Google need a web address that starts with <code>https://</code>. You don't need a website: DuckDNS gives you a free one.</p>
 <ol class="steps">
   <li>Go to <a href="https://www.duckdns.org">duckdns.org</a> and sign in (Google, GitHub and others work).</li>
-  <li>Type the name you want in <strong>sub domain</strong> (for example your brand) and click <strong>add domain</strong>. Your address is <code>yourname.duckdns.org</code>.</li>
-  <li>Paste the <strong>token</strong> from the top of the page and your name on the key page. Claude points the address at your server, installs Chat Manager (5 to 10 minutes) and shows you your dashboard and your privacy page.</li>
+  <li>DuckDNS may show <strong>"please complete the reCaptcha"</strong>: click the orange button and do the check. That one is always yours.</li>
 </ol>
+<figure><img src="img/duck-01-captcha.jpg" alt="DuckDNS page saying please complete the reCaptcha, with an orange reCaptcha button" loading="lazy"></figure>
+<ol class="steps" start="3">
+  <li>Type the name you want in <strong>sub domain</strong> (for example your brand) and click <strong>add domain</strong>. Your address is <code>yourname.duckdns.org</code>.</li>
+</ol>
+<figure><img src="img/duck-02-add-domain.jpg" alt="DuckDNS domains box with a name typed in the sub domain field and a green add domain button" loading="lazy"></figure>
+<figure><img src="img/duck-03-added.jpg" alt="DuckDNS success message: domain added to your account, with the token near the top of the page" loading="lazy"><figcaption>Your token is the long code next to "token" near the top (blurred here). Keep it private.</figcaption></figure>
+<ol class="steps" start="4">
+  <li>On the key page, your name (without .duckdns.org) and the <strong>token</strong>, then <strong>Save</strong>. Claude points the address at your server, installs Chat Manager (5 to 10 minutes) and shows you your dashboard and your privacy page.</li>
+</ol>
+<figure><img src="img/duck-04-key-page.jpg" alt="Key page with the DuckDNS name filled in and the token pasted as dots" loading="lazy"></figure>
 <p><strong>Have a website?</strong> You can use a subdomain like <code>hooks.yoursite.com</code> instead: add one "A record" at your domain company pointing to the server's address (Claude tells you the numbers).</p>
-<p>On your dashboard's first visit, Claude shows your one-time setup code on your computer. Type it, then choose your password and save it in your password manager.</p>
+<p>On your dashboard's first visit, Claude shows your one-time setup code on your computer, with a Copy button. Paste it on the dashboard, then choose your password and save it in your password manager.</p>
+<figure><img src="img/inbox-01-setup-code.jpg" alt="Copy and paste page on your computer showing the dashboard setup code with a Copy button" loading="lazy"><figcaption>This page closes itself after 2 minutes. Ask Claude to show it again if you need it.</figcaption></figure>
+<figure><img src="img/inbox-02-dashboard.jpg" alt="Chat Manager dashboard Inbox with tabs Keywords, Flows, Email list and Stats, and a note that test mode is on" loading="lazy"><figcaption>Your dashboard. Test mode stays on until you've tried everything.</figcaption></figure>
 
 <h2 id="meta">4. Instagram (Meta app)</h2>
 <p>This is the longest part. You're making a small app that only works with your own Instagram account and your own Facebook Page, so there's no App Review and no business verification.</p>
@@ -263,6 +282,8 @@
   <li>Google: Publish app → In production, or replies stop every 7 days.</li>
   <li>Google: untick "Use this client for an AI-powered agent". Never "Submit for verification".</li>
   <li>Google: "hasn't verified this app" at sign-in is expected: Advanced → Go to.</li>
+  <li>DigitalOcean: pick <strong>Full Access</strong> for the token (it starts on Custom Scopes) and copy it straight away; it's shown once.</li>
+  <li>DuckDNS: a reCaptcha after sign-in is normal; it's yours to click.</li>
   <li>Meta: "Account confirmation needed" on a first visit is normal.</li>
   <li>Meta: new apps have no "Instagram login" any more; you need a Facebook Page linked to Instagram and a business portfolio.</li>
   <li>Meta: only <code>comments</code> (and <code>messages</code>) subscribed.</li>

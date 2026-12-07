@@ -45,7 +45,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 function page(msg = '') {
   const have = readKeys();
-  const rows = wanted.map((k) => {
+  // --show reuses this page's frame only; its rows come from SHOWABLE (crashed here before the 2026-12-07 test).
+  const rows = showing ? '' : wanted.map((k) => {
     const [label, hint, type] = FIELDS[k];
     return `<label for="${k}">${esc(label)}${have[k] ? ' <span class="ok">saved</span>' : ''}</label>
 <input id="${k}" name="${k}" type="${type || 'password'}" autocomplete="off" spellcheck="false" placeholder="${have[k] ? 'Saved. Paste again only to replace it.' : 'Paste here'}">

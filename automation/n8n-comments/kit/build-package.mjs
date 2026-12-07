@@ -86,11 +86,14 @@ if (leaks) {
   process.exit(1);
 }
 
-// ---- zip (PowerShell on Windows, zip elsewhere) ----
+// ---- zip (Windows' own tar on Windows, zip elsewhere) ----
+// Not PowerShell 5's Compress-Archive: it stores paths with backslashes, which Mac and Linux unzip tools turn into
+// flat files named "setup\cm.mjs". Windows 10+ tar.exe (bsdtar) writes a proper zip with forward slashes.
 const zip = join(KIT, 'dist', `${name}.zip`);
 rmSync(zip, { force: true });
+const winTar = join(process.env.SystemRoot || 'C:/Windows', 'System32', 'tar.exe');
 const r = process.platform === 'win32'
-  ? spawnSync('powershell', ['-NoProfile', '-Command', `Compress-Archive -Path '${out}' -DestinationPath '${zip}' -Force`], { encoding: 'utf8' })
+  ? spawnSync(winTar, ['-a', '-cf', zip, name], { cwd: join(KIT, 'dist'), encoding: 'utf8' })
   : spawnSync('zip', ['-rq', zip, name], { cwd: join(KIT, 'dist'), encoding: 'utf8' });
 if (r.status !== 0) {
   console.log(`FAILED    zip: ${r.stderr}`);

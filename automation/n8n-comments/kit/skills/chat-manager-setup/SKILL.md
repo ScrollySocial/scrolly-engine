@@ -64,9 +64,17 @@ Copy `config/profile.example.json` to `config/profile.json` and fill it in from 
 5. **Which platforms?** Instagram comments (always); Instagram DMs and Story replies (recommended: needed for "reply
    READY", reminders and the welcome message); YouTube comments; TikTok comments (copy and paste replies; needs a
    free Apify account). Save: `node setup/cm.mjs set DMS_ENABLED=true YOUTUBE=true TIKTOK=false COMMENTS_DRY_RUN=true`.
-6. **Look of the signup page and dashboard:** their brand colors (background, text, button, button text as hex) and
-   fonts (any Google Font; build the `fontsUrl` as `https://fonts.googleapis.com/css2?family=Name+One&family=Name+Two&display=swap`).
-   No brand colors yet: keep the example's.
+6. **"Want it in your brand's colors?"** (recommended: yes). Their signup page, home page and dashboard can match
+   their brand. Never ask for hex codes; offer the easiest way they have:
+   - *From my website:* they give the address; fetch the page and pick the colors and fonts it really uses.
+   - *From my logo or a screenshot:* they drag the image into the chat (their Instagram grid, Canva brand kit, a
+     post); read the main colors from it.
+   - *I'll describe them:* "dusty pink, cream and dark green" → choose matching hex values.
+   - *No thanks / not yet:* keep the example's neutral look (they can say "change my Chat Manager colors" later).
+   Fill `look`: background, card, text, muted, button, buttonText as hex, keeping text readable (dark text on light
+   backgrounds, button text clearly readable on the button). Fonts: any Google Font they name or their site uses;
+   build `fontsUrl` as `https://fonts.googleapis.com/css2?family=Name+One&family=Name+Two&display=swap`. Describe the colors in words now; after the install (step 2.5) show them their home page
+   (https://<host>/) in their colors and adjust if they want. Later changes: edit `look`, then `node setup/cm.mjs push-config` (no restart).
 7. **Signup consent line** (the box people tick): offer "Add me to <brand>'s emails too. I can unsubscribe anytime."
 8. **For the privacy page** → `legal`: `businessName` (as people know it), `location` (state or region and country),
    `contactEmail` (where deletion requests go). Say once: the page is a plain-words starting point modelled on a
@@ -82,13 +90,15 @@ Done when `node setup/cm.mjs check` shows "HTTPS and dashboard" OK.
 
 1. **DigitalOcean account** (buyer): sign up at digitalocean.com with their card. Guide page: `guide/index.html#digitalocean`.
    Clicking modes: open the sign-up page; they do the rest. Then open cloud.digitalocean.com/account/api/tokens →
-   "Generate New Token", name "Chat Manager", Full Access; **they** click Generate and copy it.
+   "Generate New Token": you may fill in name "Chat Manager", expiry 30 days and **Full Access** (it starts on
+   Custom Scopes); **they** click Generate Token and copy it (shown once).
    `node setup/keys.mjs DO_TOKEN` → they paste it → `node setup/cm.mjs check-token`.
 2. Ask which city is closest (New York `nyc1`, San Francisco `sfo3`, Toronto `tor1`, London `lon1`, Amsterdam
    `ams3`, Frankfurt `fra1`, Singapore `sgp1`, Sydney `syd1`, Bangalore `blr1`), then `node setup/cm.mjs create <region>`.
    Say: this starts the $6/month charge on their DigitalOcean account.
-3. **DuckDNS** (skip with their own domain): duckdns.org → they sign in (Google, GitHub or others) → type their name
-   in "sub domain" → **add domain**. `node setup/keys.mjs DUCKDNS_NAME DUCKDNS_TOKEN` → `node setup/cm.mjs address`.
+3. **DuckDNS** (skip with their own domain): duckdns.org → they sign in (Google, GitHub or others) → a
+   **reCaptcha** page often follows (theirs to click) → type their name in "sub domain" → **add domain**. Never read
+   the token out; they copy it from the top of the page. `node setup/keys.mjs DUCKDNS_NAME DUCKDNS_TOKEN` → `node setup/cm.mjs address`.
    Own domain: tell them the A record (`host` → the server IP from `check`), then `node setup/cm.mjs address` until OK.
 4. `node setup/pages.mjs` (privacy, terms, home page from the profile) → `node setup/cm.mjs install`
    (5 to 10 minutes: Docker, HTTPS certificate, workflow). Ends with `check`.
@@ -238,6 +248,68 @@ for updates). Running cost: $6 a month for the server.
 3. `node setup/cm.mjs update`: backs up their settings, keys and inbox to `.secrets/backups`, uploads the new code,
    adds new settings with their defaults, keeps keywords, inbox, email list and keys, re-imports the workflow, checks.
 4. Read `CHANGELOG.md` for the new version and tell them what's new in two lines.
+
+## When something unexpected happens
+
+Every buyer's computer and accounts are a little different, and Meta, Google, DigitalOcean and DuckDNS change their
+pages without warning. Don't stop at the first surprise and don't guess. Work through it like this:
+
+1. **Read the line.** Every helper ends with OK / NOTE / WAIT / NEEDS YOU / FAILED and names the step. NEEDS YOU is
+   the buyer's job (say exactly what to click). FAILED carries the error: read all of it before doing anything.
+2. **Look before you change anything.** Safe, read-only ways to see what's going on:
+   - `node setup/cm.mjs check`: HTTPS, dashboard, n8n, test mode, last errors, Meta setup.
+   - The server: its address and SSH key are in `.secrets/server.json` and `.secrets/ssh/chat-manager` (fine to
+     read; never `keys.json` or `server.env`). `ssh -i .secrets/ssh/chat-manager root@<ip> "cd /opt/chat-manager &&
+     docker compose ps && docker compose logs --tail 80 n8n caddy"`. Brand-new server still setting up:
+     `ssh … "cloud-init status --long; docker --version"`.
+   - The address: `nslookup <name>.duckdns.org` must give the server's IP before HTTPS can work.
+3. **Run the step again.** `create`, `address`, `pages.mjs`, `install`, `push-env`, `push-config` and `check` are
+   safe to repeat: they pick up where things stand. Many first failures are timing (Docker still installing, the
+   address not pointing yet, the certificate not issued yet): wait a minute or two, then repeat once.
+4. **A web page doesn't match the guide?** Go by what the step is for, not the button name: read the page (find /
+   read_page) for the closest match, tell the buyer what you see and what you plan to click. If the page asks for
+   something the guide never mentions (a new form, a payment, a review), stop and ask the buyer.
+5. **You fix it.** There is no support desk behind this kit: you are the setup help. When the cause is in the kit's
+   own files on this computer (a path, a Windows/Mac difference, a field name Meta or Google changed, a helper that
+   checks too early), change the kit, run the step again, and note what you changed and why in `FIXES.md` in the kit
+   folder (so the next update doesn't surprise the buyer). Keep their `.secrets` and `config` as they are.
+6. **Research when a service changed.** Search the web for the exact error or the new page wording (Meta's, Google's,
+   DigitalOcean's and DuckDNS's own docs and changelogs first), compare with this skill and the guide, and adapt.
+   These steps were written against pages that change; the goal of each step stays the same.
+7. **Try another way before giving up.** If one approach fails twice, step back: re-read the error, check the
+   pieces it depends on, try a different route to the same goal. Keep the buyer posted in a line or two, in plain
+   words, without technical noise.
+8. **Only a few things are truly the buyer's to sort out**, and you tell them exactly what to do: their account is
+   blocked or under review at Meta, Google or DigitalOcean (they contact that company), a card or identity check, or
+   a service that's down (wait and try again later). Everything else, keep working on it.
+9. **Last resort only:** if Chat Manager itself still won't work after all of the above, the buyer can email
+   customers@theambitiondepartment.com. Write the email for them: what they were doing, the FAILED line, what you tried,
+   and `FIXES.md` if there is one. Never keys, tokens or passwords in it.
+
+**Never, even to get unstuck:** open more firewall ports, switch HTTPS off, delete the server, its data or the
+inbox, touch other servers on their DigitalOcean account, apply for Meta App Review or Google verification, or
+paste a key into anything yourself. Ask the buyer first for anything that costs money.
+
+### Quirks we already know
+
+- **Windows: "tar (child): Cannot execute remote shell".** Git's own `tar` came first on the PATH. The kit uses
+  Windows' tar (`C:\Windows\System32	ar.exe`) since 2026-12-07; an older copy needs that change in `setup/cm.mjs`.
+- **Files named like `setup\cm.mjs` after unzipping on a Mac**: an old zip packed on Windows. Download the kit again.
+- **`ssh` or `ssh-keygen` not found (Windows):** Settings → System → Optional features → add **OpenSSH Client**,
+  then open a new terminal. Macs have it.
+- **`fetch is not defined` or odd syntax errors:** Node is too old. Node 20 or newer (nodejs.org, LTS).
+- **Odd "file in use" or missing-file errors:** the kit sits in a OneDrive, Dropbox or iCloud folder that's syncing.
+  Move the kit folder somewhere that doesn't sync (for example `Documents\Chat Manager` outside OneDrive).
+- **DigitalOcean "droplet limit" or account not active:** new accounts must finish sign-up (card, sometimes an ID
+  check) first. Size not available in a city: run `create` with the next closest city.
+- **SSH times out:** the server may still be booting (wait 2 minutes), or the buyer's network blocks port 22 (work
+  or school Wi-Fi): try a home network or phone hotspot.
+- **DuckDNS asks for a reCaptcha** after sign-in: that's the buyer's click. DuckDNS "KO": the name isn't added on
+  the site yet, or the token was copied with a space.
+- **HTTPS not working right after install:** the certificate waits until the address points at the server. Check
+  `nslookup`, then `check` again a few minutes later. Don't reinstall over and over: the certificate service only
+  allows a few new certificates a week for the same address.
+- **n8n slow or restarting:** the $4 (512 MB) server is too small; Chat Manager needs the $6 one (1 GB).
 
 ## When something fails
 

@@ -7,6 +7,15 @@
 - The setup check now looks at Meta's side too: token, permissions, your Page and both notification switches. It
   catches the silent problem where comments work but DM replies never arrive (your Page subscribed to "0 fields").
 - Dashboard warning when Ask-first DMs go out but no replies come back.
+- Setup fixes from a fresh install test (Dec 2026): the download unzips properly on Macs, the install works on Windows
+  computers that have Git, the install waits for your bot to be ready before checking it, and the page that shows your
+  dashboard setup code no longer crashes.
+- Setup is more self-sufficient: when something unexpected happens, Claude looks into it, researches changes at Meta,
+  Google or DigitalOcean, and fixes it, and only asks you for the things that are yours (sign-ins, cards, approvals).
+- Brand colors: setup asks if you'd like your pages and dashboard in your brand's colors, taken from your website, a
+  logo or screenshot, or a description. No color codes needed.
+- Guide: screenshots for DigitalOcean, DuckDNS (including its reCaptcha), the dashboard's first visit, and the new
+  Meta screens.
 - "Here or by email": two buttons on the first DM, "Send it here" (link by DM) or "By email" (signup link).
 - Flows tab: every keyword drawn as connected step cards with its numbers from the last 30 days.
 - Click tracking: freebie links in DMs go through your own server, so the Flows tab shows how many people opened them.

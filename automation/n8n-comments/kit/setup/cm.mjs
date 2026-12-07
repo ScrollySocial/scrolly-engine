@@ -19,6 +19,10 @@ import { join } from 'node:path';
 import { ROOT, SECRETS, readKeys, saveKeys, readServer, saveServer, readProfile, ensureGeneratedSecrets, sleep, say } from './lib.mjs';
 
 const DO = 'https://api.digitalocean.com/v2';
+// Windows: use Windows' own tar (bsdtar). Git for Windows puts GNU tar first on the PATH, and GNU tar reads
+// "C:\..." as a remote host ("Cannot execute remote shell"). Found in the 2026-12-07 server test.
+const winTar = join(process.env.SystemRoot || 'C:/Windows', 'System32', 'tar.exe');
+const TAR = process.platform === 'win32' && existsSync(winTar) ? winTar : 'tar';
 const WORKFLOW_ID = 'ScrollyComments1';
 const [cmd, ...args] = process.argv.slice(2);
 
@@ -56,7 +60,7 @@ function codeArchive({ withConfig }) {
   const list = ['Caddyfile', 'docker-compose.yml', 'inbox', 'workflow', 'templates'].filter((p) => existsSync(join(ROOT, p)));
   if (withConfig) list.push('config');
   const out = join(SECRETS, 'upload.tgz');
-  const r = run('tar', ['-czf', out, '--exclude=node_modules', '--exclude=*.tmp', ...list], { cwd: ROOT });
+  const r = run(TAR, ['-czf', out, '--exclude=node_modules', '--exclude=*.tmp', ...list], { cwd: ROOT });
   if (r.status !== 0) throw new Error(`tar failed: ${r.stderr}`);
   return readFileSync(out);
 }
@@ -200,6 +204,11 @@ async function install() {
   publishWorkflow();
   await waitFor('HTTPS', async () => (await fetch(`https://${h}/inbox/health`)).ok, 36);
   say('OK', `Chat Manager is running at https://${h}/inbox`);
+  // n8n restarts after publishing and takes a minute or two to load the workflow on the 1 GB server. Without this
+  // wait, the check below reported "workflow isn't published yet" on a perfectly good install (2026-12-07 test).
+  say('WAIT', 'n8n is restarting with your workflow (a minute or two)…');
+  const vt = encodeURIComponent(readKeys().META_VERIFY_TOKEN || '');
+  await waitFor('The workflow', async () => (await (await fetch(`https://${h}/webhook/instagram?hub.mode=subscribe&hub.verify_token=${vt}&hub.challenge=42`)).text()).trim() === '42', 48).catch(() => {});
   await check();
 }
 
@@ -210,7 +219,7 @@ async function pushEnv() {
 }
 async function pushConfig() {
   const s = readServer();
-  const r = run('tar', ['-czf', join(SECRETS, 'config.tgz'), '--exclude=keywords-all.json', '--exclude=keywords.json', '--exclude=settings.json', 'config'], { cwd: ROOT });
+  const r = run(TAR, ['-czf', join(SECRETS, 'config.tgz'), '--exclude=keywords-all.json', '--exclude=keywords.json', '--exclude=settings.json', 'config'], { cwd: ROOT });
   if (r.status !== 0) throw new Error(r.stderr);
   sshOk(`cd ${s.remoteDir} && tar -xzf -`, readFileSync(join(SECRETS, 'config.tgz')), 'Sending config');
   say('OK', 'Profile and pages sent (keywords and the welcome message on the server were kept)');
