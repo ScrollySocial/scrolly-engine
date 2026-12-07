@@ -109,7 +109,10 @@
 <ol class="steps">
   <li>Use cases → <strong>Engage with customers on Messenger from Meta</strong> → Customize → <strong>Instagram settings</strong> → <strong>Webhooks</strong>: Callback URL <code>https://yourname.duckdns.org/webhook/instagram</code>. Verify token: Claude shows it on your computer with a Copy button. Click <strong>Verify and save</strong>, then <strong>Edit Subscriptions</strong>.</li>
 </ol>
+<figure><img src="img/meta-04-use-cases.jpg" alt="Meta Use cases page listing Manage messaging and content on Instagram and Engage with customers on Messenger from Meta, each with a Customize button" loading="lazy"><figcaption>Click Customize on the second one, "Engage with customers on Messenger from Meta". No second use case? Use "Add use cases" at the top right.</figcaption></figure>
+<figure><img src="img/meta-05-instagram-settings.jpg" alt="Customize use case page with Instagram settings chosen in the left menu" loading="lazy"><figcaption>Then Instagram settings in the left menu. Scroll down for the Webhooks box.</figcaption></figure>
 <div class="trap"><strong>Only <code>comments</code> subscribed</strong> (and <code>messages</code> if you turned DMs on). Meta pre-ticks several message fields: turn the others off.</div>
+<figure><img src="img/meta-06-edit-subscriptions.jpg" alt="Edit Instagram Webhook Subscriptions pop-up with only messages and comments ticked" loading="lazy"><figcaption>Only messages and comments ticked, then Save.</figcaption></figure>
 <ol class="steps" start="2">
   <li>App settings → <strong>Basic</strong>. Fill in all of these:
     <ul>
@@ -137,13 +140,18 @@
 <h3>The Chat Manager's own login (system user and token)</h3>
 <p>Chat Manager signs in to Meta as a "system user": a robot login inside your business portfolio. Its token never expires, so nothing needs renewing.</p>
 <ol class="steps">
-  <li><a href="https://business.facebook.com/settings">business.facebook.com/settings</a> → Users → <strong>System users</strong> → <strong>Add</strong>. Name it "Chat Manager", role <strong>Admin</strong> (that's the one we tested; Employee may work but we haven't tried it).</li>
+  <li><a href="https://business.facebook.com/settings">business.facebook.com/settings</a> → Users → <strong>System users</strong> → <strong>Add</strong>. Name it "Chat Manager", role <strong>Admin</strong> (that's the one we tested; Employee may work but we haven't tried it). A yellow "Account verification required" box may show up here: you can leave it unless Meta blocks the next steps.</li>
   <li><strong>Assign assets</strong>: give it <strong>full control</strong> of three things: your <strong>app</strong>, your <strong>Facebook Page</strong> and your <strong>Instagram account</strong>. Save.</li>
 </ol>
 <div class="trap"><strong>Check that the assets really saved.</strong> Open the system user again: all three should be listed. Ours didn't save the first time, and nothing warned us.</div>
+<figure><img src="img/meta-16-assigned-assets.jpg" alt="System user Assigned assets tab listing one Facebook Page, one app and one Instagram account, each with Full access" loading="lazy"><figcaption>What it should look like: a Page, an app and an Instagram account, each with "Full access".</figcaption></figure>
 <ol class="steps" start="3">
   <li><strong>Generate token</strong>: pick your app, expiry <strong>Never</strong>, and tick these permissions: <code>instagram_basic</code>, <code>instagram_manage_comments</code>, and <code>instagram_manage_messages</code>. Leave <code>instagram_content_publish</code> unticked: it lets an app post to your feed, which Chat Manager never does. (If Claude's check later hits a Meta permission error, it has you make a new token with that one added.) Optional: <code>pages_show_list</code> and <code>pages_manage_metadata</code>, which only let Claude's check look at your Page for you. Copy the token and paste it on the key page.</li>
 </ol>
+<figure><img src="img/meta-15-system-user.jpg" alt="Business settings System users page with one system user selected, Admin access, and the Generate token button" loading="lazy"><figcaption>Generate token sits next to your system user's name.</figcaption></figure>
+<div class="trap"><strong>Meta pre-selects "60 days (Recommended)".</strong> Pick <strong>Never</strong>. A 60-day token quietly stops your bot two months from now.</div>
+<figure><img src="img/meta-17-token-never.jpg" alt="Generate token wizard, When should the token expire, with Never selected instead of 60 days" loading="lazy"><figcaption>Never, not 60 days.</figcaption></figure>
+<figure><img src="img/meta-18-token-permissions.jpg" alt="Generate token wizard permission list with instagram_basic, instagram_manage_comments and instagram_manage_messages ticked" loading="lazy"><figcaption>Type "instagram_" in the search box to find them. These three ticked, instagram_content_publish left off.</figcaption></figure>
 <div class="trap"><strong>Don't tick <code>pages_read_engagement</code></strong> or other Page permissions: it made Meta ask us to accept new terms, and DMs don't need it.</div>
 <div class="trap"><strong>"Almost done… verify your account"</strong> may appear before the token shows. Finish it; if Meta's page errors out, wait a few minutes and generate the token again.</div>
 
@@ -160,6 +168,9 @@
 <figure><img src="img/meta-09-instagram-opt-in.jpg" alt="Meta pop-up Choose the Instagram accounts, with Opt in to current Instagram accounts only and one account ticked" loading="lazy"><figcaption>Only your Chat Manager account ticked.</figcaption></figure>
 <ol class="steps" start="4">
   <li>Back on Instagram settings, in <strong>Webhooks</strong>, find your Page's row and click <strong>Subscribe</strong>. It should then say <strong>comments, messages</strong>. If it says 0 fields, DMs won't arrive.</li>
+</ol>
+<figure><img src="img/meta-07-webhooks-pages.jpg" alt="Webhooks box with two Pages: one showing 0 fields and a blue Subscribe button, one showing 2 fields, comments and messages" loading="lazy"><figcaption>Top row: connected but not subscribed (0 fields), so replies never arrive. Bottom row: what yours should say after Subscribe.</figcaption></figure>
+<ol class="steps" start="5">
   <li>Optional double check: the <strong>Webhook debugger</strong> at the bottom of the same page. Type your Page ID, Submit: everything should be green, with "Manage Messaging" On.</li>
 </ol>
 <p>Claude then runs a check that looks at every piece above (token, permissions, Page, both subscriptions) and names anything missing. It also turns on your account's notifications and saves your account ID.</p>
@@ -258,6 +269,7 @@
   <li>Meta: all five Basic fields, including Terms of Service and "Data deletion instructions URL".</li>
   <li>Meta: no "+ Add" features before Publish.</li>
   <li>Meta: check the system user's three assets (app, Page, Instagram) really saved.</li>
+  <li>Meta: the token's expiry defaults to "60 days (Recommended)": pick <strong>Never</strong>.</li>
   <li>Meta: <strong>click Subscribe on your Page</strong> in Messenger → Instagram settings, or DM replies never arrive (no error anywhere).</li>
   <li>DigitalOcean: the $6 server, never the $4 one.</li>
 </ul>
