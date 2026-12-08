@@ -93,7 +93,7 @@ const FEATURES = [
 const SETUP = [
   ['download', 'Download', 'Get the kit.'],
   ['spark', 'Ask Claude', '“Set up my Chat Manager.”'],
-  ['check', 'Connect', 'Make a few free accounts, sign in, paste the keys.'],
+  ['check', 'Connect', 'Claude clicks through the setup pages with you. You sign in, paste your keys and press approve.'],
   ['power', 'Go live', 'Turn your first keyword on.'],
 ];
 
@@ -102,7 +102,7 @@ const BRING = [
   ['spark', 'A paid Claude plan', 'Pro or higher, for setup and any changes you ask for. Day to day, Chat Manager runs on its own, with no Claude costs.'],
   ['server', 'About $6 a month for hosting', 'Chat Manager needs a spot online that’s always on, like a tiny rented computer. Claude creates it for you at DigitalOcean, in your name. You only add a card.'],
   ['camera', 'An Instagram Professional account', 'Creator or Business. It’s free to switch.'],
-  ['clock', 'About an hour, once', 'You make a few free accounts (Meta for developers, Google Cloud, DigitalOcean), sign in, paste keys and press approve.'],
+  ['clock', 'About an hour, once', 'Claude does most of the clicking, in a browser next to the chat. You make a few free accounts (Meta for developers, your server, and Google Cloud if you add YouTube), sign in, paste your keys and press approve. Stay nearby: Claude stops and waits at each sign-in.'],
 ];
 
 // Plain and checkable; no claim here without a source (vault comment-to-dm-n8n-plan.md and the prices above).
@@ -122,7 +122,7 @@ const COMPARE = [
 ];
 
 const FAQS = [
-  ['Do I need to code?', 'No. Claude runs every command and asks a few plain questions.'],
+  ['Do I need to code?', 'No. Claude runs every command and clicks through the setup pages with you. You answer a few plain questions.'],
   ['Are there ongoing Claude costs?', 'No. Keyword replies, signups and stats run on your hosting without Claude. Claude is only used when you ask it to set up, update or change something. The one exception: if you choose to have replies drafted automatically, that runs through Claude’s pay-as-you-go API or as a scheduled task on your Claude plan.'],
   ['What does it cost each month?', 'About $6 for hosting, the same however many people message you. Apify’s free monthly credit covers TikTok comments.'],
   ['What is the hosting, exactly?', 'A small computer in a data center that stays on day and night, so your keywords answer even when your laptop is closed. Claude sets it up and you never need to touch it.'],
@@ -373,7 +373,7 @@ export function build() {
  <ul class="cm-feat">${steps(FEATURES)}</ul>
 </div></section>
 <section class="cm-band s3-sec"><div class="s3-wrap cm-mid">
- <h2 class="s3-h2">Set up in an afternoon</h2>
+ <h2 class="s3-h2">Set up in about an hour</h2>
  <ol class="cm-flow">${steps(SETUP)}</ol>
 </div></section>
 <section class="s3-sec"><div class="s3-wrap cm-mid">
