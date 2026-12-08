@@ -223,12 +223,12 @@ ${["I'm figuring out how to grow on social media.","How to get people to buy fro
       <p class="serif ab" style="left:${at(7) + 80}px;top:100px;width:920px;font-size:80px;line-height:1.04">I'm building my business in real time and sharing what I learn along the way.</p>
       <p class="ab" style="left:${at(7) + 80}px;top:480px;width:920px;font-weight:600;font-size:62px;line-height:1.15">Not just the impressive numbers.</p>
       <p class="ab" style="left:${at(7) + 80}px;top:660px;width:920px;font-weight:800;font-size:80px;line-height:1.05;text-transform:uppercase">The embarrassing ones, too.</p>
-      <!-- her real photo-booth shot of the bars -->
-      <div class="ab" style="left:${at(7) + 520}px;top:880px;width:400px;padding:16px 16px 60px;background:#fff;rotate:5deg;z-index:3;box-shadow:0 18px 36px rgba(10,25,48,.24)"><img src="${paper('sudsy-photo-booth.jpg')}" style="display:block;width:100%"></div>
+      <!-- her real Sunshine Splash + Amber Glow bars, background removed -->
+      <img class="ab" src="${paper('sudsy-dish.png')}" style="left:${at(7) + 420}px;top:900px;width:540px;rotate:-4deg;z-index:3;filter:drop-shadow(0 22px 26px rgba(10,25,48,.3))">
 
       <p class="serif ab" style="left:${at(8) + 80}px;top:100px;width:920px;font-size:74px;line-height:1.05">Because I think small business owners deserve access to the same kinds of tools and resources that bigger businesses have.</p>
       <p class="hand ab" style="left:${at(8) + 80}px;top:640px;width:900px;font-size:84px;line-height:1.05"><span class="ul">Without needing their budgets.${underline()}</span></p>
-      <div class="ab" style="left:${at(8) + 130}px;top:860px;width:820px;padding:16px 16px 56px;background:#fff;rotate:-3deg;z-index:3;box-shadow:0 18px 36px rgba(10,25,48,.24)"><img src="${paper('tiger-workspace.png')}" style="display:block;width:100%;height:330px;object-fit:cover"></div>
+      ${foil(3, at(8) + 760, 900, 90, 10)}${foil(13, at(8) + 220, 1040, 60, -8)}
 
       <p class="serif ab" style="left:${at(9) + 80}px;top:130px;width:920px;font-size:104px;line-height:1.02;color:#fff">I'm ambitious. I'm resourceful. I'm figuring it out.</p>
       <p class="ab" style="left:${at(9) + 80}px;top:620px;width:900px;font-weight:500;font-size:60px;line-height:1.2;color:#fff">And if you're anything like me, you're in the right place.</p>

@@ -2896,6 +2896,20 @@
       "tags": [],
       "notes": "",
       "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "eda0c7120e",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-08-pinned-not-a-guru/slide-3.png",
+      "folder": "scrapbook",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
       "missing": false
     },
     {
@@ -3064,6 +3078,20 @@
       "tags": [],
       "notes": "",
       "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "7d8fd94f37",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-08-pinned-not-a-guru/slide-7.png",
+      "folder": "scrapbook",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
       "missing": false
     },
     {
@@ -3082,6 +3110,20 @@
     },
     {
       "id": "37e3d62330",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-08-pinned-not-a-guru/slide-8.png",
+      "folder": "scrapbook",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "0a8b79095a",
       "type": "photo",
       "root": "photosDir",
       "file": "scrapbook/2026-12-08-pinned-not-a-guru/slide-8.png",
@@ -3166,6 +3208,20 @@
     },
     {
       "id": "e55d105734",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-08-pinned-not-a-guru/strip.png",
+      "folder": "scrapbook",
+      "width": 8640,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "f1538653d0",
       "type": "photo",
       "root": "photosDir",
       "file": "scrapbook/2026-12-08-pinned-not-a-guru/strip.png",
