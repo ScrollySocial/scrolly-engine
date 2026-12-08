@@ -1160,6 +1160,20 @@
       "tags": [],
       "notes": "",
       "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "e5f0eba33b",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "panoramas/pinned-2026-12-2.png",
+      "folder": "panoramas",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
       "missing": false
     },
     {

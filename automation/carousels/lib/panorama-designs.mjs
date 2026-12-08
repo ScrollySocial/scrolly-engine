@@ -427,7 +427,7 @@ DESIGNS['pinned-2026-12'] = ({ brand, extras }) => {
 .t2{position:absolute;left:1180px;bottom:90px;width:880px;display:flex;flex-direction:column;align-items:flex-start}
 .t2 .pre{font-weight:700;font-size:62px;text-transform:uppercase;letter-spacing:.12em}
 .t2 b{font-family:'${brand.fonts.headline.family}',serif;font-weight:400;font-size:190px;line-height:.9;letter-spacing:-.02em;margin:10px 0 26px -6px}
-.t2 .hand2{font:400 58px/1.05 'Covered By Your Grace',cursive;letter-spacing:.02em;margin-top:6px}
+.t2 .hand2{font:400 76px/1.02 'Covered By Your Grace',cursive;letter-spacing:.02em;margin-top:6px}
 .hand3{position:absolute;left:2230px;top:1040px;font:400 64px/1.05 'Covered By Your Grace',cursive;letter-spacing:.02em;rotate:-4deg}
 .burst{position:absolute;left:2870px;top:100px;width:400px;rotate:8deg}.burst svg{display:block;width:100%}
 .t3{position:absolute;left:2260px;top:100px;width:600px}
