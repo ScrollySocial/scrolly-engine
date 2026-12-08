@@ -174,47 +174,66 @@ const STRIPS = {
       ${obj('plate.png', at(8) + 260, 420, 560, 8, 4)}${foil(11, at(8) + 880, 360, 110, 8)}${foil(6, at(8) + 120, 560, 70, -12)}${foil(13, at(8) + 900, 1010, 60, 0)}`,
   },
   '2026-12-08-pinned-not-a-guru': {
-    n: 8, // slides 2..9, her copy word for word
+    n: 8, // slides 2..9, her copy word for word. v3 (Mercedes 2026-12-08): paper sky + HER pictures only, each used once
+    // across the 3 pinned posts, objects stay whole inside a slide (a tiger cut across the swipe looked weird).
     ground: '#dcebfb',
     body: `
-      <div class="ab" style="left:${at(9)}px;top:0;width:1080px;height:1440px;background:${NAVY}"></div>
+      ${paperSky(2160, 8 * 1080)}
+      <!-- last slide: her navy torn-paper sky with currents, darkened so the white words read -->
+      <div class="ab" style="left:${at(9)}px;top:0;width:1080px;height:1440px;background:linear-gradient(rgba(10,25,48,.55),rgba(10,25,48,.55)),url('${paper('navy-currents.png')}') center/cover;z-index:0"></div>
+      <!-- the cover's blue circle carries on into slide 2 (panorama circle cx 1620 -> strip x -540) -->
+      <div class="ab" style="left:-1310px;top:-210px;width:1540px;height:1540px;border-radius:50%;background:${SKY};z-index:0"></div>
 
       <p class="serif ab" style="left:${at(2) + 80}px;top:100px;width:920px;font-size:70px;line-height:1.06">I don't just have a digital product business teaching other people how to start digital product businesses.</p>
-      <p class="ab" style="left:${at(2) + 80}px;top:560px;width:560px;font-weight:800;font-size:86px;line-height:1;text-transform:uppercase">I make and sell actual, physical products.</p>
-      <img class="ab" src="${SOAP}" style="left:${at(2) + 620}px;top:860px;width:540px;rotate:9deg;z-index:3;filter:drop-shadow(0 26px 40px rgba(10,25,48,.3))">
+      <p class="ab" style="left:${at(2) + 80}px;top:540px;width:640px;font-weight:800;font-size:86px;line-height:1;text-transform:uppercase">I make and sell actual, physical products.</p>
+      <img class="ab" src="${paper('sudsy-bar-lineup.png')}" style="left:${at(2) + 110}px;top:930px;width:860px;rotate:-3deg;z-index:3;filter:drop-shadow(0 22px 28px rgba(10,25,48,.3))">
+      ${foil(2, at(2) + 900, 520, 90, 10)}
 
-      <p class="ab" style="left:${at(3) + 80}px;top:100px;width:640px;font-weight:600;font-size:54px;line-height:1.35">I have inventory to pay for.<br>Ingredients to source.<br>Packaging to purchase.<br>Orders to ship.</p>
-      ${obj('box.png', at(3) + 700, 140, 340, -6)}
-      <p class="serif ab" style="left:${at(3) + 200}px;top:600px;width:820px;font-size:80px;line-height:1.02">And profit margins that make me question the price of literally everything.</p>
-      ${obj('calculator.png', at(4) - 300, 1080, 560, 7, 4)}
+      <p class="ab" style="left:${at(3) + 80}px;top:100px;width:700px;font-weight:600;font-size:54px;line-height:1.35">I have inventory to pay for.<br>Ingredients to source.<br>Packaging to purchase.<br>Orders to ship.</p>
+      <!-- an order going out: open box with her labelled bars, packing peanuts, thank-you seal -->
+      <div class="ab" style="left:${at(3) + 380}px;top:430px;width:600px;height:440px;rotate:4deg;scale:1.1;z-index:3">
+        <img class="ab" src="${paper('open-box.png')}" style="left:0;top:0;width:600px;filter:drop-shadow(0 20px 26px rgba(10,25,48,.28))">
+        <img class="ab" src="${paper('sudsy-label-indigo-tide.png')}" style="left:160px;top:120px;width:120px;rotate:-12deg">
+        <img class="ab" src="${paper('sudsy-label-spiced-forest.png')}" style="left:265px;top:110px;width:120px;rotate:6deg">
+        <img class="ab" src="${paper('sudsy-label-crimson-cinnamon.png')}" style="left:365px;top:125px;width:120px;rotate:14deg">
+        <img class="ab" src="${paper('packing-peanut.png')}" style="left:150px;top:300px;width:70px;rotate:30deg">
+        <img class="ab" src="${paper('packing-peanut.png')}" style="left:420px;top:300px;width:60px;rotate:-50deg">
+        <img class="ab" src="${paper('packing-peanut.png')}" style="left:300px;top:320px;width:55px;rotate:110deg">
+        <img class="ab" src="${paper('thank-you-seal.png')}" style="left:470px;top:330px;width:150px;rotate:-10deg;filter:drop-shadow(0 8px 10px rgba(10,25,48,.3))">
+      </div>
+      <p class="serif ab" style="left:${at(3) + 80}px;top:960px;width:900px;font-size:76px;line-height:1.03">And profit margins that make me question the price of literally everything.</p>
 
-      <p class="serif ab" style="left:${at(4) + 80}px;top:40px;font-size:330px;line-height:1">$30</p>
-      ${obj('dollar.png', at(4) + 560, 150, 440, 12)}
-      <p class="ab" style="left:${at(4) + 80}px;top:470px;width:900px;font-weight:500;font-size:58px;line-height:1.2">Every $30 monthly subscription matters when you have to sell actual products to make that money back.</p>
-      <p class="hand ab" style="left:${at(4) + 300}px;top:960px;width:720px;font-size:72px;line-height:1.05;color:${SKY}">And that's before paying yourself.</p>
-      ${obj('coin.png', at(5) - 90, 1180, 170, 18, 4)}
+      <!-- her kraft price tag, the $30 written on it -->
+      <div class="ab" style="left:${at(4) + 650}px;top:-40px;width:340px;rotate:6deg;z-index:3;filter:drop-shadow(0 18px 22px rgba(10,25,48,.28))">
+        <img src="${paper('kraft-tag.png')}" style="display:block;width:100%">
+        <p class="hand" style="position:absolute;left:0;right:0;top:560px;text-align:center;font-size:150px;line-height:1">$30</p></div>
+      <p class="ab" style="left:${at(4) + 80}px;top:110px;width:560px;font-weight:500;font-size:60px;line-height:1.2">Every $30 monthly subscription matters when you have to sell actual products to make that money back.</p>
+      <p class="hand ab" style="left:${at(4) + 80}px;top:1020px;width:900px;font-size:86px;line-height:1.05"><span class="ul">And that's before paying yourself.${underline()}</span></p>
 
-      <p class="serif ab" style="left:${at(5) + 80}px;top:100px;width:920px;font-size:66px;line-height:1.12">I'm figuring out how to grow on social media.<br>How to get people to buy from me.<br>How to make my business profitable.<br>How to do all the things without spending all the money.</p>
-      <p class="ab" style="left:${at(5) + 80}px;top:900px;font-weight:800;font-size:104px;line-height:1;text-transform:uppercase">Sound familiar?</p>
-      ${obj('piggy.png', at(6) - 240, 1080, 400, -8, 4)}
+      <div class="ab" style="left:${at(5) + 80}px;top:100px;width:920px;font-family:'Instrument Serif',serif;font-size:70px;line-height:1.08">
+${["I'm figuring out how to grow on social media.","How to get people to buy from me.","How to make my business profitable.","How to do all the things without spending all the money."].map((t,k)=>`        <p style="position:relative;padding-left:78px;margin-bottom:26px"><img src="${paper(`foil-star-${[5,8,4,10][k]}.png`)}" style="position:absolute;left:0;top:14px;width:54px">${t}</p>`).join('\n')}
+      </div>
+      <p class="ab" style="left:${at(5) + 80}px;top:930px;font-weight:800;font-size:104px;line-height:1;text-transform:uppercase">Sound familiar?</p>
+      <img class="ab" src="${paper('fountain-pen.png')}" style="left:${at(5) + 430}px;top:1070px;width:560px;rotate:-12deg;z-index:3;filter:drop-shadow(0 14px 16px rgba(10,25,48,.28))">
 
       <p class="serif ab" style="left:${at(6) + 80}px;top:100px;width:920px;font-size:92px;line-height:1.02">I'm not sitting at the finish line telling you how to get here.</p>
-      <p class="hand ab" style="left:${at(6) + 260}px;top:620px;width:760px;font-size:92px;line-height:1.02;color:${SKY}"><span class="ul">I'm running the race${underline()}</span> alongside you.</p>
-      ${obj('clock.png', at(7) - 220, 900, 420, 12, 4)}
+      <p class="hand ab" style="left:${at(6) + 260}px;top:560px;width:760px;font-size:92px;line-height:1.02"><span class="ul">I'm running the race${underline()}</span> alongside you.</p>
+      <img class="ab" src="${paper('tiger-sprint.png')}" style="left:${at(6) + 90}px;top:930px;width:900px;z-index:3;filter:drop-shadow(0 18px 22px rgba(10,25,48,.25))">
 
       <p class="serif ab" style="left:${at(7) + 80}px;top:100px;width:920px;font-size:80px;line-height:1.04">I'm building my business in real time and sharing what I learn along the way.</p>
-      <p class="ab" style="left:${at(7) + 300}px;top:620px;width:720px;font-weight:600;font-size:66px;line-height:1.15">Not just the impressive numbers.</p>
-      <p class="ab" style="left:${at(7) + 300}px;top:800px;width:720px;font-weight:800;font-size:80px;line-height:1.05;text-transform:uppercase">The embarrassing ones, too.</p>
-      ${obj('mug.png', at(8) - 130, 1150, 260, -5, 4)}
+      <p class="ab" style="left:${at(7) + 80}px;top:480px;width:920px;font-weight:600;font-size:62px;line-height:1.15">Not just the impressive numbers.</p>
+      <p class="ab" style="left:${at(7) + 80}px;top:660px;width:920px;font-weight:800;font-size:80px;line-height:1.05;text-transform:uppercase">The embarrassing ones, too.</p>
+      <!-- her real photo-booth shot of the bars -->
+      <div class="ab" style="left:${at(7) + 520}px;top:880px;width:400px;padding:16px 16px 60px;background:#fff;rotate:5deg;z-index:3;box-shadow:0 18px 36px rgba(10,25,48,.24)"><img src="${paper('sudsy-photo-booth.jpg')}" style="display:block;width:100%"></div>
 
       <p class="serif ab" style="left:${at(8) + 80}px;top:100px;width:920px;font-size:74px;line-height:1.05">Because I think small business owners deserve access to the same kinds of tools and resources that bigger businesses have.</p>
-      <p class="hand ab" style="left:${at(8) + 80}px;top:720px;width:520px;font-size:84px;line-height:1.05;color:${SKY}"><span class="ul">Without needing their budgets.${underline()}</span></p>
-      <img class="ab" src="${ME_CUT}" style="left:${at(8) + 500}px;top:620px;width:580px;z-index:1;filter:drop-shadow(0 20px 30px rgba(10,25,48,.3))">
+      <p class="hand ab" style="left:${at(8) + 80}px;top:640px;width:900px;font-size:84px;line-height:1.05"><span class="ul">Without needing their budgets.${underline()}</span></p>
+      <div class="ab" style="left:${at(8) + 130}px;top:860px;width:820px;padding:16px 16px 56px;background:#fff;rotate:-3deg;z-index:3;box-shadow:0 18px 36px rgba(10,25,48,.24)"><img src="${paper('tiger-workspace.png')}" style="display:block;width:100%;height:330px;object-fit:cover"></div>
 
       <p class="serif ab" style="left:${at(9) + 80}px;top:130px;width:920px;font-size:104px;line-height:1.02;color:#fff">I'm ambitious. I'm resourceful. I'm figuring it out.</p>
       <p class="ab" style="left:${at(9) + 80}px;top:620px;width:900px;font-weight:500;font-size:60px;line-height:1.2;color:#fff">And if you're anything like me, you're in the right place.</p>
       <p class="hand ab" style="left:${at(9) + 90}px;top:960px;font-size:100px;line-height:1.1;color:#fff"><span class="ul">Let's grow together.${underline()}</span></p>
-      ${star(at(9) + 820, 860, 120, 97)}${star(at(9) + 140, 1220, 80, 101, true, '#fff', -12)}`,
+      ${foil(12, at(9) + 840, 860, 110, 8)}${foil(15, at(9) + 160, 1220, 70, -12)}${foil(7, at(9) + 900, 470, 60, 0)}`,
   },
 };
 
