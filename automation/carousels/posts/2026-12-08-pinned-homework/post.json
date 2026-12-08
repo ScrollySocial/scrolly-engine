@@ -22,59 +22,38 @@
       "text": "I'm building a business. And I'm letting you copy my homework."
     },
     {
-      "layout": "photo",
-      "media": "3a817e4f85",
-      "focus": "center",
+      "layout": "image",
+      "media": "3ceb997fc9",
       "text": "Meet Sudsy Day. My handmade soap and clean beauty brand that I'm building from the ground up."
     },
     {
-      "layout": "checklist",
-      "palette": "navy",
-      "text": "As it turns out, starting a business requires a LOT more than making a good product.",
-      "items": [
-        "Marketing.",
-        "Websites.",
-        "Automations.",
-        "Emails.",
-        "Social media.",
-        "Packaging.",
-        "Shipping.",
-        "And apparently a subscription for everything."
-      ]
+      "layout": "image",
+      "media": "8bd065ee92",
+      "text": "As it turns out, starting a business requires a LOT more than making a good product."
     },
     {
-      "layout": "text",
-      "palette": "mist",
+      "layout": "image",
+      "media": "8e1af67dc9",
       "text": "So, instead of paying for every tool under the sun, I started figuring out how to build my own solutions."
     },
     {
-      "layout": "chat",
-      "palette": "offwhite",
-      "text": "Then I thought…",
-      "chat": [
-        {
-          "me": true,
-          "text": "Why should other small business owners have to do all this homework, too?"
-        }
-      ]
+      "layout": "image",
+      "media": "9e9464d719",
+      "text": "Then I thought…"
     },
     {
-      "layout": "text",
-      "palette": "sky",
+      "layout": "image",
+      "media": "a97e6d000a",
       "text": "Enter The Ambition Department.\nWhere I share the tools, strategies, experiments and systems behind building my own business.\nThe wins. The flops. The things I wish I'd known sooner."
     },
     {
-      "layout": "checklist",
-      "palette": "mist",
-      "text": "If I've already spent hours figuring something out, why should you have to?",
-      "items": [
-        "Some things I'll share for free.",
-        "Some I'll package into affordable, ready-to-use resources."
-      ]
+      "layout": "image",
+      "media": "b076a7f8e6",
+      "text": "If I've already spent hours figuring something out, why should you have to?"
     },
     {
-      "layout": "tilecover",
-      "palette": "navy",
+      "layout": "image",
+      "media": "aa7246a0ce",
       "text": "You've got enough on your plate. Go ahead, copy my homework. Welcome to The Ambition Department."
     }
   ],

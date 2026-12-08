@@ -22,57 +22,43 @@
       "text": "I'm not a business guru. I'm a small business owner trying to figure it out, too."
     },
     {
-      "layout": "text",
-      "palette": "mist",
+      "layout": "image",
+      "media": "8995aa0bf8",
       "text": "I don't just have a digital product business teaching other people how to start digital product businesses.\nI make and sell actual, physical products."
     },
     {
-      "layout": "checklist",
-      "palette": "navy",
-      "text": "I have inventory to pay for.",
-      "items": [
-        "Ingredients to source.",
-        "Packaging to purchase.",
-        "Orders to ship.",
-        "And profit margins that make me question the price of literally everything."
-      ]
+      "layout": "image",
+      "media": "49127a46aa",
+      "text": "I have inventory to pay for."
     },
     {
-      "layout": "number",
-      "palette": "sky",
-      "big": "$30",
+      "layout": "image",
+      "media": "e99561f2b3",
       "text": "Every $30 monthly subscription matters when you have to sell actual products to make that money back.\nAnd that's before paying yourself."
     },
     {
-      "layout": "text",
-      "palette": "offwhite",
+      "layout": "image",
+      "media": "5ac3d14811",
       "text": "I'm figuring out how to grow on social media.\nHow to get people to buy from me.\nHow to make my business profitable.\nHow to do all the things without spending all the money.\nSound familiar?"
     },
     {
-      "layout": "chat",
-      "palette": "mist",
-      "text": "I'm not sitting at the finish line telling you how to get here.",
-      "chat": [
-        {
-          "me": true,
-          "text": "I'm running the race alongside you."
-        }
-      ]
+      "layout": "image",
+      "media": "a71e0986c1",
+      "text": "I'm not sitting at the finish line telling you how to get here."
     },
     {
-      "layout": "text",
-      "palette": "navy",
+      "layout": "image",
+      "media": "7191f9d1cf",
       "text": "I'm building my business in real time and sharing what I learn along the way.\nNot just the impressive numbers.\nThe embarrassing ones, too."
     },
     {
-      "layout": "photo",
-      "media": "1e629b09ae",
-      "focus": "center 0%",
+      "layout": "image",
+      "media": "69f574ac58",
       "text": "Because I think small business owners deserve access to the same kinds of tools and resources that bigger businesses have. Without needing their budgets."
     },
     {
-      "layout": "text",
-      "palette": "sky",
+      "layout": "image",
+      "media": "2eb20d4176",
       "text": "I'm ambitious. I'm resourceful. I'm figuring it out.\nAnd if you're anything like me, you're in the right place.\nLet's grow together."
     }
   ],
