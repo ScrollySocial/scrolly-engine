@@ -59,10 +59,14 @@ const lined = 'background:repeating-linear-gradient(#fff 0 78px,#cfe0f7 78px 80p
 
 const STRIPS = {
   '2026-12-08-pinned-chat-manager': {
-    n: 7, // slides 2..8
+    n: 7, // slides 2..8. v3 (Mercedes 2026-12-08): paper sky + HER pictures, none reused across the 3 pinned posts
     ground: '#dcebfb',
     body: `
-      <div class="ab" style="left:${at(8)}px;top:0;width:1080px;height:1440px;background:${NAVY}"></div>
+      ${paperSky(3240, 7 * 1080)}
+      <div class="ab" style="left:${at(8)}px;top:0;width:1080px;height:1440px;background:${NAVY};z-index:0"></div>
+      <img class="ab" src="${paper('navy-strips.png')}" style="left:${at(8) - 60}px;bottom:-40px;width:1200px;z-index:0">
+      <!-- the cover's burst (panorama x 2870) carries on into slide 2 -->
+      <div class="ab" style="left:-370px;top:100px;width:400px;rotate:8deg;z-index:0"><svg viewBox="0 0 200 200" style="display:block;width:100%"><path d="${Array.from({ length: 24 }, (_, k) => { const t = (k / 24) * Math.PI * 2, rr = k % 2 ? 70 : 100; return `${k ? 'L' : 'M'}${(100 + rr * Math.cos(t)).toFixed(1)} ${(100 + rr * Math.sin(t)).toFixed(1)}`; }).join(' ')}Z" fill="${LIGHTSKY}"/></svg></div>
 
       <p class="serif ab" style="left:${at(2) + 80}px;top:90px;width:920px;font-size:66px;line-height:1.08">If there's one thing I've learned from starting a small business, it's that everyone wants a little piece of your profit.</p>
       <div class="ab" style="left:${at(2) + 520}px;top:470px;width:470px;rotate:3.5deg;z-index:3;filter:drop-shadow(0 16px 20px rgba(10,25,48,.25))">
@@ -70,46 +74,43 @@ const STRIPS = {
           <p>$15 here.</p><p style="margin-top:14px">$30 there.</p><p style="margin-top:14px">Another monthly subscription.</p>
           <p style="border-top:4px dashed #2a2f3a;margin-top:30px;padding-top:26px">It adds up</p>
           <p style="font:700 74px/1 'Courier Prime',monospace;color:${NAVY}">QUICKLY.</p></div></div>
-      ${obj('piggy.png', at(2) + 110, 660, 330, -6)}
-      ${obj('dollar.png', at(2) + 860, 1120, 460, -9)}
-      ${obj('coin.png', at(2) + 380, 1080, 170, 12, 4)}${obj('coin.png', at(2) + 200, 1230, 140, -20)}
-      ${obj('coin.png', at(2) + 640, 1250, 120, 40, 3)}${obj('coin.png', at(2) + 1030, 930, 110, 25, 3)}
+      <img class="ab" src="${paper('sudsy-unscented-dish.png')}" style="left:${at(2) + 30}px;top:880px;width:600px;rotate:-3deg;z-index:2;filter:drop-shadow(0 20px 26px rgba(10,25,48,.3))">
+      ${foil(3, at(2) + 880, 1220, 80, 12)}
 
       <p class="ab" style="left:${at(3) + 80}px;top:100px;width:900px;font-weight:800;font-size:112px;line-height:.95;text-transform:uppercase">My stubborn streak?</p>
       <p class="serif ab" style="left:${at(3) + 80}px;top:345px;width:880px;font-size:64px;line-height:1.08">Thinking I can figure out how to do everything myself.</p>
-      <p class="hand ab" style="left:${at(3) + 90}px;top:560px;width:560px;font-size:66px;line-height:1.05;color:${SKY};rotate:-2deg">Fortunately for you, sometimes I actually can.</p>
-      ${obj('calculator.png', at(3) + 120, 930, 540, -8)}
-      <img class="ab" src="${ME_CUT}" style="left:${at(3) + 540}px;top:740px;width:520px;z-index:1;filter:drop-shadow(0 20px 30px rgba(10,25,48,.3))">
-      ${obj('apple.png', at(4) - 110, 1250, 220, 8, 4)}
+      <p class="hand ab" style="left:${at(3) + 90}px;top:560px;width:560px;font-size:66px;line-height:1.05;rotate:-2deg">Fortunately for you, sometimes I actually can.</p>
+      <!-- her photo (b-roll still, couch-writing-01): figuring it out herself -->
+      <div class="ab" style="left:${at(3) + 500}px;top:760px;width:470px;padding:18px 18px 64px;background:#fff;rotate:4deg;z-index:3;box-shadow:0 18px 36px rgba(10,25,48,.24)"><img src="${img('broll/couch-writing-01.jpg')}" style="display:block;width:100%;height:500px;object-fit:cover;object-position:50% 30%"></div>
+      ${foil(8, at(3) + 160, 900, 90, -10)}
 
       <div class="paper" style="left:${at(4) + 70}px;top:120px;width:600px;padding:40px 44px 46px;rotate:-3deg;${lined}">
         <p class="hand" style="font-size:52px;line-height:1.1">Homework assignment</p><p class="serif" style="font-size:180px;line-height:.9">#001</p></div>
-      ${obj('paperclip.png', at(4) + 470, 86, 190, -12, 3)}
+      <img class="ab" src="${paper('push-pin-0.png')}" style="left:${at(4) + 300}px;top:70px;width:120px;rotate:-10deg;z-index:3;filter:drop-shadow(0 8px 8px rgba(10,25,48,.3))">
       <p class="ab" style="left:${at(4) + 80}px;top:560px;width:560px;font-weight:800;font-size:64px;line-height:1.05;text-transform:uppercase;letter-spacing:.02em">Instagram DM Automation</p>
       <p class="ab" style="left:${at(4) + 80}px;top:780px;width:520px;font-weight:500;font-size:46px;line-height:1.2">I wanted the functionality of ManyChat without another expensive subscription.</p>
       <p class="hand ab" style="left:${at(4) + 80}px;top:1080px;width:520px;font-size:72px;line-height:1.05"><span class="ul">So I built my own${underline()}</span> alternative.</p>
       <div class="phone" style="left:${at(4) + 640}px;top:440px;width:390px;height:800px;rotate:5deg"><div class="notch"></div>${dmThread}</div>
-      ${obj('mug.png', at(5) - 120, 1230, 270, -6, 3)}
 
-      <p class="serif ab" style="left:${at(5) + 80}px;top:110px;width:920px;font-size:96px;line-height:1.1">Hours of research.<br>Hours of building.<br>Hours of troubleshooting.</p>
-      ${obj('clock.png', at(5) + 610, 420, 430, 10, 3)}
+      <p class="serif ab" style="left:${at(5) + 80}px;top:110px;width:620px;font-size:86px;line-height:1.08">Hours of research.<br>Hours of building.<br>Hours of troubleshooting.</p>
+      <img class="ab" src="${paper('clock-tower.png')}" style="left:${at(5) + 730}px;top:300px;width:250px;z-index:3;filter:drop-shadow(0 20px 24px rgba(10,25,48,.28))">
       <p class="serif ab" style="left:${at(5) + 80}px;top:930px;width:620px;font-size:112px;line-height:.98">All so you don't have to.</p>
 
       <p class="serif ab" style="left:${at(6) + 80}px;top:100px;width:900px;font-size:120px;line-height:.98">Want to copy this assignment?</p>
-      <div class="paper" style="left:${at(6) + 230}px;top:470px;width:770px;height:720px;rotate:-2deg;${lined};padding:70px 50px 0 110px">
+      <div class="paper" style="left:${at(6) + 230}px;top:470px;width:770px;height:720px;rotate:-2deg;${lined};padding:80px 50px 0 110px">
         <span style="position:absolute;left:78px;top:0;bottom:0;width:3px;background:${SKY}"></span>
-        <p class="hand" style="font-size:54px;line-height:80px">December introductory price:</p>
-        <p style="position:relative;font-family:'Instrument Serif',serif;font-size:210px;line-height:1;margin:10px 0 20px">$49<svg style="position:absolute;left:-40px;top:-10px;width:340px;height:230px" viewBox="0 0 340 230"><path d="M170 12 C 60 8, 10 70, 20 120 C 32 190, 150 222, 250 205 C 330 190, 336 100, 300 60 C 262 20, 190 12, 120 22" fill="none" stroke="${SKY}" stroke-width="9" stroke-linecap="round"/></svg></p>
-        <p class="hand" style="font-size:54px;line-height:80px">Regular price starting</p><p class="hand" style="font-size:54px;line-height:80px">January 1: $75</p></div>
-      ${obj('paperclip.png', at(6) + 760, 430, 190, 14, 3)}
-      <img class="ab" src="${SOAP}" style="left:${at(7) - 170}px;top:470px;width:560px;rotate:8deg;z-index:3;filter:drop-shadow(0 26px 40px rgba(10,25,48,.3))">
+        <p class="hand" style="font-size:54px;line-height:1;height:80px;display:flex;align-items:flex-end;padding-bottom:8px">December introductory price:</p>
+        <p style="position:relative;font-family:'Instrument Serif',serif;font-size:210px;line-height:1;height:240px;display:flex;align-items:flex-end;padding-bottom:20px">$49<svg style="position:absolute;left:-40px;top:-10px;width:340px;height:230px" viewBox="0 0 340 230"><path d="M170 12 C 60 8, 10 70, 20 120 C 32 190, 150 222, 250 205 C 330 190, 336 100, 300 60 C 262 20, 190 12, 120 22" fill="none" stroke="${SKY}" stroke-width="9" stroke-linecap="round"/></svg></p>
+        <p class="hand" style="font-size:54px;line-height:1;height:80px;display:flex;align-items:flex-end;padding-bottom:8px">Regular price starting</p><p class="hand" style="font-size:54px;line-height:1;height:80px;display:flex;align-items:flex-end;padding-bottom:8px">January 1: $75</p></div>
+      <img class="ab" src="${paper('push-pin-2.png')}" style="left:${at(6) + 840}px;top:420px;width:120px;rotate:8deg;z-index:3;filter:drop-shadow(0 8px 8px rgba(10,25,48,.3))">
 
       <p class="serif ab" style="left:${at(7) + 80}px;top:100px;width:920px;font-size:120px;line-height:.98">And this is just the first assignment.</p>
-      <p class="ab" style="left:${at(7) + 440}px;top:960px;width:580px;font-weight:500;font-size:54px;line-height:1.22">As I build Sudsy Day, I'll continue sharing the tools, resources and shortcuts I create along the way.</p>
+      <p class="ab" style="left:${at(7) + 80}px;top:560px;width:900px;font-weight:500;font-size:56px;line-height:1.22">As I build Sudsy Day, I'll continue sharing the tools, resources and shortcuts I create along the way.</p>
+      <img class="ab" src="${paper('sudsy-amethyst-dish.png')}" style="left:${at(7) + 230}px;top:840px;width:640px;rotate:3deg;z-index:3;filter:drop-shadow(0 20px 26px rgba(10,25,48,.3))">
 
       <p class="serif ab" style="left:${at(8) + 80}px;top:150px;width:920px;font-size:130px;line-height:.98;color:#fff">Keep your ambition high and your overhead low.</p>
       <p class="hand ab" style="left:${at(8) + 90}px;top:780px;font-size:92px;line-height:1.1;color:#fff">The homework is done.<br><span class="ul">Come copy mine.${underline()}</span></p>
-      ${star(at(8) + 820, 640, 120, 53)}${star(at(8) + 120, 1150, 80, 61, true, '#fff', -12)}`,
+      ${foil(16, at(8) + 860, 640, 100, 8)}${foil(9, at(8) + 140, 1080, 64, -12)}${foil(2, at(8) + 760, 1120, 70, 14)}`,
   },
   '2026-12-08-pinned-homework': {
     n: 7, // slides 2..8, her copy word for word. Every object used once across the 3 pinned posts (Mercedes 2026-12-08).
