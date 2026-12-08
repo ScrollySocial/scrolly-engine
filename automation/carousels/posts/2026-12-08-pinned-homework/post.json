@@ -1,0 +1,93 @@
+{
+  "id": "2026-12-08-pinned-homework",
+  "style": "D",
+  "palette": "offwhite",
+  "brief": {
+    "source": "Mercedes's own copy, 2026-12-08 (tiles 1 and 2 word for word); pinned row pinned-2026-12",
+    "structure": "story",
+    "ending": "comment CTA",
+    "reader": "Small business owners finding her profile",
+    "problem": "They don't know who she is or what The Ambition Department is",
+    "outcome": "They know about Sudsy Day and why The Ambition Department exists",
+    "topic": "About me: Sudsy Day + The Ambition Department",
+    "mainPoint": "I'm building a business and sharing my homework",
+    "slide2Check": "Her own slide 2 (Meet Sudsy Day) on her soap photo, a format change from the panorama cover"
+  },
+  "media": {},
+  "slides": [
+    {
+      "layout": "image",
+      "media": "60aa88e0fb",
+      "grid": "pinned-2026-12",
+      "text": "I'm building a business. And I'm letting you copy my homework."
+    },
+    {
+      "layout": "photo",
+      "media": "3a817e4f85",
+      "focus": "center",
+      "text": "Meet Sudsy Day. My handmade soap and clean beauty brand that I'm building from the ground up."
+    },
+    {
+      "layout": "checklist",
+      "palette": "navy",
+      "text": "As it turns out, starting a business requires a LOT more than making a good product.",
+      "items": [
+        "Marketing.",
+        "Websites.",
+        "Automations.",
+        "Emails.",
+        "Social media.",
+        "Packaging.",
+        "Shipping.",
+        "And apparently a subscription for everything."
+      ]
+    },
+    {
+      "layout": "text",
+      "palette": "mist",
+      "text": "So, instead of paying for every tool under the sun, I started figuring out how to build my own solutions."
+    },
+    {
+      "layout": "chat",
+      "palette": "offwhite",
+      "text": "Then I thought…",
+      "chat": [
+        {
+          "me": true,
+          "text": "Why should other small business owners have to do all this homework, too?"
+        }
+      ]
+    },
+    {
+      "layout": "text",
+      "palette": "sky",
+      "text": "Enter The Ambition Department.\nWhere I share the tools, strategies, experiments and systems behind building my own business.\nThe wins. The flops. The things I wish I'd known sooner."
+    },
+    {
+      "layout": "checklist",
+      "palette": "mist",
+      "text": "If I've already spent hours figuring something out, why should you have to?",
+      "items": [
+        "Some things I'll share for free.",
+        "Some I'll package into affordable, ready-to-use resources."
+      ]
+    },
+    {
+      "layout": "tilecover",
+      "palette": "navy",
+      "text": "You've got enough on your plate. Go ahead, copy my homework. Welcome to The Ambition Department.",
+      "hand": "Comment PLAN for my free plan"
+    }
+  ],
+  "cta": {
+    "type": "comment",
+    "keyword": "PLAN"
+  },
+  "tigerNod": null,
+  "caption": "Comment PLAN and I'll send you my free plan for your first $1,000. [STAND-IN: switches to the first-200-followers guide and its word once that's live.] I'm Mercedes. I make handmade soap at Sudsy Day, and I share the tools and systems behind it here at The Ambition Department.",
+  "hashtags": [
+    "#smallbusinessowner",
+    "#handmadesoap",
+    "#buildinpublic"
+  ]
+}

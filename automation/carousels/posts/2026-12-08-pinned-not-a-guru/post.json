@@ -1,0 +1,97 @@
+{
+  "id": "2026-12-08-pinned-not-a-guru",
+  "style": "D",
+  "palette": "offwhite",
+  "brief": {
+    "source": "Mercedes's own copy, 2026-12-08 (tiles 1 and 2 word for word); pinned row pinned-2026-12",
+    "structure": "story",
+    "ending": "comment CTA",
+    "reader": "Small business owners finding her profile",
+    "problem": "Business advice online comes from people who already made it",
+    "outcome": "They see she's building alongside them, with physical products and real costs",
+    "topic": "About me: not a guru, building in real time",
+    "mainPoint": "I'm running the race alongside you",
+    "slide2Check": "Her own slide 2 (physical products) on a plain tile, a format change from the panorama cover"
+  },
+  "media": {},
+  "slides": [
+    {
+      "layout": "image",
+      "media": "4dceabc780",
+      "grid": "pinned-2026-12",
+      "text": "I'm not a business guru. I'm a small business owner trying to figure it out, too."
+    },
+    {
+      "layout": "text",
+      "palette": "mist",
+      "text": "I don't just have a digital product business teaching other people how to start digital product businesses.\nI make and sell actual, physical products."
+    },
+    {
+      "layout": "checklist",
+      "palette": "navy",
+      "text": "I have inventory to pay for.",
+      "items": [
+        "Ingredients to source.",
+        "Packaging to purchase.",
+        "Orders to ship.",
+        "And profit margins that make me question the price of literally everything."
+      ]
+    },
+    {
+      "layout": "number",
+      "palette": "sky",
+      "big": "$30",
+      "text": "Every $30 monthly subscription matters when you have to sell actual products to make that money back.\nAnd that's before paying yourself."
+    },
+    {
+      "layout": "text",
+      "palette": "offwhite",
+      "text": "I'm figuring out how to grow on social media.\nHow to get people to buy from me.\nHow to make my business profitable.\nHow to do all the things without spending all the money.\nSound familiar?"
+    },
+    {
+      "layout": "chat",
+      "palette": "mist",
+      "text": "I'm not sitting at the finish line telling you how to get here.",
+      "chat": [
+        {
+          "me": true,
+          "text": "I'm running the race alongside you."
+        }
+      ]
+    },
+    {
+      "layout": "text",
+      "palette": "navy",
+      "text": "I'm building my business in real time and sharing what I learn along the way.\nNot just the impressive numbers.\nThe embarrassing ones, too."
+    },
+    {
+      "layout": "photo",
+      "media": "1e629b09ae",
+      "focus": "center 0%",
+      "text": "Because I think small business owners deserve access to the same kinds of tools and resources that bigger businesses have. Without needing their budgets."
+    },
+    {
+      "layout": "text",
+      "palette": "sky",
+      "text": "I'm ambitious. I'm resourceful. I'm figuring it out.\nAnd if you're anything like me, you're in the right place.\nLet's grow together."
+    },
+    {
+      "layout": "tilecover",
+      "palette": "navy",
+      "text": "Comment CHALLENGE and I'll send you the link to the $1K Club.",
+      "hand": "my notes, in order"
+    }
+  ],
+  "cta": {
+    "type": "comment",
+    "keyword": "CHALLENGE",
+    "offer": "1k-club-challenge"
+  },
+  "tigerNod": null,
+  "caption": "Comment CHALLENGE and I'll send you the link to the $1K Club and Challenge. I'm building my handmade soap business in real time, and I share what I learn along the way. Results not guaranteed.",
+  "hashtags": [
+    "#smallbusinessowner",
+    "#handmadesoap",
+    "#buildinpublic"
+  ]
+}

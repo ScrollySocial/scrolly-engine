@@ -1,0 +1,69 @@
+{
+  "builtAt": "2026-12-08T17:14:39.471Z",
+  "exportDir": "C:\\Users\\merce\\OneDrive\\Scrolly Media\\exports\\carousels\\2026-12-08-pinned-homework",
+  "mediaUsed": [
+    "60aa88e0fb",
+    "3a817e4f85"
+  ],
+  "fit": [
+    {
+      "i": 0,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 1,
+      "size": 82,
+      "min": 48,
+      "ok": true,
+      "lines": 5
+    },
+    {
+      "i": 2,
+      "size": 48,
+      "min": 48,
+      "ok": false,
+      "lines": 2
+    },
+    {
+      "i": 3,
+      "size": 82,
+      "min": 48,
+      "ok": true,
+      "lines": 5
+    },
+    {
+      "i": 4,
+      "size": 82,
+      "min": 48,
+      "ok": true,
+      "lines": 1
+    },
+    {
+      "i": 5,
+      "size": 82,
+      "min": 48,
+      "ok": true,
+      "lines": 10
+    },
+    {
+      "i": 6,
+      "size": 82,
+      "min": 48,
+      "ok": true,
+      "lines": 4
+    },
+    {
+      "i": 7,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    }
+  ],
+  "problems": [
+    "slide 3: copy doesn't fit even at 48px; split it into two slides"
+  ]
+}

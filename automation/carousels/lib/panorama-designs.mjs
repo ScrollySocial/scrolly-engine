@@ -379,3 +379,65 @@ DESIGNS['pinned-2026-10-v7'] = ({ brand, extras }) => {
 .qimg{position:absolute;left:2540px;top:900px;width:590px;rotate:3deg;filter:drop-shadow(0 26px 40px rgba(10,25,48,.3))}
 </style>`;
 };
+
+// 2026-12-08: pinned row rebuilt on the approved v7 system (light blue ground, sky circle across all three, looping
+// dotted line, real photos only). Tile 1 = "copy my homework" (her Sudsy Day bar), tile 2 = "I'm not a business guru"
+// (her photo), tile 3 = Chat Manager (a phone with the real CHATTY DMs).
+DESIGNS['pinned-2026-12'] = ({ brand, extras }) => {
+  const [soap, me] = extras;
+  const P = brand.palettes, light = P.offwhite, navy = P.navy;
+  const sky = light.deco;
+  return `
+<svg class="layer" viewBox="0 0 3240 1440">
+  <circle cx="1620" cy="560" r="770" fill="${sky}"/>
+  <path d="M120 1240 C 380 1420, 640 1000, 720 860 C 800 720, 1000 520, 1110 640 C 1200 740, 1060 860, 990 760 C 900 620, 1180 300, 1500 160 C 1800 40, 2100 120, 2200 520 C 2260 760, 2120 900, 2090 790 C 2060 680, 2260 660, 2360 740 C 2440 820, 2470 940, 2520 975"
+    fill="none" stroke="${navy.bg}" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 28"/>
+  <path d="M2530 932 L2526 990 L2476 961" fill="none" stroke="${navy.bg}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="t1"><h1>I'm building a business.</h1></div>
+<div class="hand h1">And I'm letting you<br>copy my homework.</div>
+<img class="soap" src="${soap}">
+<div class="hand hs">Sudsy Day,<br>my soap brand</div>
+<div class="pol"><span class="tape"></span><div class="ph" style="background-image:url('${me}')"></div></div>
+<div class="t2"><span class="pre">I'm not a</span><b>business guru.</b><i>I'm figuring it out, too →</i></div>
+<div class="burst">${'<svg viewBox="0 0 200 200"><path d="' + Array.from({ length: 24 }, (_, k) => { const a = (k / 24) * Math.PI * 2, r = k % 2 ? 70 : 100; return `${k ? 'L' : 'M'}${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`; }).join(' ') + 'Z" fill="' + sky + '"/></svg>'}</div>
+<div class="t3"><p><span>Comment</span><br><span>a word.</span></p></div>
+<div class="hand h3">get the link<br>in your DMs</div>
+<div class="qphone"><div class="notch"></div><div class="scr dm">
+  <div class="dm-top"><span class="av"></span>ambitiondepthq</div>
+  <div class="b them">CHATTY</div>
+  <div class="b me">Want my full guide to replacing ManyChat with Claude? Reply READY and I'll send it over.</div>
+  <div class="b them">READY</div>
+  <div class="b me">Here you go! Pop in your email and you'll get the guide right away.</div>
+</div></div>
+<style>
+.canvas{position:relative;width:3240px;height:1440px;overflow:hidden;background:#ecf1fa;font-family:'${brand.fonts.display.family}',sans-serif;color:${light.ink}}
+.layer{position:absolute;inset:0;width:3240px;height:1440px}
+.t1{position:absolute;left:90px;top:110px;width:860px}
+.t1 h1{font-family:'${brand.fonts.headline.family}',serif;font-weight:400;font-size:150px;line-height:.95;letter-spacing:-.01em}
+.hand{position:absolute;font:400 72px/1.02 'Covered By Your Grace',cursive;letter-spacing:.02em}
+.h1{left:110px;top:470px;rotate:-5deg}
+.soap{position:absolute;left:520px;top:760px;width:400px;rotate:8deg;filter:drop-shadow(0 26px 40px rgba(10,25,48,.3))}
+.hs{left:120px;top:1010px;font-size:60px;rotate:-4deg}
+.pol{position:absolute;left:1370px;top:60px;width:500px;background:#fff;padding:22px 22px 80px;rotate:-5deg;box-shadow:0 24px 48px rgba(10,25,48,.28)}
+.pol .ph{height:500px;background-size:cover;background-position:50% 25%}
+.tape{position:absolute;top:-28px;left:50%;width:200px;height:60px;translate:-50% 0;rotate:4deg;background:color-mix(in srgb,#fff 70%,transparent);z-index:2}
+.t2{position:absolute;left:1180px;bottom:90px;width:880px;display:flex;flex-direction:column;align-items:flex-start}
+.t2 .pre{font-weight:700;font-size:62px;text-transform:uppercase;letter-spacing:.12em}
+.t2 b{font-family:'${brand.fonts.headline.family}',serif;font-weight:400;font-size:190px;line-height:.9;letter-spacing:-.02em;margin:10px 0 26px -6px}
+.t2 i{margin-top:20px;font-style:normal;font-weight:600;font-size:42px;background:${navy.bg};color:#fff;padding:16px 30px;border-radius:999px}
+.burst{position:absolute;left:2870px;top:100px;width:400px;rotate:8deg}.burst svg{display:block;width:100%}
+.t3{position:absolute;left:2300px;top:110px;width:850px}
+.t3 p{font-weight:800;font-size:130px;line-height:1.25}
+.t3 span{background:#fff;padding:.02em .22em;border-radius:.14em;box-shadow:0 10px 24px rgba(10,25,48,.12)}
+.h3{left:2310px;top:500px;rotate:-5deg}
+.qphone{position:absolute;left:2600px;top:700px;width:520px;height:960px;rotate:4deg;background:#151515;border-radius:70px;padding:18px;box-shadow:0 28px 56px rgba(10,25,48,.32)}
+.notch{position:absolute;top:28px;left:50%;translate:-50% 0;width:120px;height:32px;border-radius:16px;background:#151515;z-index:2}
+.dm{width:100%;height:100%;border-radius:54px;background:#fff;padding:90px 26px 0;display:flex;flex-direction:column;gap:18px;font-size:27px;line-height:1.3}
+.dm-top{display:flex;align-items:center;gap:14px;font-weight:600;font-size:28px;padding-bottom:16px;border-bottom:2px solid #eee}
+.av{width:52px;height:52px;border-radius:50%;background:${sky}}
+.b{max-width:80%;padding:16px 22px;border-radius:30px}
+.b.them{align-self:flex-start;background:#efefef;color:#111}
+.b.me{align-self:flex-end;background:#3797f0;color:#fff}
+</style>`;
+};

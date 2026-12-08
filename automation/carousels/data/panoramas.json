@@ -45,5 +45,33 @@
       "screens/site/k1-tile3-notion.webp"
     ],
     "_v7note": "2026-10-22: v7 approved by Mercedes. Pinned 3 changed from the views-to-$1K post to a free-start post (Offer Quiz / Next Move Quiz / calculators); that post still needs writing. The text in hooks feeds each post slide 1 alt text; the artwork text lives in the v7 design."
+  },
+  "pinned-2026-12": {
+    "posts": [
+      "2026-12-08-pinned-homework",
+      "2026-12-08-pinned-not-a-guru",
+      "2026-12-08-pinned-chat-manager"
+    ],
+    "pinOrderNote": "Grid order left to right. Pin tile 3 first, then 2, then 1 (Instagram shows the latest pin on the left). Post all three the same day.",
+    "design": "pinned-2026-12",
+    "hooks": [
+      {
+        "big": "I'm building a business.",
+        "small": "And I'm letting you copy my homework."
+      },
+      {
+        "big": "I'm not a business guru.",
+        "small": "I'm figuring it out, too"
+      },
+      {
+        "big": "Comment a word.",
+        "small": "Get the link in your DMs"
+      }
+    ],
+    "extras": [
+      "cutouts/3a817e4f85.png",
+      "broll/couch-lookup-smile-01.jpg"
+    ],
+    "_note": "2026-12-08 rebuild from Mercedes's own copy (tiles 1 and 2). Her photo on tile 2 is a STAND-IN b-roll frame until she sends a real photo."
   }
 }

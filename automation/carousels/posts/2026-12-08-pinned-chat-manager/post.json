@@ -1,0 +1,98 @@
+{
+  "id": "2026-12-08-pinned-chat-manager",
+  "style": "D",
+  "palette": "offwhite",
+  "brief": {
+    "source": "Chat Manager facts: vault comment-to-dm-n8n-plan.md + live CHATTY keyword DMs (2026-12-08); pinned row pinned-2026-12",
+    "structure": "story",
+    "ending": "comment CTA",
+    "reader": "Small business owners using or considering ManyChat",
+    "problem": "Comment-to-DM tools cost more as the list grows",
+    "outcome": "They know what Chat Manager does and how to get the guide",
+    "topic": "Chat Manager",
+    "mainPoint": "Comment a word, get the link by DM, and their email lands on your list, on your own server",
+    "slide2Check": "Plain tile restating the promise in one sentence"
+  },
+  "media": {},
+  "slides": [
+    {
+      "layout": "image",
+      "media": "cbbabfe4f1",
+      "grid": "pinned-2026-12",
+      "text": "Comment a word. Get the link in your DMs."
+    },
+    {
+      "layout": "text",
+      "palette": "mist",
+      "text": "I built my own comment-to-DM tool for my business. Someone comments a word, your link lands in their DMs, and their email lands on your list."
+    },
+    {
+      "layout": "chat",
+      "palette": "offwhite",
+      "text": "How it works:",
+      "chat": [
+        {
+          "text": "CHATTY"
+        },
+        {
+          "me": true,
+          "text": "Want my full guide? Reply READY and I'll send it over."
+        },
+        {
+          "text": "READY"
+        },
+        {
+          "me": true,
+          "text": "Here you go! Pop in your email and you'll get the guide right away."
+        }
+      ]
+    },
+    {
+      "layout": "checklist",
+      "palette": "navy",
+      "text": "One inbox for:",
+      "items": [
+        "Instagram comments and DMs",
+        "YouTube comments",
+        "TikTok comments (replies are copy and paste)"
+      ]
+    },
+    {
+      "layout": "number",
+      "palette": "sky",
+      "big": "$6",
+      "text": "About $6 a month runs it on your own server, however many people message you."
+    },
+    {
+      "layout": "text",
+      "palette": "offwhite",
+      "text": "You set it up with Claude Code. Claude does the clicking, and you sign in and approve."
+    },
+    {
+      "layout": "checklist",
+      "palette": "mist",
+      "text": "Good to know:",
+      "items": [
+        "You'll need a Claude plan.",
+        "Need TikTok DMs or WhatsApp? ManyChat is the better fit for that."
+      ]
+    },
+    {
+      "layout": "tilecover",
+      "palette": "navy",
+      "text": "Comment CHATTY and I'll send you my guide.",
+      "hand": "it's called Chat Manager"
+    }
+  ],
+  "cta": {
+    "type": "comment",
+    "keyword": "CHATTY"
+  },
+  "tigerNod": null,
+  "caption": "Comment CHATTY and I'll send you my guide to replacing ManyChat with Claude. Chat Manager is my own comment-to-DM tool: it's $50 through December 31 and $75 from January 1, plus about $6 a month for your server.",
+  "hashtags": [
+    "#smallbusinessowner",
+    "#instagramtips",
+    "#manychat"
+  ]
+}
