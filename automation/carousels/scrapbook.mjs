@@ -167,6 +167,9 @@ const STRIPS = {
       <p class="serif ab" style="left:${at(8) + 80}px;top:110px;width:920px;font-size:110px;line-height:.98;color:#fff">You've got enough on your plate.</p>
       <p class="hand ab" style="left:${at(8) + 90}px;top:1200px;font-size:84px;line-height:1.1;color:#fff"><span class="ul">Go ahead, copy my homework.${underline()}</span></p>
       <p class="serif ab" style="left:${at(8) + 90}px;top:1330px;width:920px;font-size:60px;line-height:1.05;color:#fff">Welcome to The Ambition Department.</p>
+      <!-- her real labelled Sudsy Day bars: "package into affordable, ready-to-use resources" -->
+      <img class="ab" src="${paper('sudsy-label-amber-glow.png')}" style="left:${at(7) + 170}px;top:880px;width:300px;rotate:-8deg;z-index:3;box-shadow:0 18px 30px rgba(10,25,48,.28)">
+      <img class="ab" src="${paper('sudsy-label-rose-quartz.png')}" style="left:${at(7) + 470}px;top:910px;width:300px;rotate:7deg;z-index:4;box-shadow:0 18px 30px rgba(10,25,48,.28)">
       <!-- plate only on the plate slide (Mercedes: made no sense earlier) -->
       ${obj('plate.png', at(8) + 260, 420, 560, 8, 4)}${foil(11, at(8) + 880, 360, 110, 8)}${foil(6, at(8) + 120, 560, 70, -12)}${foil(13, at(8) + 900, 1010, 60, 0)}`,
   },
