@@ -146,7 +146,7 @@ const STRIPS = {
       <p class="serif ab" style="left:${at(4) + 80}px;top:110px;width:900px;font-size:84px;line-height:1.04">So, instead of paying for every tool under the sun, I started figuring out how to build my own solutions.</p>
       <!-- her real curing rack, printed photo under the homework page -->
       <div class="ab" style="left:${at(4) + 90}px;top:540px;width:560px;padding:18px 18px 70px;background:#fff;rotate:-4deg;z-index:2;box-shadow:0 18px 36px rgba(10,25,48,.22)"><img src="${paper('sudsy-curing-rack.jpg')}" style="display:block;width:100%;height:420px;object-fit:cover"></div>
-      ${foil(1, at(5) + 830, 590, 170, 12, 5)}<!-- gold star on the homework -->
+      ${foil(1, at(5) + 800, 1040, 160, 12, 5)}<!-- gold star on the homework, away from the bulb -->
       <div class="paper" style="left:${at(5) - 330}px;top:640px;width:1300px;height:560px;rotate:-2deg;${lined};padding:70px 60px 0 460px;z-index:3">
         <span style="position:absolute;left:424px;top:0;bottom:0;width:3px;background:${SKY}"></span>
         <p class="serif" style="font-size:86px;line-height:1.03">Why should other small business owners have to do all this homework, too?</p></div>
@@ -157,17 +157,18 @@ const STRIPS = {
       <p class="ab" style="left:${at(6) + 220}px;top:100px;width:820px;font-weight:800;font-size:96px;line-height:.98;text-transform:uppercase">Enter The Ambition Department.</p>
       <p class="serif ab" style="left:${at(6) + 220}px;top:440px;width:780px;font-size:62px;line-height:1.1">Where I share the tools, strategies, experiments and systems behind building my own business.</p>
       <p class="hand ab" style="left:${at(6) + 220}px;top:690px;width:640px;font-size:68px;line-height:1.1">The wins. The flops. The things I wish I'd known sooner.</p>
-      <!-- her knight-and-tiger emblem leaping from slide 6 into slide 7 (wordmark cropped off so no words cross the edge) -->
-      <img class="ab" src="${paper('tad-knight-tiger.png')}" style="left:${at(7) - 500}px;top:920px;width:700px;z-index:4;filter:drop-shadow(0 20px 26px rgba(10,25,48,.3))">
+      <!-- her knight-and-tiger emblem, whole, inside slide 6 (Mercedes: cut off across the swipe looked weird) -->
+      <img class="ab" src="${paper('tad-knight-tiger.png')}" style="left:${at(6) + 260}px;top:930px;width:680px;z-index:4;filter:drop-shadow(0 20px 26px rgba(10,25,48,.3))">
 
       <p class="serif ab" style="left:${at(7) + 80}px;top:100px;width:900px;font-size:88px;line-height:1.02">If I've already spent hours figuring something out, why should you have to?</p>
       <p class="ab" style="left:${at(7) + 80}px;top:560px;width:640px;font-weight:500;font-size:56px;line-height:1.22">Some things I'll share for free. Some I'll package into affordable, ready-to-use resources.</p>
-      ${obj('plate.png', at(8) - 300, 560, 600, 8, 4)}
+      
 
       <p class="serif ab" style="left:${at(8) + 80}px;top:110px;width:920px;font-size:110px;line-height:.98;color:#fff">You've got enough on your plate.</p>
       <p class="hand ab" style="left:${at(8) + 90}px;top:1200px;font-size:84px;line-height:1.1;color:#fff"><span class="ul">Go ahead, copy my homework.${underline()}</span></p>
       <p class="serif ab" style="left:${at(8) + 90}px;top:1330px;width:920px;font-size:60px;line-height:1.05;color:#fff">Welcome to The Ambition Department.</p>
-      ${foil(11, at(8) + 840, 720, 120, 8)}${foil(6, at(8) + 560, 590, 70, -12)}${foil(13, at(8) + 160, 1060, 60, 0)}`,
+      <!-- plate only on the plate slide (Mercedes: made no sense earlier) -->
+      ${obj('plate.png', at(8) + 260, 420, 560, 8, 4)}${foil(11, at(8) + 880, 360, 110, 8)}${foil(6, at(8) + 120, 560, 70, -12)}${foil(13, at(8) + 900, 1010, 60, 0)}`,
   },
   '2026-12-08-pinned-not-a-guru': {
     n: 8, // slides 2..9, her copy word for word
