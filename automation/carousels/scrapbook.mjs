@@ -115,7 +115,8 @@ const STRIPS = {
     n: 7, // slides 2..8, her copy word for word. Every object used once across the 3 pinned posts (Mercedes 2026-12-08).
     ground: '#dcebfb',
     body: `
-      <div class="ab" style="left:${at(8)}px;top:0;width:1080px;height:1440px;background:${NAVY}"></div>
+      <!-- last slide: her navy torn-paper starry night, darkened so the white words read -->
+      <div class="ab" style="left:${at(8)}px;top:0;width:1080px;height:1440px;background:linear-gradient(rgba(10,25,48,.62),rgba(10,25,48,.62)),url('${paper('starry-night.png')}') center/cover;z-index:0"></div>
       <svg class="ab" style="left:0;top:0;width:2160px;height:1440px" viewBox="0 0 2160 1440"><defs><clipPath id="hw-c"><rect x="0" y="0" width="330" height="1440"/></clipPath></defs>
         <circle cx="540" cy="560" r="770" fill="${SKY}"/>
         <path clip-path="url(#hw-c)" transform="translate(-1080 0)" d="M1110 640 C 1200 740, 1060 860, 990 760 C 900 620, 1180 300, 1500 160 C 1800 40, 2100 120, 2200 520" fill="none" stroke="${NAVY}" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 28"/></svg>
@@ -143,6 +144,9 @@ const STRIPS = {
       <p class="hand ab" style="left:${at(3) + 360}px;top:1150px;width:660px;font-size:64px;line-height:1.05;z-index:4">And apparently a subscription for everything.</p>
 
       <p class="serif ab" style="left:${at(4) + 80}px;top:110px;width:900px;font-size:84px;line-height:1.04">So, instead of paying for every tool under the sun, I started figuring out how to build my own solutions.</p>
+      <!-- her real curing rack, printed photo under the homework page -->
+      <div class="ab" style="left:${at(4) + 90}px;top:540px;width:560px;padding:18px 18px 70px;background:#fff;rotate:-4deg;z-index:2;box-shadow:0 18px 36px rgba(10,25,48,.22)"><img src="${paper('sudsy-curing-rack.jpg')}" style="display:block;width:100%;height:420px;object-fit:cover"></div>
+      ${foil(1, at(5) + 830, 590, 170, 12, 5)}<!-- gold star on the homework -->
       <div class="paper" style="left:${at(5) - 330}px;top:640px;width:1300px;height:560px;rotate:-2deg;${lined};padding:70px 60px 0 460px;z-index:3">
         <span style="position:absolute;left:424px;top:0;bottom:0;width:3px;background:${SKY}"></span>
         <p class="serif" style="font-size:86px;line-height:1.03">Why should other small business owners have to do all this homework, too?</p></div>
@@ -152,8 +156,9 @@ const STRIPS = {
 
       <p class="ab" style="left:${at(6) + 220}px;top:100px;width:820px;font-weight:800;font-size:96px;line-height:.98;text-transform:uppercase">Enter The Ambition Department.</p>
       <p class="serif ab" style="left:${at(6) + 220}px;top:440px;width:780px;font-size:62px;line-height:1.1">Where I share the tools, strategies, experiments and systems behind building my own business.</p>
-      <p class="hand ab" style="left:${at(6) + 80}px;top:900px;width:620px;font-size:68px;line-height:1.1;color:${SKY}">The wins. The flops. The things I wish I'd known sooner.</p>
-      ${obj('key-ornate.png', at(7) - 330, 1090, 620, -14, 4)}
+      <p class="hand ab" style="left:${at(6) + 220}px;top:690px;width:640px;font-size:68px;line-height:1.1">The wins. The flops. The things I wish I'd known sooner.</p>
+      <!-- her knight-and-tiger emblem leaping from slide 6 into slide 7 (wordmark cropped off so no words cross the edge) -->
+      <img class="ab" src="${paper('tad-knight-tiger.png')}" style="left:${at(7) - 500}px;top:920px;width:700px;z-index:4;filter:drop-shadow(0 20px 26px rgba(10,25,48,.3))">
 
       <p class="serif ab" style="left:${at(7) + 80}px;top:100px;width:900px;font-size:88px;line-height:1.02">If I've already spent hours figuring something out, why should you have to?</p>
       <p class="ab" style="left:${at(7) + 80}px;top:560px;width:640px;font-weight:500;font-size:56px;line-height:1.22">Some things I'll share for free. Some I'll package into affordable, ready-to-use resources.</p>
@@ -162,7 +167,7 @@ const STRIPS = {
       <p class="serif ab" style="left:${at(8) + 80}px;top:110px;width:920px;font-size:110px;line-height:.98;color:#fff">You've got enough on your plate.</p>
       <p class="hand ab" style="left:${at(8) + 90}px;top:1200px;font-size:84px;line-height:1.1;color:#fff"><span class="ul">Go ahead, copy my homework.${underline()}</span></p>
       <p class="serif ab" style="left:${at(8) + 90}px;top:1330px;width:920px;font-size:60px;line-height:1.05;color:#fff">Welcome to The Ambition Department.</p>
-      ${star(at(8) + 820, 700, 110, 91)}${star(at(8) + 520, 560, 70, 95, true, '#fff', -12)}`,
+      ${foil(11, at(8) + 840, 720, 120, 8)}${foil(6, at(8) + 560, 590, 70, -12)}${foil(13, at(8) + 160, 1060, 60, 0)}`,
   },
   '2026-12-08-pinned-not-a-guru': {
     n: 8, // slides 2..9, her copy word for word
