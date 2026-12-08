@@ -7,6 +7,7 @@ import path from 'node:path';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { fileUrl, launch, cfg } from './lib/common.mjs';
 import { handStar, handBox } from './lib/hand.mjs';
+import { paperSky, foil, paper } from './lib/paper-sky.mjs';
 
 const media = cfg('media');
 const P = media.photosDir;
@@ -24,7 +25,7 @@ const base = `*{margin:0;padding:0;box-sizing:border-box}
 .tape{position:absolute;width:170px;height:52px;background:color-mix(in srgb,${SKY} 55%,transparent);z-index:2}
 .wtape{background:color-mix(in srgb,#fff 70%,transparent)}
 .layer{position:absolute;inset:0}
-.ab{position:absolute}.ab svg{display:block;width:100%;height:100%}
+.ab{position:absolute}.ab svg,.cb svg{display:block;width:100%;height:100%}
 .ul{position:relative;display:inline-block}.ul svg{position:absolute;left:-4px;bottom:-22px;width:calc(100% + 8px);height:34px}
 .phone{position:absolute;background:#151515;border-radius:64px;padding:16px;box-shadow:0 28px 56px rgba(10,25,48,.32)}
 .notch{position:absolute;top:26px;left:50%;translate:-50% 0;width:110px;height:30px;border-radius:15px;background:#151515;z-index:2}
@@ -119,17 +120,27 @@ const STRIPS = {
         <circle cx="540" cy="560" r="770" fill="${SKY}"/>
         <path clip-path="url(#hw-c)" transform="translate(-1080 0)" d="M1110 640 C 1200 740, 1060 860, 990 760 C 900 620, 1180 300, 1500 160 C 1800 40, 2100 120, 2200 520" fill="none" stroke="${NAVY}" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 28"/></svg>
       <!-- circle + dotted line continue the cover (panorama-designs pinned-2026-12) so swipe 1 to 2 is one picture -->
-      ${obj('trowel.png', -105, 850, 150, -10, 4)}
+      ${paperSky(1080, 7 * 1080)}
+      ${foil(12, at(2) + 640, 700, 110, 10)}${foil(4, at(2) + 120, 1000, 70, -8)}${foil(7, at(3) + 960, 330, 80, 14)}
 
       <p class="ab" style="left:${at(2) + 160}px;top:110px;font-weight:800;font-size:130px;line-height:.95;text-transform:uppercase">Meet<br>Sudsy Day.</p>
       <p class="serif ab" style="left:${at(2) + 160}px;top:430px;width:780px;font-size:76px;line-height:1.06">My handmade soap and clean beauty brand that I'm building from the ground up.</p>
-      ${star(at(2) + 760, 800, 110, 71, true, "#fff")}${star(at(2) + 560, 960, 70, 77, false, "#fff")}
-      ${obj('box.png', at(3) - 300, 930, 560, 6)}
+      <!-- her real Sudsy Day bars, crossing slide 2 into slide 3 -->
+      <img class="ab" src="${paper('sudsy-bar-circle.png')}" style="left:${at(3) - 470}px;top:820px;width:780px;rotate:-8deg;z-index:4;filter:drop-shadow(0 24px 30px rgba(10,25,48,.32))">
 
-      <p class="serif ab" style="left:${at(3) + 280}px;top:100px;width:740px;font-size:70px;line-height:1.06">As it turns out, starting a business requires a LOT more than making a good product.</p>
-      <p class="ab" style="left:${at(3) + 300}px;top:420px;width:560px;font-weight:700;font-size:54px;line-height:1.24;text-transform:uppercase;letter-spacing:.02em">Marketing.<br>Websites.<br>Automations.<br>Emails.<br>Social media.<br>Packaging.<br>Shipping.</p>
-      <p class="hand ab" style="left:${at(3) + 330}px;top:1160px;width:720px;font-size:70px;line-height:1.05;color:${SKY}">And apparently a subscription for everything.</p>
-      ${obj('tape-measure.png', at(4) - 330, 860, 760, -6, 4)}
+      <p class="serif ab" style="left:${at(3) + 120}px;top:100px;width:860px;font-size:70px;line-height:1.06">As it turns out, starting a business requires a LOT more than making a good product.</p>
+      <!-- a real to-do list (she said the caps column didn't read as a list) -->
+      <div class="paper" style="left:${at(3) + 340}px;top:400px;width:640px;padding:44px 52px 40px;rotate:2deg;${lined};z-index:3">
+        <p class="hand" style="font-size:66px;line-height:1;margin-bottom:22px">To do:</p>
+        <p style="display:flex;align-items:center;gap:26px;font-weight:600;font-size:46px;line-height:1;height:72px"><span class="cb" style="width:46px;height:46px;flex:none">${handBox(NAVY, { seed: 31, sw: 4 })}</span>Marketing.</p>
+        <p style="display:flex;align-items:center;gap:26px;font-weight:600;font-size:46px;line-height:1;height:80px"><span class="cb" style="width:46px;height:46px;flex:none">${handBox(NAVY, { seed: 32, sw: 4 })}</span>Websites.</p>
+        <p style="display:flex;align-items:center;gap:26px;font-weight:600;font-size:46px;line-height:1;height:80px"><span class="cb" style="width:46px;height:46px;flex:none">${handBox(NAVY, { seed: 33, sw: 4 })}</span>Automations.</p>
+        <p style="display:flex;align-items:center;gap:26px;font-weight:600;font-size:46px;line-height:1;height:80px"><span class="cb" style="width:46px;height:46px;flex:none">${handBox(NAVY, { seed: 34, sw: 4 })}</span>Emails.</p>
+        <p style="display:flex;align-items:center;gap:26px;font-weight:600;font-size:46px;line-height:1;height:80px"><span class="cb" style="width:46px;height:46px;flex:none">${handBox(NAVY, { seed: 35, sw: 4 })}</span>Social media.</p>
+        <p style="display:flex;align-items:center;gap:26px;font-weight:600;font-size:46px;line-height:1;height:80px"><span class="cb" style="width:46px;height:46px;flex:none">${handBox(NAVY, { seed: 36, sw: 4 })}</span>Packaging.</p>
+        <p style="display:flex;align-items:center;gap:26px;font-weight:600;font-size:46px;line-height:1;height:80px"><span class="cb" style="width:46px;height:46px;flex:none">${handBox(NAVY, { seed: 37, sw: 4 })}</span>Shipping.</p>
+      </div>
+      <p class="hand ab" style="left:${at(3) + 360}px;top:1150px;width:660px;font-size:64px;line-height:1.05;z-index:4">And apparently a subscription for everything.</p>
 
       <p class="serif ab" style="left:${at(4) + 80}px;top:110px;width:900px;font-size:84px;line-height:1.04">So, instead of paying for every tool under the sun, I started figuring out how to build my own solutions.</p>
       <div class="paper" style="left:${at(5) - 330}px;top:640px;width:1300px;height:560px;rotate:-2deg;${lined};padding:70px 60px 0 460px;z-index:3">
@@ -206,7 +217,7 @@ const out = path.join(P, 'scrapbook', id);
 mkdirSync(out, { recursive: true });
 const f = path.join(out, '.strip.html');
 writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${fonts}"><style>${base}
-body{width:${W}px}.strip{position:relative;width:${W}px;height:1440px;overflow:hidden;background:${strip.ground || GROUND};font-family:Jost,sans-serif;color:${NAVY}}</style></head><body><div class="strip">${strip.body}</div></body></html>`);
+body{width:${W}px}.strip{position:relative;isolation:isolate;width:${W}px;height:1440px;overflow:hidden;background:${strip.ground || GROUND};font-family:Jost,sans-serif;color:${NAVY}}</style></head><body><div class="strip">${strip.body}</div></body></html>`);
 const browser = await launch();
 const pg = await browser.newPage();
 await pg.setViewport({ width: W, height: 1440 });
