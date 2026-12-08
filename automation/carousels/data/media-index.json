@@ -1076,6 +1076,34 @@
       "tags": [],
       "notes": "",
       "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "8dcea4cc55",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "panoramas/pinned-2026-12-1.png",
+      "folder": "panoramas",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "eaa3f7371c",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "panoramas/pinned-2026-12-1.png",
+      "folder": "panoramas",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
       "missing": false
     },
     {
@@ -1118,6 +1146,20 @@
       "tags": [],
       "notes": "",
       "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "d01e240a70",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "panoramas/pinned-2026-12-2.png",
+      "folder": "panoramas",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
       "missing": false
     },
     {
@@ -1150,6 +1192,34 @@
     },
     {
       "id": "bc9fcd6e0c",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "panoramas/pinned-2026-12-3.png",
+      "folder": "panoramas",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "23b81ad525",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "panoramas/pinned-2026-12-3.png",
+      "folder": "panoramas",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "2b3a857787",
       "type": "photo",
       "root": "photosDir",
       "file": "panoramas/pinned-2026-12-3.png",

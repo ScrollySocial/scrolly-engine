@@ -1,3 +1,4 @@
+import { handStar } from './hand.mjs';
 // Designed grid panoramas: one wide canvas (N × 1080 by 1440) with a DIFFERENT design per tile, plus objects that
 // cross the seams (photo, phone, shirt card, arrow) so the row reads as one piece on the profile grid.
 // Rule: text never crosses a seam (each tile's hook sits fully inside its own tile, 90px from the edges).
@@ -395,12 +396,14 @@ DESIGNS['pinned-2026-12'] = ({ brand, extras }) => {
   <path d="M2530 932 L2526 990 L2476 961" fill="none" stroke="${navy.bg}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 <div class="t1"><h1>I'm building a business.</h1></div>
-<div class="hand s1">And I'm letting you<br>copy my homework.</div>
+<div class="hand s1">And I'm letting you<br><span class="ul">copy my homework.<svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M6 24 C 120 10, 260 34, 380 18 S 560 14, 594 22" fill="none" stroke="${sky}" stroke-width="9" stroke-linecap="round"/><path d="M40 34 C 200 22, 380 38, 560 28" fill="none" stroke="${sky}" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg></span></div>
+<div class="st st1">${handStar(sky, { seed: 11, sw: 4 })}</div><div class="st st2">${handStar(sky, { seed: 23, sw: 4, fill: true })}</div>
 <img class="soap" src="${soap}">
 <div class="pol"><span class="tape"></span><div class="ph" style="background-image:url('${me}')"></div></div>
 <div class="t2"><span class="pre">I'm not a</span><b>business guru.</b><span class="hand2">I'm a small business owner<br>trying to figure it out, too.</span></div>
 <div class="burst">${'<svg viewBox="0 0 200 200"><path d="' + Array.from({ length: 24 }, (_, k) => { const a = (k / 24) * Math.PI * 2, r = k % 2 ? 70 : 100; return `${k ? 'L' : 'M'}${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`; }).join(' ') + 'Z" fill="' + 'color-mix(in srgb,' + sky + ' 38%,#fff)' + '"/></svg>'}</div>
-<div class="t3"><h1>Things I refused to pay for as a small business owner.</h1><div class="hand3">So I figured out how<br>to do them myself.</div></div>
+<div class="t3"><h1>Things I refused to pay for as a small business owner.</h1></div>
+<div class="hand3">So I figured out<br>how to do<br>them myself.</div>
 <div class="qphone"><div class="notch"></div><div class="scr dm">
   <div class="dm-top"><span class="av"></span>ambitiondepthq</div>
   <div class="b them">CHATTY</div>
@@ -414,7 +417,9 @@ DESIGNS['pinned-2026-12'] = ({ brand, extras }) => {
 .t1{position:absolute;left:90px;top:110px;width:860px}
 .t1 h1{font-family:'${brand.fonts.headline.family}',serif;font-weight:400;font-size:150px;line-height:.95;letter-spacing:-.01em}
 .hand{position:absolute;font:400 72px/1.02 'Covered By Your Grace',cursive;letter-spacing:.02em}
-.s1{left:110px;top:450px;rotate:-4deg}
+.s1{left:170px;top:500px;font-size:80px;rotate:-3deg}
+.ul{position:relative;display:inline-block}.ul svg{position:absolute;left:-6px;right:-6px;bottom:-26px;width:calc(100% + 12px);height:40px}
+.st{position:absolute;width:110px}.st svg{display:block;width:100%}.st1{left:640px;top:400px;width:90px;rotate:12deg}.st2{left:90px;top:500px;width:70px;rotate:-10deg}
 .soap{position:absolute;left:520px;top:760px;width:400px;rotate:8deg;filter:drop-shadow(0 26px 40px rgba(10,25,48,.3))}
 .pol{position:absolute;left:1300px;top:36px;width:640px;background:#fff;padding:24px 24px 86px;rotate:-5deg;box-shadow:0 24px 48px rgba(10,25,48,.28)}
 .pol .ph{height:620px;background-size:cover;background-position:50% 25%}
@@ -422,8 +427,8 @@ DESIGNS['pinned-2026-12'] = ({ brand, extras }) => {
 .t2{position:absolute;left:1180px;bottom:90px;width:880px;display:flex;flex-direction:column;align-items:flex-start}
 .t2 .pre{font-weight:700;font-size:62px;text-transform:uppercase;letter-spacing:.12em}
 .t2 b{font-family:'${brand.fonts.headline.family}',serif;font-weight:400;font-size:190px;line-height:.9;letter-spacing:-.02em;margin:10px 0 26px -6px}
-.t2 .hand2{font:400 58px/1.05 'Covered By Your Grace',cursive;letter-spacing:.02em;rotate:-3deg;margin-top:6px}
-.hand3{font:400 64px/1.05 'Covered By Your Grace',cursive;letter-spacing:.02em;rotate:-4deg}
+.t2 .hand2{font:400 58px/1.05 'Covered By Your Grace',cursive;letter-spacing:.02em;margin-top:6px}
+.hand3{position:absolute;left:2230px;top:1040px;font:400 64px/1.05 'Covered By Your Grace',cursive;letter-spacing:.02em;rotate:-4deg}
 .burst{position:absolute;left:2870px;top:100px;width:400px;rotate:8deg}.burst svg{display:block;width:100%}
 .t3{position:absolute;left:2260px;top:100px;width:600px}
 .t3 h1{font-family:'${brand.fonts.headline.family}',serif;font-weight:400;font-size:104px;line-height:.98;letter-spacing:-.01em;margin-bottom:26px}
