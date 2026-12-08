@@ -1,8 +1,8 @@
 {
-  "builtAt": "2026-12-08T17:14:29.852Z",
+  "builtAt": "2026-12-08T17:20:54.158Z",
   "exportDir": "C:\\Users\\merce\\OneDrive\\Scrolly Media\\exports\\carousels\\2026-12-08-pinned-chat-manager",
   "mediaUsed": [
-    "cbbabfe4f1"
+    "5e1f09d80c"
   ],
   "fit": [
     {
@@ -17,7 +17,7 @@
       "size": 82,
       "min": 48,
       "ok": true,
-      "lines": 7
+      "lines": 10
     },
     {
       "i": 2,
@@ -28,31 +28,31 @@
     },
     {
       "i": 3,
-      "size": 82,
+      "size": 78,
       "min": 48,
       "ok": true,
-      "lines": 1
+      "lines": 9
     },
     {
       "i": 4,
       "size": 82,
       "min": 48,
       "ok": true,
-      "lines": 4
+      "lines": 5
     },
     {
       "i": 5,
       "size": 82,
       "min": 48,
       "ok": true,
-      "lines": 4
+      "lines": 6
     },
     {
       "i": 6,
       "size": 82,
       "min": 48,
       "ok": true,
-      "lines": 1
+      "lines": 7
     },
     {
       "i": 7,

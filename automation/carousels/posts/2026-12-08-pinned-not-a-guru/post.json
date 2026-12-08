@@ -17,7 +17,7 @@
   "slides": [
     {
       "layout": "image",
-      "media": "4dceabc780",
+      "media": "79de697378",
       "grid": "pinned-2026-12",
       "text": "I'm not a business guru. I'm a small business owner trying to figure it out, too."
     },
@@ -74,12 +74,6 @@
       "layout": "text",
       "palette": "sky",
       "text": "I'm ambitious. I'm resourceful. I'm figuring it out.\nAnd if you're anything like me, you're in the right place.\nLet's grow together."
-    },
-    {
-      "layout": "tilecover",
-      "palette": "navy",
-      "text": "Comment CHALLENGE and I'll send you the link to the $1K Club.",
-      "hand": "my notes, in order"
     }
   ],
   "cta": {

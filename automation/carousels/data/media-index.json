@@ -1048,6 +1048,20 @@
       "tags": [],
       "notes": "",
       "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "941a02b4da",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "panoramas/pinned-2026-12-1.png",
+      "folder": "panoramas",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
       "missing": false
     },
     {
@@ -1062,10 +1076,38 @@
       "tags": [],
       "notes": "",
       "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "79de697378",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "panoramas/pinned-2026-12-2.png",
+      "folder": "panoramas",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
       "missing": false
     },
     {
       "id": "cbbabfe4f1",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "panoramas/pinned-2026-12-3.png",
+      "folder": "panoramas",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "5e1f09d80c",
       "type": "photo",
       "root": "photosDir",
       "file": "panoramas/pinned-2026-12-3.png",
