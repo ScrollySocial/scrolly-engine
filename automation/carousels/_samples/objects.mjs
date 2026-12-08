@@ -30,12 +30,12 @@ ${img('coin.png', 1030, 930, 110, 25, 3)}
 <p style="position:absolute;left:1160px;top:100px;width:900px;font:800 112px/.95 Jost,sans-serif;text-transform:uppercase;color:${NAVY}">My stubborn streak?</p>
 <p style="position:absolute;left:1160px;top:345px;width:880px;font:400 64px/1.08 'Instrument Serif',serif;color:${NAVY}">Thinking I can figure out how to do everything myself.</p>
 <p style="position:absolute;left:1170px;top:560px;width:560px;font:400 66px/1.05 'Covered By Your Grace',cursive;color:${SKY};rotate:-2deg">Fortunately for you, sometimes I actually can.</p>
-${img('toolbox.png', 1200, 900, 660, -3, 2)}
+${img('calculator.png', 1230, 930, 560, -8, 2)}
 <img src="${fileUrl(path.join(P, 'cutouts/couch-lookup-smile-01-top.png'))}" style="position:absolute;left:1720px;top:740px;width:520px;z-index:1;filter:drop-shadow(0 20px 30px rgba(10,25,48,.3))">
 `;
 const out = path.join(media.exportsDir, '_style-samples'); mkdirSync(out, { recursive: true });
 const f = path.join(out, '.objects.html');
-writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;800&family=Instrument+Serif&family=Covered+By+Your+Grace&family=Courier+Prime:wght@400;700&display=block"><style>*{margin:0;padding:0;box-sizing:border-box}.c{position:relative;width:2160px;height:1440px;overflow:hidden;background:#efe9dd}</style></head><body><div class="c">${body}</div></body></html>`);
+writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;800&family=Instrument+Serif&family=Covered+By+Your+Grace&family=Courier+Prime:wght@400;700&display=block"><style>*{margin:0;padding:0;box-sizing:border-box}.c{position:relative;width:2160px;height:1440px;overflow:hidden;background:${process.env.BG||'#fbf9f4'}}</style></head><body><div class="c">${body}</div></body></html>`);
 const b = await launch(); const pg = await b.newPage(); await pg.setViewport({ width: 2160, height: 1440 });
 await pg.goto(fileUrl(f), { waitUntil: 'networkidle0' }); await pg.evaluate(() => document.fonts.ready);
-await pg.screenshot({ path: path.join(out, 'objects-sample.png') }); await b.close(); console.log('ok');
+await pg.screenshot({ path: path.join(out, (process.env.OUT||'objects-sample.png')) }); await b.close(); console.log('ok');
