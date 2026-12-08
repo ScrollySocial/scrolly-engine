@@ -130,9 +130,9 @@ const STRIPS = {
 
       <p class="serif ab" style="left:${at(3) + 120}px;top:100px;width:860px;font-size:70px;line-height:1.06">As it turns out, starting a business requires a LOT more than making a good product.</p>
       <!-- a real to-do list (she said the caps column didn't read as a list) -->
-      <div class="paper" style="left:${at(3) + 340}px;top:400px;width:640px;padding:44px 52px 40px;rotate:2deg;${lined};z-index:3">
-        <p class="hand" style="font-size:66px;line-height:1;margin-bottom:22px">To do:</p>
-        <p style="display:flex;align-items:center;gap:26px;font-weight:600;font-size:46px;line-height:1;height:72px"><span class="cb" style="width:46px;height:46px;flex:none">${handBox(NAVY, { seed: 31, sw: 4 })}</span>Marketing.</p>
+      <div class="paper" style="left:${at(3) + 340}px;top:400px;width:640px;padding:0 52px 40px;rotate:2deg;${lined};z-index:3">
+        <p class="hand" style="font-size:62px;line-height:1;height:80px;display:flex;align-items:flex-end;padding-bottom:4px">To do:</p>
+        <p style="display:flex;align-items:flex-end;gap:26px;font-weight:600;font-size:46px;line-height:1;height:80px;padding-bottom:3px"><span class="cb" style="width:46px;height:46px;flex:none">${handBox(NAVY, { seed: 31, sw: 4 })}</span>Marketing.</p>
         <p style="display:flex;align-items:center;gap:26px;font-weight:600;font-size:46px;line-height:1;height:80px"><span class="cb" style="width:46px;height:46px;flex:none">${handBox(NAVY, { seed: 32, sw: 4 })}</span>Websites.</p>
         <p style="display:flex;align-items:center;gap:26px;font-weight:600;font-size:46px;line-height:1;height:80px"><span class="cb" style="width:46px;height:46px;flex:none">${handBox(NAVY, { seed: 33, sw: 4 })}</span>Automations.</p>
         <p style="display:flex;align-items:center;gap:26px;font-weight:600;font-size:46px;line-height:1;height:80px"><span class="cb" style="width:46px;height:46px;flex:none">${handBox(NAVY, { seed: 34, sw: 4 })}</span>Emails.</p>

@@ -1,5 +1,5 @@
 // Torn-paper sky shared by the pinned-2026-12 covers (panorama) and their inside slides (scrapbook.mjs), so the cover
-// and every swipe sit in ONE continuous sky (Mercedes 2026-12-08). Art = Mercedes's own ChatGPT paper clouds and foil
+// and every swipe sit in ONE continuous sky (Mercedes 2026-12-08; top clouds off: "too distracting", bottom only). Art = Mercedes's own ChatGPT paper clouds and foil
 // stars, cropped into OneDrive "Scrolly Media/stock/paper". Coordinates are GLOBAL (panorama x): a strip that starts
 // at panorama x0 passes x0 so its clouds line up with the cover's.
 import path from 'node:path';
@@ -10,7 +10,7 @@ export const paper = (f) => fileUrl(path.join(DIR, f));
 
 const STEP = 2100; // one cloud tile; alternate tiles are mirrored, ends fade out under the next tile so no straight edge shows
 const FADE = '-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)';
-export function paperSky(x0, width, { top = true, bottom = true } = {}) {
+export function paperSky(x0, width, { top = false, bottom = true } = {}) {
   let h = '';
   for (let k = Math.floor((x0 - 300) / STEP); k * STEP - 300 < x0 + width; k++) {
     const x = k * STEP - 500 - x0, flip = k % 2 ? 'scale(-1,1)' : 'none';
