@@ -412,7 +412,7 @@ DESIGNS['pinned-2026-12'] = ({ brand, extras }) => {
   <div class="b me">Here you go! Pop in your email and you'll get the guide right away.</div>
 </div></div>
 <style>
-.canvas{position:relative;width:3240px;height:1440px;overflow:hidden;background:#ecf1fa;font-family:'${brand.fonts.display.family}',sans-serif;color:${light.ink}}
+.canvas{position:relative;width:3240px;height:1440px;overflow:hidden;background:#dcebfb;font-family:'${brand.fonts.display.family}',sans-serif;color:${light.ink}}
 .layer{position:absolute;inset:0;width:3240px;height:1440px}
 .t1{position:absolute;left:90px;top:110px;width:860px}
 .t1 h1{font-family:'${brand.fonts.headline.family}',serif;font-weight:400;font-size:150px;line-height:.95;letter-spacing:-.01em}
