@@ -14,10 +14,8 @@ Rendering needs the Bash sandbox disabled (Chrome + Google Fonts).
 1. `content-rules.md`: the rules. They override anything here.
 2. `config/destinations.json`: the ONLY CTAs, offers, prices and keywords you may use.
 3. `config/brand.json`: handle, ManyChat switch (`manychat`), tiger nod options, palettes.
-4. Business Brain (voice, pillars, CTA strategy): Mercedes's own filled-in Brain doesn't exist yet. The Notion "Home" Brain
-   (Content page `3f0ab38f-4c58-8125-987b-c4f301410c16`) is the blank product template; never treat it as Scrolly facts.
-   Until her Brain is filled, use `content-rules.md` + the repo's Scrolly writing-voice rules. When it exists, read its
-   Brand, Customer, Content and Offers pages here (Offers owns prices; keep `destinations.json` in sync with it).
+4. Voice and offers: `content-rules.md`, vault `brand/writing-and-content-rules.md` and `brand/direction-2026-12-copy-my-homework.md`.
+   Her Notion Business Brain was removed on 2026-12-08: never read or write it.
 
 ## Styles (all 1080×1440, 3:4)
 | Style | What | Post fields |
