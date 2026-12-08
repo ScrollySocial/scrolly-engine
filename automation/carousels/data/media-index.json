@@ -2518,6 +2518,20 @@
       "tags": [],
       "notes": "",
       "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "02357b1ad3",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-08-pinned-homework/slide-7.png",
+      "folder": "scrapbook",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
       "missing": false
     },
     {
@@ -2788,6 +2802,20 @@
     },
     {
       "id": "ff322ee468",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-08-pinned-homework/strip.png",
+      "folder": "scrapbook",
+      "width": 7560,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "d768db4341",
       "type": "photo",
       "root": "photosDir",
       "file": "scrapbook/2026-12-08-pinned-homework/strip.png",
