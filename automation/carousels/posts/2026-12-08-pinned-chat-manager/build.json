@@ -1,8 +1,15 @@
 {
-  "builtAt": "2026-12-08T17:26:09.345Z",
+  "builtAt": "2026-12-08T17:29:01.526Z",
   "exportDir": "C:\\Users\\merce\\OneDrive\\Scrolly Media\\exports\\carousels\\2026-12-08-pinned-chat-manager",
   "mediaUsed": [
-    "2b3a857787"
+    "2b3a857787",
+    "3bab2d83f2",
+    "753c1f7be3",
+    "7dd3debd77",
+    "de835e652e",
+    "85d2c6df40",
+    "d357152ca9",
+    "c10ca8cdeb"
   ],
   "fit": [
     {
@@ -14,45 +21,45 @@
     },
     {
       "i": 1,
-      "size": 82,
-      "min": 48,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 10
+      "lines": 0
     },
     {
       "i": 2,
-      "size": 82,
-      "min": 48,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 1
+      "lines": 0
     },
     {
       "i": 3,
-      "size": 78,
-      "min": 48,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 9
+      "lines": 0
     },
     {
       "i": 4,
-      "size": 82,
-      "min": 48,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 5
+      "lines": 0
     },
     {
       "i": 5,
-      "size": 82,
-      "min": 48,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 6
+      "lines": 0
     },
     {
       "i": 6,
-      "size": 82,
-      "min": 48,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 7
+      "lines": 0
     },
     {
       "i": 7,
@@ -62,5 +69,7 @@
       "lines": 0
     }
   ],
-  "problems": []
+  "problems": [
+    "font \"Instrument Serif\" did not load (offline? sandbox?)"
+  ]
 }

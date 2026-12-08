@@ -22,50 +22,38 @@
       "text": "Things I refused to pay for as a small business owner. So I figured out how to do them myself."
     },
     {
-      "layout": "text",
-      "palette": "mist",
-      "text": "If there's one thing I've learned from starting a small business, it's that everyone wants a little piece of your profit.\n$15 here.\n$30 there.\nAnother monthly subscription.\nIt adds up QUICKLY."
+      "layout": "image",
+      "media": "3bab2d83f2",
+      "text": "If there's one thing I've learned from starting a small business, it's that everyone wants a little piece of your profit. $15 here. $30 there. Another monthly subscription. It adds up QUICKLY."
     },
     {
-      "layout": "chat",
-      "palette": "offwhite",
-      "text": "My toxic trait?",
-      "chat": [
-        {
-          "me": true,
-          "text": "Thinking I can figure out how to do everything myself."
-        },
-        {
-          "me": true,
-          "text": "Fortunately for you, sometimes I actually can."
-        }
-      ]
+      "layout": "image",
+      "media": "753c1f7be3",
+      "text": "My toxic trait? Thinking I can figure out how to do everything myself. Fortunately for you, sometimes I actually can."
     },
     {
-      "layout": "number",
-      "palette": "navy",
-      "big": "#001",
-      "text": "Homework assignment #001\nInstagram DM Automation\nI wanted the functionality of ManyChat without another expensive subscription.\nSo I built my own alternative."
+      "layout": "image",
+      "media": "7dd3debd77",
+      "text": "Homework assignment #001 Instagram DM Automation I wanted the functionality of ManyChat without another expensive subscription. So I built my own alternative."
     },
     {
-      "layout": "text",
-      "palette": "sky",
-      "text": "Hours of research.\nHours of building.\nHours of troubleshooting.\nAll so you don't have to."
+      "layout": "image",
+      "media": "de835e652e",
+      "text": "Hours of research. Hours of building. Hours of troubleshooting. All so you don't have to."
     },
     {
-      "layout": "number",
-      "palette": "offwhite",
-      "big": "$49",
-      "text": "Want to copy this assignment?\nDecember introductory price: $49\nRegular price starting January 1: $75"
+      "layout": "image",
+      "media": "85d2c6df40",
+      "text": "Want to copy this assignment? December introductory price: $49 Regular price starting January 1: $75"
     },
     {
-      "layout": "text",
-      "palette": "mist",
-      "text": "And this is just the first assignment.\nAs I build Sudsy Day, I'll continue sharing the tools, resources and shortcuts I create along the way."
+      "layout": "image",
+      "media": "d357152ca9",
+      "text": "And this is just the first assignment. As I build Sudsy Day, I'll continue sharing the tools, resources and shortcuts I create along the way."
     },
     {
-      "layout": "tilecover",
-      "palette": "navy",
+      "layout": "image",
+      "media": "c10ca8cdeb",
       "text": "Keep your ambition high and your overhead low. The homework is done. Come copy mine."
     }
   ],
