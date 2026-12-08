@@ -2994,6 +2994,20 @@
       "tags": [],
       "notes": "",
       "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "a6c1b46832",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-08-pinned-not-a-guru/slide-5.png",
+      "folder": "scrapbook",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
       "missing": false
     },
     {
@@ -3162,6 +3176,34 @@
       "tags": [],
       "notes": "",
       "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "b0183c3e55",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-08-pinned-not-a-guru/slide-9.png",
+      "folder": "scrapbook",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "cca8326631",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-08-pinned-not-a-guru/slide-9.png",
+      "folder": "scrapbook",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
       "missing": false
     },
     {
@@ -3222,6 +3264,34 @@
     },
     {
       "id": "f1538653d0",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-08-pinned-not-a-guru/strip.png",
+      "folder": "scrapbook",
+      "width": 8640,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "f212cbe152",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-08-pinned-not-a-guru/strip.png",
+      "folder": "scrapbook",
+      "width": 8640,
+      "height": 1440,
+      "addedAt": "2026-12-08",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "37895e2cf8",
       "type": "photo",
       "root": "photosDir",
       "file": "scrapbook/2026-12-08-pinned-not-a-guru/strip.png",

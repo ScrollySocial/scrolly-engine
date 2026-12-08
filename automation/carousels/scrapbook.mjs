@@ -214,7 +214,7 @@ const STRIPS = {
 ${["I'm figuring out how to grow on social media.","How to get people to buy from me.","How to make my business profitable.","How to do all the things without spending all the money."].map((t,k)=>`        <p style="position:relative;padding-left:78px;margin-bottom:26px"><img src="${paper(`foil-star-${[5,8,4,10][k]}.png`)}" style="position:absolute;left:0;top:14px;width:54px">${t}</p>`).join('\n')}
       </div>
       <p class="ab" style="left:${at(5) + 80}px;top:930px;font-weight:800;font-size:104px;line-height:1;text-transform:uppercase">Sound familiar?</p>
-      <img class="ab" src="${paper('fountain-pen.png')}" style="left:${at(5) + 430}px;top:1070px;width:560px;rotate:-12deg;z-index:3;filter:drop-shadow(0 14px 16px rgba(10,25,48,.28))">
+      <img class="ab" src="${paper('latte.png')}" style="left:${at(5) + 560}px;top:1050px;width:380px;rotate:-12deg;z-index:3;filter:drop-shadow(0 16px 18px rgba(10,25,48,.3))">
 
       <p class="serif ab" style="left:${at(6) + 80}px;top:100px;width:920px;font-size:92px;line-height:1.02">I'm not sitting at the finish line telling you how to get here.</p>
       <p class="hand ab" style="left:${at(6) + 260}px;top:560px;width:760px;font-size:92px;line-height:1.02"><span class="ul">I'm running the race${underline()}</span> alongside you.</p>
@@ -230,10 +230,12 @@ ${["I'm figuring out how to grow on social media.","How to get people to buy fro
       <p class="hand ab" style="left:${at(8) + 80}px;top:640px;width:900px;font-size:84px;line-height:1.05"><span class="ul">Without needing their budgets.${underline()}</span></p>
       ${foil(3, at(8) + 760, 900, 90, 10)}${foil(13, at(8) + 220, 1040, 60, -8)}
 
-      <p class="serif ab" style="left:${at(9) + 80}px;top:130px;width:920px;font-size:104px;line-height:1.02;color:#fff">I'm ambitious. I'm resourceful. I'm figuring it out.</p>
-      <p class="ab" style="left:${at(9) + 80}px;top:620px;width:900px;font-weight:500;font-size:60px;line-height:1.2;color:#fff">And if you're anything like me, you're in the right place.</p>
-      <p class="hand ab" style="left:${at(9) + 90}px;top:960px;font-size:100px;line-height:1.1;color:#fff"><span class="ul">Let's grow together.${underline()}</span></p>
-      ${foil(12, at(9) + 840, 860, 110, 8)}${foil(15, at(9) + 160, 1220, 70, -12)}${foil(7, at(9) + 900, 470, 60, 0)}`,
+      <p class="serif ab" style="left:${at(9) + 80}px;top:110px;width:920px;font-size:96px;line-height:1.02;color:#fff">I'm ambitious.<br>I'm resourceful.<br>I'm figuring it out.</p>
+      <!-- her photo (b-roll still, outfit-sunglasses-01) -->
+      <div class="ab" style="left:${at(9) + 560}px;top:500px;width:440px;padding:18px 18px 64px;background:#fff;rotate:4deg;z-index:3;box-shadow:0 22px 44px rgba(0,0,0,.4)"><img src="${img('broll/outfit-sunglasses-01.jpg')}" style="display:block;width:100%;height:540px;object-fit:cover;object-position:50% 40%"></div>
+      <p class="ab" style="left:${at(9) + 80}px;top:560px;width:440px;font-weight:500;font-size:58px;line-height:1.2;color:#fff">And if you're anything like me, you're in the right place.</p>
+      <p class="hand ab" style="left:${at(9) + 90}px;top:1220px;font-size:100px;line-height:1.1;color:#fff"><span class="ul">Let's grow together.${underline()}</span></p>
+      ${foil(12, at(9) + 940, 430, 100, 8)}${foil(15, at(9) + 380, 1010, 70, -12)}${foil(7, at(9) + 140, 960, 60, 0)}`,
   },
 };
 
