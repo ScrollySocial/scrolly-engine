@@ -111,49 +111,47 @@ const STRIPS = {
       ${star(at(8) + 820, 640, 120, 53)}${star(at(8) + 120, 1150, 80, 61, true, '#fff', -12)}`,
   },
   '2026-12-08-pinned-homework': {
-    n: 7, // slides 2..8, her copy word for word
+    n: 7, // slides 2..8, her copy word for word. Every object used once across the 3 pinned posts (Mercedes 2026-12-08).
     ground: '#dcebfb',
     body: `
       <div class="ab" style="left:${at(8)}px;top:0;width:1080px;height:1440px;background:${NAVY}"></div>
+      <svg class="ab" style="left:0;top:0;width:2160px;height:1440px" viewBox="0 0 2160 1440"><defs><clipPath id="hw-c"><rect x="0" y="0" width="330" height="1440"/></clipPath></defs>
+        <circle cx="540" cy="560" r="770" fill="${SKY}"/>
+        <path clip-path="url(#hw-c)" transform="translate(-1080 0)" d="M1110 640 C 1200 740, 1060 860, 990 760 C 900 620, 1180 300, 1500 160 C 1800 40, 2100 120, 2200 520" fill="none" stroke="${NAVY}" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 28"/></svg>
+      <!-- circle + dotted line continue the cover (panorama-designs pinned-2026-12) so swipe 1 to 2 is one picture -->
+      ${obj('trowel.png', -105, 850, 150, -10, 4)}
 
-      <p class="ab" style="left:${at(2) + 80}px;top:100px;font-weight:800;font-size:120px;line-height:.95;text-transform:uppercase">Meet<br>Sudsy Day.</p>
-      <p class="serif ab" style="left:${at(2) + 80}px;top:380px;width:620px;font-size:64px;line-height:1.08">My handmade soap and clean beauty brand that I'm building from the ground up.</p>
-      <img class="ab" src="${SOAP}" style="left:${at(2) + 500}px;top:640px;width:600px;rotate:-7deg;z-index:3;filter:drop-shadow(0 26px 40px rgba(10,25,48,.3))">
-      ${star(at(2) + 140, 900, 110, 71, true)}${star(at(2) + 330, 1110, 70, 77)}
+      <p class="ab" style="left:${at(2) + 160}px;top:110px;font-weight:800;font-size:130px;line-height:.95;text-transform:uppercase">Meet<br>Sudsy Day.</p>
+      <p class="serif ab" style="left:${at(2) + 160}px;top:430px;width:780px;font-size:76px;line-height:1.06">My handmade soap and clean beauty brand that I'm building from the ground up.</p>
+      ${star(at(2) + 760, 800, 110, 71, true, "#fff")}${star(at(2) + 560, 960, 70, 77, false, "#fff")}
+      ${obj('box.png', at(3) - 300, 930, 560, 6)}
 
-      <p class="serif ab" style="left:${at(3) + 80}px;top:100px;width:900px;font-size:70px;line-height:1.06">As it turns out, starting a business requires a LOT more than making a good product.</p>
-      <p class="ab" style="left:${at(3) + 80}px;top:420px;width:560px;font-weight:700;font-size:56px;line-height:1.22;text-transform:uppercase;letter-spacing:.02em">Marketing.<br>Websites.<br>Automations.<br>Emails.<br>Social media.<br>Packaging.<br>Shipping.</p>
-      ${obj('box.png', at(3) + 560, 560, 520, 6)}
-      <p class="hand ab" style="left:${at(3) + 220}px;top:1190px;width:800px;font-size:70px;line-height:1.05;color:${SKY}">And apparently a subscription for everything.</p>
+      <p class="serif ab" style="left:${at(3) + 280}px;top:100px;width:740px;font-size:70px;line-height:1.06">As it turns out, starting a business requires a LOT more than making a good product.</p>
+      <p class="ab" style="left:${at(3) + 300}px;top:420px;width:560px;font-weight:700;font-size:54px;line-height:1.24;text-transform:uppercase;letter-spacing:.02em">Marketing.<br>Websites.<br>Automations.<br>Emails.<br>Social media.<br>Packaging.<br>Shipping.</p>
+      <p class="hand ab" style="left:${at(3) + 330}px;top:1160px;width:720px;font-size:70px;line-height:1.05;color:${SKY}">And apparently a subscription for everything.</p>
+      ${obj('tape-measure.png', at(4) - 330, 860, 760, -6, 4)}
 
       <p class="serif ab" style="left:${at(4) + 80}px;top:110px;width:900px;font-size:84px;line-height:1.04">So, instead of paying for every tool under the sun, I started figuring out how to build my own solutions.</p>
-      ${obj('calculator.png', at(4) + 140, 760, 520, -10)}
-      ${obj('tape-measure.png', at(4) + 420, 1150, 1100, -4, 4)}
-
-      <p class="hand ab" style="left:${at(5) + 80}px;top:110px;font-size:110px;line-height:1">Then I thought…</p>
-      <div class="paper" style="left:${at(5) + 110}px;top:400px;width:860px;padding:70px 60px 70px 120px;rotate:-2deg;${lined}">
-        <span style="position:absolute;left:84px;top:0;bottom:0;width:3px;background:${SKY}"></span>
+      <div class="paper" style="left:${at(5) - 330}px;top:640px;width:1300px;height:560px;rotate:-2deg;${lined};padding:70px 60px 0 460px;z-index:3">
+        <span style="position:absolute;left:424px;top:0;bottom:0;width:3px;background:${SKY}"></span>
         <p class="serif" style="font-size:86px;line-height:1.03">Why should other small business owners have to do all this homework, too?</p></div>
-      ${obj('paperclip.png', at(5) + 700, 360, 200, 12, 3)}
-      ${obj('apple.png', at(6) - 150, 1180, 280, 8, 4)}
 
-      <p class="ab" style="left:${at(6) + 80}px;top:100px;width:940px;font-weight:800;font-size:96px;line-height:.98;text-transform:uppercase">Enter The Ambition Department.</p>
-      <p class="serif ab" style="left:${at(6) + 80}px;top:420px;width:560px;font-size:60px;line-height:1.1">Where I share the tools, strategies, experiments and systems behind building my own business.</p>
-      <p class="hand ab" style="left:${at(6) + 80}px;top:800px;width:420px;font-size:64px;line-height:1.1;color:${SKY}">The wins. The flops. The things I wish I'd known sooner.</p>
-      <img class="ab" src="${ME_CUT}" style="left:${at(6) + 500}px;top:620px;width:580px;z-index:1;filter:drop-shadow(0 20px 30px rgba(10,25,48,.3))">
-      ${star(at(6) + 880, 470, 110, 83, true)}
+      <p class="hand ab" style="left:${at(5) + 80}px;top:150px;font-size:120px;line-height:1">Then I thought…</p>
+      ${obj('light-bulb.png', at(6) - 170, 200, 330, 14, 4)}
+
+      <p class="ab" style="left:${at(6) + 220}px;top:100px;width:820px;font-weight:800;font-size:96px;line-height:.98;text-transform:uppercase">Enter The Ambition Department.</p>
+      <p class="serif ab" style="left:${at(6) + 220}px;top:440px;width:780px;font-size:62px;line-height:1.1">Where I share the tools, strategies, experiments and systems behind building my own business.</p>
+      <p class="hand ab" style="left:${at(6) + 80}px;top:900px;width:620px;font-size:68px;line-height:1.1;color:${SKY}">The wins. The flops. The things I wish I'd known sooner.</p>
+      ${obj('key-ornate.png', at(7) - 330, 1090, 620, -14, 4)}
 
       <p class="serif ab" style="left:${at(7) + 80}px;top:100px;width:900px;font-size:88px;line-height:1.02">If I've already spent hours figuring something out, why should you have to?</p>
-      ${obj('clock.png', at(7) + 90, 520, 380, -8)}
-      <p class="ab" style="left:${at(7) + 520}px;top:560px;width:500px;font-weight:500;font-size:52px;line-height:1.22">Some things I'll share for free. Some I'll package into affordable, ready-to-use resources.</p>
-      ${obj('coin.png', at(7) + 560, 1100, 150, 14)}${obj('coin.png', at(7) + 760, 1180, 120, -18)}
-      ${obj('coin.png', at(8) - 70, 1020, 140, 30, 4)}
+      <p class="ab" style="left:${at(7) + 80}px;top:560px;width:640px;font-weight:500;font-size:56px;line-height:1.22">Some things I'll share for free. Some I'll package into affordable, ready-to-use resources.</p>
+      ${obj('plate.png', at(8) - 300, 560, 600, 8, 4)}
 
       <p class="serif ab" style="left:${at(8) + 80}px;top:110px;width:920px;font-size:110px;line-height:.98;color:#fff">You've got enough on your plate.</p>
-      ${obj('plate.png', at(8) + 380, 420, 620, 8)}
-      <p class="hand ab" style="left:${at(8) + 90}px;top:1080px;font-size:84px;line-height:1.1;color:#fff"><span class="ul">Go ahead, copy my homework.${underline()}</span></p>
-      <p class="serif ab" style="left:${at(8) + 90}px;top:1230px;width:920px;font-size:64px;line-height:1.05;color:#fff">Welcome to The Ambition Department.</p>
-      ${star(at(8) + 110, 560, 100, 91)}`,
+      <p class="hand ab" style="left:${at(8) + 90}px;top:1200px;font-size:84px;line-height:1.1;color:#fff"><span class="ul">Go ahead, copy my homework.${underline()}</span></p>
+      <p class="serif ab" style="left:${at(8) + 90}px;top:1330px;width:920px;font-size:60px;line-height:1.05;color:#fff">Welcome to The Ambition Department.</p>
+      ${star(at(8) + 820, 700, 110, 91)}${star(at(8) + 520, 560, 70, 95, true, '#fff', -12)}`,
   },
   '2026-12-08-pinned-not-a-guru': {
     n: 8, // slides 2..9, her copy word for word

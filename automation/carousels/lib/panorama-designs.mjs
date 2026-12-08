@@ -385,7 +385,7 @@ DESIGNS['pinned-2026-10-v7'] = ({ brand, extras }) => {
 // dotted line, real photos only). Tile 1 = "copy my homework" (her Sudsy Day bar), tile 2 = "I'm not a business guru"
 // (her photo), tile 3 = Chat Manager (a phone with the real CHATTY DMs).
 DESIGNS['pinned-2026-12'] = ({ brand, extras }) => {
-  const [soap, me] = extras;
+  const [soap, me, trowel] = extras;
   const P = brand.palettes, light = P.offwhite, navy = P.navy;
   const sky = light.deco;
   return `
@@ -399,6 +399,7 @@ DESIGNS['pinned-2026-12'] = ({ brand, extras }) => {
 <div class="hand s1">And I'm letting you<br><span class="ul">copy my homework.<svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M6 24 C 120 10, 260 34, 380 18 S 560 14, 594 22" fill="none" stroke="${sky}" stroke-width="9" stroke-linecap="round"/><path d="M40 34 C 200 22, 380 38, 560 28" fill="none" stroke="${sky}" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg></span></div>
 <div class="st st1">${handStar(sky, { seed: 11, sw: 4 })}</div><div class="st st2">${handStar(sky, { seed: 23, sw: 4, fill: true })}</div>
 <img class="soap" src="${soap}">
+<img class="trowel" src="${trowel}">
 <div class="pol"><span class="tape"></span><div class="ph" style="background-image:url('${me}')"></div></div>
 <div class="t2"><span class="pre">I'm not a</span><b>business guru.</b><span class="hand2">I'm a small business owner<br>trying to figure it out, too.</span></div>
 <div class="burst">${'<svg viewBox="0 0 200 200"><path d="' + Array.from({ length: 24 }, (_, k) => { const a = (k / 24) * Math.PI * 2, r = k % 2 ? 70 : 100; return `${k ? 'L' : 'M'}${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`; }).join(' ') + 'Z" fill="' + 'color-mix(in srgb,' + sky + ' 38%,#fff)' + '"/></svg>'}</div>
@@ -420,6 +421,7 @@ DESIGNS['pinned-2026-12'] = ({ brand, extras }) => {
 .s1{left:170px;top:500px;font-size:80px;rotate:-3deg}
 .ul{position:relative;display:inline-block}.ul svg{position:absolute;left:-6px;right:-6px;bottom:-26px;width:calc(100% + 12px);height:40px}
 .st{position:absolute;width:110px}.st svg{display:block;width:100%}.st1{left:640px;top:400px;width:90px;rotate:12deg}.st2{left:90px;top:500px;width:70px;rotate:-10deg}
+.trowel{position:absolute;left:975px;top:850px;width:150px;rotate:-10deg;filter:drop-shadow(0 14px 18px rgba(10,25,48,.28))} /* crosses tile 1's right edge; scrapbook.mjs draws the other half on slide 2 */
 .soap{position:absolute;left:520px;top:760px;width:400px;rotate:8deg;filter:drop-shadow(0 26px 40px rgba(10,25,48,.3))}
 .pol{position:absolute;left:1300px;top:36px;width:640px;background:#fff;padding:24px 24px 86px;rotate:-5deg;box-shadow:0 24px 48px rgba(10,25,48,.28)}
 .pol .ph{height:620px;background-size:cover;background-position:50% 25%}
