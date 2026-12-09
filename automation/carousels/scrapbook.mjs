@@ -93,7 +93,9 @@ const STRIPS = {
       <div class="phone" style="left:${at(4) + 640}px;top:440px;width:390px;height:800px;rotate:5deg"><div class="notch"></div>${dmThread}</div>
 
       <p class="serif ab" style="left:${at(5) + 80}px;top:110px;width:620px;font-size:86px;line-height:1.08">Hours of research.<br>Hours of building.<br>Hours of troubleshooting.</p>
-      <img class="ab" src="${paper('clock-tower.png')}" style="left:${at(5) + 730}px;top:300px;width:250px;z-index:3;filter:drop-shadow(0 20px 24px rgba(10,25,48,.28))">
+      <!-- her photo (b-roll still, typing-overhead-01): the hours of building -->
+      <div class="ab" style="left:${at(5) + 590}px;top:400px;width:400px;padding:18px 18px 64px;background:#fff;rotate:5deg;z-index:3;box-shadow:0 18px 36px rgba(10,25,48,.24)"><img src="${img('broll/typing-overhead-01.jpg')}" style="display:block;width:100%;height:360px;object-fit:cover;object-position:50% 45%"></div>
+      ${foil(5, at(5) + 940, 370, 80, 12)}
       <p class="serif ab" style="left:${at(5) + 80}px;top:930px;width:620px;font-size:112px;line-height:.98">All so you don't have to.</p>
 
       <p class="serif ab" style="left:${at(6) + 80}px;top:100px;width:900px;font-size:120px;line-height:.98">Want to copy this assignment?</p>
