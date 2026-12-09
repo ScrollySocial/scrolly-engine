@@ -135,6 +135,50 @@
       ],
       "notionUrl": "https://app.notion.com/p/3f2ab38f4c588102ade2d6257c0e48db",
       "status": "approved"
+    },
+    {
+      "id": "2026-12-09-first-200-followers",
+      "date": "2026-12-09",
+      "style": "D",
+      "format": null,
+      "palette": "offwhite",
+      "reader": "New small business accounts posting regularly but stuck under 200 followers",
+      "problem": "They post beautiful content and wait to be found, so months go by with almost no one seeing it",
+      "outcome": "They run a daily follow-and-engage routine: who to follow, where to find them, how to comment, reply to everyone",
+      "topic": "Getting your first 200 followers by following and engaging",
+      "mainPoint": "200 unlocks Trial Reels; get there by following active small accounts in your niche and engaging for real, about 1 in 4 follow back",
+      "structure": "why, target, who, where, how, then her soap proof",
+      "ending": "PLAN comment CTA",
+      "hook": "How to get your first 200 followers",
+      "slide2": "Don't spend months posting beautiful content no one sees. Here's how I worked around it",
+      "slides": 12,
+      "cta": {
+        "type": "comment",
+        "keyword": "PLAN"
+      },
+      "tigerNod": null,
+      "hashtags": [
+        "#instagramgrowth",
+        "#smallbusinessowner",
+        "#instagramtips"
+      ],
+      "media": [
+        "3ebdb7af4f",
+        "2da2b7df40",
+        "062c582260",
+        "8bcf4484cd",
+        "938da5c2d1",
+        "be13ef5d4e",
+        "b81a1e8f09",
+        "1fb97e87aa",
+        "50b8368d71",
+        "d677d3178e",
+        "e358ff2a5d",
+        "0dc25aa7ea"
+      ],
+      "plannerId": "c1078f780db5",
+      "notionUrl": null,
+      "status": "approved"
     }
   ]
 }
