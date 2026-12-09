@@ -1,9 +1,19 @@
 {
-  "builtAt": "2026-12-09T23:04:00.767Z",
+  "builtAt": "2026-12-09T23:07:59.141Z",
   "exportDir": "C:\\Users\\merce\\OneDrive\\Scrolly Media\\exports\\carousels\\2026-12-09-first-200-followers",
   "mediaUsed": [
-    "bf08aa180d",
-    "2da2b7df40"
+    "3ebdb7af4f",
+    "2da2b7df40",
+    "062c582260",
+    "8bcf4484cd",
+    "938da5c2d1",
+    "be13ef5d4e",
+    "b81a1e8f09",
+    "1fb97e87aa",
+    "50b8368d71",
+    "d677d3178e",
+    "e358ff2a5d",
+    "0dc25aa7ea"
   ],
   "fit": [
     {
@@ -22,74 +32,76 @@
     },
     {
       "i": 2,
-      "size": 82,
-      "min": 48,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 6
+      "lines": 0
     },
     {
       "i": 3,
-      "size": 82,
-      "min": 48,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 4
+      "lines": 0
     },
     {
       "i": 4,
-      "size": 82,
-      "min": 48,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 4
+      "lines": 0
     },
     {
       "i": 5,
-      "size": 82,
-      "min": 48,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 1
+      "lines": 0
     },
     {
       "i": 6,
-      "size": 76,
-      "min": 48,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 4
+      "lines": 0
     },
     {
       "i": 7,
-      "size": 82,
-      "min": 48,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 5
+      "lines": 0
     },
     {
       "i": 8,
-      "size": 82,
-      "min": 48,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 4
+      "lines": 0
     },
     {
       "i": 9,
-      "size": 82,
-      "min": 48,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 4
+      "lines": 0
     },
     {
       "i": 10,
-      "size": 82,
-      "min": 48,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 3
+      "lines": 0
     },
     {
       "i": 11,
-      "size": 136,
-      "min": 72,
+      "size": 0,
+      "min": 0,
       "ok": true,
-      "lines": 5
+      "lines": 0
     }
   ],
-  "problems": []
+  "problems": [
+    "font \"Instrument Serif\" did not load (offline? sandbox?)"
+  ]
 }

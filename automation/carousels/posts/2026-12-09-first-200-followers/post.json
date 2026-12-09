@@ -11,94 +11,82 @@
     "mainPoint": "200 unlocks Trial Reels; get there by following active small accounts in your niche and engaging for real, about 1 in 4 follow back",
     "structure": "why, target, who, where, how, then her soap proof",
     "ending": "PLAN comment CTA",
-    "slide2Check": "Clipped note on navy stripes with the pain angle + promise: works as a cover without the 200 number"
+    "slide2Check": "Clipped note on navy stripes with the pain angle + promise: works as a cover without the 200 number",
+    "look": "Collage look from her references (2026-12-09): art in posts/<id>/art.mjs, rendered to photos/scrapbook/<id>/"
   },
   "media": {},
   "slides": [
     {
       "layout": "image",
-      "media": "bf08aa180d",
-      "text": "How to get your first 200 followers"
+      "media": "3ebdb7af4f",
+      "text": "How to get your first 200 followers",
+      "design": "cover"
     },
     {
       "layout": "image",
       "media": "2da2b7df40",
-      "text": "Don't spend months posting beautiful content no one sees. Here's how I worked around it"
+      "text": "Don't spend months posting beautiful content no one sees. Here's how I worked around it",
+      "design": "note"
     },
     {
-      "layout": "text",
+      "layout": "image",
+      "media": "062c582260",
       "text": "Why 200? It unlocks Trial Reels on a professional account, so your Reels get shown to people who don't follow you yet.",
-      "palette": "navy"
+      "design": "phone"
     },
     {
-      "layout": "number",
-      "big": "50",
-      "text": "Aim to grow by about 50 a day, by following accounts in your niche and engaging with them."
+      "layout": "image",
+      "media": "8bcf4484cd",
+      "text": "Aim to grow by about 50 a day, by following accounts in your niche and engaging with them.",
+      "design": "number"
     },
     {
-      "layout": "formula",
-      "formula": [
-        "4|you follow",
-        "=",
-        "1|follows back"
-      ],
-      "text": "For me it was about 4 follows to 1 follow back. Be picky about who you follow."
+      "layout": "image",
+      "media": "938da5c2d1",
+      "text": "For me it was about 4 follows to 1 follow back. Be picky about who you follow.",
+      "design": "formula"
     },
     {
-      "layout": "checklist",
-      "text": "Who to follow:",
-      "items": [
-        "1K followers or fewer",
-        "Posted this week, ideally today",
-        "Mostly in your country",
-        "Your niche, for your first 100"
-      ],
-      "palette": "navy"
+      "layout": "image",
+      "media": "be13ef5d4e",
+      "text": "Who to follow: 1K followers or fewer Posted this week, ideally today Mostly in your country Your niche, for your first 100",
+      "design": "checklist"
     },
     {
-      "layout": "phone",
-      "screen": {
-        "type": "bio",
-        "name": "An account your size",
-        "lines": [
-          "In your niche"
-        ]
-      },
+      "layout": "image",
+      "media": "b81a1e8f09",
       "text": "Find them: open an account your size and tap the button next to Follow for similar accounts.",
-      "palette": "mist"
+      "design": "phone"
     },
     {
-      "layout": "text",
-      "text": "Or open a big account's popular post and go through who liked it. Those people are active on the app."
+      "layout": "image",
+      "media": "1fb97e87aa",
+      "text": "Or open a big account's popular post and go through who liked it. Those people are active on the app.",
+      "design": "list"
     },
     {
-      "layout": "chat",
-      "chat": [
-        {
-          "me": true,
-          "text": "Looks amazing!"
-        },
-        {
-          "me": true,
-          "text": "What scent is this one?"
-        }
-      ],
+      "layout": "image",
+      "media": "50b8368d71",
       "text": "Like generously. Then leave 2 comments: one quick, one real question.",
-      "palette": "navy"
+      "design": "post"
     },
     {
-      "layout": "number",
-      "big": "100",
-      "text": "Keep your first 100 in your niche. Mine were mostly other soap makers."
+      "layout": "image",
+      "media": "d677d3178e",
+      "text": "Keep your first 100 in your niche. Mine were mostly other soap makers.",
+      "design": "number"
     },
     {
-      "layout": "text",
+      "layout": "image",
+      "media": "e358ff2a5d",
       "text": "Reply to every comment you get. A heart or a quick reply is enough.",
-      "palette": "mist"
+      "design": "comments"
     },
     {
+      "layout": "image",
+      "media": "0dc25aa7ea",
       "text": "Comment PLAN and I'll send you the plan for your first $1,000, week by week.",
-      "palette": "navy"
+      "design": "cta"
     }
   ],
   "cta": {

@@ -69,7 +69,8 @@ export function lint(post) {
   // Layout variety (content-rules 7c), for designed styles D/E
   if (['D', 'E'].includes(post.style) && slides.length >= 5) {
     const content = slides.slice(2, -1);
-    const lay = (s) => s.layout || 'cover';
+    // Finished artwork slides (layout image) name their designed format in s.design so variety is still checked.
+    const lay = (s) => (s.layout === 'image' && s.design) || s.layout || 'cover';
     content.forEach((s, k) => { if (lay(s) === 'cover') E(`slide ${k + 3}: content slide uses the cover look; give it a layout (content-rules 7c)`); });
     content.forEach((s, k) => { if (k && lay(s) === lay(content[k - 1]) && !['pano', 'photo', 'image'].includes(lay(s))) E(`slides ${k + 2}-${k + 3}: same layout twice in a row (${lay(s)})`); });
     const kinds = new Set(content.map(lay));
