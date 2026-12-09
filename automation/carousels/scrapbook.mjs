@@ -64,7 +64,7 @@ const STRIPS = {
     body: `
       ${paperSky(3240, 7 * 1080)}
       <div class="ab" style="left:${at(8)}px;top:0;width:1080px;height:1440px;background:${NAVY};z-index:0"></div>
-      <img class="ab" src="${paper('navy-strips.png')}" style="left:${at(8) - 60}px;bottom:-40px;width:1200px;z-index:0">
+      <img class="ab" src="${paper('navy-strips.png')}" style="left:${at(8)}px;bottom:-30px;width:1080px;z-index:0">
       <!-- the cover's burst (panorama x 2870) carries on into slide 2 -->
       <div class="ab" style="left:-370px;top:100px;width:400px;rotate:8deg;z-index:0"><svg viewBox="0 0 200 200" style="display:block;width:100%"><path d="${Array.from({ length: 24 }, (_, k) => { const t = (k / 24) * Math.PI * 2, rr = k % 2 ? 70 : 100; return `${k ? 'L' : 'M'}${(100 + rr * Math.cos(t)).toFixed(1)} ${(100 + rr * Math.sin(t)).toFixed(1)}`; }).join(' ')}Z" fill="${LIGHTSKY}"/></svg></div>
 
@@ -107,8 +107,8 @@ const STRIPS = {
       <img class="ab" src="${paper('push-pin-2.png')}" style="left:${at(6) + 840}px;top:420px;width:120px;rotate:8deg;z-index:3;filter:drop-shadow(0 8px 8px rgba(10,25,48,.3))">
 
       <p class="serif ab" style="left:${at(7) + 80}px;top:100px;width:920px;font-size:120px;line-height:.98">And this is just the first assignment.</p>
-      <p class="ab" style="left:${at(7) + 80}px;top:560px;width:900px;font-weight:500;font-size:56px;line-height:1.22">As I build Sudsy Day, I'll continue sharing the tools, resources and shortcuts I create along the way.</p>
-      <img class="ab" src="${paper('sudsy-amethyst-dish.png')}" style="left:${at(7) + 230}px;top:840px;width:640px;rotate:3deg;z-index:3;filter:drop-shadow(0 20px 26px rgba(10,25,48,.3))">
+      <p class="ab" style="left:${at(7) + 80}px;top:440px;width:900px;font-weight:500;font-size:56px;line-height:1.22">As I build Sudsy Day, I'll continue sharing the tools, resources and shortcuts I create along the way.</p>
+      <img class="ab" src="${paper('sudsy-amethyst-dish.png')}" style="left:${at(7) + 250}px;top:700px;width:580px;rotate:3deg;z-index:3;filter:drop-shadow(0 20px 26px rgba(10,25,48,.3))">
 
       <p class="serif ab" style="left:${at(8) + 80}px;top:150px;width:920px;font-size:130px;line-height:.98;color:#fff">Keep your ambition high and your overhead low.</p>
       <p class="hand ab" style="left:${at(8) + 90}px;top:780px;font-size:92px;line-height:1.1;color:#fff">The homework is done.<br><span class="ul">Come copy mine.${underline()}</span></p>
