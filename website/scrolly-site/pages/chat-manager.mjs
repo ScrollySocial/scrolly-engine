@@ -16,9 +16,9 @@ import { s3shell } from '../lib.mjs';
 export const id = 1767; // WP page, published 2026-10-26 (founding beta)
 export const title = 'Chat Manager, The Ambition Department';
 
-// 2026-12-07 Mercedes: $50 through December, $75 from January 1 (Woo sale price ends 2026-12-31 on its own;
+// 2026-12-08 Mercedes: $49 through December (was $50 on 12-07, matched to her pinned carousel), $75 from January 1 (Woo sale price ends 2026-12-31 on its own;
 // the page wording must be switched to $75 on January 1).
-const PRICE = '$50';
+const PRICE = '$49';
 const PRICE_NOTE = 'in December (goes up to $75 on January 1)';
 const BUY_URL = '/?add-to-cart=1764'; // WooCommerce product 1764 (private until the page is approved)
 const BETA = 'December price · goes up to $75 on January 1';

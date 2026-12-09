@@ -90,7 +90,7 @@ To scrape your account's public TikTok comments you can use Apify, this can be d
 
 Work out your own numbers with the [ManyChat cost calculator](/calculators/manychat-cost/).
 
-:::cta slim If instead of building your own you want to simply create your accounts and be ready to go, you can copy my software instructions for Claude. My Chat Manager is $50 once in December (goes up to $75 on January 1), then only $6 a month for server hosting, regardless of how many people message you.
+:::cta slim If instead of building your own you want to simply create your accounts and be ready to go, you can copy my software instructions for Claude. My Chat Manager is $49 once in December (goes up to $75 on January 1), then only $6 a month for server hosting, regardless of how many people message you.
 
 ## How the setup works
 
