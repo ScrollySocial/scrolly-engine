@@ -11,7 +11,7 @@
     "mainPoint": "200 unlocks Trial Reels; get there by following active small accounts in your niche and engaging for real, about 1 in 4 follow back",
     "structure": "why, target, who, where, how, then her soap proof",
     "ending": "PLAN comment CTA",
-    "slide2Check": "Hook2 takes the pain angle (months of beautiful posts no one sees) with a promise of the shortcut: works as a cover without the 200 number"
+    "slide2Check": "Photo slide (her bar lineup) with the pain angle + promise: works as a cover without the 200 number"
   },
   "media": {},
   "slides": [
@@ -20,14 +20,14 @@
       "type": "caps",
       "text": "How to get your first 200 followers",
       "accent": "200",
-      "media": "95d583fddb",
-      "focus": "center 0%"
+      "media": "2b0d765f3e",
+      "focus": "center center",
+      "palette": "navy"
     },
     {
-      "layout": "hook2",
-      "top": "Don't spend months posting beautiful content no one sees.",
-      "bottom": "Here's how I worked around it →",
-      "palette": "mist"
+      "layout": "photo",
+      "media": "3a817e4f85",
+      "text": "Don't spend months posting beautiful content no one sees. Here's how I worked around it →"
     },
     {
       "layout": "text",
@@ -91,9 +91,9 @@
       "palette": "navy"
     },
     {
-      "layout": "photo",
-      "media": "3a817e4f85",
-      "text": "Most of my first followers were other soap makers. Start in your niche."
+      "layout": "number",
+      "big": "100",
+      "text": "Keep your first 100 in your niche. Mine were mostly other soap makers."
     },
     {
       "layout": "text",

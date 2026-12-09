@@ -1485,6 +1485,48 @@
       "missing": false
     },
     {
+      "id": "2b0d765f3e",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "products/sudsy-all-bars-circle-black.png",
+      "folder": "products",
+      "width": 2048,
+      "height": 2048,
+      "addedAt": "2026-12-09",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": false
+    },
+    {
+      "id": "8b3bffbd42",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "products/sudsy-all-bars-lineup-5.png",
+      "folder": "products",
+      "width": 2048,
+      "height": 2048,
+      "addedAt": "2026-12-09",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": false
+    },
+    {
+      "id": "6e0d95331c",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "products/sudsy-curing-rack-0248.jpg",
+      "folder": "products",
+      "width": 4032,
+      "height": 3024,
+      "addedAt": "2026-12-09",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": true
+    },
+    {
       "id": "3a817e4f85",
       "type": "photo",
       "root": "photosDir",

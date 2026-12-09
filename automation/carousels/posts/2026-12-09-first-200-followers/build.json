@@ -1,8 +1,8 @@
 {
-  "builtAt": "2026-12-09T19:46:48.604Z",
+  "builtAt": "2026-12-09T19:55:27.320Z",
   "exportDir": "C:\\Users\\merce\\OneDrive\\Scrolly Media\\exports\\carousels\\2026-12-09-first-200-followers",
   "mediaUsed": [
-    "95d583fddb",
+    "2b0d765f3e",
     "3a817e4f85"
   ],
   "fit": [
@@ -15,10 +15,10 @@
     },
     {
       "i": 1,
-      "size": 140,
+      "size": 82,
       "min": 48,
       "ok": true,
-      "lines": 7
+      "lines": 4
     },
     {
       "i": 2,
@@ -74,7 +74,7 @@
       "size": 82,
       "min": 48,
       "ok": true,
-      "lines": 3
+      "lines": 4
     },
     {
       "i": 10,
