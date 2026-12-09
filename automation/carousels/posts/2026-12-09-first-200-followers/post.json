@@ -1,0 +1,120 @@
+{
+  "id": "2026-12-09-first-200-followers",
+  "style": "D",
+  "palette": "offwhite",
+  "brief": {
+    "source": "Mercedes's own notes and experience growing her soap account (pasted 2026-12-09), her topic and ask; Trial Reels 200 threshold from Playbook ed. 2 (part2b ch. 11, playbook3/start.mjs, cite ig-trial). Topic sanctioned by the 'copy my homework' lineup (first 200 followers freebie).",
+    "reader": "New small business accounts posting regularly but stuck under 200 followers",
+    "problem": "They post beautiful content and wait to be found, so months go by with almost no one seeing it",
+    "outcome": "They run a daily follow-and-engage routine: who to follow, where to find them, how to comment, reply to everyone",
+    "topic": "Getting your first 200 followers by following and engaging",
+    "mainPoint": "200 unlocks Trial Reels; get there by following active small accounts in your niche and engaging for real, about 1 in 4 follow back",
+    "structure": "why, target, who, where, how, then her soap proof",
+    "ending": "PLAN comment CTA",
+    "slide2Check": "Hook2 takes the pain angle (months of beautiful posts no one sees) with a promise of the shortcut: works as a cover without the 200 number"
+  },
+  "media": {},
+  "slides": [
+    {
+      "layout": "photocover",
+      "type": "caps",
+      "text": "How to get your first 200 followers",
+      "accent": "200",
+      "media": "95d583fddb",
+      "focus": "center 0%"
+    },
+    {
+      "layout": "hook2",
+      "top": "Don't spend months posting beautiful content no one sees.",
+      "bottom": "Here's how I worked around it →",
+      "palette": "mist"
+    },
+    {
+      "layout": "text",
+      "text": "Why 200? It unlocks Trial Reels on a professional account, so your Reels get shown to people who don't follow you yet.",
+      "palette": "navy"
+    },
+    {
+      "layout": "number",
+      "big": "50",
+      "text": "Aim to grow by about 50 a day, by following accounts in your niche and engaging with them."
+    },
+    {
+      "layout": "formula",
+      "formula": [
+        "4|you follow",
+        "=",
+        "1|follows back"
+      ],
+      "text": "For me it was about 4 follows to 1 follow back. Be picky about who you follow."
+    },
+    {
+      "layout": "checklist",
+      "text": "Who to follow:",
+      "items": [
+        "1K followers or fewer",
+        "Posted this week, ideally today",
+        "Mostly in your country",
+        "Your niche, for your first 100"
+      ],
+      "palette": "navy"
+    },
+    {
+      "layout": "phone",
+      "screen": {
+        "type": "bio",
+        "name": "An account your size",
+        "lines": [
+          "In your niche"
+        ]
+      },
+      "text": "Find them: open an account your size and tap the button next to Follow for similar accounts.",
+      "palette": "mist"
+    },
+    {
+      "layout": "text",
+      "text": "Or open a big account's popular post and go through who liked it. Those people are active on the app."
+    },
+    {
+      "layout": "chat",
+      "chat": [
+        {
+          "me": true,
+          "text": "Looks amazing!"
+        },
+        {
+          "me": true,
+          "text": "What scent is this one?"
+        }
+      ],
+      "text": "Like generously. Then leave 2 comments: one quick, one real question.",
+      "palette": "navy"
+    },
+    {
+      "layout": "photo",
+      "media": "3a817e4f85",
+      "text": "Most of my first followers were other soap makers. Start in your niche."
+    },
+    {
+      "layout": "text",
+      "text": "Reply to every comment you get. A heart or a quick reply is enough.",
+      "palette": "mist"
+    },
+    {
+      "text": "Comment PLAN and I'll send you the plan for your first $1,000, week by week.",
+      "palette": "navy"
+    }
+  ],
+  "cta": {
+    "type": "comment",
+    "keyword": "PLAN"
+  },
+  "tigerNod": null,
+  "caption": "Comment PLAN and I'll send you the plan for your first $1,000. Getting to 200 followers is step one, because that's when Trial Reels open up. Work in batches: find 50 accounts, follow them, then let the follow backs trickle in. On tiny accounts with almost no likes, heart every post. You'll look like a superstar to them. Branch out once Instagram knows your niche: for me that meant homesteaders, gardeners, sourdough bakers and woodworkers, people who make things by hand. If Instagram puts a hold on your comments, that's your cue to stop for the day.",
+  "hashtags": [
+    "#instagramgrowth",
+    "#smallbusinessowner",
+    "#instagramtips"
+  ],
+  "notionUrl": null
+}
