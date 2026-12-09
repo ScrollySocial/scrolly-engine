@@ -60,7 +60,9 @@ export function lint(post) {
     const w = (t) => new Set(String(t).toLowerCase().replace(/[^a-z0-9$ ]/g, ' ').split(/\s+/).filter((x) => x.length > 3));
     const a = w(slides[0].text), b = w(s2); let n = 0; for (const x of a) if (b.has(x)) n++;
     if (a.size && n / Math.min(a.size, b.size || 1) > 0.7) Wn('slide 2 reuses most of slide 1\'s words; make it a new angle, not a reword (content-rules 5)');
-    if (['D', 'E'].includes(post.style) && (slides[1].layout || 'cover') === (slides[0].layout || 'cover')) E('slide 2 uses the same format as slide 1; give it its own format (e.g. layout "hook2": top right-aligned, bottom left-aligned) (content-rules 5)');
+    // Two finished artwork slides (layout "image", different media) are designed as different formats already.
+    const art = slides[0].layout === 'image' && slides[1].layout === 'image' && slides[0].media !== slides[1].media;
+    if (['D', 'E'].includes(post.style) && !art && (slides[1].layout || 'cover') === (slides[0].layout || 'cover')) E('slide 2 uses the same format as slide 1; give it its own format (e.g. layout "hook2": top right-aligned, bottom left-aligned) (content-rules 5)');
     if (slides[1].layout === 'hook2' && (!slides[1].top || !slides[1].bottom)) E('slide 2 hook2 needs "top" and "bottom" text');
     if (!post.brief?.slide2Check) E('brief.slide2Check is empty: write one line on how slide 2 works as an alternate cover (content-rules 5)');
   }

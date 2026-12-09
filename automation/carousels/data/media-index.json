@@ -3627,6 +3627,34 @@
       "missing": false
     },
     {
+      "id": "bf08aa180d",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-09-first-200-followers/slide-1.png",
+      "folder": "scrapbook",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-09",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": false
+    },
+    {
+      "id": "2da2b7df40",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-09-first-200-followers/slide-2.png",
+      "folder": "scrapbook",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-09",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": false
+    },
+    {
       "id": "414bb107a3",
       "type": "photo",
       "root": "photosDir",
