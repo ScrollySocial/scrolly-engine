@@ -112,7 +112,6 @@ const inside = [
     ${hand(560, 500, 110, 'a day!', -6)}
     ${card(90, 700, 820, 'Aim to grow by about 50 a day, by following accounts in your niche and engaging with them.', { rot: 1.5, fs: 62 })}
     ${pin(470, 660, 2)}
-    ${cut(PAPER('sudsy-soap-box.png'), 600, 1100, 380, 8, 2)}
   </div>`,
   // 5  4 follows = 1 follow back
   `<div class="s" style="${G.navydots}">
