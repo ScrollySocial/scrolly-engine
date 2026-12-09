@@ -44,12 +44,12 @@ const slide1 = `<div class="s" style="${dots}">
   <div class="ab" style="left:70px;top:80px"><span class="pill" style="rotate:-3deg;display:inline-block;font-size:50px;padding:16px 40px">how I grew my small business page</span></div>
   <div class="ab sticker" style="left:70px;top:235px;font-size:114px;width:960px">How to get<br>your first<br>200 followers</div>
   <div class="ab phone" style="left:480px;top:720px;width:520px;height:900px;rotate:6deg"><div class="notch"></div><div class="scr">
-    <div class="row"><div class="av"><img src="${img('cutouts/3a817e4f85.png')}"></div>
-      <div class="stat"><i></i>posts</div><div class="stat" style="position:relative"><b>200</b>followers<div class="ab" style="left:-26px;top:-30px;width:190px;height:130px">${circleHand}</div></div><div class="stat"><i></i>following</div></div>
-    <div style="font-weight:700;font-size:30px;margin-top:22px">sudsyday</div>
-    <div style="font-size:24px;color:#555;margin-top:4px">Handmade soap + clean beauty</div>
-    <div class="btns"><span class="f">Follow</span><span>Message</span></div>
-    <div class="grid">${'<i></i>'.repeat(6)}</div></div></div>
+    <div class="row"><div class="av" style="border-color:#f5b400;background:#fff"><img src="${img('scrapbook/2026-12-09-first-200-followers/ref/avatar.png')}" style="transform:scale(1.12)"></div>
+      <div class="stat"><b>27</b>posts</div><div class="stat" style="position:relative"><b>297</b>followers<div class="ab" style="left:-14px;top:-22px;width:148px;height:86px">${circleHand.replace("<svg ", "<svg preserveAspectRatio=\"none\" style=\"width:100%;height:100%\" ")}</div></div><div class="stat"><b>855</b>following</div></div>
+    <div style="font-weight:700;font-size:28px;margin-top:20px">Sudsy Day</div>
+    <div style="font-size:22px;color:#222;margin-top:4px;line-height:1.35">Handmade bar soap, made in small batches<br>Organic oils • essential oils • clay colors</div>
+    <div class="btns" style="margin-top:20px"><span class="f">Follow</span><span>Message</span></div>
+    <div class="grid" style="margin-top:24px"><i style="background:url('${img('scrapbook/2026-12-09-first-200-followers/ref/post1.png')}') top/cover"></i><i style="background:url('${img('scrapbook/2026-12-09-first-200-followers/ref/post2.png')}') top/cover"></i><i style="background:url('${img('scrapbook/2026-12-09-first-200-followers/ref/post3.png')}') top/cover"></i>${'<i></i>'.repeat(3)}</div></div></div>
   <img class="ab shadow" src="${img('products/sudsy-all-bars-circle-black.png')}" style="left:-230px;top:900px;width:780px;rotate:-12deg">
   <div class="ab hand" style="left:120px;top:690px;font-size:70px;rotate:-5deg;line-height:1">my exact steps</div>
   <div class="ab" style="left:575px;top:700px;width:250px;height:182px;rotate:0deg;z-index:5">${arrow}</div>
