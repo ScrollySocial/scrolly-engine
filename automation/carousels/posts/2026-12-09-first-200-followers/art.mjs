@@ -19,7 +19,7 @@ body{background:#fff}
 .s{position:relative;width:1080px;height:1440px;overflow:hidden;font-family:Jost,sans-serif;color:${NAVY}}
 .ab{position:absolute}
 .hand{font-family:'Covered By Your Grace',cursive}
-.sticker{font-weight:900;line-height:.98;letter-spacing:-.02em;color:${NAVY};-webkit-text-stroke:22px #fff;paint-order:stroke fill;text-shadow:0 10px 22px rgba(10,25,48,.25)}
+.sticker{font-weight:900;line-height:1.02;letter-spacing:.015em;word-spacing:.1em;color:${NAVY};-webkit-text-stroke:26px #fff;paint-order:stroke fill;text-shadow:0 8px 0 rgba(10,25,48,.18)}
 .pill{display:inline-block;background:${NAVY};color:#fff;font-weight:600;border-radius:999px;padding:14px 34px;font-size:40px;letter-spacing:.01em}
 .shadow{filter:drop-shadow(0 18px 22px rgba(10,25,48,.3))}
 .phone{background:#151515;border-radius:70px;padding:16px;box-shadow:0 30px 60px rgba(10,25,48,.35)}
@@ -34,7 +34,7 @@ body{background:#fff}
 .btns .f{background:#3797f0;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:30px -34px 0}.grid i{aspect-ratio:3/4;background:#e8edf5}`;
 
-const dots = `background-color:${SKY};background-image:radial-gradient(#fff 13px,transparent 14px);background-size:92px 92px;background-position:0 0`;
+const dots = `background-color:${SKY};background-image:radial-gradient(color-mix(in srgb,#fff 38%,${SKY}) 11px,transparent 12px);background-size:92px 92px;background-position:0 0`;
 const stripes = `background:repeating-linear-gradient(90deg,${NAVY} 0 64px,#1d335a 64px 128px)`;
 const circleHand = `<svg viewBox="0 0 300 160"><path d="M150 18 C 60 14, 12 60, 22 96 C 34 140, 150 150, 236 132 C 300 116, 296 52, 232 30 C 196 18, 140 16, 98 26" fill="none" stroke="${NAVY}" stroke-width="9" stroke-linecap="round"/></svg>`;
 const arrow = `<svg viewBox="0 0 220 160"><path d="M14 20 C 70 30, 150 50, 176 132" fill="none" stroke="${NAVY}" stroke-width="9" stroke-linecap="round"/><path d="M140 112 L 178 138 L 200 96" fill="none" stroke="${NAVY}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -42,18 +42,18 @@ const star = (x, y, w, seed, c, rot = 0) => `<div class="ab" style="left:${x}px;
 
 const slide1 = `<div class="s" style="${dots}">
   <div class="ab" style="left:76px;top:96px"><span class="pill" style="rotate:-3deg;display:inline-block">how I grew my soap shop</span></div>
-  <div class="ab sticker" style="left:70px;top:200px;font-size:128px;width:940px">How to get<br>your first<br>200 followers</div>
+  <div class="ab sticker" style="left:70px;top:200px;font-size:118px;width:960px">How to get<br>your first<br>200 followers</div>
   <div class="ab phone" style="left:480px;top:720px;width:520px;height:900px;rotate:6deg"><div class="notch"></div><div class="scr">
     <div class="row"><div class="av"><img src="${img('cutouts/3a817e4f85.png')}"></div>
       <div class="stat"><i></i>posts</div><div class="stat" style="position:relative"><b>200</b>followers<div class="ab" style="left:-26px;top:-30px;width:190px;height:130px">${circleHand}</div></div><div class="stat"><i></i>following</div></div>
-    <div style="font-weight:700;font-size:30px;margin-top:22px">your.soap.shop</div>
-    <div style="font-size:24px;color:#555;margin-top:4px">Handmade cold process soap</div>
+    <div style="font-weight:700;font-size:30px;margin-top:22px">sudsyday</div>
+    <div style="font-size:24px;color:#555;margin-top:4px">Handmade soap + clean beauty</div>
     <div class="btns"><span class="f">Follow</span><span>Message</span></div>
     <div class="grid">${'<i></i>'.repeat(6)}</div></div></div>
   <img class="ab shadow" src="${img('products/sudsy-all-bars-circle-black.png')}" style="left:-230px;top:900px;width:780px;rotate:-12deg">
   <div class="ab hand" style="left:90px;top:690px;font-size:70px;rotate:-5deg;line-height:1">my exact steps</div>
   <div class="ab" style="left:200px;top:770px;width:200px;height:140px;rotate:-20deg">${arrow}</div>
-  ${star(920, 560, 90, 7, '#fff', 12)}
+  ${star(920, 560, 90, 7, NAVY, 12)}
 </div>`;
 
 const slide2 = `<div class="s" style="${stripes}">
