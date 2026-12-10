@@ -99,12 +99,12 @@
   ],
   "cta": {
     "type": "comment",
-    "keyword": "SITERULES",
+    "keyword": "DESIGN",
     "freebie": "website-design-rules.md (posts/<id>/freebie/), a rules file people paste into Claude or save as CLAUDE.md",
-    "_note": "Mercedes 2026-12-10: make a .md freebie, send it by keyword, make it the last slide. Keyword name proposed by Claude; not live yet."
+    "_note": "Mercedes 2026-12-10: .md freebie by keyword, last slide; keyword DESIGN (her pick, replaced SITERULES). Not live yet."
   },
   "tigerNod": null,
-  "caption": "Comment SITERULES and I'll send you my rules file for Claude: paste it in before Claude builds your page and it leaves all 10 out. Every example here is a real, public site built with Claude: the ClaudeCMS example pages and sites from the Web Design Awards list of Claude websites. None of these habits is wrong on its own. Put together, they make your site look like every other AI site, so visitors notice the template before they notice your business. When you prompt Claude, paste in this list and ask it to leave all 10 out.",
+  "caption": "Comment DESIGN and I'll send you my rules file for Claude: paste it in before Claude builds your page and it leaves all 10 out. Every example here is a real, public site built with Claude: the ClaudeCMS example pages and sites from the Web Design Awards list of Claude websites. None of these habits is wrong on its own. Put together, they make your site look like every other AI site, so visitors notice the template before they notice your business. When you prompt Claude, paste in this list and ask it to leave all 10 out.",
   "hashtags": [
     "#smallbusinesswebsite",
     "#webdesigntips",

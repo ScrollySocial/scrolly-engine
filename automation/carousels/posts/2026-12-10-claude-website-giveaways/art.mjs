@@ -373,7 +373,7 @@ slides[12] = zslide(T.paper, `
   ${blob(600, 900, 620, SKY)}
   ${flat(T.paper, 'landearly', [790, 240, 640], [[835, 394, 560, 58]])}`);
 
-// 13 CTA: the freebie, a .md rules file for Claude (Mercedes 2026-12-10), sent by comment keyword SITERULES (proposed).
+// 13 CTA: the freebie, a .md rules file for Claude (Mercedes 2026-12-10), sent by comment keyword DESIGN (Mercedes 2026-12-10).
 slides[13] = zslide(T.sky, `
   <div class="ab" style="left:60px;top:60px;${AN};font-size:150px;line-height:.92;color:${NAVY};z-index:4">Get my rules<br>file for Claude</div>
   <div class="ab" style="left:60px;top:380px;width:960px;border:6px solid ${NAVY};box-shadow:14px 14px 0 ${NAVY};background:#fff;z-index:4">
@@ -381,7 +381,7 @@ slides[13] = zslide(T.sky, `
     <div style="padding:30px 36px 26px;font-family:Consolas,'Courier New',monospace;font-size:36px;line-height:1.3;color:${NAVY}">
       <div style="font-weight:700;font-size:40px;margin-bottom:18px"># Website design rules for Claude</div><div style="height:56px;white-space:nowrap">1. No eyebrow text</div><div style="height:56px;white-space:nowrap">2. No decorative lines</div><div style="height:56px;white-space:nowrap">3. No word set apart</div><div style="height:56px;white-space:nowrap">4. One button in the hero</div><div style="height:56px;white-space:nowrap">5. No em dashes</div><div style="height:56px;white-space:nowrap">6. No arrows on buttons</div><div style="height:56px;white-space:nowrap">7. No boxes around everything</div><div style="height:56px;white-space:nowrap">8. No overexplaining</div><div style="height:56px;white-space:nowrap">9. Sections fit on one screen</div><div style="height:56px;white-space:nowrap">10. No checkmark promises</div></div></div>
   <div class="ab" style="left:60px;top:1225px;background:${NAVY};color:#fff;padding:22px 34px 26px;z-index:5">
-    <div style="${AN};font-size:96px;line-height:1">Comment SITERULES</div>
+    <div style="${AN};font-size:96px;line-height:1">Comment DESIGN</div>
     <div style="font-family:Jost;font-weight:600;font-size:40px;margin-top:8px">and I'll send it to you</div></div>`);
 
 // ---------- video slides: a screen window that scrolls through a page ----------
