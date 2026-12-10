@@ -18,8 +18,10 @@ const base = path.dirname(file);
 const only = process.argv[3] ? process.argv[3].split(',').map(Number) : null;
 
 const NAVY = '#0a1930', SKY = '#4da3ff', PAPER = '#f1efea';
-const fonts = 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&family=Anton&display=block';
+const fonts = 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&family=Anton&family=Caveat:wght@600;700&display=block';
 const AN = "font-family:Anton,sans-serif;line-height:.9;letter-spacing:.005em";
+// Handwriting: Caveat bold (readable; Mercedes found Covered By Your Grace hard to read, 2026-12-10).
+const HW = "font-family:Caveat,cursive;font-weight:700;line-height:1.02;padding:4px 18px 12px 4px";
 const T = {
   paper: { bg: PAPER, num: SKY, title: NAVY, sub: NAVY, barBg: NAVY, barC: '#fff', line: NAVY, shad: SKY, blob: SKY, card: '#fff', cardC: NAVY },
   navy: { bg: NAVY, num: SKY, title: '#fff', sub: '#fff', barBg: SKY, barC: NAVY, line: '#fff', shad: SKY, blob: '#1d335a', card: PAPER, cardC: NAVY },
@@ -29,11 +31,21 @@ const ROTATE = ['paper', 'navy', 'sky'];
 
 const css = `*{margin:0;padding:0;box-sizing:border-box}body{background:#fff}
 .s{position:relative;width:1080px;height:1440px;overflow:hidden;font-family:Jost,sans-serif;color:${NAVY}}
-.ab{position:absolute}.fit{overflow:hidden}
+.ab{position:absolute}.fit{overflow:hidden}.ab,.ab div{text-wrap:balance}
 .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;
   background:repeating-linear-gradient(45deg,#dfe7f1 0 28px,#eef2f7 28px 56px);color:#5a6b85;font-weight:600;font-size:38px;line-height:1.2}`;
 const grain = `<svg class="ab" style="inset:0;width:100%;height:100%;z-index:20;pointer-events:none;mix-blend-mode:multiply;opacity:.22"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .6 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>`;
 const aster = (x, y, w, c) => `<svg class="ab" viewBox="0 0 100 100" style="left:${x}px;top:${y}px;width:${w}px;z-index:7"><g stroke="${c}" stroke-width="9" stroke-linecap="round"><path d="M50 8V92M14 29L86 71M14 71L86 29"/></g></svg>`;
+// Hand-drawn doodles; each one points at or marks something, never touches text.
+const doodle = {
+  arrowUp: (c) => `<svg viewBox="0 0 200 200" style="width:100%;height:100%;overflow:visible"><path d="M40 180 C 30 110, 80 60, 150 40" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path d="M112 22 L 154 38 L 132 78" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  arrowRight: (c) => `<svg viewBox="0 0 200 200" style="width:100%;height:100%;overflow:visible"><path d="M20 40 C 70 30, 140 70, 172 150" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path d="M136 132 L 174 156 L 188 112" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  arrowDown: (c) => `<svg viewBox="0 0 200 200" style="width:100%;height:100%;overflow:visible"><path d="M30 20 C 120 20, 170 70, 160 170" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path d="M128 140 L 160 176 L 188 136" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  heart: (c) => `<svg viewBox="0 0 100 100" style="width:100%;height:100%;overflow:visible"><path d="M50 86 C 18 64, 6 44, 14 28 C 22 12, 44 14, 50 32 C 56 14, 80 10, 88 28 C 96 46, 80 66, 50 86 Z" fill="none" stroke="${c}" stroke-width="7" stroke-linejoin="round"/></svg>`,
+  sparkle: (c) => `<svg viewBox="0 0 100 100" style="width:100%;height:100%;overflow:visible"><path d="M50 6 C 53 38, 62 47, 94 50 C 62 53, 53 62, 50 94 C 47 62, 38 53, 6 50 C 38 47, 47 38, 50 6 Z" fill="${c}"/></svg>`,
+  bubble: (c) => `<svg viewBox="0 0 100 100" style="width:100%;height:100%;overflow:visible"><path d="M50 10 C 76 10, 92 26, 92 46 C 92 66, 76 82, 50 82 C 42 82, 34 80, 28 77 L 10 90 L 16 70 C 10 63, 8 55, 8 46 C 8 26, 24 10, 50 10 Z" fill="none" stroke="${c}" stroke-width="7" stroke-linejoin="round"/></svg>`,
+};
+const dd = (kind, x, y, w, c, rot = 0) => `<div class="ab" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;rotate:${rot}deg;z-index:8">${doodle[kind](c)}</div>`;
 const blob = (x, y, w, c) => `<div class="ab" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;border-radius:50%;background:${c};z-index:1"></div>`;
 const tag = (x, y, text, bg, c, rot = 0) => `<div class="ab" style="left:${x}px;top:${y}px;rotate:${rot}deg;background:${bg};color:${c};font-weight:700;font-size:46px;letter-spacing:.02em;text-transform:uppercase;padding:12px 28px;z-index:9;white-space:nowrap">${esc(text)}</div>`;
 const slide = (t, html) => `<div class="s" style="background:${t.bg}">${html}${grain}</div>`;
@@ -65,7 +77,8 @@ const head = (n, p, t, { x = 60, y = 50, w = 960, numSize = 300, handleSize = 10
       ${p.name ? `<div style="font-weight:700;font-size:${Math.round(handleSize * 0.44)}px;line-height:1.15;color:${t.sub};margin-top:14px">${esc(p.name)}</div>` : ''}
     </div></div>`;
 const bar = (x, y, w, text, t) => `<div class="ab fit" style="left:${x}px;top:${y}px;max-width:${w}px;background:${t.barBg};color:${t.barC};font-weight:600;font-size:42px;line-height:1.2;padding:14px 28px;z-index:6" data-fit="what">${esc(text)}</div>`;
-const why = (x, y, w, h, text, t, fs = 50) => `<div class="ab fit" style="left:${x}px;top:${y}px;width:${w}px;max-height:${h}px;background:${t.card};color:${t.cardC};padding:36px 42px;font-weight:600;font-size:${fs}px;line-height:1.18;box-shadow:14px 14px 0 ${t.shad};z-index:6" data-fit="why">${esc(text)}</div>`;
+// Her commentary, handwritten straight on the background (Mercedes 2026-12-10: handwritten font + doodles, no card).
+const why = (x, y, w, h, text, t, fs = 66) => `<div class="ab fit" style="left:${x}px;top:${y}px;width:${w}px;max-height:${h}px;${HW};color:${t.title};font-size:${fs}px;rotate:-1.5deg;z-index:6" data-fit="why">${esc(text)}</div>`;
 
 const LAYOUTS = {
   // One big framed photo or screenshot.
@@ -73,14 +86,16 @@ const LAYOUTS = {
     ${bar(60, 340, 960, p.what, t)}
     ${blob(560, 760, 680, t.blob)}
     ${frame(60, 460, 960, 600, t, img(p.images?.[0], p.focus, `photo of @${p.handle || 'handle'}'s product\n(4:3, landscape)`))}
-    ${why(60, 1120, 960, 280, p.why, t, 48)}`,
+    ${why(60, 1110, 820, 300, p.why, t)}
+    ${dd('arrowUp', 890, 1100, 150, t.num)}${dd('heart', 950, 1300, 80, t.num, 10)}`,
   // Their Instagram on a phone (a profile or post screenshot), reason on the left.
   phone: (n, p, t) => `${head(n, p, t)}
     ${blob(480, 520, 760, t.blob)}
     ${phone(580, 380, 440, t, img(p.images?.[0], p.focus || '50% 0%', `screenshot of @${p.handle || 'handle'}'s Instagram`))}
     ${bar(60, 420, 470, p.what, t)}
-    ${why(60, 760, 480, 560, p.why, t, 50)}
-    ${aster(80, 1340, 70, t.num)}`,
+    ${dd('arrowRight', 330, 560, 190, t.num, 5)}
+    ${why(60, 780, 470, 560, p.why, t)}
+    ${dd('sparkle', 70, 1350, 60, t.num)}`,
   // Two or three product photos as polaroids.
   polaroids: (n, p, t) => {
     const ims = (p.images?.length ? p.images : [null, null, null]).slice(0, 3);
@@ -88,7 +103,8 @@ const LAYOUTS = {
     return `${head(n, p, t)}
       ${bar(60, 340, 960, p.what, t)}
       ${ims.map((s, i) => polaroid(...spots[i].slice(0, 3), img(s, p.focus, 'product photo\n(square)'), spots[i][3]) + tape(spots[i][0] + spots[i][2] / 2 - 85, spots[i][1] - 22, i % 2 ? 5 : -5)).join('')}
-      ${why(60, 1110, 960, 290, p.why, t, 48)}`;
+      ${why(60, 1130, 820, 290, p.why, t)}
+      ${dd('arrowUp', 890, 1110, 150, t.num)}${dd('sparkle', 960, 1320, 60, t.num)}`;
   },
 };
 // Two accounts on one slide (used only when there are more than 17).
@@ -109,22 +125,41 @@ const pickImgs = (R.cover?.images || picks.flatMap((p) => p.images || [])).slice
 const coverShots = [0, 1, 2].map((i) => img(pickImgs[i], null, ''));
 const slides = [];
 
-// 1 Cover: giant number, the promise, three of the picks' photos.
-slides.push(slide(T.paper, `
+// 1 Cover. With cover.hand: handwritten lead-in + caps lines + a bar (Mercedes 2026-12-10: "Sharing my favorite handmade
+// business finds of the week"). Without it: giant number + caps lines.
+const C = R.cover || {};
+slides.push(slide(T.paper, C.hand ? `
+  ${blob(500, 860, 760, SKY)}
+  <div class="ab" style="left:66px;top:70px;${HW};font-size:128px;color:${NAVY};rotate:-3deg;z-index:5;white-space:nowrap">${esc(C.hand)}</div>
+  <div class="ab" style="left:62px;top:240px;width:1000px;${AN};font-size:150px;line-height:.92;color:${NAVY};text-transform:uppercase;z-index:4">${(C.lines || []).map(esc).join('<br>')}</div>
+  ${C.bar ? `<div class="ab" style="left:60px;top:560px;rotate:-2deg;background:${NAVY};color:#fff;${AN};font-size:92px;line-height:1;padding:16px 34px 20px;z-index:9;white-space:nowrap;text-transform:uppercase">${esc(C.bar)}</div>` : ''}
+  ${dd('sparkle', 760, 575, 80, SKY)}${dd('heart', 930, 260, 100, NAVY, 12)}
+  ${frame(60, 830, 420, 420, T.paper, coverShots[0], { rot: -5, z: 3 })}
+  ${frame(400, 790, 380, 380, T.paper, coverShots[1], { rot: 4, z: 4 })}
+  ${frame(660, 960, 370, 370, T.paper, coverShots[2], { rot: -3, z: 5 })}` : `
   ${blob(520, 830, 700, SKY)}
   <div class="ab" style="left:60px;top:60px;${AN};font-size:400px;line-height:.8;color:${SKY};z-index:4">${esc(N)}</div>
-  <div class="ab" style="left:62px;top:${400 + 20}px;width:960px;${AN};font-size:150px;line-height:.92;color:${NAVY};text-transform:uppercase;z-index:4">${(R.cover?.lines || ['small shops', "I can't stop", 'sharing']).map(esc).join('<br>')}</div>
+  <div class="ab" style="left:62px;top:${400 + 20}px;width:960px;${AN};font-size:150px;line-height:.92;color:${NAVY};text-transform:uppercase;z-index:4">${(C.lines || ['small shops', "I can't stop", 'sharing']).map(esc).join('<br>')}</div>
   ${frame(80, 960, 400, 400, T.paper, coverShots[0], { rot: -5, z: 3 })}
   ${frame(420, 900, 360, 360, T.paper, coverShots[1], { rot: 4, z: 4 })}
   ${frame(680, 1020, 340, 340, T.paper, coverShots[2], { rot: -3, z: 5 })}
-  ${R.cover?.bar ? tag(60, 870, R.cover.bar, NAVY, '#fff', -2).replace('z-index:9', 'z-index:9') : ''}
+  ${C.bar ? tag(60, 870, C.bar, NAVY, '#fff', -2) : ''}
   ${aster(900, 110, 90, NAVY)}`));
 
-// 2 Second hook: her words, as a format change.
-slides.push(slide(T.navy, `
-  <div class="ab" style="left:60px;top:110px;width:960px;${AN};font-size:132px;line-height:.95;color:#fff;text-transform:uppercase;z-index:4">${esc(R.hook2?.top || 'I spend hours every week on small business accounts')}</div>
-  <div class="ab fit" style="left:60px;top:840px;width:900px;max-height:400px;background:${PAPER};color:${NAVY};padding:52px 58px;font-weight:700;font-size:62px;line-height:1.12;z-index:4;box-shadow:14px 14px 0 ${SKY}" data-fit="hook2">${esc(R.hook2?.card || 'These are the ones I loved SO much I had to share with you.')}</div>
-  ${tag(500, 1290, R.hook2?.tag || 'swipe + go follow', SKY, NAVY, -3)}
+// 2 Second hook (Mercedes 2026-12-10, her words): a wall of the picks' photos behind (the hours of scrolling), the big
+// number from her sentence, then the handful card. hook2.parts = [[text, 'lead'|'big'|'caps'], ...], hook2.card.
+const allImgs = picks.flatMap((p) => (p.images || []).slice(0, 1).map((s) => [s, p.focus])).filter(([s]) => s);
+const wall = allImgs.length ? `<div class="ab" style="inset:-40px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;rotate:-4deg;z-index:1">${Array.from({ length: 48 }, (_, i) => `<div style="aspect-ratio:1;overflow:hidden">${img(...allImgs[(i * 5) % allImgs.length], '')}</div>`).join('')}</div>
+  <div class="ab" style="inset:0;background:rgba(10,25,48,.84);z-index:2"></div>` : '';
+const partStyle = { lead: `font-weight:700;font-size:64px;line-height:1.1;color:#fff`, big: `${AN};font-size:250px;line-height:.86;color:${SKY};text-transform:uppercase`, caps: `${AN};font-size:96px;line-height:.95;color:#fff;text-transform:uppercase` };
+const H2 = R.hook2 || {};
+slides.push(slide(T.navy, H2.parts ? `${wall}
+  <div class="ab" style="left:60px;top:90px;width:960px;z-index:4">${H2.parts.map(([t, k]) => `<div style="${partStyle[k]};margin-bottom:${k === 'big' ? 10 : 6}px">${esc(t)}</div>`).join('')}</div>
+  <div class="ab fit" style="left:60px;top:930px;width:940px;max-height:360px;background:${PAPER};color:${NAVY};rotate:-1.5deg;padding:42px 50px;${HW};font-size:78px;z-index:5;box-shadow:14px 14px 0 ${SKY}" data-fit="hook2">${esc(H2.card)}</div>
+  ${dd('arrowDown', 840, 720, 170, SKY, 0)}` : `
+  <div class="ab" style="left:60px;top:110px;width:960px;${AN};font-size:132px;line-height:.95;color:#fff;text-transform:uppercase;z-index:4">${esc(H2.top || 'I spend hours every week on small business accounts')}</div>
+  <div class="ab fit" style="left:60px;top:840px;width:900px;max-height:400px;background:${PAPER};color:${NAVY};padding:52px 58px;font-weight:700;font-size:62px;line-height:1.12;z-index:4;box-shadow:14px 14px 0 ${SKY}" data-fit="hook2">${esc(H2.card || 'These are the ones I loved SO much I had to share with you.')}</div>
+  ${tag(500, 1290, H2.tag || 'swipe + go follow', SKY, NAVY, -3)}
   ${aster(900, 700, 90, SKY)}`));
 
 // 3 .. : one account per slide, layouts rotate so no two in a row match; backgrounds rotate paper / navy / sky.
@@ -154,11 +189,18 @@ const followBtn = `<div class="ab" style="left:60px;top:1250px;display:flex;alig
 const keywordBox = `<div class="ab" style="left:60px;top:1230px;background:${NAVY};color:#fff;padding:22px 34px 26px;z-index:5">
     <div style="${AN};font-size:96px;line-height:1">Comment ${esc(cta.keyword)}</div>
     <div style="font-weight:600;font-size:40px;margin-top:8px">${esc(cta.line || '')}</div></div>`;
+// Scrapbook CTA (Mercedes 2026-12-10: the plain version was "too basic"): the picks as taped polaroids around a navy
+// card, the ask handwritten with an arrow to a comment bubble, and a Follow button.
+const ctaPics = picks.filter((p) => p.images?.[0]).slice(0, 6);
+const ctaSpots = [[20, 30, 300, -7], [390, 10, 300, 4], [745, 40, 300, -3], [10, 1180, 300, 5], [385, 1210, 300, -4], [750, 1170, 300, 6]];
+const pol = (sp, p) => polaroid(sp[0], sp[1], sp[2], img(p.images[0], p.focus, ''), sp[3]).replace('padding:22px 22px 80px', 'padding:16px 16px 56px') + tape(sp[0] + sp[2] / 2 - 70, sp[1] - 18, sp[3] > 0 ? 5 : -5, 140);
 slides.push(slide(T.sky, `
-  <div class="ab" style="left:60px;top:80px;width:960px;${AN};font-size:130px;line-height:.92;color:${NAVY};text-transform:uppercase;z-index:4">${esc(cta.title || 'Follow me for more small business content')}</div>
-  ${frame(160, 470, 760, 440, T.sky, `<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;height:100%;gap:6px;background:${NAVY}">${picks.slice(0, 6).map((p) => `<div style="overflow:hidden">${img(p.images?.[0], p.focus, '')}</div>`).join('')}</div>`, { rot: -2 })}
-  ${cta.ask === false ? '' : `<div class="ab fit" style="left:60px;top:990px;width:960px;max-height:200px;background:#fff;color:${NAVY};rotate:-1.5deg;padding:30px 42px;font-weight:700;font-size:52px;line-height:1.15;box-shadow:14px 14px 0 ${NAVY};z-index:6" data-fit="ask">${esc(cta.ask || 'Who should I share next? Comment a handmade shop you love.')}</div>`}
-  ${cta.keyword ? keywordBox : followBtn}`));
+  ${ctaPics.map((p, i) => pol(ctaSpots[i], p)).join('')}
+  <div class="ab" style="left:70px;top:420px;width:940px;background:${NAVY};padding:44px 52px 52px;rotate:-1deg;z-index:6;box-shadow:14px 14px 0 #fff">
+    <div style="${AN};font-size:112px;line-height:.95;color:#fff;text-transform:uppercase">${esc(cta.title || 'Follow me for more small business content')}</div></div>
+  ${cta.keyword ? keywordBox.replace('top:1230px', 'top:900px') : `<div class="ab" style="left:640px;top:800px;rotate:4deg;background:#fff;color:${NAVY};font-weight:800;font-size:64px;line-height:1;padding:24px 64px 28px;border-radius:22px;z-index:9;box-shadow:10px 10px 0 ${NAVY}">Follow</div>`}
+  ${cta.ask === false ? '' : `<div class="ab fit" style="left:60px;top:900px;width:800px;max-height:240px;${HW};font-size:70px;color:${NAVY};rotate:-2deg;z-index:7" data-fit="ask">${esc(cta.ask || 'Who should I share next? Comment a handmade shop you love.')}</div>
+  ${dd('arrowRight', 820, 900, 130, NAVY, 10)}${dd('bubble', 900, 1010, 110, NAVY)}`}`));
 
 if (slides.length > 20) throw new Error(`${slides.length} slides: Instagram allows 20.`);
 

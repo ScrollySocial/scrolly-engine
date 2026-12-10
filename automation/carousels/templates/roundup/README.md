@@ -4,12 +4,15 @@
 Zine look (approved 2026-12-10): Anton caps, big numbers, bar labels, clean framed images, paper / navy / sky, grain.
 
 ## Slides
-1. Cover: giant count (auto from the number of picks), 3-line promise, 3 of the picks' photos.
-2. Second hook (navy): her "I spend hours..." line + "loved SO much" card.
-3+. One account per slide: number, @handle, business name, "what they make" bar, "why I love it" card.
+1. Cover: handwritten "Sharing my favorite" + HANDMADE BUSINESS FINDS + "OF THE WEEK" bar + 3 photos (`cover.hand/lines/bar/images`;
+   drop `cover.hand` for the giant-number version).
+2. Second hook (navy, her words 2026-12-10): "I spent hours looking at OVER 1K small business accounts over the past week"
+   over a dimmed wall of the picks' photos, then a handwritten card "Here are a handful that I absolutely had to share with all of you!".
+3+. One account per slide: number, @handle, business name, "what they make" bar, her "why" commentary
+   handwritten (Caveat bold) straight on the background with doodles (arrow to the photo, heart, sparkle).
    Layouts rotate so no two in a row match: `frame` (one photo), `phone` (IG screenshot on a phone), `polaroids` (2-3 product photos).
    Backgrounds rotate paper / navy / sky.
-Last: "Follow me for more small business content" + photo grid of the picks + "Who should I share next? Comment a handmade
+Last (scrapbook): six picks as taped polaroids around a navy "Follow me for more small business content" card + "Who should I share next? Comment a handmade
 shop you love." (`cta.ask`, so the comments feed the next roundup) + a Follow button (her picks 2026-12-10).
 
 10 to 17 accounts = one per slide. 18 to 34 = the extras pair up two to a slide (Instagram's limit is 20 slides).

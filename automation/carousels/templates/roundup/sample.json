@@ -2,18 +2,30 @@
   "id": "_template-roundup",
   "_how": "Copy this file to posts/<id>/roundup.json, set id, fill one entry per account (10 to 17 fits one per slide; up to 34 pairs up). images: paths relative to this file. kind: screenshot (their IG on a phone) or photo. layout (optional): frame, phone or polaroids. Then: node templates/roundup/render.mjs posts/<id>/roundup.json",
   "cover": {
+    "hand": "Sharing my favorite",
     "lines": [
-      "small shops",
-      "I can't stop",
-      "sharing"
+      "handmade",
+      "business finds"
     ],
-    "bar": "makers + creators worth a follow",
+    "bar": "of the week",
     "images": []
   },
   "hook2": {
-    "top": "I spend hours every week on small business accounts",
-    "card": "These are the ones I loved SO much I had to share with you.",
-    "tag": "swipe + go follow"
+    "parts": [
+      [
+        "I spent hours looking at",
+        "lead"
+      ],
+      [
+        "over 1k",
+        "big"
+      ],
+      [
+        "small business accounts over the past week",
+        "caps"
+      ]
+    ],
+    "card": "Here are a handful that I absolutely had to share with all of you!"
   },
   "picks": [
     {

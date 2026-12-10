@@ -2,12 +2,12 @@
   "id": "2026-12-10-small-shop-roundup-1",
   "_how": "Small shop roundup #1. Template: templates/roundup (README). why lines are Claude drafts from each post; swap in Mercedes's own reasons.",
   "cover": {
+    "hand": "Sharing my favorite",
     "lines": [
-      "small shops",
-      "I can't stop",
-      "sharing"
+      "handmade",
+      "business finds"
     ],
-    "bar": "makers + creators worth a follow",
+    "bar": "of the week",
     "images": [
       "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/02-little_woodpecker_pottery-i0.jpg",
       "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/05-jodieostenfeldart-i1.jpg",
@@ -15,9 +15,21 @@
     ]
   },
   "hook2": {
-    "top": "I spend hours every week on small business accounts",
-    "card": "These are the ones I loved SO much I had to share with you.",
-    "tag": "swipe + go follow"
+    "parts": [
+      [
+        "I spent hours looking at",
+        "lead"
+      ],
+      [
+        "over 1k",
+        "big"
+      ],
+      [
+        "small business accounts over the past week",
+        "caps"
+      ]
+    ],
+    "card": "Here are a handful that I absolutely had to share with all of you!"
   },
   "picks": [
     {
@@ -135,13 +147,13 @@
     {
       "handle": "happyorganics.co",
       "name": "Happy Organics",
-      "what": "Beeswax candles",
-      "why": "Handmade beeswax candles shaped like fruit and vegetables, made in Los Angeles.",
+      "what": "Fruit + veggie beeswax candles",
+      "why": "Beeswax candles that look exactly like corn, apples, pears and berries. Their whole stand is a candle farm.",
       "layout": "frame",
       "images": [
-        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/10-happyorganics.co-i1.jpg"
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/10-happyorganics.co-v4.9.jpg"
       ],
-      "focus": "50% 50%",
+      "focus": "50% 92%",
       "post": "https://www.instagram.com/p/DgQ1-uygQ9n/"
     },
     {
