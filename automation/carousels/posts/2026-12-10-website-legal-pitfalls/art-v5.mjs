@@ -16,7 +16,8 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Anton&family=Jost:wght@4
 
 const grain = `url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27300%27%20height=%27300%27%3E%3Cfilter%20id=%27n%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%27.85%27%20numOctaves=%272%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20.13%200%27/%3E%3C/filter%3E%3Crect%20width=%27300%27%20height=%27300%27%20filter=%27url%28%23n%29%27/%3E%3C/svg%3E)`;
 // torn-paper edge: jagged polygon, seeded so renders repeat
-function torn(seed, { top = true, bottom = true, left = false, right = false, amp = 16 } = {}) {
+function torn() { return ''; }
+function tornOld(seed, { top = true, bottom = true, left = false, right = false, amp = 16 } = {}) {
   let s = seed; const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
   const pts = []; const n = 40;
   for (let i = 0; i <= n; i++) pts.push(`${(i / n) * 100}% ${top ? r() * amp : 0}px`);
@@ -176,7 +177,7 @@ const slides = [
   `<div class="s" style="${navyG}">
     <div class="ab cap" style="left:66px;top:80px;font-size:190px;color:${OFF}">Fake<br><span style="color:${SKY}">reviews</span></div>
     <div class="ab body" style="left:70px;top:500px;width:920px;color:${OFF};font-size:46px">Never buy reviews or write your own. The FTC's 2024 rule lets it fine businesses over fake reviews.</div>
-    ${img('cut/stars-trophy.png', 60, 640, 1000, 0, 'sh', 5)}
+    <div class="ab" style="left:70px;top:760px;font-size:170px;letter-spacing:6px;color:#f5b400;line-height:1">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
     ${label(70, 1290, 'only real customers', SKY, NAVY, 56, -2)}
     
   </div>`,
@@ -185,7 +186,7 @@ const slides = [
     <div class="ab" style="left:0;top:0;width:1080px;height:640px;${navyG};${torn(91, { top: false, amp: 26 })}"></div>
     <div class="ab cap" style="left:66px;top:90px;font-size:260px;color:${OFF}">Save<br><span style="color:${SKY}">this</span></div>
     ${judge(380, 890, 780)}
-    ${note(70, 740, 900, 'Go through your site one pitfall at a time.', 95, -1.5, 60)}
+    ${note(60, 740, 560, 'Go through your site one pitfall at a time.', 95, -1.5, 56)}
     
   </div>`,
 ];
