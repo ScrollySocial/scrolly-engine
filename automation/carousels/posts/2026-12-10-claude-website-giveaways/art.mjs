@@ -314,75 +314,82 @@ slides[2] = zslide(T.navy, `
   ${tag(560, 1180, 'swipe for all 10', SKY, NAVY, -3)}
   ${bolt(920, 640, 90, SKY, 12)}${aster(80, 1230, 90, SKY)}`);
 
+// Straight-on screen (Mercedes 2026-12-10: the angled laptop made the page unreadable; "full screen/page recordings or
+// just the top screen, no keyboard"). The page fills a big flat 16:10 screen; view = [vx, vy, vw] page pixels across it.
+const FLAT = { x: 40, y: 590, w: 1000 };
+const flat = (t, name, [vx, vy, vw], rings = [], { ringColor = SKY, video = false } = {}) => {
+  const sc = FLAT.w / vw, h = Math.round(FLAT.w * 10 / 16);
+  const ringHtml = rings.map(([px, py, pw, ph]) => `<div style="position:absolute;left:${(px - vx) * sc - 24}px;top:${(py - vy) * sc - 20}px;width:${pw * sc + 48}px;height:${ph * sc + 40}px">${ringSvg(ringColor)}</div>`).join('');
+  return `<div class="ab" style="left:${FLAT.x}px;top:${FLAT.y}px;width:${FLAT.w + 12}px;height:${h + 12}px;border:6px solid ${t.line};box-shadow:14px 14px 0 ${t.shad};background:#fff;z-index:3">
+    <div style="position:absolute;inset:0;overflow:hidden"><img ${video ? 'id="scroll" ' : ''}src="${SHOT(name)}" style="position:absolute;left:${-vx * sc}px;top:${-vy * sc}px;width:${1440 * sc}px">${ringHtml}</div></div>`;
+};
+
 // 3 Eyebrow text
 slides[3] = zslide(T.paper, `
   ${zhead(1, 'Eyebrow<br>text', 'Tiny spaced-out capitals on top of a heading.', T.paper)}
-  ${blob(620, 900, 600, SKY)}
-  ${laptop('restaurant', [420, 3460, 600], [[655, 3522, 130, 24]])}
-  ${tag(80, 1250, 'on every section', NAVY, '#fff', -3)}`);
+  ${blob(640, 1000, 600, SKY)}
+  ${flat(T.paper, 'restaurant', [420, 3460, 600], [[655, 3522, 130, 24]])}
+  ${tag(80, 1290, 'on every section', NAVY, '#fff', -3)}`);
 
 // 4 Decorative lines
 slides[4] = zslide(T.navy, `
   ${zhead(2, 'Decorative<br>lines', "Little dividers that don't separate anything.", T.navy)}
-  ${laptop('restaurant', [180, 3460, 1080], [[575, 3640, 290, 32], [230, 3716, 315, 22]])}
-  ${tag(80, 1250, 'three on one screen', SKY, NAVY, -3)}`);
+  ${flat(T.navy, 'restaurant', [180, 3460, 1080], [[575, 3640, 290, 32], [230, 3716, 315, 22]])}
+  ${tag(80, 1290, 'three on one screen', SKY, NAVY, -3)}`);
 
 // 5 One word set apart
 slides[5] = zslide(T.sky, `
   ${zhead(3, 'One word<br>set apart', 'In italics, in a new colour, or both.', T.sky)}
-  ${laptop('restaurant', [260, 220, 920], [[905, 312, 190, 75], [345, 400, 360, 95]], { ringColor: NAVY })}
-  ${c('directory', 560, 1150, 460, { rot: 3, rings: [[90, 240, 320, 80]], ringColor: NAVY, ...fr(T.sky), z: 6 })}`);
+  ${flat(T.sky, 'restaurant', [260, 220, 920], [[905, 312, 190, 75], [345, 400, 360, 95]], { ringColor: NAVY })}
+  ${c('directory', 560, 1235, 460, { rot: 3, rings: [[90, 240, 320, 80]], ringColor: NAVY, ...fr(T.sky), z: 6 })}`);
 
 // 6 Two buttons in the hero
 slides[6] = zslide(T.paper, `
   ${zhead(4, 'Two buttons<br>in the hero', 'Side by side: one filled, one outlined.', T.paper)}
   ${blob(-180, 760, 620, SKY)}
-  ${laptop('restaurant', [260, 420, 920], [[448, 742, 544, 86]])}
-  ${c('saasButtons', 80, 1200, 600, { rot: -2, ...fr(T.paper), z: 6 })}`);
+  ${flat(T.paper, 'restaurant', [260, 420, 920], [[448, 742, 544, 86]])}
+  ${c('saasButtons', 80, 1260, 600, { rot: -2, ...fr(T.paper), z: 6 })}`);
 
 // 7 Em dashes
 slides[7] = zslide(T.navy, `
   ${zhead(5, 'Em<br>dashes', 'One of these example pages has 69 of them.', T.navy)}
-  ${laptop('saas', [300, 160, 900], [[705, 318, 100, 36]])}
-  <div class="ab" style="left:60px;top:1170px;${AN};font-size:240px;color:${SKY};z-index:6">69</div>
-  ${tag(330, 1270, 'dashes on one page', SKY, NAVY, -3)}`);
+  ${flat(T.navy, 'saas', [300, 160, 900], [[705, 318, 100, 36]])}
+  <div class="ab" style="left:60px;top:1225px;${AN};font-size:190px;color:${SKY};z-index:6">69</div>
+  ${tag(300, 1300, 'dashes on one page', SKY, NAVY, -3)}`);
 
 // 8 Arrows
 slides[8] = zslide(T.sky, `
   ${zhead(6, 'An arrow on<br>every button', 'Even when it goes nowhere new.', T.sky)}
-  ${laptop('abarank', [20, 380, 760], [[80, 675, 580, 80]], { ringColor: NAVY })}
-  ${c('hireArrows', 520, 1170, 500, { rot: 2, ...fr(T.sky), z: 6 })}`);
+  ${flat(T.sky, 'abarank', [20, 380, 760], [[80, 675, 580, 80]], { ringColor: NAVY })}`);
 
 // 10 Overexplaining
 slides[10] = zslide(T.navy, `
   ${zhead(8, 'Over-<br>explaining', 'A little reassurance tucked into every sentence.', T.navy)}
-  ${laptop('landearly', [60, 2200, 820], [[105, 2322, 385, 58], [300, 2488, 360, 40]])}
-  ${tag(80, 1260, 'nobody asked', SKY, NAVY, -3)}`);
+  ${flat(T.navy, 'landearly', [60, 2200, 820], [[105, 2322, 385, 58], [300, 2488, 360, 40]])}
+  ${tag(80, 1290, 'nobody asked', SKY, NAVY, -3)}`);
 
 // 12 Checkmark promises
 slides[12] = zslide(T.paper, `
   ${zhead(10, 'Checkmark<br>promises', 'A row of tiny reassurances under the buttons.', T.paper)}
   ${blob(600, 900, 620, SKY)}
-  ${laptop('landearly', [790, 200, 640], [[835, 370, 560, 80]])}
-  ${c('caseChecks', 60, 1200, 600, { rot: -2, ...fr(T.paper), z: 6 })}`);
+  ${flat(T.paper, 'landearly', [790, 240, 640], [[835, 370, 560, 80]])}`);
 
-// 13 CTA (keyword to confirm with Mercedes)
+// 13 CTA: a savable checklist of all 10 (zine checklist tile). Keyword still to confirm with Mercedes.
 slides[13] = zslide(T.sky, `
-  ${blob(560, 860, 700, '#f1efea')}
-  <div class="ab" style="left:60px;top:170px;${AN};font-size:170px;line-height:.92;color:${NAVY};z-index:4">Save this for<br>when you<br>build yours</div>
-  <div class="ab" style="left:60px;top:830px;background:${NAVY};color:#fff;font-family:Jost;font-weight:600;font-size:56px;line-height:1.2;padding:20px 34px;z-index:5">Ask Claude to leave all 10 out.</div>
-  ${ar(120, 960, 230, NAVY)}${aster(940, 1010, 80, '#fff')}${bolt(860, 1180, 90, NAVY, 10)}`);
+  <div class="ab" style="left:60px;top:60px;${AN};font-size:150px;line-height:.92;color:${NAVY};z-index:4">Check before<br>you publish</div>
+  <div class="ab" style="left:60px;top:390px;width:960px;background:#fff;padding:20px 50px 24px 20px;z-index:4;box-shadow:14px 14px 0 ${NAVY};border:6px solid ${NAVY};color:${NAVY}"><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">1</span><span style="font-weight:600;font-size:46px">Eyebrow text</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">2</span><span style="font-weight:600;font-size:46px">Decorative lines</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">3</span><span style="font-weight:600;font-size:46px">One word set apart</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">4</span><span style="font-weight:600;font-size:46px">Two buttons in the hero</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">5</span><span style="font-weight:600;font-size:46px">Em dashes</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">6</span><span style="font-weight:600;font-size:46px">Arrows on every button</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">7</span><span style="font-weight:600;font-size:46px">Boxes around everything</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">8</span><span style="font-weight:600;font-size:46px">Overexplaining</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">9</span><span style="font-weight:600;font-size:46px">Sections taller than the screen</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">10</span><span style="font-weight:600;font-size:46px">Checkmark promises</span></div></div>
+  <div class="ab" style="left:60px;top:1250px;background:${NAVY};color:#fff;font-family:Jost;font-weight:600;font-size:46px;line-height:1.2;padding:18px 30px;white-space:nowrap;z-index:5">Save this. Ask Claude to leave all 10 out.</div>`);
 
 // ---------- video slides: a screen window that scrolls through a page ----------
 const VIDEO = {
   9: { t: T.paper, n: 7, title: 'A box around<br>everything', sub: 'Every point gets its own card.', shot: 'saas', from: 700, to: 5300, note: 'box, box, box' },
   11: { t: T.sky, n: 9, title: 'Sections taller<br>than your screen', sub: 'You keep scrolling and it still hasn\u2019t ended.', shot: 'landearly', from: 1900, to: 6400, note: 'still scrolling' },
 };
-const SCREEN = { w: 1440 }; // the page scrolls inside the laptop screen (virtual 1440 wide)
+const SCREEN = { w: 1000 }; // the page scrolls inside the laptop screen (virtual 1440 wide)
 const videoSlide = (v) => zslide(v.t, `
     ${zhead(v.n, v.title, v.sub, v.t)}
-    ${laptop(v.shot, [0, v.from, 1440], [], { video: true })}
-    ${tag(80, 1270, v.note, v.t.barBg, v.t.barC, -3)}`);
+    ${flat(v.t, v.shot, [0, v.from, 1440], [], { video: true })}
+    ${tag(80, 1290, v.note, v.t.barBg, v.t.barC, -3)}`);
 
 const out = path.join(P, 'scrapbook', ID);
 mkdirSync(out, { recursive: true });
