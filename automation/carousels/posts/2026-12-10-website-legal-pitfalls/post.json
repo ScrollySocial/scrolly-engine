@@ -10,23 +10,78 @@
     "topic": "Legal pitfalls on small business websites",
     "mainPoint": "Most website legal risk comes from a handful of fixable basics; check them yourself instead of trusting a widget",
     "structure": "lawsuit number, then 8 pitfalls each with the fix (3 accessibility, overlays, privacy, images, email, reviews)",
-    "ending": "Comment-keyword CTA (keyword to confirm with Mercedes; Save CTA as placeholder)",
-    "slide2Check": "Clipped note on navy stripes with the 3,117 lawsuits number: works alone as a cover and points forward to what they look for",
-    "look": "Collage look (approved 2026-12-09): art in posts/<id>/art.mjs, rendered to photos/scrapbook/<id>/"
+    "ending": "Save CTA, said by the judge as an Instagram-style comment (Mercedes 2026-12-09: keep Save this)",
+    "slide2Check": "The 3,117 lawsuits number in giant type with a gavel: works alone as a cover and raises the stakes of the title",
+    "look": "Zine look from her template grid, brand colors, clean straight edges (no torn paper). Art in posts/<id>/art-v5.mjs, rendered to photos/scrapbook/<id>/slide-N.png"
   },
   "media": {},
   "slides": [
-    { "layout": "image", "media": "663e500f51", "text": "Small Business Website Legal Pitfalls you Need to Know!", "design": "cover" },
-    { "layout": "image", "media": "b54bc00341", "text": "3,117 website accessibility lawsuits in US federal courts in 2025. Here's what they look for", "design": "note" },
-    { "layout": "image", "media": "950c0a0f8d", "text": "Alt tags: give every image alt text that says what it shows. Purely decorative images get an empty one.", "design": "code" },
-    { "layout": "image", "media": "c96ffdec74", "text": "Text needs a contrast ratio of at least 4.5 to 1 with its background. Big headlines need 3 to 1.", "design": "number" },
-    { "layout": "image", "media": "96176b4851", "text": "Put your mouse away and press Tab. You should reach every link and button, in an order that makes sense.", "design": "keyboard" },
-    { "layout": "image", "media": "bd7fca5e13", "text": "An accessibility widget is not a shortcut. In 2025 the FTC made accessiBe pay $1 million over claims its AI tool could make any site compliant.", "design": "browser" },
-    { "layout": "image", "media": "f5c7f5cba2", "text": "Privacy policy: collect emails or names? California law requires a posted privacy policy, even if your business is in another state.", "design": "footer" },
-    { "layout": "image", "media": "bf961c68a2", "text": "Found it on Google is not permission. Copyright damages run $750 to $30,000 per image, up to $150,000 if willful.", "design": "polaroid" },
-    { "layout": "image", "media": "61fbae28d5", "text": "Every marketing email needs your physical mailing address and a working unsubscribe link. Honor opt-outs within 10 business days.", "design": "email" },
-    { "layout": "image", "media": "f9fdd0c73d", "text": "Reviews: never buy reviews or write your own. The FTC's 2024 rule lets it fine businesses over fake reviews.", "design": "reviews" },
-    { "layout": "image", "media": "06129ca858", "text": "Save this and go through your site one pitfall at a time.", "design": "cta" }
+    {
+      "layout": "image",
+      "media": "663e500f51",
+      "text": "Small Business Website Legal Pitfalls you Need to Know!",
+      "design": "cover, judge in sunglasses"
+    },
+    {
+      "layout": "image",
+      "media": "b54bc00341",
+      "text": "3,117 website accessibility lawsuits in US federal courts in 2025",
+      "design": "number, gavel"
+    },
+    {
+      "layout": "image",
+      "media": "950c0a0f8d",
+      "text": "Alt tags: give every image alt text that says what it shows. Purely decorative images get an empty one.",
+      "design": "polaroid + alt code"
+    },
+    {
+      "layout": "image",
+      "media": "c96ffdec74",
+      "text": "Site colors: text needs a contrast ratio of at least 4.5 to 1 with its background. Big headlines need 3 to 1. Pale grey fails, dark text passes.",
+      "design": "color fan + two buttons"
+    },
+    {
+      "layout": "image",
+      "media": "96176b4851",
+      "text": "Press Tab: put your mouse away. You should reach every link and button, in an order that makes sense. Tab jumps to the next link, Enter clicks it.",
+      "design": "Tab and Enter keys"
+    },
+    {
+      "layout": "image",
+      "media": "bd7fca5e13",
+      "text": "Attention: a widget won't fix your site. In 2025 the FTC made accessiBe pay $1 million over claims its AI tool could make any site compliant. Fix the site itself.",
+      "design": "FTC card + bandaid"
+    },
+    {
+      "layout": "image",
+      "media": "f5c7f5cba2",
+      "text": "Privacy policy: collect emails or names? California law requires a posted privacy policy, even if your business is in another state. Link it in your footer.",
+      "design": "lock + California"
+    },
+    {
+      "layout": "image",
+      "media": "bf961c68a2",
+      "text": "Found it on Google? $750 to $30,000 per image in copyright damages, up to $150,000 if willful. Use your own photos.",
+      "design": "camera"
+    },
+    {
+      "layout": "image",
+      "media": "61fbae28d5",
+      "text": "Checklist, every marketing email: your physical mailing address, a working unsubscribe link, opt-outs honored within 10 business days.",
+      "design": "checklist + mailbox"
+    },
+    {
+      "layout": "image",
+      "media": "f9fdd0c73d",
+      "text": "Fake reviews: never buy reviews or write your own. The FTC's 2024 rule lets it fine businesses over fake reviews. Only real customers.",
+      "design": "five stars"
+    },
+    {
+      "layout": "image",
+      "media": "06129ca858",
+      "text": "Save this. Check your site one pitfall at a time, before it ends up in my courtroom. (comment from the judge)",
+      "design": "judge comment"
+    }
   ],
   "cta": {
     "type": "save"
