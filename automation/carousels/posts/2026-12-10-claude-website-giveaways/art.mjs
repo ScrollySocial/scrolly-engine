@@ -159,7 +159,27 @@ COVERS.refs = `<div class="s" style="background:${SKY};--serif:${FF};--sw:${FW}"
   ${sparkle(930, 110, 70)}${sparkle(980, 210, 40)}${sparkle(60, 600, 50)}${sparkle(860, 640, 46)}
   ${grain}
 </div>`;
-slides[1] = COVERS[process.env.COVER || 'refs'];
+// Start-over cover (2026-12-10), from her ref 6 (cut-out ransom-note words, big star shape, collage scraps, paper grain):
+// each title word on its own paper scrap; the "evidence" = small circled scraps of real Claude-built pages.
+const scrap = (x, y, html, { rot = 0, bg = '#fff', c = NAVY, font = 'Jost', w = 800, fs = 120, pad = '6px 24px 12px', z = 6, seed = 1 } = {}) => {
+  const j = (i) => ((Math.sin(seed * 9.7 + i * 3.1) + 1) * 2.2).toFixed(1);
+  const clip = `polygon(0 ${j(1)}%,${30 + +j(2)}% 0,${70 - +j(3)}% ${j(4)}%,100% 0,${100 - +j(5)}% ${50 + +j(6)}%,100% 100%,${60 + +j(7)}% ${100 - +j(8)}%,${20 + +j(9)}% 100%,0 100%,${j(10)}% 50%)`;
+  return `<div class="ab" style="left:${x}px;top:${y}px;rotate:${rot}deg;z-index:${z};filter:drop-shadow(0 10px 14px rgba(10,25,48,.28))"><div style="background:${bg};color:${c};font-family:${font};font-weight:${w};font-size:${fs}px;line-height:1;padding:${pad};clip-path:${clip};white-space:nowrap">${html}</div></div>`;
+};
+const bigStar = (x, y, w, c, rot = 0) => `<svg class="ab" viewBox="0 0 100 100" style="left:${x}px;top:${y}px;width:${w}px;rotate:${rot}deg;z-index:1"><path d="M50 2 L61 38 L98 38 L68 60 L79 96 L50 74 L21 96 L32 60 L2 38 L39 38 Z" fill="${c}"/></svg>`;
+COVERS.ransom = `<div class="s" style="background:${OFF}">
+  ${bigStar(120, 420, 900, LIGHTSKY, 8)}
+  ${scrap(70, 120, '10', { rot: -6, bg: NAVY, c: '#fff', w: 900, fs: 250, seed: 1 })}
+  ${scrap(440, 170, 'signs', { rot: 4, font: "'Fraunces'", w: 600, fs: 160, seed: 2 })}
+  ${scrap(60, 440, 'CLAUDE', { rot: 3, bg: SKY, c: NAVY, w: 900, fs: 150, seed: 3 })}
+  ${scrap(700, 470, 'built', { rot: -5, font: "'Covered By Your Grace'", w: 400, fs: 160, pad: '0 30px 8px', seed: 4 })}
+  ${scrap(110, 690, 'your', { rot: -3, font: "'Fraunces'", w: 600, fs: 140, seed: 5 })}
+  ${scrap(430, 670, 'website', { rot: 2, bg: NAVY, c: '#fff', w: 900, fs: 150, seed: 6 })}
+  ${c('slowEvenings', 120, 1030, 840, { rot: -4, rings: [[905, 312, 190, 75], [345, 400, 360, 95]], ringColor: NAVY, z: 5 })}
+  ${tape(450, 1005, -6, 180)}
+  ${grain}
+</div>`;
+slides[1] = COVERS[process.env.COVER || 'ransom'];
 
 // 2 Second hook
 slides[2] = `<div class="s" style="${G.stripes}">
