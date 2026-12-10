@@ -1,0 +1,51 @@
+{
+ "kit": "yap",
+ "pad": {
+  "before": 0.06,
+  "after": 0.1
+ },
+ "segments": [
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_11_55_Pro.mp4",
+   "in": 1.55,
+   "out": 22.43,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_11_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_11_55_Pro.mp4",
+   "in": 24.67,
+   "out": 29.55,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_11_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_11_55_Pro.mp4",
+   "in": 29.6,
+   "out": 38.69,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_11_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_11_55_Pro.mp4",
+   "in": 41.01,
+   "out": 47.69,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_11_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_11_55_Pro.mp4",
+   "in": 47.7,
+   "out": 51.4,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_11_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_11_55_Pro.mp4",
+   "in": 52.6,
+   "out": 56.33,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_11_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_11_55_Pro.mp4",
+   "in": 59.05,
+   "out": 71.81,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_11_55_Pro.json"
+  }
+ ]
+}

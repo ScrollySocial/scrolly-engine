@@ -1,0 +1,1283 @@
+{
+ "id": "2026-12-10-cm-copy-homework",
+ "kit": "yap",
+ "fps": 30,
+ "duration": 62.338,
+ "video": "2026-12-10-cm-copy-homework/base.mp4",
+ "words": [
+  {
+   "w": "If",
+   "s": 0.06,
+   "e": 0.58,
+   "seg": 0,
+   "first": true
+  },
+  {
+   "w": "you're",
+   "s": 0.58,
+   "e": 0.94,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "a",
+   "s": 0.94,
+   "e": 1.08,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "business",
+   "s": 1.08,
+   "e": 1.24,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "owner",
+   "s": 1.24,
+   "e": 1.62,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "or",
+   "s": 1.62,
+   "e": 2.12,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "a",
+   "s": 2.12,
+   "e": 2.38,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "social",
+   "s": 2.38,
+   "e": 2.6,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "media",
+   "s": 2.6,
+   "e": 2.94,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "marketing",
+   "s": 2.94,
+   "e": 3.42,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "manager",
+   "s": 3.42,
+   "e": 3.9,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "and",
+   "s": 3.9,
+   "e": 4.38,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "you",
+   "s": 4.38,
+   "e": 4.8,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "love",
+   "s": 4.8,
+   "e": 5.02,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "to",
+   "s": 5.02,
+   "e": 5.22,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "use",
+   "s": 5.22,
+   "e": 5.5,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "many",
+   "s": 5.5,
+   "e": 5.7,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "chat",
+   "s": 5.7,
+   "e": 6.04,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "to",
+   "s": 6.04,
+   "e": 6.36,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "build",
+   "s": 6.36,
+   "e": 6.48,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "your",
+   "s": 6.48,
+   "e": 6.78,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "email",
+   "s": 6.78,
+   "e": 7.04,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "list",
+   "s": 7.04,
+   "e": 7.48,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "and",
+   "s": 7.48,
+   "e": 7.8,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "to",
+   "s": 7.8,
+   "e": 8,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "actually",
+   "s": 8,
+   "e": 8.34,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "own",
+   "s": 8.34,
+   "e": 8.84,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "your",
+   "s": 8.84,
+   "e": 9,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "following,",
+   "s": 9,
+   "e": 9.36,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "I",
+   "s": 9.76,
+   "e": 10.14,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "have",
+   "s": 10.14,
+   "e": 10.26,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "a",
+   "s": 10.26,
+   "e": 10.36,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "solution",
+   "s": 10.36,
+   "e": 10.64,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "that",
+   "s": 10.64,
+   "e": 10.98,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "could",
+   "s": 10.98,
+   "e": 11.12,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "save",
+   "s": 11.12,
+   "e": 11.34,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "you",
+   "s": 11.34,
+   "e": 11.54,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "to",
+   "s": 11.54,
+   "e": 11.92,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "hundreds",
+   "s": 11.92,
+   "e": 12.18,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "of",
+   "s": 12.18,
+   "e": 12.32,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "dollars",
+   "s": 12.32,
+   "e": 12.66,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "every",
+   "s": 12.66,
+   "e": 13.12,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "single",
+   "s": 13.12,
+   "e": 13.48,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "month",
+   "s": 13.48,
+   "e": 13.76,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "and",
+   "s": 13.76,
+   "e": 14.4,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "that",
+   "s": 14.4,
+   "e": 14.58,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "is",
+   "s": 14.58,
+   "e": 15.04,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "I",
+   "s": 15.04,
+   "e": 15.38,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "built",
+   "s": 15.38,
+   "e": 15.52,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "my",
+   "s": 15.52,
+   "e": 15.78,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "own",
+   "s": 15.78,
+   "e": 16.12,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "personal",
+   "s": 16.12,
+   "e": 16.5,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "version",
+   "s": 16.5,
+   "e": 17.1,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "of",
+   "s": 17.1,
+   "e": 17.54,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "many",
+   "s": 17.54,
+   "e": 17.88,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "chat",
+   "s": 17.88,
+   "e": 18.2,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "using",
+   "s": 18.2,
+   "e": 18.58,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "cloud",
+   "s": 18.58,
+   "e": 18.88,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "and",
+   "s": 18.88,
+   "e": 19.32,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "you",
+   "s": 19.32,
+   "e": 19.5,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "can",
+   "s": 19.5,
+   "e": 19.66,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "totally",
+   "s": 19.66,
+   "e": 19.98,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "copy",
+   "s": 19.98,
+   "e": 20.4,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "my",
+   "s": 20.4,
+   "e": 20.72,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "homework.",
+   "s": 20.72,
+   "e": 20.94,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "My",
+   "s": 21.1,
+   "e": 21.38,
+   "seg": 1,
+   "first": true
+  },
+  {
+   "w": "version",
+   "s": 21.38,
+   "e": 21.64,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "is",
+   "s": 21.64,
+   "e": 22.12,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "connected",
+   "s": 22.12,
+   "e": 22.66,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "to",
+   "s": 22.66,
+   "e": 23.02,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "Instagram's",
+   "s": 23.02,
+   "e": 23.66,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "official",
+   "s": 23.66,
+   "e": 24,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "API",
+   "s": 24,
+   "e": 24.42,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "so",
+   "s": 24.42,
+   "e": 25.02,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "it's",
+   "s": 25.02,
+   "e": 25.22,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "totally",
+   "s": 25.22,
+   "e": 25.58,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "legit.",
+   "s": 25.58,
+   "e": 25.98,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "It",
+   "s": 25.98,
+   "e": 26.32,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "runs",
+   "s": 26.32,
+   "e": 26.52,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "on",
+   "s": 26.52,
+   "e": 26.68,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "my",
+   "s": 26.68,
+   "e": 26.82,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "own",
+   "s": 26.82,
+   "e": 27.14,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "personal",
+   "s": 27.14,
+   "e": 27.36,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "server",
+   "s": 27.36,
+   "e": 27.86,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "that",
+   "s": 27.86,
+   "e": 28.6,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "I",
+   "s": 28.6,
+   "e": 28.72,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "pay",
+   "s": 28.72,
+   "e": 28.9,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "$6",
+   "s": 28.9,
+   "e": 29.56,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "a",
+   "s": 29.56,
+   "e": 29.68,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "month",
+   "s": 29.68,
+   "e": 30.04,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "for",
+   "s": 30.04,
+   "e": 30.38,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "regardless",
+   "s": 30.38,
+   "e": 30.86,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "of",
+   "s": 30.86,
+   "e": 31.4,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "my",
+   "s": 31.4,
+   "e": 31.54,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "contact",
+   "s": 31.54,
+   "e": 31.84,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "size",
+   "s": 31.84,
+   "e": 32.24,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "and",
+   "s": 32.24,
+   "e": 32.76,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "that",
+   "s": 32.76,
+   "e": 32.94,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "is",
+   "s": 32.94,
+   "e": 33.18,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "literally",
+   "s": 33.18,
+   "e": 33.74,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "the",
+   "s": 33.74,
+   "e": 34.04,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "only",
+   "s": 34.04,
+   "e": 34.32,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "ongoing",
+   "s": 34.32,
+   "e": 34.76,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "expense.",
+   "s": 34.76,
+   "e": 35.12,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "Now",
+   "s": 35.28,
+   "e": 35.76,
+   "seg": 2,
+   "first": true
+  },
+  {
+   "w": "if",
+   "s": 35.76,
+   "e": 36.16,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "I",
+   "s": 36.16,
+   "e": 36.52,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "provide",
+   "s": 36.52,
+   "e": 37.4,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "multiple",
+   "s": 37.4,
+   "e": 37.563,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "extremely",
+   "s": 37.898,
+   "e": 38.418,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "huge",
+   "s": 38.418,
+   "e": 39.018,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "accounts,",
+   "s": 39.018,
+   "e": 39.278,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "I",
+   "s": 39.578,
+   "e": 39.658,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "might",
+   "s": 39.658,
+   "e": 39.878,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "need",
+   "s": 39.878,
+   "e": 40.058,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "a",
+   "s": 40.058,
+   "e": 40.158,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "slightly",
+   "s": 40.158,
+   "e": 40.598,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "more",
+   "s": 40.598,
+   "e": 41.018,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "expensive",
+   "s": 41.018,
+   "e": 41.278,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "server",
+   "s": 41.278,
+   "e": 41.718,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "than",
+   "s": 41.718,
+   "e": 42.038,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "$6",
+   "s": 42.038,
+   "e": 42.378,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "but",
+   "s": 42.378,
+   "e": 43.338,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "currently",
+   "s": 43.338,
+   "e": 43.678,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "I'm",
+   "s": 43.678,
+   "e": 44.058,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "running",
+   "s": 44.058,
+   "e": 44.238,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "two",
+   "s": 44.238,
+   "e": 44.578,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "businesses",
+   "s": 44.578,
+   "e": 44.958,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "off",
+   "s": 44.958,
+   "e": 45.398,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "of",
+   "s": 45.398,
+   "e": 45.528,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "$6",
+   "s": 45.738,
+   "e": 45.738,
+   "seg": 4,
+   "first": true
+  },
+  {
+   "w": "and",
+   "s": 46.078,
+   "e": 46.598,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "again",
+   "s": 46.598,
+   "e": 46.898,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "I",
+   "s": 46.898,
+   "e": 47.298,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "really",
+   "s": 47.298,
+   "e": 47.498,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "haven't",
+   "s": 47.498,
+   "e": 47.958,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "hit",
+   "s": 47.958,
+   "e": 48.158,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "a",
+   "s": 48.158,
+   "e": 48.358,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "contact",
+   "s": 48.358,
+   "e": 48.638,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "limit",
+   "s": 48.638,
+   "e": 48.998,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "yet.",
+   "s": 48.998,
+   "e": 49.318,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "If",
+   "s": 49.478,
+   "e": 50.038,
+   "seg": 5,
+   "first": true
+  },
+  {
+   "w": "you",
+   "s": 50.038,
+   "e": 50.178,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "want",
+   "s": 50.178,
+   "e": 50.298,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "to",
+   "s": 50.298,
+   "e": 50.378,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "see",
+   "s": 50.378,
+   "e": 50.538,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "a",
+   "s": 50.538,
+   "e": 50.638,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "demo",
+   "s": 50.638,
+   "e": 50.918,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "of",
+   "s": 50.918,
+   "e": 51.298,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "what",
+   "s": 51.298,
+   "e": 51.738,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "it",
+   "s": 51.738,
+   "e": 51.838,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "looks",
+   "s": 51.838,
+   "e": 52.038,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "like",
+   "s": 52.038,
+   "e": 52.318,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "on",
+   "s": 52.318,
+   "e": 52.938,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "my",
+   "s": 52.938,
+   "e": 53.258,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "side",
+   "s": 53.258,
+   "e": 53.758,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "as",
+   "s": 53.758,
+   "e": 54.058,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "I",
+   "s": 54.058,
+   "e": 54.458,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "respond",
+   "s": 54.458,
+   "e": 54.958,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "back",
+   "s": 54.958,
+   "e": 55.418,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "to",
+   "s": 55.418,
+   "e": 55.618,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "messages",
+   "s": 55.618,
+   "e": 56.058,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "or",
+   "s": 56.058,
+   "e": 56.678,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "inquiries,",
+   "s": 56.678,
+   "e": 57.118,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "you",
+   "s": 57.778,
+   "e": 58.358,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "can",
+   "s": 58.358,
+   "e": 58.478,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "go",
+   "s": 58.478,
+   "e": 58.598,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "ahead",
+   "s": 58.598,
+   "e": 58.778,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "and",
+   "s": 58.778,
+   "e": 59.078,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "check",
+   "s": 59.078,
+   "e": 59.278,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "it",
+   "s": 59.278,
+   "e": 59.418,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "out,",
+   "s": 59.418,
+   "e": 59.578,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "just",
+   "s": 59.858,
+   "e": 59.858,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "chatty",
+   "s": 60.298,
+   "e": 61.038,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "and",
+   "s": 61.038,
+   "e": 61.618,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "I'll",
+   "s": 61.618,
+   "e": 61.698,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "send",
+   "s": 61.698,
+   "e": 61.838,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "you",
+   "s": 61.838,
+   "e": 61.958,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "a",
+   "s": 61.958,
+   "e": 62.078,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "link.",
+   "s": 62.078,
+   "e": 62.238,
+   "seg": 5,
+   "first": false
+  }
+ ],
+ "emphasis": [],
+ "cuts": [
+  0,
+  21.04,
+  35.22,
+  37.563,
+  45.528,
+  49.418
+ ],
+ "title": null,
+ "end": null,
+ "music": null,
+ "sfx": null,
+ "grade": null
+}

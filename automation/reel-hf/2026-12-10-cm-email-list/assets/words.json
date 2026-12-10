@@ -1,0 +1,1637 @@
+{
+ "id": "2026-12-10-cm-email-list",
+ "kit": "yap",
+ "fps": 30,
+ "duration": 75.69,
+ "video": "2026-12-10-cm-email-list/base.mp4",
+ "words": [
+  {
+   "w": "If",
+   "s": 0.06,
+   "e": 0.56,
+   "seg": 0,
+   "first": true
+  },
+  {
+   "w": "you're",
+   "s": 0.56,
+   "e": 0.86,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "building",
+   "s": 0.86,
+   "e": 1.14,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "your",
+   "s": 1.14,
+   "e": 1.32,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "business",
+   "s": 1.32,
+   "e": 1.62,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "on",
+   "s": 1.62,
+   "e": 2.1,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "Instagram",
+   "s": 2.1,
+   "e": 2.64,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "or",
+   "s": 2.64,
+   "e": 2.98,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "social",
+   "s": 2.98,
+   "e": 3.28,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "media,",
+   "s": 3.28,
+   "e": 3.58,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "then",
+   "s": 3.94,
+   "e": 3.98,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "you",
+   "s": 3.98,
+   "e": 4.12,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "need",
+   "s": 4.12,
+   "e": 4.44,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "to",
+   "s": 4.44,
+   "e": 4.62,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "be",
+   "s": 4.62,
+   "e": 4.74,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "capturing",
+   "s": 4.74,
+   "e": 5.22,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "those",
+   "s": 5.22,
+   "e": 5.6,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "followers",
+   "s": 5.6,
+   "e": 6.12,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "into",
+   "s": 6.12,
+   "e": 6.88,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "your",
+   "s": 6.88,
+   "e": 7.28,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "own",
+   "s": 7.28,
+   "e": 7.9,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "following,",
+   "s": 7.9,
+   "e": 8.28,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "and",
+   "s": 8.86,
+   "e": 9.06,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "the",
+   "s": 9.06,
+   "e": 9.14,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "way",
+   "s": 9.14,
+   "e": 9.26,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "you",
+   "s": 9.26,
+   "e": 9.4,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "do",
+   "s": 9.4,
+   "e": 9.52,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "that",
+   "s": 9.52,
+   "e": 9.72,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "is",
+   "s": 9.72,
+   "e": 9.94,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "you",
+   "s": 9.94,
+   "e": 10.08,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "build",
+   "s": 10.08,
+   "e": 10.3,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "your",
+   "s": 10.3,
+   "e": 10.5,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "email",
+   "s": 10.5,
+   "e": 10.76,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "list.",
+   "s": 10.76,
+   "e": 11.08,
+   "seg": 0,
+   "first": false
+  },
+  {
+   "w": "And",
+   "s": 11.24,
+   "e": 11.5,
+   "seg": 1,
+   "first": true
+  },
+  {
+   "w": "you",
+   "s": 11.5,
+   "e": 11.84,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "can",
+   "s": 11.84,
+   "e": 12.04,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "use",
+   "s": 12.04,
+   "e": 12.32,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "tools",
+   "s": 12.32,
+   "e": 12.54,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "like",
+   "s": 12.54,
+   "e": 13.1,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "ManyChat,",
+   "s": 13.1,
+   "e": 13.76,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "but",
+   "s": 14.06,
+   "e": 14.16,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "trust",
+   "s": 14.16,
+   "e": 14.48,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "me,",
+   "s": 14.48,
+   "e": 14.72,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "all",
+   "s": 14.8,
+   "e": 14.96,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "those",
+   "s": 14.96,
+   "e": 15.12,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "things",
+   "s": 15.12,
+   "e": 15.42,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "really",
+   "s": 15.42,
+   "e": 15.98,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "add",
+   "s": 15.98,
+   "e": 16.32,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "up",
+   "s": 16.32,
+   "e": 16.56,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "over",
+   "s": 16.56,
+   "e": 16.8,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "time.",
+   "s": 16.8,
+   "e": 17.24,
+   "seg": 1,
+   "first": false
+  },
+  {
+   "w": "So",
+   "s": 17.4,
+   "e": 17.64,
+   "seg": 2,
+   "first": true
+  },
+  {
+   "w": "I",
+   "s": 17.64,
+   "e": 18.02,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "looked",
+   "s": 18.02,
+   "e": 18.18,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "for",
+   "s": 18.18,
+   "e": 18.42,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "a",
+   "s": 18.42,
+   "e": 18.54,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "way",
+   "s": 18.54,
+   "e": 18.76,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "to",
+   "s": 18.76,
+   "e": 19.3,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "decrease",
+   "s": 19.3,
+   "e": 19.84,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "that",
+   "s": 19.84,
+   "e": 20.14,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "bill,",
+   "s": 20.14,
+   "e": 20.4,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "and",
+   "s": 20.7,
+   "e": 20.76,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "it",
+   "s": 20.76,
+   "e": 20.86,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "turns",
+   "s": 20.86,
+   "e": 21.04,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "out",
+   "s": 21.04,
+   "e": 21.36,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "I",
+   "s": 21.36,
+   "e": 21.92,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "could",
+   "s": 21.92,
+   "e": 22.04,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "get",
+   "s": 22.04,
+   "e": 22.16,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "it",
+   "s": 22.16,
+   "e": 22.26,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "down",
+   "s": 22.26,
+   "e": 22.46,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "to",
+   "s": 22.46,
+   "e": 22.72,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "just",
+   "s": 22.72,
+   "e": 22.94,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "$6",
+   "s": 22.94,
+   "e": 23.7,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "a",
+   "s": 23.7,
+   "e": 23.84,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "month",
+   "s": 23.84,
+   "e": 24.2,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "regardless",
+   "s": 24.2,
+   "e": 24.62,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "of",
+   "s": 24.62,
+   "e": 25.14,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "my",
+   "s": 25.14,
+   "e": 25.28,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "contact",
+   "s": 25.28,
+   "e": 25.62,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "list",
+   "s": 25.62,
+   "e": 25.96,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "size",
+   "s": 25.96,
+   "e": 26.28,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "that's",
+   "s": 26.28,
+   "e": 26.96,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "so",
+   "s": 26.96,
+   "e": 27.14,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "crazy.",
+   "s": 27.14,
+   "e": 27.4,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "And",
+   "s": 27.4,
+   "e": 28.18,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "not",
+   "s": 28.18,
+   "e": 28.4,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "only",
+   "s": 28.4,
+   "e": 28.54,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "that,",
+   "s": 28.54,
+   "e": 28.88,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "it",
+   "s": 29.1,
+   "e": 29.26,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "doesn't",
+   "s": 29.26,
+   "e": 29.5,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "just",
+   "s": 29.5,
+   "e": 29.76,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "work",
+   "s": 29.76,
+   "e": 30.04,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "with",
+   "s": 30.04,
+   "e": 30.18,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "Instagram,",
+   "s": 30.18,
+   "e": 30.58,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "it",
+   "s": 30.92,
+   "e": 31.04,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "also",
+   "s": 31.04,
+   "e": 31.34,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "works",
+   "s": 31.34,
+   "e": 31.66,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "with",
+   "s": 31.66,
+   "e": 31.98,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "YouTube",
+   "s": 31.98,
+   "e": 32.2,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "comments",
+   "s": 32.2,
+   "e": 32.8,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "too.",
+   "s": 32.8,
+   "e": 33.3,
+   "seg": 2,
+   "first": false
+  },
+  {
+   "w": "Whole",
+   "s": 33.55,
+   "e": 33.71,
+   "seg": 3,
+   "first": true
+  },
+  {
+   "w": "point",
+   "s": 33.71,
+   "e": 33.95,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "of",
+   "s": 33.95,
+   "e": 34.13,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "setting",
+   "s": 34.13,
+   "e": 34.39,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "it",
+   "s": 34.39,
+   "e": 34.67,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "up",
+   "s": 34.67,
+   "e": 34.83,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "was",
+   "s": 34.83,
+   "e": 35.07,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "to",
+   "s": 35.07,
+   "e": 35.23,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "grow",
+   "s": 35.23,
+   "e": 35.39,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "my",
+   "s": 35.39,
+   "e": 35.59,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "email",
+   "s": 35.59,
+   "e": 35.83,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "list,",
+   "s": 35.83,
+   "e": 36.15,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "so",
+   "s": 36.59,
+   "e": 36.89,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "every",
+   "s": 36.89,
+   "e": 37.49,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "keyword",
+   "s": 37.49,
+   "e": 37.85,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "on",
+   "s": 37.85,
+   "e": 38.27,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "my",
+   "s": 38.27,
+   "e": 38.45,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "account",
+   "s": 38.45,
+   "e": 38.85,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "asks",
+   "s": 38.85,
+   "e": 39.29,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "for",
+   "s": 39.29,
+   "e": 39.73,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "an",
+   "s": 39.73,
+   "e": 39.79,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "email,",
+   "s": 39.79,
+   "e": 40.19,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "and",
+   "s": 40.41,
+   "e": 40.83,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "if",
+   "s": 40.83,
+   "e": 41.11,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "someone",
+   "s": 41.11,
+   "e": 41.23,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "comments,",
+   "s": 41.23,
+   "e": 41.61,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "they",
+   "s": 41.93,
+   "e": 42.01,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "get",
+   "s": 42.01,
+   "e": 42.17,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "a",
+   "s": 42.17,
+   "e": 42.29,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "DM,",
+   "s": 42.29,
+   "e": 42.59,
+   "seg": 3,
+   "first": false
+  },
+  {
+   "w": "And",
+   "s": 42.75,
+   "e": 43.53,
+   "seg": 4,
+   "first": true
+  },
+  {
+   "w": "then",
+   "s": 43.53,
+   "e": 43.65,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "they",
+   "s": 43.65,
+   "e": 43.79,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "get",
+   "s": 43.79,
+   "e": 43.91,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "their",
+   "s": 43.91,
+   "e": 44.05,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "own",
+   "s": 44.05,
+   "e": 44.33,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "sign",
+   "s": 44.33,
+   "e": 44.67,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "up",
+   "s": 44.67,
+   "e": 44.87,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "link,",
+   "s": 44.87,
+   "e": 45.09,
+   "seg": 4,
+   "first": false
+  },
+  {
+   "w": "Which",
+   "s": 45.31,
+   "e": 45.99,
+   "seg": 5,
+   "first": true
+  },
+  {
+   "w": "is",
+   "s": 45.99,
+   "e": 46.11,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "integrated",
+   "s": 46.11,
+   "e": 46.45,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "with",
+   "s": 46.45,
+   "e": 46.87,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "my",
+   "s": 46.87,
+   "e": 47.05,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "business's",
+   "s": 47.05,
+   "e": 47.65,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "email",
+   "s": 47.65,
+   "e": 48.01,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "marketing",
+   "s": 48.01,
+   "e": 48.39,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "provider.",
+   "s": 48.39,
+   "e": 48.77,
+   "seg": 5,
+   "first": false
+  },
+  {
+   "w": "It's",
+   "s": 48.93,
+   "e": 49.21,
+   "seg": 6,
+   "first": true
+  },
+  {
+   "w": "my",
+   "s": 49.21,
+   "e": 49.43,
+   "seg": 6,
+   "first": false
+  },
+  {
+   "w": "server,",
+   "s": 49.43,
+   "e": 49.77,
+   "seg": 6,
+   "first": false
+  },
+  {
+   "w": "my",
+   "s": 50.15,
+   "e": 50.25,
+   "seg": 6,
+   "first": false
+  },
+  {
+   "w": "list,",
+   "s": 50.25,
+   "e": 50.53,
+   "seg": 6,
+   "first": false
+  },
+  {
+   "w": "and",
+   "s": 51.17,
+   "e": 51.45,
+   "seg": 6,
+   "first": false
+  },
+  {
+   "w": "there's",
+   "s": 51.45,
+   "e": 51.85,
+   "seg": 6,
+   "first": false
+  },
+  {
+   "w": "no",
+   "s": 51.85,
+   "e": 51.99,
+   "seg": 6,
+   "first": false
+  },
+  {
+   "w": "price",
+   "s": 51.99,
+   "e": 52.21,
+   "seg": 6,
+   "first": false
+  },
+  {
+   "w": "per",
+   "s": 52.21,
+   "e": 52.53,
+   "seg": 6,
+   "first": false
+  },
+  {
+   "w": "contact.",
+   "s": 52.53,
+   "e": 53.01,
+   "seg": 6,
+   "first": false
+  },
+  {
+   "w": "And",
+   "s": 53.17,
+   "e": 53.39,
+   "seg": 7,
+   "first": true
+  },
+  {
+   "w": "there's",
+   "s": 53.39,
+   "e": 53.77,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "also",
+   "s": 53.77,
+   "e": 54.03,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "no",
+   "s": 54.03,
+   "e": 54.21,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "tiers",
+   "s": 54.21,
+   "e": 54.47,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "of",
+   "s": 54.47,
+   "e": 54.85,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "what",
+   "s": 54.85,
+   "e": 55.23,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "kind",
+   "s": 55.23,
+   "e": 55.45,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "of",
+   "s": 55.45,
+   "e": 55.57,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "automations",
+   "s": 55.57,
+   "e": 56.21,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "you",
+   "s": 56.21,
+   "e": 56.37,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "can",
+   "s": 56.37,
+   "e": 56.53,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "do",
+   "s": 56.53,
+   "e": 56.85,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "with",
+   "s": 56.85,
+   "e": 57.39,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "your",
+   "s": 57.39,
+   "e": 57.73,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "subscription",
+   "s": 57.73,
+   "e": 58.59,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "size",
+   "s": 58.59,
+   "e": 59.01,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "because",
+   "s": 59.01,
+   "e": 59.39,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "it's",
+   "s": 59.39,
+   "e": 59.99,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "your",
+   "s": 59.99,
+   "e": 60.07,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "tool.",
+   "s": 60.07,
+   "e": 60.39,
+   "seg": 7,
+   "first": false
+  },
+  {
+   "w": "Not",
+   "s": 60.55,
+   "e": 60.85,
+   "seg": 8,
+   "first": true
+  },
+  {
+   "w": "only",
+   "s": 60.85,
+   "e": 61.01,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "that,",
+   "s": 61.01,
+   "e": 61.25,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "but",
+   "s": 61.39,
+   "e": 61.51,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "I",
+   "s": 61.51,
+   "e": 61.67,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "also",
+   "s": 61.67,
+   "e": 62.03,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "found",
+   "s": 62.03,
+   "e": 62.31,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "a",
+   "s": 62.31,
+   "e": 62.41,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "way",
+   "s": 62.41,
+   "e": 62.61,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "to",
+   "s": 62.61,
+   "e": 62.87,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "get",
+   "s": 62.87,
+   "e": 63.03,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "it",
+   "s": 63.03,
+   "e": 63.13,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "set",
+   "s": 63.13,
+   "e": 63.31,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "up",
+   "s": 63.31,
+   "e": 63.47,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "with",
+   "s": 63.47,
+   "e": 63.65,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "Instagram's",
+   "s": 63.65,
+   "e": 64.41,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "official",
+   "s": 64.41,
+   "e": 64.87,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "API,",
+   "s": 64.87,
+   "e": 65.15,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "so",
+   "s": 65.73,
+   "e": 65.89,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "it's",
+   "s": 65.89,
+   "e": 66.15,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "totally",
+   "s": 66.15,
+   "e": 66.51,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "legit.",
+   "s": 66.51,
+   "e": 66.89,
+   "seg": 8,
+   "first": false
+  },
+  {
+   "w": "If",
+   "s": 67.05,
+   "e": 67.35,
+   "seg": 9,
+   "first": true
+  },
+  {
+   "w": "you're",
+   "s": 67.35,
+   "e": 67.47,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "interested",
+   "s": 67.47,
+   "e": 67.83,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "in",
+   "s": 67.83,
+   "e": 68.45,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "checking",
+   "s": 68.45,
+   "e": 68.91,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "out",
+   "s": 68.91,
+   "e": 69.15,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "a",
+   "s": 69.15,
+   "e": 69.27,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "demo",
+   "s": 69.27,
+   "e": 69.47,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "of",
+   "s": 69.47,
+   "e": 69.83,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "what",
+   "s": 69.83,
+   "e": 69.99,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "I've",
+   "s": 69.99,
+   "e": 70.17,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "built,",
+   "s": 70.17,
+   "e": 70.47,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "or",
+   "s": 71.13,
+   "e": 71.57,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "just",
+   "s": 71.57,
+   "e": 71.85,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "copying",
+   "s": 71.85,
+   "e": 72.29,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "my",
+   "s": 72.29,
+   "e": 72.53,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "homework,",
+   "s": 72.53,
+   "e": 72.79,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "comment,",
+   "s": 72.79,
+   "e": 73.51,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "chatty,",
+   "s": 73.73,
+   "e": 74.15,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "and",
+   "s": 74.27,
+   "e": 74.35,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "I",
+   "s": 74.35,
+   "e": 74.53,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "will",
+   "s": 74.53,
+   "e": 74.71,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "send",
+   "s": 74.71,
+   "e": 74.93,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "you",
+   "s": 74.93,
+   "e": 75.15,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "the",
+   "s": 75.15,
+   "e": 75.43,
+   "seg": 9,
+   "first": false
+  },
+  {
+   "w": "link.",
+   "s": 75.43,
+   "e": 75.59,
+   "seg": 9,
+   "first": false
+  }
+ ],
+ "emphasis": [],
+ "cuts": [
+  0,
+  11.18,
+  17.34,
+  33.4,
+  42.66,
+  45.22,
+  48.87,
+  53.11,
+  60.49,
+  66.99
+ ],
+ "title": null,
+ "end": null,
+ "music": null,
+ "sfx": null,
+ "grade": null
+}

@@ -1,0 +1,81 @@
+{
+ "kit": "yap",
+ "pad": {
+  "before": 0.06,
+  "after": 0.1
+ },
+ "segments": [
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_08_55_Pro.mp4",
+   "in": 2.22,
+   "out": 13.24,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_08_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_08_55_Pro.mp4",
+   "in": 13.76,
+   "out": 19.76,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_08_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_08_55_Pro.mp4",
+   "in": 20.16,
+   "out": 30.16,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_08_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_08_55_Pro.mp4",
+   "in": 30.2,
+   "out": 36.06,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_08_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_08_55_Pro.mp4",
+   "in": 43.4,
+   "out": 48.79,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_08_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_08_55_Pro.mp4",
+   "in": 48.8,
+   "out": 52.5,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_08_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_08_55_Pro.mp4",
+   "in": 73.8,
+   "out": 76.2,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_08_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_08_55_Pro.mp4",
+   "in": 82.3,
+   "out": 85.79,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_08_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_08_55_Pro.mp4",
+   "in": 90.74,
+   "out": 94.82,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_08_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_08_55_Pro.mp4",
+   "in": 95.36,
+   "out": 102.58,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_08_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_08_55_Pro.mp4",
+   "in": 103.34,
+   "out": 109.68,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_08_55_Pro.json"
+  },
+  {
+   "src": "2026-12-10-chat-manager/WIN_20261210_14_08_55_Pro.mp4",
+   "in": 112.83,
+   "out": 121.37,
+   "transcript": "audio/2026-12-10-chat-manager__WIN_20261210_14_08_55_Pro.json"
+  }
+ ]
+}
