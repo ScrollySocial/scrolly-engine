@@ -214,10 +214,10 @@ const slide1real = `<div class="s" style="${dots}">
   <div class="ab sticker" style="left:70px;top:235px;font-size:114px;width:960px">How to get<br>your first<br>200 followers</div>
   <div class="ab phone" style="left:470px;top:700px;width:540px;height:940px;rotate:4deg"><div class="notch"></div><div class="scr" style="padding:62px 0 0;position:relative">
     <img src="${SHOT('profile')}" style="display:block;width:100%">
-    <div class="ab" style="left:262px;top:104px;width:96px;height:56px">${circleHand.replace('<svg ', '<svg preserveAspectRatio="none" style="width:100%;height:100%" ').replace('stroke-width="9"', 'stroke-width="7"')}</div></div></div>
+    <div class="ab" style="left:262px;top:104px;width:96px;height:56px">${circleHand.replace('<svg ', '<svg preserveAspectRatio="none" style="width:100%;height:100%" ').replace('stroke-width="9"', 'stroke-width="10"').replace(/stroke="[^"]+"/, 'stroke="#ff3b7f"')}</div></div></div>
   <img class="ab shadow" src="${img('products/sudsy-all-bars-circle-black.png')}" style="left:-230px;top:900px;width:780px;rotate:-12deg">
   <div class="ab hand" style="left:120px;top:690px;font-size:70px;rotate:-5deg;line-height:1">my exact steps</div>
-  <div class="ab" style="left:560px;top:690px;width:220px;height:160px;z-index:5">${arrow}</div>
+  <div class="ab" style="left:560px;top:690px;width:220px;height:160px;z-index:5">${arrow.replaceAll(NAVY, '#ff3b7f').replaceAll('stroke-width="9"', 'stroke-width="12"')}</div>
   ${star(920, 560, 90, 7, NAVY, 12)}
 </div>`;
 
