@@ -27,7 +27,7 @@ function tornOld(seed, { top = true, bottom = true, left = false, right = false,
   return `clip-path:polygon(${pts.join(',')})`;
 }
 const css = `*{margin:0;padding:0;box-sizing:border-box}
-.s{position:relative;width:1080px;height:1440px;overflow:hidden;font-family:Jost,sans-serif;color:${NAVY}}
+.s{position:relative;isolation:isolate;width:1080px;height:1440px;overflow:hidden;font-family:Jost,sans-serif;color:${NAVY}}
 .ab{position:absolute}
 .cap{font-family:Anton,sans-serif;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
 .hand{font-family:'Covered By Your Grace',cursive;line-height:.95;white-space:nowrap}
@@ -149,7 +149,7 @@ const slides = [
     ${img('cut/padlock-teal.png', 690, 90, 330, 10)}
     <div class="ab body" style="left:70px;top:560px;width:900px;color:${OFF};font-size:50px">Collect emails or names? California law requires a posted privacy policy, even if your business is in another state.</div>
     ${label(70, 960, 'link it in your footer', SKY, NAVY, 60, -2)}
-    <img class="ab" src="${L('cut/california-sky.png')}" style="left:700px;top:820px;width:330px;z-index:4">
+    <img class="ab" src="${L('cut/california-sky.png')}" style="left:400px;top:330px;width:660px;z-index:-1;opacity:.22;filter:brightness(1.35)">
     
   </div>`,
   // 8 images from Google
