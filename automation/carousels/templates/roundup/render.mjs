@@ -18,10 +18,12 @@ const base = path.dirname(file);
 const only = process.argv[3] ? process.argv[3].split(',').map(Number) : null;
 
 const NAVY = '#0a1930', SKY = '#4da3ff', PAPER = '#f1efea';
-const fonts = 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&family=Anton&family=Caveat:wght@600;700&display=block';
 const AN = "font-family:Anton,sans-serif;line-height:.9;letter-spacing:.005em";
 // Handwriting: Caveat bold (readable; Mercedes found Covered By Your Grace hard to read, 2026-12-10).
-const HW = "font-family:Caveat,cursive;font-weight:700;line-height:1.02;padding:4px 18px 12px 4px";
+const HANDS = { caveat: ['Caveat', 700, 'Caveat:wght@700'], grace: ["'Covered By Your Grace'", 400, 'Covered+By+Your+Grace'], patrick: ["'Patrick Hand'", 400, 'Patrick+Hand'], gochi: ["'Gochi Hand'", 400, 'Gochi+Hand'], kalam: ['Kalam', 700, 'Kalam:wght@700'], shadows: ["'Shadows Into Light Two'", 400, 'Shadows+Into+Light+Two'] };
+const [HF, HWT, HG] = HANDS[process.env.HANDFONT || R.handFont || 'caveat'];
+const fonts = 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&family=Anton&family=' + HG + '&display=block';
+const HW = `font-family:${HF},cursive;font-weight:${HWT};line-height:1.02;padding:4px 18px 12px 4px`;
 const T = {
   paper: { bg: PAPER, num: SKY, title: NAVY, sub: NAVY, barBg: NAVY, barC: '#fff', line: NAVY, shad: SKY, blob: SKY, card: '#fff', cardC: NAVY },
   navy: { bg: NAVY, num: SKY, title: '#fff', sub: '#fff', barBg: SKY, barC: NAVY, line: '#fff', shad: SKY, blob: '#1d335a', card: PAPER, cardC: NAVY },

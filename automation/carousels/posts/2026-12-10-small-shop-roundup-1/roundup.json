@@ -10,7 +10,7 @@
     "bar": "of the week",
     "images": [
       "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/02-little_woodpecker_pottery-i0.jpg",
-      "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/05-jodieostenfeldart-i1.jpg",
+      "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/08-ponkywots-v4.4.jpg",
       "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/12-aylamakery-v2.3.jpg"
     ]
   },
@@ -84,28 +84,15 @@
       "post": "https://www.instagram.com/p/DgIgF_JJVhd/"
     },
     {
-      "handle": "jodieostenfeldart",
-      "name": "Jodie Ostenfeld",
-      "what": "Hand-painted framed ornaments",
-      "why": "Miniature winter paintings in little gold frames. Every one is one of a kind.",
-      "layout": "frame",
-      "images": [
-        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/05-jodieostenfeldart-i1.jpg"
-      ],
-      "focus": "50% 45%",
-      "post": "https://www.instagram.com/p/DggyTjTkjcq/"
-    },
-    {
       "handle": "_fiverootsfarm_",
       "name": "Five Roots Farm",
       "what": "Felted soap from their own sheep",
       "why": "Castile soap wrapped in wool from their own flock, so it scrubs gently as you wash.",
-      "layout": "polaroids",
+      "layout": "frame",
       "images": [
-        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/06-_fiverootsfarm_-i0.jpg",
         "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/06-_fiverootsfarm_-v19.7.jpg"
       ],
-      "focus": "50% 50%",
+      "focus": "50% 60%",
       "post": "https://www.instagram.com/p/Dga48lsJPev/"
     },
     {
