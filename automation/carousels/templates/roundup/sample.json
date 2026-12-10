@@ -7,7 +7,8 @@
       "I can't stop",
       "sharing"
     ],
-    "bar": "makers + creators worth a follow"
+    "bar": "makers + creators worth a follow",
+    "images": []
   },
   "hook2": {
     "top": "I spend hours every week on small business accounts",
@@ -116,8 +117,13 @@
     }
   ],
   "cta": {
-    "title": "Follow me for more small business content"
+    "title": "Follow me for more small business content",
+    "ask": "Who should I share next? Comment a handmade shop you love."
   },
-  "caption": "",
-  "hashtags": []
+  "caption": "Follow me for more small business finds, and tell me in the comments: which handmade shop should I share next?\n\nI spend hours every week looking at Instagram accounts from small businesses, makers and creators. These {n} made me stop scrolling:\n\n{list}\n\nIf one of them made you smile, go give them a follow and tell them I sent you.",
+  "hashtags": [
+    "#shopsmall",
+    "#handmade",
+    "#smallbusiness"
+  ]
 }

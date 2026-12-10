@@ -1,0 +1,194 @@
+{
+  "id": "2026-12-10-small-shop-roundup-1",
+  "_how": "Small shop roundup #1. Template: templates/roundup (README). why lines are Claude drafts from each post; swap in Mercedes's own reasons.",
+  "cover": {
+    "lines": [
+      "small shops",
+      "I can't stop",
+      "sharing"
+    ],
+    "bar": "makers + creators worth a follow",
+    "images": [
+      "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/02-little_woodpecker_pottery-i0.jpg",
+      "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/05-jodieostenfeldart-i1.jpg",
+      "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/12-aylamakery-v2.3.jpg"
+    ]
+  },
+  "hook2": {
+    "top": "I spend hours every week on small business accounts",
+    "card": "These are the ones I loved SO much I had to share with you.",
+    "tag": "swipe + go follow"
+  },
+  "picks": [
+    {
+      "handle": "gardenofedu",
+      "name": "Garden of Edu",
+      "what": "Clay puffer fish worry stones",
+      "why": "Little puffer fish made to hold and rub, with big silly eyes. Dragon fruit, apple, and a party one.",
+      "layout": "polaroids",
+      "images": [
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/01-gardenofedu-v2.6.jpg",
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/01-gardenofedu-v3.8.jpg",
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/01-gardenofedu-v6.0.jpg"
+      ],
+      "focus": "50% 45%",
+      "post": "https://www.instagram.com/p/DgiT_YdvAmk/"
+    },
+    {
+      "handle": "little_woodpecker_pottery",
+      "name": "Little Woodpecker Pottery",
+      "what": "Handmade sheep mugs",
+      "why": "Speckled green hills with tiny sheep wandering around the mug. Watch for her website updates.",
+      "layout": "phone",
+      "images": [
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/02-little_woodpecker_pottery-i0.jpg"
+      ],
+      "focus": "50% 60%",
+      "post": "https://www.instagram.com/p/DgfaVVKy4Lw/"
+    },
+    {
+      "handle": "lakelavenderco",
+      "name": "Lake & Lavender Co.",
+      "what": "Handmade soap",
+      "why": "A snowman inside a see-through snow globe, and the whole thing is soap.",
+      "layout": "frame",
+      "images": [
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/03-lakelavenderco-v70.4.jpg"
+      ],
+      "focus": "50% 40%",
+      "post": "https://www.instagram.com/p/DgVoWVvxC9W/"
+    },
+    {
+      "handle": "ann_made_clay",
+      "name": "Ann Made Clay",
+      "what": "Polymer clay earrings",
+      "why": "Tiny NYC brownstones you can wear, wreaths on the windows and all.",
+      "layout": "polaroids",
+      "images": [
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/04-ann_made_clay-i0.jpg",
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/04-ann_made_clay-i1.jpg"
+      ],
+      "focus": "50% 50%",
+      "post": "https://www.instagram.com/p/DgIgF_JJVhd/"
+    },
+    {
+      "handle": "jodieostenfeldart",
+      "name": "Jodie Ostenfeld",
+      "what": "Hand-painted framed ornaments",
+      "why": "Miniature winter paintings in little gold frames. Every one is one of a kind.",
+      "layout": "frame",
+      "images": [
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/05-jodieostenfeldart-i1.jpg"
+      ],
+      "focus": "50% 45%",
+      "post": "https://www.instagram.com/p/DggyTjTkjcq/"
+    },
+    {
+      "handle": "_fiverootsfarm_",
+      "name": "Five Roots Farm",
+      "what": "Felted soap from their own sheep",
+      "why": "Castile soap wrapped in wool from their own flock, so it scrubs gently as you wash.",
+      "layout": "polaroids",
+      "images": [
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/06-_fiverootsfarm_-i0.jpg",
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/06-_fiverootsfarm_-v19.7.jpg"
+      ],
+      "focus": "50% 50%",
+      "post": "https://www.instagram.com/p/Dga48lsJPev/"
+    },
+    {
+      "handle": "madebysjp",
+      "name": "Sarah-Jane Pike",
+      "what": "Jackets made from vintage blankets",
+      "why": "Old wool blankets turned into jackets. You can even send her your own blanket.",
+      "layout": "phone",
+      "images": [
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/07-madebysjp-i0.jpg"
+      ],
+      "focus": "50% 50%",
+      "post": "https://www.instagram.com/p/Df_wxIbiN2P/"
+    },
+    {
+      "handle": "ponkywots",
+      "name": "Jade Alice Groves",
+      "what": "Ceramic holders with faces",
+      "why": "A cheerful little face that wears your glasses for you. Her restocks sell fast.",
+      "layout": "frame",
+      "images": [
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/08-ponkywots-v4.4.jpg"
+      ],
+      "focus": "50% 62%",
+      "post": "https://www.instagram.com/p/DfPzSX_I3n-/"
+    },
+    {
+      "handle": "fig_foodstyling",
+      "name": "Michele, food stylist",
+      "what": "Food styling + holiday recipes",
+      "why": "Roasted chestnut soup with crunchy croutons. The full recipe is in her caption.",
+      "layout": "phone",
+      "images": [
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/09-fig_foodstyling-v11.1.jpg"
+      ],
+      "focus": "50% 50%",
+      "post": "https://www.instagram.com/p/DgLgHEJBwy0/"
+    },
+    {
+      "handle": "happyorganics.co",
+      "name": "Happy Organics",
+      "what": "Beeswax candles",
+      "why": "Handmade beeswax candles shaped like fruit and vegetables, made in Los Angeles.",
+      "layout": "frame",
+      "images": [
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/10-happyorganics.co-i1.jpg"
+      ],
+      "focus": "50% 50%",
+      "post": "https://www.instagram.com/p/DgQ1-uygQ9n/"
+    },
+    {
+      "handle": "cammyjoycestudio",
+      "name": "Cammy Joyce Studio",
+      "what": "Resin art with real flowers",
+      "why": "Real preserved flowers set in resin: trays, jewelry, hair clips and home decor.",
+      "layout": "phone",
+      "images": [
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/11-cammyjoycestudio-v6.0.jpg"
+      ],
+      "focus": "50% 60%",
+      "post": "https://www.instagram.com/p/Da1CofAisb6/"
+    },
+    {
+      "handle": "aylamakery",
+      "name": "Ayla Makery",
+      "what": "Custom 3D letters",
+      "why": "Puffy letters in any color you want, packed up with so much care. DM her to order.",
+      "layout": "frame",
+      "images": [
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/12-aylamakery-v2.3.jpg"
+      ],
+      "focus": "50% 50%",
+      "post": "https://www.instagram.com/p/DeZpygXNZj_/"
+    },
+    {
+      "handle": "whittlewood_workshop",
+      "name": "Whittlewood Workshop",
+      "what": "Handmade wooden crochet hooks",
+      "why": "Crochet hooks turned on a lathe, one at a time.",
+      "layout": "phone",
+      "images": [
+        "C:/Users/merce/OneDrive/Scrolly Media/photos/roundups/2026-12-10-small-shop-roundup-1/frames/13-whittlewood_workshop-v15.1.jpg"
+      ],
+      "focus": "50% 55%",
+      "post": "https://www.instagram.com/p/Dgf4lxEzGZk/"
+    }
+  ],
+  "cta": {
+    "title": "Follow me for more small business content",
+    "ask": "Who should I share next? Comment a handmade shop you love."
+  },
+  "caption": "Follow me for more small business finds, and tell me in the comments: which handmade shop should I share next?\n\nI spend hours every week looking at Instagram accounts from small businesses, makers and creators. These {n} made me stop scrolling:\n\n{list}\n\nIf one of them made you smile, go give them a follow and tell them I sent you.",
+  "hashtags": [
+    "#shopsmall",
+    "#handmade",
+    "#smallbusiness"
+  ]
+}

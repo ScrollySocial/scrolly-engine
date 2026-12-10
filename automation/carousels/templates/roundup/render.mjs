@@ -105,7 +105,7 @@ const MAX_SINGLE = 17;
 const singles = Math.max(0, Math.min(picks.length, 2 * MAX_SINGLE - picks.length));
 if (picks.length > 2 * MAX_SINGLE) throw new Error(`${picks.length} picks: 34 is the most that fits in 20 slides.`);
 const N = R.cover?.big ?? String(picks.length);
-const pickImgs = picks.flatMap((p) => p.images || []).slice(0, 3);
+const pickImgs = (R.cover?.images || picks.flatMap((p) => p.images || [])).slice(0, 3);
 const coverShots = [0, 1, 2].map((i) => img(pickImgs[i], null, ''));
 const slides = [];
 
@@ -146,17 +146,18 @@ for (let i = singles; i < picks.length; i += 2) {
 }
 
 // Last: follow CTA (Mercedes 2026-12-10: "follow me for more small business content"). Set cta.keyword to swap the
-// Follow button for a comment-word box instead.
+// Follow button for a comment-word box instead. cta.ask = the card asking for shops to feature next (false hides it).
 const cta = R.cta || {};
-const followBtn = `<div class="ab" style="left:60px;top:1150px;display:flex;align-items:center;gap:30px;z-index:5">
+const followBtn = `<div class="ab" style="left:60px;top:1250px;display:flex;align-items:center;gap:30px;z-index:5">
     <div style="background:${NAVY};color:#fff;font-weight:700;font-size:72px;line-height:1;padding:30px 80px 34px;border-radius:24px;box-shadow:12px 12px 0 #fff">Follow</div>
     ${aster(0, 0, 80, NAVY).replace('class="ab" ', '').replace(/left:0px;top:0px;/, '')}</div>`;
-const keywordBox = `<div class="ab" style="left:60px;top:1150px;background:${NAVY};color:#fff;padding:22px 34px 26px;z-index:5">
+const keywordBox = `<div class="ab" style="left:60px;top:1230px;background:${NAVY};color:#fff;padding:22px 34px 26px;z-index:5">
     <div style="${AN};font-size:96px;line-height:1">Comment ${esc(cta.keyword)}</div>
     <div style="font-weight:600;font-size:40px;margin-top:8px">${esc(cta.line || '')}</div></div>`;
 slides.push(slide(T.sky, `
   <div class="ab" style="left:60px;top:80px;width:960px;${AN};font-size:130px;line-height:.92;color:${NAVY};text-transform:uppercase;z-index:4">${esc(cta.title || 'Follow me for more small business content')}</div>
-  ${frame(160, 500, 760, 500, T.sky, `<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;height:100%;gap:6px;background:${NAVY}">${picks.slice(0, 6).map((p) => `<div style="overflow:hidden">${img(p.images?.[0], p.focus, '')}</div>`).join('')}</div>`, { rot: -2 })}
+  ${frame(160, 470, 760, 440, T.sky, `<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;height:100%;gap:6px;background:${NAVY}">${picks.slice(0, 6).map((p) => `<div style="overflow:hidden">${img(p.images?.[0], p.focus, '')}</div>`).join('')}</div>`, { rot: -2 })}
+  ${cta.ask === false ? '' : `<div class="ab fit" style="left:60px;top:990px;width:960px;max-height:200px;background:#fff;color:${NAVY};rotate:-1.5deg;padding:30px 42px;font-weight:700;font-size:52px;line-height:1.15;box-shadow:14px 14px 0 ${NAVY};z-index:6" data-fit="ask">${esc(cta.ask || 'Who should I share next? Comment a handmade shop you love.')}</div>`}
   ${cta.keyword ? keywordBox : followBtn}`));
 
 if (slides.length > 20) throw new Error(`${slides.length} slides: Instagram allows 20.`);
@@ -208,6 +209,8 @@ await ov.screenshot({ path: path.join(out, 'overview.png'), fullPage: true });
 await browser.close();
 
 const inline = (f) => { const j = path.join(work, f.replace('.png', '.jpg')); return existsSync(j) ? 'data:image/jpeg;base64,' + readFileSync(j).toString('base64') : f; };
+const list = picks.map((p, i) => `${i + 1}. @${p.handle}: ${p.what}`).join('\n');
+R.caption = (R.caption || '').replaceAll('{n}', String(picks.length)).replaceAll('{list}', list);
 const caption = [R.caption, (R.hashtags || []).join(' ')].filter(Boolean).join('\n\n');
 writeFileSync(path.join(out, 'caption.txt'), caption + '\n');
 writeFileSync(path.join(out, 'preview.html'), `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(id)}</title><style>
