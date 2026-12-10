@@ -1,0 +1,42 @@
+{
+  "id": "2026-12-10-website-legal-pitfalls",
+  "style": "D",
+  "palette": "offwhite",
+  "brief": {
+    "source": "Mercedes's topic and starting list (2026-12-09: alt tags, site colors, tab order, 5 to 10 pitfalls) + research.md (W3C WCAG 2.1, Seyfarth, FTC, 17 USC 504, CalOPPA)",
+    "reader": "Small business owners who run their own website (Shopify, WordPress, Squarespace) and have never checked it for legal basics",
+    "problem": "Website accessibility lawsuits keep rising and most target small online sellers, but owners don't know what gets checked or think a widget covers it",
+    "outcome": "They can check 8 concrete things on their own site today: alt text, contrast, keyboard Tab, no overlay reliance, privacy policy, image rights, email footer, real reviews",
+    "topic": "Legal pitfalls on small business websites",
+    "mainPoint": "Most website legal risk comes from a handful of fixable basics; check them yourself instead of trusting a widget",
+    "structure": "lawsuit number, then 8 pitfalls each with the fix (3 accessibility, overlays, privacy, images, email, reviews)",
+    "ending": "Comment-keyword CTA (keyword to confirm with Mercedes; Save CTA as placeholder)",
+    "slide2Check": "Clipped note on navy stripes with the 3,117 lawsuits number: works alone as a cover and points forward to what they look for",
+    "look": "Collage look (approved 2026-12-09): art in posts/<id>/art.mjs, rendered to photos/scrapbook/<id>/"
+  },
+  "media": {},
+  "slides": [
+    { "layout": "image", "media": "663e500f51", "text": "Small Business Website Legal Pitfalls you Need to Know!", "design": "cover" },
+    { "layout": "image", "media": "b54bc00341", "text": "3,117 website accessibility lawsuits in US federal courts in 2025. Here's what they look for", "design": "note" },
+    { "layout": "image", "media": "950c0a0f8d", "text": "Alt tags: give every image alt text that says what it shows. Purely decorative images get an empty one.", "design": "code" },
+    { "layout": "image", "media": "c96ffdec74", "text": "Text needs a contrast ratio of at least 4.5 to 1 with its background. Big headlines need 3 to 1.", "design": "number" },
+    { "layout": "image", "media": "96176b4851", "text": "Put your mouse away and press Tab. You should reach every link and button, in an order that makes sense.", "design": "keyboard" },
+    { "layout": "image", "media": "bd7fca5e13", "text": "An accessibility widget is not a shortcut. In 2025 the FTC made accessiBe pay $1 million over claims its AI tool could make any site compliant.", "design": "browser" },
+    { "layout": "image", "media": "f5c7f5cba2", "text": "Privacy policy: collect emails or names? California law requires a posted privacy policy, even if your business is in another state.", "design": "footer" },
+    { "layout": "image", "media": "bf961c68a2", "text": "Found it on Google is not permission. Copyright damages run $750 to $30,000 per image, up to $150,000 if willful.", "design": "polaroid" },
+    { "layout": "image", "media": "61fbae28d5", "text": "Every marketing email needs your physical mailing address and a working unsubscribe link. Honor opt-outs within 10 business days.", "design": "email" },
+    { "layout": "image", "media": "f9fdd0c73d", "text": "Reviews: never buy reviews or write your own. The FTC's 2024 rule lets it fine businesses over fake reviews.", "design": "reviews" },
+    { "layout": "image", "media": "06129ca858", "text": "Save this and go through your site one pitfall at a time.", "design": "cta" }
+  ],
+  "cta": {
+    "type": "save"
+  },
+  "tigerNod": null,
+  "caption": "Save this and check your own site one pitfall at a time this week. Most of these take minutes: open your homepage, put the mouse away and press Tab, then run your colors through a free contrast checker like WebAIM's. Accessibility widgets and plugins can help, but they don't fix the site for you, so fix the images, colors and buttons themselves. One caveat: this is general information, not legal advice. If a demand letter ever lands in your inbox, talk to a lawyer before you reply.",
+  "hashtags": [
+    "#smallbusinesswebsite",
+    "#webaccessibility",
+    "#smallbusinesstips"
+  ],
+  "notionUrl": null
+}
