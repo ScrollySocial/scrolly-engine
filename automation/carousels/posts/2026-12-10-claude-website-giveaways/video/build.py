@@ -2,7 +2,8 @@
 1080x1920, 30 fps. Cuts pauses/restarts using the word timings, pans a zoomed desktop screenshot to each spot,
 dims the rest of the page around the giveaway, small corner tag, DESIGN card at the CTA.
 Usage (from automation/carousels):
-  .venv/Scripts/python posts/.../video/build.py <out.mp4> [from_s to_s]   (output-time window for a preview)
+  .venv/Scripts/python posts/.../video/build.py <out.mp4> [from_s to_s [hook.png]]   (window = preview or a short;
+  with hook.png it's a short: hook card for the first 3.5 s, DESIGN card for the last 3 s)
 Needs: work/landearly.png, work/wda.png (capture.mjs), work/tag-*.png + cta.png (tags.mjs), the transcripts.
 """
 import json, sys, math, subprocess, pathlib
@@ -117,16 +118,26 @@ def dim(base, box, geo, a):
 # ---- her frames, piece by piece
 SESS = new_session('u2net_human_seg')
 SIZE, PX, PY = 760, FW - 700, FH - 760
-def her_frames(c, s, e):
-    n = int(math.ceil((e - s) * FPS)) + 2
-    cmd = [FF, '-v', 'error', '-ss', f'{s:.3f}', '-i', str(CAM / f'{CLIPS[c]}.mp4'), '-frames:v', str(n),
-           '-vf', f'crop=720:720:280:0,scale={SIZE}:{SIZE},fps={FPS}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
-    raw = subprocess.run(cmd, capture_output=True, check=True).stdout
-    fs = np.frombuffer(raw, np.uint8).reshape(-1, SIZE, SIZE, 3)
-    return fs
+class HerFrames:
+    """Streams one piece of her take frame by frame (whole pieces don't fit in memory)."""
+    def __init__(self, c, s, e):
+        n = int(math.ceil((e - s) * FPS)) + 2
+        self.p = subprocess.Popen([FF, '-v', 'error', '-ss', f'{s:.3f}', '-i', str(CAM / f'{CLIPS[c]}.mp4'), '-frames:v', str(n),
+                                   '-vf', f'crop=720:720:280:0,scale={SIZE}:{SIZE},fps={FPS}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                                  stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        self.k, self.last = -1, None
+    def get(self, k):
+        while self.k < k:
+            raw = self.p.stdout.read(SIZE * SIZE * 3)
+            if len(raw) < SIZE * SIZE * 3: break
+            self.last, self.k = np.frombuffer(raw, np.uint8).reshape(SIZE, SIZE, 3), self.k + 1
+        return self.last
+    def close(self):
+        self.p.stdout.close(); self.p.kill()
 
 lo, hi = (float(sys.argv[2]), float(sys.argv[3])) if len(sys.argv) > 3 else (0, TOTAL)
 out = sys.argv[1]
+HOOK = Image.open(sys.argv[4]) if len(sys.argv) > 4 else None
 f0, f1 = int(lo * FPS), int(min(hi, TOTAL) * FPS)
 vid = pathlib.Path(out).with_suffix('.video.mp4')
 enc = subprocess.Popen([FF, '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{FW}x{FH}', '-r', str(FPS), '-i', '-',
@@ -145,11 +156,21 @@ for f in range(f0, f1):
     if cur_spot and spot_a > 0: bg = dim(bg, cur_spot, geo, spot_a)
     if tag: bg.paste(TAGS[tag], (32, 40), TAGS[tag])
     if c == CTA[0] and CTA[1] <= st < CTA[2]: bg.paste(CTAI, ((FW - CTAI.width) // 2, 260), CTAI)
+    if HOOK and t - lo < 3.5: bg.paste(HOOK, ((FW - HOOK.width) // 2, 200), HOOK)
+    if HOOK and hi - t < 3.0: bg.paste(CTAI, ((FW - CTAI.width) // 2, 260), CTAI)
     # her: decode the piece once, new mask every 2nd frame
-    if cache[0] != i: cache = (i, her_frames(c, s, e))
-    k = min(len(cache[1]) - 1, int((t - starts[i]) * FPS))
-    hf = Image.fromarray(cache[1][k])
-    if mask is None or f % 2 == 0 or k == 0: mask = remove(hf, session=SESS, only_mask=True).filter(ImageFilter.GaussianBlur(1.2))
+    if cache[0] != i:
+        if cache[1]: cache[1].close()
+        cache = (i, HerFrames(c, s, e))
+    k = int((t - starts[i]) * FPS)
+    hf = Image.fromarray(cache[1].get(k))
+    # her cut-out mask: one per 3 source frames, saved to work/masks so shorts and the long video share them
+    key = int(st * FPS); key -= key % 3
+    mp = WK / 'masks' / c / f'{key:06d}.png'
+    if mp.exists(): mask = Image.open(mp)
+    else:
+        mask = remove(hf, session=SESS, only_mask=True).filter(ImageFilter.GaussianBlur(1.2))
+        mp.parent.mkdir(parents=True, exist_ok=True); mask.save(mp)
     bg.paste(hf, (PX, PY), mask)
     enc.stdin.write(bg.tobytes())
     if f % 300 == 0: print(f'{t:.0f}s / {min(hi, TOTAL):.0f}s', flush=True)
