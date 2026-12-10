@@ -191,7 +191,41 @@ COVERS.tile = `<div class="s" style="background:${SKY}">
   <div class="ab" style="left:320px;top:800px;rotate:-6deg;background:#fff;padding:20px 36px 26px;${PF};font-weight:800;font-size:66px;line-height:1.05;box-shadow:0 14px 24px rgba(10,25,48,.25)">Does your site<br>have these?</div>
   ${c('restHero', 470, 1010, 700, { rot: -9, rings: heroRings, ringColor: SKY, z: 4 })}
 </div>`;
-slides[1] = COVERS[process.env.COVER || 'tile'];
+// Laptop cover (Mercedes 2026-12-10: "we need a computer", solid backgrounds not working). Real stock photo (Unsplash,
+// Lauren Mancke, stock/objects/laptop-desk-lauren-mancke.jpg, 2400x1596); a real Claude-built homepage is mapped onto the
+// screen with a perspective transform (homography computed in the page), giveaways circled; title on a taped paper note.
+const LAP = fileUrl(path.join(path.dirname(P), 'stock/objects/laptop-desk-lauren-mancke.jpg'));
+const LK = 1440 / 1596, LX = 230; // photo scaled to slide height, cropped from x=230
+const lp = ([x, y]) => [(x - LX) * LK, y * LK];
+const glass = [[340, 310], [1225, 5], [1300, 355], [500, 670]].map(lp); // TL TR BR BL of the black glass, photo pixels
+const inset = (q, u, v) => { const [a, b, c, d] = q; const lerp = (p1, p2, t) => [p1[0] + (p2[0] - p1[0]) * t, p1[1] + (p2[1] - p1[1]) * t];
+  return lerp(lerp(a, b, u), lerp(d, c, u), v); };
+const scr = [inset(glass, .025, .05), inset(glass, .975, .05), inset(glass, .975, .95), inset(glass, .025, .95)];
+const homography = `<script>
+(function(){const el=document.getElementById('screen');const w=1440,h=900;const Q=${JSON.stringify(scr)};
+const src=[[0,0],[w,0],[w,h],[0,h]];const A=[],B=[];
+for(let i=0;i<4;i++){const [x,y]=src[i],[u,v]=Q[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);B.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);B.push(v);}
+const n=8;for(let i=0;i<n;i++){let m=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;[A[i],A[m]]=[A[m],A[i]];[B[i],B[m]]=[B[m],B[i]];
+for(let r=0;r<n;r++){if(r===i)continue;const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];B[r]-=f*B[i];}}
+const H=B.map((b,i)=>b/A[i][i]);
+el.style.transform='matrix3d('+[H[0],H[3],0,H[6],H[1],H[4],0,H[7],0,0,1,0,H[2],H[5],0,1].join(',')+')';})();
+</script>`;
+const pageOnScreen = (name, sy, rings) => `<div id="screen" class="ab" style="left:0;top:0;width:1440px;height:900px;transform-origin:0 0;overflow:hidden;background:#fff;z-index:3">
+  <img src="${SHOT(name)}" style="position:absolute;left:0;top:${-sy}px;width:1440px">
+  ${rings.map(([px, py, pw, ph]) => `<div style="position:absolute;left:${px - 30}px;top:${py - sy - 26}px;width:${pw + 60}px;height:${ph + 52}px">${ringSvg(SKY).replace('stroke-width="9"', 'stroke-width="7"')}</div>`).join('')}
+  <div style="position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 45%)"></div></div>`;
+COVERS.laptop = `<div class="s" style="background:url('${LAP}') ${-LX * LK}px 0/auto 1440px no-repeat">
+  ${pageOnScreen('restaurant', 60, [[520, 196, 400, 92], [905, 312, 190, 75], [345, 400, 360, 95], [488, 750, 464, 66]])}
+  <div class="ab" style="left:90px;top:880px;width:900px;background:#fff;rotate:-3deg;padding:50px 56px 56px;box-shadow:0 22px 40px rgba(10,25,48,.3);z-index:6">
+    <div style="${PF};font-weight:900;font-size:150px;-webkit-text-stroke:0">10 signs</div>
+    <div style="${PF};font-weight:800;font-size:84px;margin-top:6px">Claude built</div>
+    <div style="${PF};font-weight:900;font-size:84px">YOUR WEBSITE</div>
+  </div>
+  ${tape(420, 852, -6, 220)}
+  <div class="ab" style="left:600px;top:1250px;rotate:4deg;background:${SKY};padding:16px 30px 20px;${PF};font-weight:800;font-size:54px;line-height:1.05;z-index:7;box-shadow:0 12px 20px rgba(10,25,48,.25)">Does your site<br>have these?</div>
+  ${homography}
+</div>`;
+slides[1] = COVERS[process.env.COVER || 'laptop'];
 
 // 2 Second hook
 slides[2] = `<div class="s" style="${G.stripes}">
