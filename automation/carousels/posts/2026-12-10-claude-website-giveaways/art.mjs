@@ -16,7 +16,7 @@ const SHOT = (n) => fileUrl(path.join(postDir(ID), 'shots', n + '.png'));
 const FFMPEG = process.env.FFMPEG || 'C:/Users/merce/AppData/Local/Programs/Python/Python313/Lib/site-packages/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe';
 const NAVY = '#0a1930', SKY = '#4da3ff', OFF = '#f7f3ec';
 const LIGHTSKY = 'color-mix(in srgb,#fff 38%,#4da3ff)';
-const fonts = 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&family=Covered+By+Your+Grace&family=Instrument+Serif&family=Fraunces:opsz,wght@9..144,600&family=Playfair+Display:wght@600&family=Libre+Caslon+Text:wght@700&display=block';
+const fonts = 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&family=Covered+By+Your+Grace&family=Instrument+Serif&family=Fraunces:opsz,wght@9..144,600&family=Playfair+Display:wght@600;800;900&family=Libre+Caslon+Text:wght@700&display=block';
 
 const css = `*{margin:0;padding:0;box-sizing:border-box}
 body{background:#fff}
@@ -179,7 +179,19 @@ COVERS.ransom = `<div class="s" style="background:${OFF}">
   ${tape(450, 1005, -6, 180)}
   ${grain}
 </div>`;
-slides[1] = COVERS[process.env.COVER || 'ransom'];
+// Copy of her picked tile (ref/9-picked-tile.webp, first tile: "meu Plano de Ação EM 2026" + arrow to a tilted label +
+// a paper held at the bottom corner). Pink swapped for sky (hot pink = Mercedes only). Lots of empty space, little text.
+const PF = "font-family:'Playfair Display',serif;color:" + NAVY + ";line-height:.95;letter-spacing:-.01em";
+const curl = `<svg viewBox="0 0 200 200" style="width:100%;height:100%"><path d="M30 10 C 0 80, 40 150, 150 160" fill="none" stroke="${NAVY}" stroke-width="7" stroke-linecap="round"/><path d="M118 132 L 156 160 L 116 182" fill="none" stroke="${NAVY}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+COVERS.tile = `<div class="s" style="background:${SKY}">
+  <div class="ab" style="left:80px;top:150px;${PF};font-weight:900;font-size:230px">10 signs</div>
+  <div class="ab" style="left:84px;top:390px;${PF};font-weight:800;font-size:116px">Claude built</div>
+  <div class="ab" style="left:84px;top:520px;${PF};font-weight:900;font-size:116px">YOUR WEBSITE</div>
+  <div class="ab" style="left:110px;top:680px;width:190px;height:190px">${curl}</div>
+  <div class="ab" style="left:320px;top:800px;rotate:-6deg;background:#fff;padding:18px 34px 22px;${PF};font-weight:800;font-size:72px;box-shadow:0 14px 24px rgba(10,25,48,.25)">real examples</div>
+  ${c('restHero', 470, 1010, 700, { rot: -9, rings: heroRings, ringColor: SKY, z: 4 })}
+</div>`;
+slides[1] = COVERS[process.env.COVER || 'tile'];
 
 // 2 Second hook
 slides[2] = `<div class="s" style="${G.stripes}">
