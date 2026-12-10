@@ -194,6 +194,16 @@
       "dmApproved": true,
       "dm": "Here's my Chat Manager, the comment and DM tool I built to replace ManyChat. See the live demo and get your copy: {url}",
       "_note": "Said in YouTube 1 (Replace ManyChat). DM text approved by Mercedes 2026-10-29; live in Chat Manager the same day (Instagram comments + DMs, and YouTube comments with the same text as a public reply)."
+    },
+    {
+      "keyword": "DESIGN",
+      "freebie": "Website design rules for Claude (rules file, .txt; WordPress blocks .md uploads), WP media 2300. Source automation/carousels/posts/2026-12-10-claude-website-giveaways/freebie/website-design-rules.md",
+      "url": "https://theambitiondepartment.com/wp-content/uploads/2026/12/website-design-rules.txt",
+      "leadsTo": "",
+      "live": true,
+      "dmApproved": true,
+      "dm": "Here are my website design rules for Claude. Paste the file into Claude before it builds your page and it leaves all 10 giveaways out. {url}",
+      "_note": "Mercedes picked DESIGN and OK'd the DM 2026-12-10. Live on her dashboard the same day: email signup like TRAPS (reply READY, signup page /inbox/s/DESIGN, MailerLite group 'Freebie: DESIGN' 206491976744305886, 60-min reminder). For the 10 signs Claude built your website carousel."
     }
   ],
   "engagementCtas": [
