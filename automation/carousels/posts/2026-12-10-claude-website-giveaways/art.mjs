@@ -203,8 +203,8 @@ const glass = [[340, 310], [1225, 5], [1300, 355], [500, 670]].map(lp); // TL TR
 const inset = (q, u, v) => { const [a, b, c, d] = q; const lerp = (p1, p2, t) => [p1[0] + (p2[0] - p1[0]) * t, p1[1] + (p2[1] - p1[1]) * t];
   return lerp(lerp(a, b, u), lerp(d, c, u), v); };
 const scr = [inset(glass, .025, .05), inset(glass, .975, .05), inset(glass, .975, .95), inset(glass, .025, .95)];
-const homography = `<script>
-(function(){const el=document.getElementById('screen');const w=1440,h=900;const Q=${JSON.stringify(scr)};
+const homographyFor = (QQ) => `<script>
+(function(){const el=document.getElementById('screen');const w=1440,h=900;const Q=${JSON.stringify(QQ)};
 const src=[[0,0],[w,0],[w,h],[0,h]];const A=[],B=[];
 for(let i=0;i<4;i++){const [x,y]=src[i],[u,v]=Q[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);B.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);B.push(v);}
 const n=8;for(let i=0;i<n;i++){let m=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;[A[i],A[m]]=[A[m],A[i]];[B[i],B[m]]=[B[m],B[i]];
@@ -212,6 +212,27 @@ for(let r=0;r<n;r++){if(r===i)continue;const f=A[r][i]/A[i][i];for(let c=i;c<n;c
 const H=B.map((b,i)=>b/A[i][i]);
 el.style.transform='matrix3d('+[H[0],H[3],0,H[6],H[1],H[4],0,H[7],0,0,1,0,H[2],H[5],0,1].join(',')+')';})();
 </script>`;
+const homography = homographyFor(scr);
+// ---------- laptop with a real page on its screen (Mercedes 2026-12-10: "put a computer/laptop image on the slides and
+// show a screenshot of the page"). Same real laptop photo as the cover, cut out, black and white, turned so the screen is
+// almost level; view = [vx, vy, vw] page pixels shown across the screen (vw < 1440 zooms in); rings in page pixels.
+const LAPCUT = fileUrl(path.join(path.dirname(P), 'stock/objects/cut/laptop-mancke.png'));
+const laptop = (name, [vx, vy, vw], rings = [], { k = 1.0, rot = 15, cx = 540, cy = 770, ringColor = SKY, video = false } = {}) => {
+  const r = rot * Math.PI / 180, cs = Math.cos(r), sn = Math.sin(r);
+  const tf = ([x, y]) => [x * k * cs - y * k * sn, x * k * sn + y * k * cs];
+  const g0 = [[40, 310], [925, 5], [1000, 355], [200, 670]].map(tf);
+  const mx = g0.reduce((a, p) => a + p[0], 0) / 4, my = g0.reduce((a, p) => a + p[1], 0) / 4, X = cx - mx, Y = cy - my;
+  const g = g0.map(([x, y]) => [x + X, y + Y]);
+  const Q = [inset(g, .025, .05), inset(g, .975, .05), inset(g, .975, .95), inset(g, .025, .95)];
+  const sc = 1440 / vw;
+  const ringHtml = rings.map(([px, py, pw, ph]) => `<div style="position:absolute;left:${(px - vx) * sc - 30}px;top:${(py - vy) * sc - 26}px;width:${pw * sc + 60}px;height:${ph * sc + 52}px">${ringSvg(ringColor)}</div>`).join('');
+  return `<img class="ab" src="${LAPCUT}" style="left:${X}px;top:${Y}px;width:${1260 * k}px;transform-origin:0 0;rotate:${rot}deg;z-index:2;filter:grayscale(1) contrast(1.15) drop-shadow(0 24px 30px rgba(10,25,48,.35))">
+  <div id="screen" class="ab" style="left:0;top:0;width:1440px;height:900px;transform-origin:0 0;overflow:hidden;background:#fff;z-index:3">
+    <img ${video ? 'id="scroll" ' : ''}src="${SHOT(name)}" style="position:absolute;left:${-vx * sc}px;top:${-vy * sc}px;width:${1440 * sc}px">${ringHtml}
+    <div style="position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 45%)"></div></div>
+  ${homographyFor(Q)}`;
+};
+
 const pageOnScreen = (name, sy, rings) => `<div id="screen" class="ab" style="left:0;top:0;width:1440px;height:900px;transform-origin:0 0;overflow:hidden;background:#fff;z-index:3">
   <img src="${SHOT(name)}" style="position:absolute;left:0;top:${-sy}px;width:1440px">
   ${rings.map(([px, py, pw, ph]) => `<div style="position:absolute;left:${px - 30}px;top:${py - sy - 26}px;width:${pw + 60}px;height:${ph + 52}px">${ringSvg(SKY).replace('stroke-width="9"', 'stroke-width="7"')}</div>`).join('')}
@@ -296,65 +317,54 @@ slides[2] = zslide(T.navy, `
 // 3 Eyebrow text
 slides[3] = zslide(T.paper, `
   ${zhead(1, 'Eyebrow<br>text', 'Tiny spaced-out capitals on top of a heading.', T.paper)}
-  ${blob(640, 980, 560, SKY)}
-  ${c('guestsTop', 70, 660, 940, { rot: 1.5, rings: [[655, 3522, 130, 24]], ...fr(T.paper) })}
-  ${tag(120, 1150, 'on every section', NAVY, '#fff', -3)}
-  ${aster(900, 520, 70, NAVY)}`);
+  ${blob(620, 900, 600, SKY)}
+  ${laptop('restaurant', [420, 3460, 600], [[655, 3522, 130, 24]])}
+  ${tag(80, 1250, 'on every section', NAVY, '#fff', -3)}`);
 
 // 4 Decorative lines
 slides[4] = zslide(T.navy, `
   ${zhead(2, 'Decorative<br>lines', "Little dividers that don't separate anything.", T.navy)}
-  ${c('guestsLines', 70, 650, 940, { rot: -1.5, rings: [[575, 3640, 290, 32], [230, 3716, 315, 22]], ...fr(T.navy) })}
-  ${tag(110, 1230, 'three on one screen', SKY, NAVY, -3)}
-  ${bolt(900, 1180, 80, SKY, 10)}`);
+  ${laptop('restaurant', [180, 3460, 1080], [[575, 3640, 290, 32], [230, 3716, 315, 22]])}
+  ${tag(80, 1250, 'three on one screen', SKY, NAVY, -3)}`);
 
 // 5 One word set apart
 slides[5] = zslide(T.sky, `
   ${zhead(3, 'One word<br>set apart', 'In italics, in a new colour, or both.', T.sky)}
-  ${c('slowEvenings', 80, 620, 620, { rot: -3, rings: [[905, 312, 190, 75], [345, 400, 360, 95]], ringColor: NAVY, ...fr(T.sky) })}
-  ${c('directory', 460, 910, 560, { rot: 3, rings: [[90, 240, 320, 80]], ringColor: NAVY, ...fr(T.sky) })}
-  ${c('fourWeeks', 60, 1200, 800, { rot: -1.5, ...fr(T.sky) })}
-  ${aster(920, 560, 80, '#fff')}`);
+  ${laptop('restaurant', [260, 220, 920], [[905, 312, 190, 75], [345, 400, 360, 95]], { ringColor: NAVY })}
+  ${c('directory', 560, 1150, 460, { rot: 3, rings: [[90, 240, 320, 80]], ringColor: NAVY, ...fr(T.sky), z: 6 })}`);
 
 // 6 Two buttons in the hero
 slides[6] = zslide(T.paper, `
   ${zhead(4, 'Two buttons<br>in the hero', 'Side by side: one filled, one outlined.', T.paper)}
   ${blob(-180, 760, 620, SKY)}
-  ${c('restButtons', 140, 650, 820, { rot: -2, ...fr(T.paper) })}
-  ${c('migaruButtons', 160, 900, 820, { rot: 2, ...fr(T.paper) })}
-  ${c('saasButtons', 110, 1130, 820, { rot: -1, ...fr(T.paper) })}`);
+  ${laptop('restaurant', [260, 420, 920], [[448, 742, 544, 86]])}
+  ${c('saasButtons', 80, 1200, 600, { rot: -2, ...fr(T.paper), z: 6 })}`);
 
 // 7 Em dashes
 slides[7] = zslide(T.navy, `
   ${zhead(5, 'Em<br>dashes', 'One of these example pages has 69 of them.', T.navy)}
-  ${c('saasDash', 80, 600, 900, { rot: -2, rings: [[705, 318, 100, 36]], ...fr(T.navy) })}
-  ${c('museumText', 40, 960, 1000, { rot: 1.5, rings: [[752, 1940, 30, 26], [984, 1940, 30, 26]], ...fr(T.navy) })}
-  <div class="ab" style="left:90px;top:1170px;${AN};font-size:240px;color:${SKY};z-index:6">69</div>
-  ${tag(380, 1270, 'on one page', SKY, NAVY, -3)}`);
+  ${laptop('saas', [300, 160, 900], [[705, 318, 100, 36]])}
+  <div class="ab" style="left:60px;top:1170px;${AN};font-size:240px;color:${SKY};z-index:6">69</div>
+  ${tag(330, 1270, 'dashes on one page', SKY, NAVY, -3)}`);
 
 // 8 Arrows
 slides[8] = zslide(T.sky, `
   ${zhead(6, 'An arrow on<br>every button', 'Even when it goes nowhere new.', T.sky)}
-  ${c('verdaArrows', 90, 640, 640, { rot: -2, ...fr(T.sky) })}
-  ${c('abaArrows', 330, 860, 680, { rot: 2, ...fr(T.sky) })}
-  ${c('hireArrows', 70, 1040, 640, { rot: -1.5, ...fr(T.sky) })}
-  ${bolt(880, 1170, 90, '#fff', 10)}`);
+  ${laptop('abarank', [20, 380, 760], [[80, 675, 580, 80]], { ringColor: NAVY })}
+  ${c('hireArrows', 520, 1170, 500, { rot: 2, ...fr(T.sky), z: 6 })}`);
 
 // 10 Overexplaining
 slides[10] = zslide(T.navy, `
   ${zhead(8, 'Over-<br>explaining', 'A little reassurance tucked into every sentence.', T.navy)}
-  ${c('stepA', 60, 640, 600, { rot: -2, rings: [[105, 2322, 385, 58]], ringColor: SKY, ...fr(T.navy) })}
-  ${c('stepB', 440, 880, 580, { rot: 2, rings: [[1040, 2314, 300, 58]], ringColor: SKY, ...fr(T.navy) })}
-  ${c('stepC', 60, 1140, 820, { rot: -1, rings: [[300, 2488, 360, 40]], ringColor: SKY, ...fr(T.navy) })}
-  ${tag(620, 1310, 'nobody asked', SKY, NAVY, -3)}`);
+  ${laptop('landearly', [60, 2200, 820], [[105, 2322, 385, 58], [300, 2488, 360, 40]])}
+  ${tag(80, 1260, 'nobody asked', SKY, NAVY, -3)}`);
 
 // 12 Checkmark promises
 slides[12] = zslide(T.paper, `
   ${zhead(10, 'Checkmark<br>promises', 'A row of tiny reassurances under the buttons.', T.paper)}
   ${blob(600, 900, 620, SKY)}
-  ${c('migaruChecks', 100, 670, 860, { rot: 2, ...fr(T.paper) })}
-  ${c('caseChecks', 130, 880, 820, { rot: -2, ...fr(T.paper) })}
-  ${c('landChecks', 150, 1150, 780, { rot: 1.5, ...fr(T.paper) })}`);
+  ${laptop('landearly', [790, 200, 640], [[835, 370, 560, 80]])}
+  ${c('caseChecks', 60, 1200, 600, { rot: -2, ...fr(T.paper), z: 6 })}`);
 
 // 13 CTA (keyword to confirm with Mercedes)
 slides[13] = zslide(T.sky, `
@@ -368,15 +378,11 @@ const VIDEO = {
   9: { t: T.paper, n: 7, title: 'A box around<br>everything', sub: 'Every point gets its own card.', shot: 'saas', from: 700, to: 5300, note: 'box, box, box' },
   11: { t: T.sky, n: 9, title: 'Sections taller<br>than your screen', sub: 'You keep scrolling and it still hasn\u2019t ended.', shot: 'landearly', from: 1900, to: 6400, note: 'still scrolling' },
 };
-const SCREEN = { x: 70, y: 660, w: 920 };
-const videoSlide = (v) => {
-  const k = SCREEN.w / 1440, h = Math.round(900 * k), t = v.t;
-  return zslide(t, `
-    ${zhead(v.n, v.title, v.sub, t)}
-    <div class="ab" style="left:${SCREEN.x}px;top:${SCREEN.y}px;width:${SCREEN.w + 12}px;height:${h + 12}px;border:6px solid ${t.line};box-shadow:14px 14px 0 ${t.shad};background:#fff;rotate:-1deg;z-index:3">
-      <div style="position:absolute;inset:0;overflow:hidden"><img id="scroll" src="${SHOT(v.shot)}" style="position:absolute;left:0;top:${-v.from * k}px;width:${SCREEN.w}px"></div></div>
-    ${tag(110, 1290, v.note, t.barBg, t.barC, -3)}`);
-};
+const SCREEN = { w: 1440 }; // the page scrolls inside the laptop screen (virtual 1440 wide)
+const videoSlide = (v) => zslide(v.t, `
+    ${zhead(v.n, v.title, v.sub, v.t)}
+    ${laptop(v.shot, [0, v.from, 1440], [], { video: true })}
+    ${tag(80, 1270, v.note, v.t.barBg, v.t.barC, -3)}`);
 
 const out = path.join(P, 'scrapbook', ID);
 mkdirSync(out, { recursive: true });
