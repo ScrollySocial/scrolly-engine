@@ -195,8 +195,9 @@ COVERS.tile = `<div class="s" style="background:${SKY}">
 // Lauren Mancke, stock/objects/laptop-desk-lauren-mancke.jpg, 2400x1596); a real Claude-built homepage is mapped onto the
 // screen with a perspective transform (homography computed in the page), giveaways circled; title on a taped paper note.
 const LAP = fileUrl(path.join(path.dirname(P), 'stock/objects/laptop-desk-lauren-mancke.jpg'));
-const LK = 1440 / 1596, LX = 230; // photo scaled to slide height, cropped from x=230
-const lp = ([x, y]) => [(x - LX) * LK, y * LK];
+const LAYOUT = process.env.COVER === 'laptop' ? { k: 1440 / 1596, ox: -230 * 1440 / 1596, oy: 0 } : { k: 0.72, ox: -20, oy: 540 };
+const LK = LAYOUT.k, LX = 230;
+const lp = ([x, y]) => [x * LAYOUT.k + LAYOUT.ox, y * LAYOUT.k + LAYOUT.oy];
 const glass = [[340, 310], [1225, 5], [1300, 355], [500, 670]].map(lp); // TL TR BR BL of the black glass, photo pixels
 const inset = (q, u, v) => { const [a, b, c, d] = q; const lerp = (p1, p2, t) => [p1[0] + (p2[0] - p1[0]) * t, p1[1] + (p2[1] - p1[1]) * t];
   return lerp(lerp(a, b, u), lerp(d, c, u), v); };
@@ -225,7 +226,24 @@ COVERS.laptop = `<div class="s" style="background:url('${LAP}') ${-LX * LK}px 0/
   <div class="ab" style="left:600px;top:1250px;rotate:4deg;background:${SKY};padding:16px 30px 20px;${PF};font-weight:800;font-size:54px;line-height:1.05;z-index:7;box-shadow:0 12px 20px rgba(10,25,48,.25)">Does your site<br>have these?</div>
   ${homography}
 </div>`;
-slides[1] = COVERS[process.env.COVER || 'laptop'];
+// Collage cover closer to her refs (ref/9-picked-tile.webp rows 1-2): torn white paper strip with the heavy serif title,
+// black-and-white photo panel, colour only on the screen, label boxes with white serif text, hand arrow.
+const torn = (n, amp, seed) => Array.from({ length: n + 1 }, (_, i) => `${(i * 100 / n).toFixed(1)}% ${(100 - amp * (1 + Math.sin(i * 2.3 + seed) * Math.cos(i * 0.7 + seed * 3)) / 2).toFixed(1)}%`).reverse().join(',');
+const lbl = (x, y, t, rot, bg = SKY) => `<div class="ab" style="left:${x}px;top:${y}px;rotate:${rot}deg;background:${bg};color:#fff;padding:12px 28px 16px;${PF.replace('color:' + NAVY, '')};color:#fff;font-weight:800;font-size:58px;z-index:8;white-space:nowrap;box-shadow:0 10px 18px rgba(10,25,48,.3)">${t}</div>`;
+COVERS.collage = `<div class="s" style="background:${NAVY}">
+  <div class="ab" style="inset:0;background:url('${LAP}') ${LAYOUT.ox}px ${LAYOUT.oy}px/${2400 * LAYOUT.k}px auto no-repeat;filter:grayscale(1) contrast(1.05) brightness(.92)"></div>
+  ${pageOnScreen('restaurant', 60, [[520, 196, 400, 92], [905, 312, 190, 75], [345, 400, 360, 95], [488, 750, 464, 66]])}
+  <div class="ab" style="left:-20px;top:-20px;width:1120px;height:640px;background:#fff;rotate:-1.5deg;clip-path:polygon(0 0,100% 0,${torn(28, 7, 1.3)});z-index:6;padding:90px 0 0 90px;box-shadow:0 10px 30px rgba(0,0,0,.3)">
+    <div style="${PF};font-weight:900;font-size:200px">10 signs</div>
+    <div style="${PF};font-weight:800;font-size:104px;margin-top:4px">Claude built</div>
+    <div style="${PF};font-weight:900;font-size:104px">YOUR WEBSITE</div>
+  </div>
+  ${lbl(40, 1150, 'Does your site', -4)}
+  ${lbl(90, 1240, 'have these?', 2, NAVY)}
+  <div class="ab" style="left:470px;top:1050px;width:200px;height:146px;rotate:-70deg;z-index:9">${arrow.replaceAll(NAVY, '#fff')}</div>
+  ${homography}
+</div>`;
+slides[1] = COVERS[process.env.COVER || 'collage'];
 
 // 2 Second hook
 slides[2] = `<div class="s" style="${G.stripes}">
