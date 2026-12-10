@@ -30,14 +30,14 @@ const domain = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').r
 // ---- slide pieces
 const spot = ([x, y, w, h]) => {
   const l = Math.max(-20, x - 14), t = Math.max(-20, y - 12), r = Math.min(W + 20, x + w + 14), b = Math.min(H + 20, y + h + 12);
-  return `<div class="ab" style="left:${l}px;top:${t}px;width:${r - l}px;height:${b - t}px;border-radius:16px;box-shadow:0 0 0 4000px rgba(10,25,48,.58)"></div>`;
+  return `<div class="ab" style="left:${l}px;top:${t}px;width:${r - l}px;height:${b - t}px;border-radius:16px;box-shadow:0 0 0 4000px rgba(10,25,48,.38)"></div>`;
 };
 const card = (inner, top) => `<div class="ab" style="left:44px;right:44px;${top ? 'top:44px' : 'bottom:44px'};background:#fff;border-radius:22px;padding:24px 32px;box-shadow:0 12px 44px rgba(0,0,0,.28)">${inner}</div>`;
-const label = (g, dom, top, extra = '') => card(`<div style="display:flex;align-items:center;gap:24px">
-  <div style="font-family:Anton;font-size:108px;line-height:1;color:${SKY}">${g.n}</div>
-  <div style="flex:1"><div style="font-family:Anton;font-size:60px;line-height:1.02;color:${NAVY};text-transform:uppercase">${g.title}</div>
-  <div style="font-weight:600;font-size:30px;line-height:1.25;color:${NAVY};margin-top:8px">${extra || g.sub}</div>
-  <div style="font-size:26px;color:#5a6478;margin-top:6px">${dom}</div></div></div>`, top);
+// small corner tag so the website stays the focus: number + name only (extra = one short line for the tall slides)
+const label = (g, dom, top, extra = '') => `<div class="ab" style="left:36px;${top ? 'top:36px' : 'bottom:36px'};background:${NAVY};border-radius:14px;padding:10px 22px 12px 18px;box-shadow:0 6px 20px rgba(0,0,0,.25)">
+  <div style="display:flex;align-items:baseline;gap:14px"><span style="font-family:Anton;font-size:46px;line-height:1;color:${SKY}">${g.n}</span>
+  <span style="font-family:Anton;font-size:40px;line-height:1;color:#fff;text-transform:uppercase">${g.title}</span></div>
+  ${extra ? `<div style="font-weight:600;font-size:26px;color:#fff;margin-top:6px">${extra}</div>` : ''}</div>`;
 const img = (f) => `<img class="ab" src="${fileUrl(f)}" style="left:0;top:0;width:${W}px;height:${H}px">`;
 
 // ---- runs in the page: find the giveaway again in the phone layout
@@ -139,7 +139,7 @@ async function exampleSlide(p, key, box, url) {
   return `${img(f)}${spot(s)}${label(g, domain(url), mid > H * 0.55)}`;
 }
 async function tallSlide(p, box, url) {
-  const [, y, , h] = box, screens = +(h / 844).toFixed(1), n = Math.ceil(h / 844), gap = 18, top0 = 300, avail = H - top0 - gap;
+  const [, y, , h] = box, screens = +(h / 844).toFixed(1), n = Math.ceil(h / 844), gap = 18, top0 = 170, avail = H - top0 - gap;
   // pick the column count that gives the biggest phone screens
   let best = { w2: 0 };
   for (let cols = 1; cols <= n; cols++) { const rows = Math.ceil(n / cols);
