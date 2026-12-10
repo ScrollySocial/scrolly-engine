@@ -12,7 +12,7 @@
     "structure": "why, target, who, where, how, then her soap proof",
     "ending": "PLAN comment CTA",
     "slide2Check": "Clipped note on navy stripes with the pain angle + promise: works as a cover without the 200 number",
-    "look": "Collage look from her references (2026-12-09): art in posts/<id>/art.mjs, rendered to photos/scrapbook/<id>/"
+    "look": "Collage look from her references (2026-12-09): art in posts/<id>/art.mjs, rendered to photos/scrapbook/<id>/ Real IG screenshots from her phone (2026-12-09), other accounts blurred by shots/blur.py."
   },
   "media": {},
   "slides": [
@@ -55,8 +55,8 @@
     {
       "layout": "image",
       "media": "b81a1e8f09",
-      "text": "Find them: open an account your size and tap the button next to Follow for similar accounts.",
-      "design": "phone"
+      "text": "Find them in Discover people: Instagram suggests accounts like yours. Tap through and follow the ones that fit.",
+      "design": "screenshot"
     },
     {
       "layout": "image",
@@ -68,7 +68,7 @@
       "layout": "image",
       "media": "50b8368d71",
       "text": "Like generously. Then leave 2 comments: one quick, one real question.",
-      "design": "post"
+      "design": "comments"
     },
     {
       "layout": "image",
@@ -80,7 +80,7 @@
       "layout": "image",
       "media": "e358ff2a5d",
       "text": "Reply to every comment you get. A heart or a quick reply is enough.",
-      "design": "comments"
+      "design": "replies"
     },
     {
       "layout": "image",

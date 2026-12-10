@@ -204,13 +204,85 @@ const inside = [
   </div>`,
 ];
 
+// ---- Real Instagram screenshots (Mercedes 2026-12-09: "you are not using real screenshots of IG"). Her phone shots,
+// other accounts blurred by shots/blur.py, saved in photos/scrapbook/<id>/shots/. Rings and notes sit on the real UI.
+const SHOT = (n) => img(`scrapbook/${ID}/shots/${n}.png`);
+const shot = (n, x, y, w, rot = 0, z = 3) => `<img class="ab" src="${SHOT(n)}" style="left:${x}px;top:${y}px;width:${w}px;rotate:${rot}deg;z-index:${z};border-radius:26px;border:8px solid #fff;box-shadow:0 22px 44px rgba(10,25,48,.3)">`;
+
+const slide1real = `<div class="s" style="${dots}">
+  <div class="ab" style="left:70px;top:80px"><span class="pill" style="rotate:-3deg;display:inline-block;font-size:50px;padding:16px 40px">how I grew my small business page</span></div>
+  <div class="ab sticker" style="left:70px;top:235px;font-size:114px;width:960px">How to get<br>your first<br>200 followers</div>
+  <div class="ab phone" style="left:470px;top:700px;width:540px;height:940px;rotate:4deg"><div class="notch"></div><div class="scr" style="padding:62px 0 0;position:relative">
+    <img src="${SHOT('profile')}" style="display:block;width:100%">
+    <div class="ab" style="left:262px;top:104px;width:96px;height:56px">${circleHand.replace('<svg ', '<svg preserveAspectRatio="none" style="width:100%;height:100%" ').replace('stroke-width="9"', 'stroke-width="7"')}</div></div></div>
+  <img class="ab shadow" src="${img('products/sudsy-all-bars-circle-black.png')}" style="left:-230px;top:900px;width:780px;rotate:-12deg">
+  <div class="ab hand" style="left:120px;top:690px;font-size:70px;rotate:-5deg;line-height:1">my exact steps</div>
+  <div class="ab" style="left:560px;top:690px;width:220px;height:160px;z-index:5">${arrow}</div>
+  ${star(920, 560, 90, 7, NAVY, 12)}
+</div>`;
+
+inside[0] = `<div class="s" style="${G.cream}">
+    ${big(70, 90, 150, 'Why 200?', -2)}
+    ${card(80, 330, 860, "It unlocks Trial Reels on a professional account, so your Reels get shown to people who don't follow you yet.", { rot: -1.5, fs: 56 })}
+    ${tape(420, 305, -5)}
+    ${shot('trial', 70, 780, 940)}
+    ${ring(800, 900, 220, 120)}
+    ${hand(520, 1240, 70, 'turn this on', -4)}
+    ${arr(800, 1110, 150, -100)}
+    ${foil(60, 1230, 3, 130, 12)}
+  </div>`;
+inside[2] = `<div class="s" style="${G.navydots}">
+    ${shot('followback', 60, 70, 760)}
+    ${ring(505, 770, 270, 100, 0, SKY)}
+    ${hand(840, 640, 64, 'yes!', 8, SKY)}
+    ${card(90, 960, 880, 'For me it was about 4 follows to 1 follow back. Be picky about who you follow.', { rot: -1.5, fs: 60, bg: OFF })}
+    ${tape(430, 935, 4)}
+  </div>`;
+inside[4] = `<div class="s" style="${G.dots}">
+    ${card(70, 90, 900, 'Find them in Discover people: Instagram suggests accounts like yours. Tap through and follow the ones that fit.', { rot: -1.5, fs: 56 })}
+    ${tape(400, 66, -4)}
+    ${shot('discover', 70, 620, 940)}
+    ${hand(140, 1230, 70, 'check each one first', -4)}
+    ${arr(160, 1120, 140, -70)}
+  </div>`;
+inside[5] = `<div class="s" style="${G.stripes}">
+    ${card(70, 70, 900, "Or open a big account's popular post and go through who liked it. Those people are active on the app.", { rot: 1.5, fs: 56, bg: OFF })}
+    ${pin(470, 30, 3)}
+    ${shot('likes', 260, 430, 720)}
+    ${hand(20, 700, 64, 'go down', -8, '#fff')}${hand(30, 780, 64, 'the list', -8, '#fff')}
+    ${arr(60, 880, 150, 80, '#fff')}
+  </div>`;
+inside[6] = `<div class="s" style="${G.cream}">
+    ${card(70, 80, 900, 'Like generously. Then leave 2 comments: one quick, one real question.', { rot: -1.5, fs: 60 })}
+    ${tape(400, 56, 3)}
+    ${shot('comment', 70, 470, 940)}
+    ${ring(128, 534, 404, 80, 0, SKY)}
+    ${hand(560, 1250, 70, 'my quick one', -4)}
+    
+  </div>`;
+inside[7] = `<div class="s" style="${G.skystripes}">
+    ${big(70, 50, 300, '100', -3, 'line-height:1')}
+    ${card(90, 400, 880, 'Keep your first 100 in your niche. Mine were mostly other soap makers.', { rot: -2, fs: 58 })}
+    ${pin(460, 365, 1)}
+    ${cut(PAPER('sudsy-label-rose-quartz.png'), 760, 40, 260, 12)}
+    ${shot('soapmakers', 110, 690, 860, 1.5)}
+  </div>`;
+inside[8] = `<div class="s" style="${G.navydots}">
+    ${card(70, 100, 900, 'Reply to every comment you get. A heart or a quick reply is enough.', { rot: 1.5, fs: 62, bg: OFF })}
+    ${tape(420, 76, -3)}
+    ${shot('replies', 70, 480, 940)}
+    ${ring(880, 670, 110, 100, 0, SKY)}
+    ${hand(520, 1230, 74, 'a heart counts', -4, SKY)}
+    
+  </div>`;
+
 const out = path.join(P, 'scrapbook', ID);
 mkdirSync(out, { recursive: true });
 const browser = await launch();
 const page = await browser.newPage();
 await page.setViewport({ width: 1080, height: 1440 });
 const only = process.argv[2] ? process.argv[2].split(',').map(Number) : null;
-for (const [n, body] of [slide1, slide2, ...inside].map((b, i) => [i + 1, b]).filter(([n]) => !only || only.includes(n))) {
+for (const [n, body] of [slide1real, slide2, ...inside].map((b, i) => [i + 1, b]).filter(([n]) => !only || only.includes(n))) {
   const f = path.join(out, `slide-${n}.html`);
   writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${fonts}"><style>${css}</style></head><body>${body}</body></html>`);
   await page.goto(fileUrl(f), { waitUntil: 'networkidle0' });
