@@ -16,7 +16,7 @@ const SHOT = (n) => fileUrl(path.join(postDir(ID), 'shots', n + '.png'));
 const FFMPEG = process.env.FFMPEG || 'C:/Users/merce/AppData/Local/Programs/Python/Python313/Lib/site-packages/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe';
 const NAVY = '#0a1930', SKY = '#4da3ff', OFF = '#f7f3ec';
 const LIGHTSKY = 'color-mix(in srgb,#fff 38%,#4da3ff)';
-const fonts = 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&family=Covered+By+Your+Grace&family=Instrument+Serif&family=Fraunces:opsz,wght@9..144,600&family=Playfair+Display:wght@600;800;900&family=Libre+Caslon+Text:wght@700&display=block';
+const fonts = 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&family=Covered+By+Your+Grace&family=Instrument+Serif&family=Anton&family=Fraunces:opsz,wght@9..144,600&family=Playfair+Display:wght@600;800;900&family=Libre+Caslon+Text:wght@700&display=block';
 
 const css = `*{margin:0;padding:0;box-sizing:border-box}
 body{background:#fff}
@@ -195,7 +195,8 @@ COVERS.tile = `<div class="s" style="background:${SKY}">
 // Lauren Mancke, stock/objects/laptop-desk-lauren-mancke.jpg, 2400x1596); a real Claude-built homepage is mapped onto the
 // screen with a perspective transform (homography computed in the page), giveaways circled; title on a taped paper note.
 const LAP = fileUrl(path.join(path.dirname(P), 'stock/objects/laptop-desk-lauren-mancke.jpg'));
-const LAYOUT = process.env.COVER === 'laptop' ? { k: 1440 / 1596, ox: -230 * 1440 / 1596, oy: 0 } : { k: 0.72, ox: -20, oy: 540 };
+const ZK = 0.66, ZX = 320, ZY = 690; // zine cover: laptop cut-out (photo crop starts at x=300) scaled + placed
+const LAYOUT = (process.env.COVER || 'zine') === 'zine' ? { k: ZK, ox: ZX - 300 * ZK, oy: ZY } : process.env.COVER === 'laptop' ? { k: 1440 / 1596, ox: -230 * 1440 / 1596, oy: 0 } : { k: 0.72, ox: -20, oy: 540 };
 const LK = LAYOUT.k, LX = 230;
 const lp = ([x, y]) => [x * LAYOUT.k + LAYOUT.ox, y * LAYOUT.k + LAYOUT.oy];
 const glass = [[340, 310], [1225, 5], [1300, 355], [500, 670]].map(lp); // TL TR BR BL of the black glass, photo pixels
@@ -243,7 +244,27 @@ COVERS.collage = `<div class="s" style="background:${NAVY}">
   <div class="ab" style="left:470px;top:1050px;width:200px;height:146px;rotate:-70deg;z-index:9">${arrow.replaceAll(NAVY, '#fff')}</div>
   ${homography}
 </div>`;
-slides[1] = COVERS[process.env.COVER || 'collage'];
+// Zine cover (Mercedes 2026-12-10, ref/10-zine-grid.webp, the "5 RAZÕES PARA" + "COMO FAZER" tiles): condensed caps (Anton),
+// big coloured number, navy bar label, black-and-white cut-out object (the laptop) with the screen in colour, sky circle
+// behind it, simple doodles, paper grain. Clean edges only (no torn/jagged paper).
+const AN = "font-family:Anton,sans-serif;line-height:.9;letter-spacing:.005em;text-transform:uppercase";
+const bolt = (x, y, w, c, rot = 0) => `<svg class="ab" viewBox="0 0 60 100" style="left:${x}px;top:${y}px;width:${w}px;rotate:${rot}deg;z-index:7"><path d="M36 4 L10 54 L30 54 L20 96 L52 38 L32 38 Z" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round"/></svg>`;
+const aster = (x, y, w, c) => `<svg class="ab" viewBox="0 0 100 100" style="left:${x}px;top:${y}px;width:${w}px;z-index:7"><g stroke="${c}" stroke-width="9" stroke-linecap="round"><path d="M50 8V92M14 29L86 71M14 71L86 29"/></g></svg>`;
+const bigArrow = `<svg viewBox="0 0 220 220" style="width:100%;height:100%;overflow:visible"><path d="M20 20 C 40 120, 110 170, 190 170" fill="none" stroke="${NAVY}" stroke-width="12" stroke-linecap="round"/><path d="M150 130 L 194 170 L 146 204" fill="none" stroke="${NAVY}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+COVERS.zine = `<div class="s" style="background:#f1efea">
+  <div class="ab" style="left:560px;top:820px;width:640px;height:640px;border-radius:50%;background:${SKY};z-index:1"></div>
+  <div class="ab" style="left:60px;top:70px;${AN};font-size:270px;color:${SKY};z-index:4">10 signs</div>
+  <div class="ab" style="left:62px;top:330px;${AN};font-size:176px;color:${NAVY};z-index:4">Claude built</div>
+  <div class="ab" style="left:62px;top:495px;${AN};font-size:176px;color:${NAVY};z-index:4">your website</div>
+  <div class="ab" style="left:60px;top:705px;background:${NAVY};color:#fff;font-family:Jost;font-weight:700;font-size:46px;letter-spacing:.02em;padding:14px 30px;z-index:6">DOES YOUR SITE HAVE THESE?</div>
+  <img class="ab" src="${fileUrl(path.join(path.dirname(P), 'stock/objects/cut/laptop-mancke.png'))}" style="left:${ZX}px;top:${ZY}px;width:${1260 * ZK}px;z-index:2;filter:grayscale(1) contrast(1.15) drop-shadow(0 24px 30px rgba(10,25,48,.35))">
+  ${pageOnScreen('restaurant', 60, [[520, 196, 400, 92], [905, 312, 190, 75], [345, 400, 360, 95], [488, 750, 464, 66]])}
+  <div class="ab" style="left:120px;top:800px;width:230px;height:230px;z-index:8">${bigArrow}</div>
+  ${bolt(960, 640, 70, NAVY, 12)}${aster(110, 1180, 90, SKY)}${aster(40, 640, 50, NAVY)}
+  ${grain}
+  ${homography}
+</div>`;
+slides[1] = COVERS[process.env.COVER || 'zine'];
 
 // 2 Second hook
 slides[2] = `<div class="s" style="${G.stripes}">
