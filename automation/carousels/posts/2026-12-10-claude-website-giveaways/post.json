@@ -55,7 +55,7 @@
     {
       "layout": "image",
       "media": null,
-      "text": "5 Em dashes: one of these example pages has 69 of them.",
+      "text": "5 Em dashes: long dashes dropped into sentence after sentence.",
       "design": "screenshots"
     },
     {
@@ -98,12 +98,13 @@
     }
   ],
   "cta": {
-    "type": "save",
-    "keyword": null,
-    "_note": "Every post ends on a comment word (Mercedes 2026-10-27); none of the live keywords fits a website topic yet. Ask her."
+    "type": "comment",
+    "keyword": "SITERULES",
+    "freebie": "website-design-rules.md (posts/<id>/freebie/), a rules file people paste into Claude or save as CLAUDE.md",
+    "_note": "Mercedes 2026-12-10: make a .md freebie, send it by keyword, make it the last slide. Keyword name proposed by Claude; not live yet."
   },
   "tigerNod": null,
-  "caption": "Save this for the day you build your website with Claude, and send it to a friend who's building one. Every example here is a real, public site built with Claude: the ClaudeCMS example pages and sites from the Web Design Awards list of Claude websites. None of these habits is wrong on its own. Put together, they make your site look like every other AI site, so visitors notice the template before they notice your business. When you prompt Claude, paste in this list and ask it to leave all 10 out.",
+  "caption": "Comment SITERULES and I'll send you my rules file for Claude: paste it in before Claude builds your page and it leaves all 10 out. Every example here is a real, public site built with Claude: the ClaudeCMS example pages and sites from the Web Design Awards list of Claude websites. None of these habits is wrong on its own. Put together, they make your site look like every other AI site, so visitors notice the template before they notice your business. When you prompt Claude, paste in this list and ask it to leave all 10 out.",
   "hashtags": [
     "#smallbusinesswebsite",
     "#webdesigntips",

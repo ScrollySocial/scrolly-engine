@@ -53,11 +53,12 @@ const hand = (x, y, fs, t, rot = -4, c = NAVY) => `<div class="ab hand" style="l
 const arr = (x, y, w, rot, c = NAVY) => `<div class="ab" style="left:${x}px;top:${y}px;width:${w}px;height:${w * 0.73}px;rotate:${rot}deg;z-index:9">${arrow.replaceAll(NAVY, c)}</div>`;
 const ringSvg = (c) => circleHand.replace(/stroke="[^"]+"/, `stroke="${c}"`).replace('<svg ', '<svg preserveAspectRatio="none" style="position:absolute;width:100%;height:100%;overflow:visible" ');
 
+const ringAround = (x, y, w, h) => `left:${x - 16}px;top:${y - 12}px;width:${w + 32}px;height:${h + 24}px`; // box just outside the circled thing, so nothing inside is covered
 // A crop of a full-page screenshot: src = [sx, sy, sw, sh] in page pixels (pages are 1440 wide), shown w wide.
 // rings = page-pixel boxes [px, py, pw, ph] to circle by hand; they ride inside the crop so they rotate with it.
 const crop = (name, [sx, sy, sw, sh], x, y, w, { rot = 0, rings = [], ringColor = SKY, z = 3, line = NAVY, shad = SKY } = {}) => {
   const k = w / sw, h = Math.round(sh * k);
-  const r = rings.map(([px, py, pw, ph]) => `<div style="position:absolute;left:${(px - sx) * k - 24}px;top:${(py - sy) * k - 20}px;width:${pw * k + 48}px;height:${ph * k + 40}px">${ringSvg(ringColor)}</div>`).join('');
+  const r = rings.map(([px, py, pw, ph]) => `<div style="position:absolute;${ringAround((px - sx) * k, (py - sy) * k, pw * k, ph * k)};border:5px solid ${ringColor};border-radius:14px"></div>`).join('');
   return `<div class="ab" style="left:${x}px;top:${y}px;width:${w + 16}px;height:${h + 16}px;rotate:${rot}deg;z-index:${z};border:6px solid ${line};box-shadow:14px 14px 0 ${shad};background:#fff">
     <div style="position:absolute;inset:0;overflow:hidden"><img src="${SHOT(name)}" style="position:absolute;left:${-sx * k}px;top:${-sy * k}px;width:${1440 * k}px"></div>${r}</div>`;
 };
@@ -319,7 +320,7 @@ slides[2] = zslide(T.navy, `
 const FLAT = { x: 40, y: 590, w: 1000 };
 const flat = (t, name, [vx, vy, vw], rings = [], { ringColor = SKY, video = false } = {}) => {
   const sc = FLAT.w / vw, h = Math.round(FLAT.w * 10 / 16);
-  const ringHtml = rings.map(([px, py, pw, ph]) => `<div style="position:absolute;left:${(px - vx) * sc - 24}px;top:${(py - vy) * sc - 20}px;width:${pw * sc + 48}px;height:${ph * sc + 40}px">${ringSvg(ringColor)}</div>`).join('');
+  const ringHtml = rings.map(([px, py, pw, ph]) => `<div style="position:absolute;${ringAround((px - vx) * sc, (py - vy) * sc, pw * sc, ph * sc)};border:6px solid ${ringColor};border-radius:18px"></div>`).join('');
   return `<div class="ab" style="left:${FLAT.x}px;top:${FLAT.y}px;width:${FLAT.w + 12}px;height:${h + 12}px;border:6px solid ${t.line};box-shadow:14px 14px 0 ${t.shad};background:#fff;z-index:3">
     <div style="position:absolute;inset:0;overflow:hidden"><img ${video ? 'id="scroll" ' : ''}src="${SHOT(name)}" style="position:absolute;left:${-vx * sc}px;top:${-vy * sc}px;width:${1440 * sc}px">${ringHtml}</div></div>`;
 };
@@ -352,10 +353,8 @@ slides[6] = zslide(T.paper, `
 
 // 7 Em dashes
 slides[7] = zslide(T.navy, `
-  ${zhead(5, 'Em<br>dashes', 'One of these example pages has 69 of them.', T.navy)}
-  ${flat(T.navy, 'saas', [300, 160, 900], [[705, 318, 100, 36]])}
-  <div class="ab" style="left:60px;top:1225px;${AN};font-size:190px;color:${SKY};z-index:6">69</div>
-  ${tag(300, 1300, 'dashes on one page', SKY, NAVY, -3)}`);
+  ${zhead(5, 'Em<br>dashes', 'Long dashes in sentence after sentence.', T.navy)}
+  ${flat(T.navy, 'saas', [300, 160, 900], [[705, 318, 100, 36]])}`);
 
 // 8 Arrows
 slides[8] = zslide(T.sky, `
@@ -372,13 +371,18 @@ slides[10] = zslide(T.navy, `
 slides[12] = zslide(T.paper, `
   ${zhead(10, 'Checkmark<br>promises', 'A row of tiny reassurances under the buttons.', T.paper)}
   ${blob(600, 900, 620, SKY)}
-  ${flat(T.paper, 'landearly', [790, 240, 640], [[835, 370, 560, 80]])}`);
+  ${flat(T.paper, 'landearly', [790, 240, 640], [[835, 394, 560, 58]])}`);
 
-// 13 CTA: a savable checklist of all 10 (zine checklist tile). Keyword still to confirm with Mercedes.
+// 13 CTA: the freebie, a .md rules file for Claude (Mercedes 2026-12-10), sent by comment keyword SITERULES (proposed).
 slides[13] = zslide(T.sky, `
-  <div class="ab" style="left:60px;top:60px;${AN};font-size:150px;line-height:.92;color:${NAVY};z-index:4">Check before<br>you publish</div>
-  <div class="ab" style="left:60px;top:390px;width:960px;background:#fff;padding:20px 50px 24px 20px;z-index:4;box-shadow:14px 14px 0 ${NAVY};border:6px solid ${NAVY};color:${NAVY}"><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">1</span><span style="font-weight:600;font-size:46px">Eyebrow text</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">2</span><span style="font-weight:600;font-size:46px">Decorative lines</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">3</span><span style="font-weight:600;font-size:46px">One word set apart</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">4</span><span style="font-weight:600;font-size:46px">Two buttons in the hero</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">5</span><span style="font-weight:600;font-size:46px">Em dashes</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">6</span><span style="font-weight:600;font-size:46px">Arrows on every button</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">7</span><span style="font-weight:600;font-size:46px">Boxes around everything</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">8</span><span style="font-weight:600;font-size:46px">Overexplaining</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">9</span><span style="font-weight:600;font-size:46px">Sections taller than the screen</span></div><div style="display:flex;align-items:center;gap:26px;height:78px;border-bottom:3px solid #e4e0d8"><span style="${AN};font-size:58px;color:${SKY};width:76px;text-align:right">10</span><span style="font-weight:600;font-size:46px">Checkmark promises</span></div></div>
-  <div class="ab" style="left:60px;top:1250px;background:${NAVY};color:#fff;font-family:Jost;font-weight:600;font-size:46px;line-height:1.2;padding:18px 30px;white-space:nowrap;z-index:5">Save this. Ask Claude to leave all 10 out.</div>`);
+  <div class="ab" style="left:60px;top:60px;${AN};font-size:150px;line-height:.92;color:${NAVY};z-index:4">Get my rules<br>file for Claude</div>
+  <div class="ab" style="left:60px;top:380px;width:960px;border:6px solid ${NAVY};box-shadow:14px 14px 0 ${NAVY};background:#fff;z-index:4">
+    <div style="background:${NAVY};color:#fff;font-family:Jost;font-weight:600;font-size:38px;padding:14px 28px">website-design-rules.md</div>
+    <div style="padding:30px 36px 26px;font-family:Consolas,'Courier New',monospace;font-size:36px;line-height:1.3;color:${NAVY}">
+      <div style="font-weight:700;font-size:40px;margin-bottom:18px"># Website design rules for Claude</div><div style="height:56px;white-space:nowrap">1. No eyebrow text</div><div style="height:56px;white-space:nowrap">2. No decorative lines</div><div style="height:56px;white-space:nowrap">3. No word set apart</div><div style="height:56px;white-space:nowrap">4. One button in the hero</div><div style="height:56px;white-space:nowrap">5. No em dashes</div><div style="height:56px;white-space:nowrap">6. No arrows on buttons</div><div style="height:56px;white-space:nowrap">7. No boxes around everything</div><div style="height:56px;white-space:nowrap">8. No overexplaining</div><div style="height:56px;white-space:nowrap">9. Sections fit on one screen</div><div style="height:56px;white-space:nowrap">10. No checkmark promises</div></div></div>
+  <div class="ab" style="left:60px;top:1225px;background:${NAVY};color:#fff;padding:22px 34px 26px;z-index:5">
+    <div style="${AN};font-size:96px;line-height:1">Comment SITERULES</div>
+    <div style="font-family:Jost;font-weight:600;font-size:40px;margin-top:8px">and I'll send it to you</div></div>`);
 
 // ---------- video slides: a screen window that scrolls through a page ----------
 const VIDEO = {
