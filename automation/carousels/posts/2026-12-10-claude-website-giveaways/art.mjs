@@ -55,11 +55,11 @@ const ringSvg = (c) => circleHand.replace(/stroke="[^"]+"/, `stroke="${c}"`).rep
 
 // A crop of a full-page screenshot: src = [sx, sy, sw, sh] in page pixels (pages are 1440 wide), shown w wide.
 // rings = page-pixel boxes [px, py, pw, ph] to circle by hand; they ride inside the crop so they rotate with it.
-const crop = (name, [sx, sy, sw, sh], x, y, w, { rot = 0, rings = [], ringColor = SKY, z = 3 } = {}) => {
+const crop = (name, [sx, sy, sw, sh], x, y, w, { rot = 0, rings = [], ringColor = SKY, z = 3, line = NAVY, shad = SKY } = {}) => {
   const k = w / sw, h = Math.round(sh * k);
   const r = rings.map(([px, py, pw, ph]) => `<div style="position:absolute;left:${(px - sx) * k - 24}px;top:${(py - sy) * k - 20}px;width:${pw * k + 48}px;height:${ph * k + 40}px">${ringSvg(ringColor)}</div>`).join('');
-  return `<div class="ab" style="left:${x}px;top:${y}px;width:${w + 16}px;height:${h + 16}px;rotate:${rot}deg;z-index:${z};border:8px solid #fff;border-radius:22px;box-shadow:0 22px 44px rgba(10,25,48,.3);background:#fff">
-    <div style="position:absolute;inset:0;overflow:hidden;border-radius:14px"><img src="${SHOT(name)}" style="position:absolute;left:${-sx * k}px;top:${-sy * k}px;width:${1440 * k}px"></div>${r}</div>`;
+  return `<div class="ab" style="left:${x}px;top:${y}px;width:${w + 16}px;height:${h + 16}px;rotate:${rot}deg;z-index:${z};border:6px solid ${line};box-shadow:14px 14px 0 ${shad};background:#fff">
+    <div style="position:absolute;inset:0;overflow:hidden"><img src="${SHOT(name)}" style="position:absolute;left:${-sx * k}px;top:${-sy * k}px;width:${1440 * k}px"></div>${r}</div>`;
 };
 // Heading for a content slide: big number sticker + the name of the giveaway on a taped card.
 const head = (n, title, sub, { x = 70, y = 70, w = 940, rot = -1.5, bg = '#fff', numX = null } = {}) => {
@@ -266,107 +266,116 @@ COVERS.zine = `<div class="s" style="background:#f1efea">
 </div>`;
 slides[1] = COVERS[process.env.COVER || 'zine'];
 
+// ---------- slides 2-13 in the approved zine look (cover OK'd 2026-12-10) ----------
+// Anton caps headings, big number, a bar label for the one-line explanation, clean framed screenshots with a flat
+// offset shadow, simple doodles, paper grain. Backgrounds rotate paper / navy / sky like her zine grid. No handwriting
+// (she couldn't read it), no torn edges, no single coloured word (that's giveaway 3).
+const T = {
+  paper: { bg: 'background:#f1efea', num: SKY, title: NAVY, barBg: NAVY, barC: '#fff', line: NAVY, shad: SKY, doodle: NAVY },
+  navy: { bg: `background:${NAVY}`, num: SKY, title: '#fff', barBg: SKY, barC: NAVY, line: '#fff', shad: SKY, doodle: SKY },
+  sky: { bg: `background:${SKY}`, num: NAVY, title: NAVY, barBg: NAVY, barC: '#fff', line: NAVY, shad: NAVY, doodle: '#fff' },
+};
+const fr = (t) => ({ line: t.line, shad: t.shad });
+const zhead = (n, title, sub, t) => `<div class="ab" style="left:60px;top:60px;width:960px;z-index:5">
+  <div style="display:flex;gap:34px;align-items:flex-start">
+    <div style="${AN};font-size:330px;line-height:.8;color:${t.num}">${n}</div>
+    <div style="${AN};font-size:108px;line-height:.95;color:${t.title};padding-top:6px">${title}</div></div>
+  <div style="display:inline-block;margin-top:34px;background:${t.barBg};color:${t.barC};font-family:Jost;font-weight:600;font-size:42px;line-height:1.2;padding:14px 28px">${sub}</div></div>`;
+const tag = (x, y, text, bg, c, rot = 0) => `<div class="ab" style="left:${x}px;top:${y}px;rotate:${rot}deg;background:${bg};color:${c};font-family:Jost;font-weight:700;font-size:46px;letter-spacing:.02em;text-transform:uppercase;padding:12px 28px;z-index:9;white-space:nowrap">${text}</div>`;
+const blob = (x, y, w, c) => `<div class="ab" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;border-radius:50%;background:${c};z-index:1"></div>`;
+const zslide = (t, html) => `<div class="s" style="${t.bg}">${html}${grain}</div>`;
+const ar = (x, y, w, c, rot = 0) => `<div class="ab" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;rotate:${rot}deg;z-index:8">${bigArrow.replaceAll(NAVY, c)}</div>`;
+
 // 2 Second hook
-slides[2] = `<div class="s" style="${G.stripes}">
-  <div class="ab" style="left:110px;top:250px;width:860px;height:880px;background:${OFF};rotate:-2deg;box-shadow:0 26px 50px rgba(0,0,0,.4);padding:110px 80px 0">
-    <div style="font-weight:800;font-size:92px;line-height:1.02;letter-spacing:-.02em">Using Claude to build your website?</div>
-    <div style="font-weight:600;font-size:58px;line-height:1.15;margin-top:40px">Take these 10 things out before anyone sees it.</div>
-    <div class="hand" style="font-size:62px;margin-top:44px;color:${NAVY}">swipe for all 10 &rarr;</div>
-  </div>
-  ${pin(480, 205, 2, 130)}
-  ${star(90, 1170, 110, 3, SKY, -8)}${star(900, 130, 80, 11, SKY, 10)}
-</div>`;
+slides[2] = zslide(T.navy, `
+  <div class="ab" style="left:60px;top:150px;${AN};font-size:165px;line-height:.92;color:#fff;z-index:4">Using Claude<br>to build your<br>website?</div>
+  <div class="ab" style="left:60px;top:800px;width:900px;background:#f1efea;color:${NAVY};padding:56px 60px;font-weight:700;font-size:64px;line-height:1.12;z-index:4;box-shadow:14px 14px 0 ${SKY}">Take these 10 things out before anyone sees it.</div>
+  ${tag(560, 1180, 'swipe for all 10', SKY, NAVY, -3)}
+  ${bolt(920, 640, 90, SKY, 12)}${aster(80, 1230, 90, SKY)}`);
 
 // 3 Eyebrow text
-slides[3] = `<div class="s" style="${G.cream}">
-  ${head(1, 'Eyebrow text', 'Tiny spaced-out capitals sitting on top of a heading.')}
-  ${c('guestsTop', 70, 620, 940, { rot: 1.5, rings: [[655, 3522, 130, 24]] })}
-  ${hand(560, 1100, 72, 'on every section', -4)}
-  ${arr(400, 1080, 150, -100)}
-</div>`;
+slides[3] = zslide(T.paper, `
+  ${zhead(1, 'Eyebrow<br>text', 'Tiny spaced-out capitals on top of a heading.', T.paper)}
+  ${blob(640, 980, 560, SKY)}
+  ${c('guestsTop', 70, 660, 940, { rot: 1.5, rings: [[655, 3522, 130, 24]], ...fr(T.paper) })}
+  ${tag(120, 1150, 'on every section', NAVY, '#fff', -3)}
+  ${aster(900, 520, 70, NAVY)}`);
 
 // 4 Decorative lines
-slides[4] = `<div class="s" style="${G.navydots}">
-  ${head(2, 'Decorative lines', "Little dividers that don't separate anything.", { bg: OFF, rot: 1.5 })}
-  ${c('guestsLines', 70, 650, 940, { rot: -1.5, rings: [[575, 3640, 290, 32], [230, 3716, 315, 22]] })}
-  ${hand(110, 1210, 72, 'three on one screen', -4, SKY)}
-</div>`;
+slides[4] = zslide(T.navy, `
+  ${zhead(2, 'Decorative<br>lines', "Little dividers that don't separate anything.", T.navy)}
+  ${c('guestsLines', 70, 650, 940, { rot: -1.5, rings: [[575, 3640, 290, 32], [230, 3716, 315, 22]], ...fr(T.navy) })}
+  ${tag(110, 1230, 'three on one screen', SKY, NAVY, -3)}
+  ${bolt(900, 1180, 80, SKY, 10)}`);
 
 // 5 One word set apart
-slides[5] = `<div class="s" style="${G.skystripes}">
-  ${head(3, 'One word set apart', 'In italics, in a new colour, or both.')}
-  ${c('slowEvenings', 90, 560, 600, { rot: -3, rings: [[905, 312, 190, 75], [345, 400, 360, 95]], ringColor: NAVY })}
-  ${c('directory', 470, 880, 560, { rot: 3, rings: [[90, 240, 320, 80]], ringColor: NAVY })}
-  ${c('fourWeeks', 60, 1170, 800, { rot: -1.5 })}
-</div>`;
+slides[5] = zslide(T.sky, `
+  ${zhead(3, 'One word<br>set apart', 'In italics, in a new colour, or both.', T.sky)}
+  ${c('slowEvenings', 80, 620, 620, { rot: -3, rings: [[905, 312, 190, 75], [345, 400, 360, 95]], ringColor: NAVY, ...fr(T.sky) })}
+  ${c('directory', 460, 910, 560, { rot: 3, rings: [[90, 240, 320, 80]], ringColor: NAVY, ...fr(T.sky) })}
+  ${c('fourWeeks', 60, 1200, 800, { rot: -1.5, ...fr(T.sky) })}
+  ${aster(920, 560, 80, '#fff')}`);
 
 // 6 Two buttons in the hero
-slides[6] = `<div class="s" style="${G.dots}">
-  ${head(4, 'Two buttons in the hero', 'Side by side: one filled, one outlined.', { rot: 1.5 })}
-  ${c('restButtons', 120, 620, 820, { rot: -2 })}
-  ${c('migaruButtons', 160, 880, 820, { rot: 2 })}
-  ${c('saasButtons', 100, 1110, 820, { rot: -1 })}
-</div>`;
+slides[6] = zslide(T.paper, `
+  ${zhead(4, 'Two buttons<br>in the hero', 'Side by side: one filled, one outlined.', T.paper)}
+  ${blob(-180, 760, 620, SKY)}
+  ${c('restButtons', 140, 650, 820, { rot: -2, ...fr(T.paper) })}
+  ${c('migaruButtons', 160, 900, 820, { rot: 2, ...fr(T.paper) })}
+  ${c('saasButtons', 110, 1130, 820, { rot: -1, ...fr(T.paper) })}`);
 
 // 7 Em dashes
-slides[7] = `<div class="s" style="${G.cream}">
-  ${head(5, 'Em dashes', 'One of these example pages has 69 of them.', { rot: -1.5 })}
-  ${c('saasDash', 80, 570, 900, { rot: -2, rings: [[705, 318, 100, 36]] })}
-  ${c('museumText', 40, 940, 1000, { rot: 1.5, rings: [[752, 1940, 30, 26], [984, 1940, 30, 26]] })}
-  ${big(110, 1150, 230, '69', -4, 'line-height:1')}
-  ${hand(470, 1250, 80, 'on one page!', -5)}
-</div>`;
+slides[7] = zslide(T.navy, `
+  ${zhead(5, 'Em<br>dashes', 'One of these example pages has 69 of them.', T.navy)}
+  ${c('saasDash', 80, 600, 900, { rot: -2, rings: [[705, 318, 100, 36]], ...fr(T.navy) })}
+  ${c('museumText', 40, 960, 1000, { rot: 1.5, rings: [[752, 1940, 30, 26], [984, 1940, 30, 26]], ...fr(T.navy) })}
+  <div class="ab" style="left:90px;top:1170px;${AN};font-size:240px;color:${SKY};z-index:6">69</div>
+  ${tag(380, 1270, 'on one page', SKY, NAVY, -3)}`);
 
 // 8 Arrows
-slides[8] = `<div class="s" style="${G.navydots}">
-  ${head(6, 'An arrow on every button', 'Even when it goes nowhere new.', { bg: OFF })}
-  ${c('verdaArrows', 90, 620, 640, { rot: -2 })}
-  ${c('abaArrows', 330, 840, 680, { rot: 2 })}
-  ${c('hireArrows', 70, 1020, 640, { rot: -1.5 })}
-  ${star(860, 1200, 120, 9, SKY, 10)}
-</div>`;
+slides[8] = zslide(T.sky, `
+  ${zhead(6, 'An arrow on<br>every button', 'Even when it goes nowhere new.', T.sky)}
+  ${c('verdaArrows', 90, 640, 640, { rot: -2, ...fr(T.sky) })}
+  ${c('abaArrows', 330, 860, 680, { rot: 2, ...fr(T.sky) })}
+  ${c('hireArrows', 70, 1040, 640, { rot: -1.5, ...fr(T.sky) })}
+  ${bolt(880, 1170, 90, '#fff', 10)}`);
 
 // 10 Overexplaining
-slides[10] = `<div class="s" style="${G.dots}">
-  ${head(8, 'Overexplaining', 'A little reassurance tucked into every sentence.', { rot: 1.5 })}
-  ${c('stepA', 60, 600, 600, { rot: -2, rings: [[105, 2322, 385, 58]], ringColor: NAVY })}
-  ${c('stepB', 440, 850, 580, { rot: 2, rings: [[1040, 2314, 300, 58]], ringColor: NAVY })}
-  ${c('stepC', 60, 1120, 820, { rot: -1, rings: [[300, 2488, 360, 40]], ringColor: NAVY })}
-  ${hand(640, 1290, 74, 'nobody asked', -4)}
-</div>`;
+slides[10] = zslide(T.navy, `
+  ${zhead(8, 'Over-<br>explaining', 'A little reassurance tucked into every sentence.', T.navy)}
+  ${c('stepA', 60, 640, 600, { rot: -2, rings: [[105, 2322, 385, 58]], ringColor: SKY, ...fr(T.navy) })}
+  ${c('stepB', 440, 880, 580, { rot: 2, rings: [[1040, 2314, 300, 58]], ringColor: SKY, ...fr(T.navy) })}
+  ${c('stepC', 60, 1140, 820, { rot: -1, rings: [[300, 2488, 360, 40]], ringColor: SKY, ...fr(T.navy) })}
+  ${tag(620, 1310, 'nobody asked', SKY, NAVY, -3)}`);
 
 // 12 Checkmark promises
-slides[12] = `<div class="s" style="${G.skystripes}">
-  ${head(10, 'Checkmark promises', 'A row of tiny reassurances under the buttons.', { rot: -1.5 })}
-  ${c('migaruChecks', 100, 640, 860, { rot: 2 })}
-  ${c('caseChecks', 130, 850, 820, { rot: -2 })}
-  ${c('landChecks', 150, 1120, 780, { rot: 1.5 })}
-</div>`;
+slides[12] = zslide(T.paper, `
+  ${zhead(10, 'Checkmark<br>promises', 'A row of tiny reassurances under the buttons.', T.paper)}
+  ${blob(600, 900, 620, SKY)}
+  ${c('migaruChecks', 100, 670, 860, { rot: 2, ...fr(T.paper) })}
+  ${c('caseChecks', 130, 880, 820, { rot: -2, ...fr(T.paper) })}
+  ${c('landChecks', 150, 1150, 780, { rot: 1.5, ...fr(T.paper) })}`);
 
 // 13 CTA (keyword to confirm with Mercedes)
-slides[13] = `<div class="s" style="${G.stripes}">
-  <div class="ab" style="left:110px;top:300px;width:860px;background:${OFF};rotate:2deg;box-shadow:0 26px 50px rgba(0,0,0,.4);padding:100px 80px 110px">
-    <div style="font-weight:800;font-size:96px;line-height:1.02;letter-spacing:-.02em">Save this for when you build yours.</div>
-    <div style="font-weight:600;font-size:56px;line-height:1.15;margin-top:40px">Ask Claude to leave all 10 out.</div>
-  </div>
-  ${tape(440, 270, -3, 220)}
-  ${star(110, 1150, 120, 5, SKY, -8)}${star(860, 1180, 90, 12, SKY, 12)}
-</div>`;
+slides[13] = zslide(T.sky, `
+  ${blob(560, 860, 700, '#f1efea')}
+  <div class="ab" style="left:60px;top:170px;${AN};font-size:170px;line-height:.92;color:${NAVY};z-index:4">Save this for<br>when you<br>build yours</div>
+  <div class="ab" style="left:60px;top:830px;background:${NAVY};color:#fff;font-family:Jost;font-weight:600;font-size:56px;line-height:1.2;padding:20px 34px;z-index:5">Ask Claude to leave all 10 out.</div>
+  ${ar(120, 960, 230, NAVY)}${aster(940, 1010, 80, '#fff')}${bolt(860, 1180, 90, NAVY, 10)}`);
 
 // ---------- video slides: a screen window that scrolls through a page ----------
 const VIDEO = {
-  9: { bg: G.cream, n: 7, title: 'A box around everything', sub: 'Every point gets its own card.', shot: 'saas', from: 700, to: 5300, note: 'box, box, box...' },
-  11: { bg: G.navydots, n: 9, title: 'Sections taller than your screen', sub: 'You keep scrolling and it still hasn\u2019t ended.', shot: 'landearly', from: 1900, to: 6400, note: 'still scrolling...', cardBg: OFF, noteColor: SKY },
+  9: { t: T.paper, n: 7, title: 'A box around<br>everything', sub: 'Every point gets its own card.', shot: 'saas', from: 700, to: 5300, note: 'box, box, box' },
+  11: { t: T.sky, n: 9, title: 'Sections taller<br>than your screen', sub: 'You keep scrolling and it still hasn\u2019t ended.', shot: 'landearly', from: 1900, to: 6400, note: 'still scrolling' },
 };
-const SCREEN = { x: 70, y: 640, w: 940 };
+const SCREEN = { x: 70, y: 660, w: 920 };
 const videoSlide = (v) => {
-  const k = SCREEN.w / 1440, h = Math.round(900 * k);
-  return `<div class="s" style="${v.bg}">
-    ${head(v.n, v.title, v.sub, { bg: v.cardBg || '#fff' })}
-    <div class="ab" style="left:${SCREEN.x}px;top:${SCREEN.y}px;width:${SCREEN.w + 16}px;height:${h + 16}px;border:8px solid #fff;border-radius:22px;box-shadow:0 22px 44px rgba(10,25,48,.3);background:#fff;rotate:-1deg;z-index:3">
-      <div style="position:absolute;inset:0;overflow:hidden;border-radius:14px"><img id="scroll" src="${SHOT(v.shot)}" style="position:absolute;left:0;top:${-v.from * k}px;width:${SCREEN.w}px"></div></div>
-    ${hand(120, 1300, 72, v.note, -4, v.noteColor || NAVY)}
-  </div>`;
+  const k = SCREEN.w / 1440, h = Math.round(900 * k), t = v.t;
+  return zslide(t, `
+    ${zhead(v.n, v.title, v.sub, t)}
+    <div class="ab" style="left:${SCREEN.x}px;top:${SCREEN.y}px;width:${SCREEN.w + 12}px;height:${h + 12}px;border:6px solid ${t.line};box-shadow:14px 14px 0 ${t.shad};background:#fff;rotate:-1deg;z-index:3">
+      <div style="position:absolute;inset:0;overflow:hidden"><img id="scroll" src="${SHOT(v.shot)}" style="position:absolute;left:0;top:${-v.from * k}px;width:${SCREEN.w}px"></div></div>
+    ${tag(110, 1290, v.note, t.barBg, t.barC, -3)}`);
 };
 
 const out = path.join(P, 'scrapbook', ID);
