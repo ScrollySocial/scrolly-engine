@@ -1,6 +1,6 @@
 // Zine look from Mercedes's template grid (2026-12-09, black/white/pink: torn paper, condensed caps, B&W cut-outs
 // with doodles, label bars, checklists, hands holding things). Done in brand colours: navy for black, sky for pink,
-// off-white paper. Cover = a judge in a black robe (her ask, free Pexels photo 6077124), sunglasses on his eyes.
+// off-white paper. Cover = a real US judge (her ask): Judge John Ford, 1915, public-domain LOC photo, sunglasses on his eyes.
 // Tab slide = only the real Tab and Return keys (her ask), cropped from keyboard photos.
 // Photos: OneDrive stock/legal (CC0/PD, credits.json). Renders slide-N.png (final) into photos/scrapbook/<id>/.
 // Usage (from automation/carousels): node posts/2026-12-10-website-legal-pitfalls/art-v5.mjs [1,5]
@@ -57,12 +57,12 @@ const img = (f, x, y, w, rot = 0, cls = 'bw', z = 5) => `<img class="ab ${cls}" 
 const navyG = `background-color:${NAVY};background-image:${grain}`;
 const skyG = `background-color:${SKY};background-image:${grain}`;
 
-// judge cut-out (cut/judge-pexels.png, 797x1321, Pexels 6077124): eye centres measured at (336,216) and (444,216)
-function judge(x, w) { // always stands on the slide's bottom edge (the photo's bottom is cut straight)
-  const k = w / 797, h = 1321 * k, y = 1440 - h, dx = 108 * k;
-  const gw = dx / (104 / 220), gh = gw * 70 / 220;
-  const mx = x + 390 * k, my = y + 216 * k;
-  return `<img class="ab" src="${L('cut/judge-pexels.png')}" style="left:${x}px;top:${y}px;width:${w}px;z-index:5;filter:grayscale(1) brightness(1.35) contrast(1.05) drop-shadow(5px 0 0 ${OFF}) drop-shadow(-5px 0 0 ${OFF}) drop-shadow(0 -5px 0 ${OFF}) drop-shadow(0 20px 24px rgba(0,0,0,.4))">${d('shades', mx - gw / 2, my - (26 / 70) * gh, gw, gh, SKY, 0, 6)}`;
+// judge cut-out (cut/judge-ford-top.png, 1370x1010): eye centres measured at (592,244) and (724,230)
+function judge(x, y, w) {
+  const k = w / 1370, dx = 132 * k, dy = -14 * k;
+  const gw = Math.hypot(dx, dy) / (104 / 220), gh = gw * 70 / 220; // lenses 104 apart in the 220-wide shades
+  const mx = x + 658 * k, my = y + 237 * k, rot = Math.atan2(dy, dx) * 180 / Math.PI;
+  return `${img('cut/judge-ford-top.png', x, y, w, 0, 'bw', 5)}${d('shades', mx - gw / 2, my - (30 / 70) * gh, gw, gh, SKY, rot, 6)}`;
 }
 // one half of the swatch fan; the other half is the same image mirrored, hubs meeting behind the cards
 const fan = () => { // paint-chip strips opened like a peacock tail, pivot hidden behind the two cards
@@ -83,7 +83,7 @@ const slides = [
     ${label(70, 70, 'Small Business', SKY, NAVY, 34)}
     <div class="ab cap" style="left:66px;top:150px;font-size:178px;color:${OFF};z-index:6">Website<br><span style="color:${SKY}">Legal<br>Pitfalls</span></div>
     ${label(70, 700, 'you Need to Know!', OFF, NAVY, 54, -2)}
-    ${judge(470, 600)}
+    ${judge(150, 660, 1060)}
     ${d('asterisk', 850, 110, 70, 70, OFF, 0)}
   </div>`,
   // 2 second hook: the lawsuit number
@@ -189,8 +189,8 @@ const slides = [
   `<div class="s paper">
     <div class="ab" style="left:0;top:0;width:1080px;height:640px;${navyG};${torn(91, { top: false, amp: 26 })}"></div>
     <div class="ab cap" style="left:66px;top:90px;font-size:260px;color:${OFF}">Save<br><span style="color:${SKY}">this</span></div>
-    ${judge(590, 470)}
-    ${note(60, 760, 540, 'Go through your site one pitfall at a time.', 95, -1.5, 56)}
+    ${judge(380, 890, 780)}
+    ${note(70, 740, 900, 'Go through your site one pitfall at a time.', 95, -1.5, 60)}
     
   </div>`,
 ];
