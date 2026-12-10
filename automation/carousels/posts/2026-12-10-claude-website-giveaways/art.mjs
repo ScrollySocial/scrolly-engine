@@ -16,7 +16,7 @@ const SHOT = (n) => fileUrl(path.join(postDir(ID), 'shots', n + '.png'));
 const FFMPEG = process.env.FFMPEG || 'C:/Users/merce/AppData/Local/Programs/Python/Python313/Lib/site-packages/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe';
 const NAVY = '#0a1930', SKY = '#4da3ff', OFF = '#f7f3ec';
 const LIGHTSKY = 'color-mix(in srgb,#fff 38%,#4da3ff)';
-const fonts = 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&family=Covered+By+Your+Grace&family=Instrument+Serif&display=block';
+const fonts = 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&family=Covered+By+Your+Grace&family=Instrument+Serif&family=Fraunces:opsz,wght@9..144,600&family=Playfair+Display:wght@600&family=Libre+Caslon+Text:wght@700&display=block';
 
 const css = `*{margin:0;padding:0;box-sizing:border-box}
 body{background:#fff}
@@ -25,7 +25,7 @@ body{background:#fff}
 .hand{font-family:'Covered By Your Grace',cursive}
 .sticker{font-weight:900;line-height:1.02;letter-spacing:.015em;word-spacing:.1em;color:${NAVY};-webkit-text-stroke:26px #fff;paint-order:stroke fill;text-shadow:0 8px 0 rgba(10,25,48,.18)}
 .shadow{filter:drop-shadow(0 18px 22px rgba(10,25,48,.3))}
-.serif{font-family:'Instrument Serif',serif;font-weight:400;line-height:.85;letter-spacing:-.02em}`;
+.serif{font-family:var(--serif,'Instrument Serif'),serif;font-weight:var(--sw,400);line-height:.85;letter-spacing:-.02em}`;
 
 const G = {
   dots: `background-color:${SKY};background-image:radial-gradient(color-mix(in srgb,#fff 38%,${SKY}) 11px,transparent 12px);background-size:92px 92px`,
@@ -141,23 +141,25 @@ const grain = `<svg class="ab" style="inset:0;width:100%;height:100%;z-index:20;
 const label = (x, y, fs, t, rot = -1.5, bg = NAVY, c = '#fff') => `<div class="ab serif" style="left:${x}px;top:${y}px;font-size:${fs}px;line-height:1;color:${c};background:${bg};padding:10px 26px 16px;rotate:${rot}deg;white-space:nowrap;z-index:6;box-shadow:0 10px 20px rgba(10,25,48,.25)">${t}</div>`;
 const sticker = 'filter:drop-shadow(7px 0 0 #fff) drop-shadow(-7px 0 0 #fff) drop-shadow(0 7px 0 #fff) drop-shadow(0 -7px 0 #fff) drop-shadow(0 18px 20px rgba(10,25,48,.35))';
 const sparkle = (x, y, w, c = '#fff', rot = 0) => `<svg class="ab" viewBox="0 0 100 100" style="left:${x}px;top:${y}px;width:${w}px;rotate:${rot}deg;z-index:7"><path d="M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0Z" fill="${c}"/></svg>`;
-COVERS.refs = `<div class="s" style="background:${SKY}">
+const FONTS = { instrument: ["'Instrument Serif'", 400, 1], fraunces: ['Fraunces', 600, 0.82], playfair: ["'Playfair Display'", 600, 0.8], caslon: ["'Libre Caslon Text'", 700, 0.72], jost: ['Jost', 800, 0.72] };
+const [FF, FW, FS] = FONTS[process.env.FONT || 'fraunces'];
+const fs = (n) => Math.round(n * FS);
+COVERS.refs = `<div class="s" style="background:${SKY};--serif:${FF};--sw:${FW}">
   <img class="ab" src="${PAPER('cloud-top-layered.png')}" style="left:-120px;top:-40px;width:1320px;z-index:1">
   <img class="ab" src="${PAPER('cloud-bottom.png')}" style="left:-100px;bottom:-10px;width:1300px;z-index:8">
   <div class="ab" style="left:70px;top:170px;width:330px;height:330px;background:#fff;rotate:-4deg;box-shadow:0 18px 30px rgba(10,25,48,.25);z-index:5;display:flex;align-items:center;justify-content:center">
-    <div class="serif" style="font-size:330px;color:${NAVY};margin-top:30px">10</div></div>
+    <div class="serif" style="font-size:${fs(330)}px;color:${NAVY};margin-top:${FS < 1 ? 0 : 30}px">10</div></div>
   ${tape(150, 150, -8, 170)}
   <div class="ab hand" style="left:430px;top:210px;font-size:150px;line-height:1;color:#fff;rotate:-6deg;z-index:6;text-shadow:0 6px 0 rgba(10,25,48,.25)">signs</div>
-  ${label(430, 380, 104, 'Claude built', -2)}
-  ${label(300, 510, 104, 'your website', 1.5)}
-  ${crop('restaurant', [180, 160, 1080, 720], 360, 720, 660, { rot: 4, rings: heroRings, ringColor: SKY, z: 4 })}
-  ${tape(600, 700, 5, 200)}
-  <img class="ab" src="${CUT('couch-lookup-smile-01-top.png')}" style="left:-30px;top:760px;width:470px;z-index:7;${sticker}">
-  ${hand(440, 1235, 64, 'how many can you spot?', -4, '#fff')}
+  ${label(430, 380, fs(104), 'Claude built', -2)}
+  ${label(300, 510, fs(104), 'your website', 1.5)}
+  ${crop('restaurant', [180, 160, 1080, 720], 140, 700, 800, { rot: 3, rings: heroRings, ringColor: SKY, z: 4 })}
+  ${tape(480, 698, 5, 200)}
+  ${label(270, 1290, 58, 'How many can you spot?', -3, '#fff', NAVY).replace('z-index:6', 'z-index:12')}
   ${sparkle(930, 110, 70)}${sparkle(980, 210, 40)}${sparkle(60, 600, 50)}${sparkle(860, 640, 46)}
   ${grain}
 </div>`;
-if (process.env.COVER) slides[1] = COVERS[process.env.COVER];
+slides[1] = COVERS[process.env.COVER || 'refs'];
 
 // 2 Second hook
 slides[2] = `<div class="s" style="${G.stripes}">
