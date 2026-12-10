@@ -51,11 +51,11 @@ const tag = (x, y, text, bg, c, rot = 0) => `<div class="ab" style="left:${x}px;
 const slide = (t, html) => `<div class="s" style="background:${t.bg}">${html}${grain}</div>`;
 
 // An image (path relative to the roundup.json, or absolute), or a striped placeholder that says what goes there.
-const img = (src, focus, hint) => {
+const img = (src, focus, hint, zoom = 1) => {
   if (!src) return `<div class="ph">${esc(hint)}</div>`;
   const p = path.isAbsolute(src) ? src : path.join(base, src);
   if (!existsSync(p)) return `<div class="ph">missing file:<br>${esc(src)}</div>`;
-  return `<img src="${fileUrl(p)}" style="width:100%;height:100%;object-fit:cover;object-position:${focus || '50% 0%'};display:block">`;
+  return `<img src="${fileUrl(p)}" style="width:100%;height:100%;object-fit:cover;object-position:${focus || '50% 0%'};display:block${zoom > 1 ? `;transform:scale(${zoom});transform-origin:${focus || '50% 50%'}` : ''}">`;
 };
 const frame = (x, y, w, h, t, inner, { rot = 0, z = 3 } = {}) =>
   `<div class="ab" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;rotate:${rot}deg;border:6px solid ${t.line};box-shadow:14px 14px 0 ${t.shad};background:#fff;overflow:hidden;z-index:${z}">${inner}</div>`;
@@ -81,13 +81,15 @@ const bar = (x, y, w, text, t) => `<div class="ab fit" style="left:${x}px;top:${
 const why = (x, y, w, h, text, t, fs = 66) => `<div class="ab fit" style="left:${x}px;top:${y}px;width:${w}px;max-height:${h}px;${HW};color:${t.title};font-size:${fs}px;rotate:-1.5deg;z-index:6" data-fit="why">${esc(text)}</div>`;
 
 const LAYOUTS = {
-  // One big framed photo or screenshot.
+  // One tall photo (3:4), tilted and taped, on the left; her note on the right. (Mercedes 2026-12-10: no wide photos.)
   frame: (n, p, t) => `${head(n, p, t)}
     ${bar(60, 340, 960, p.what, t)}
-    ${blob(560, 760, 680, t.blob)}
-    ${frame(60, 460, 960, 600, t, img(p.images?.[0], p.focus, `photo of @${p.handle || 'handle'}'s product\n(4:3, landscape)`))}
-    ${why(60, 1110, 820, 300, p.why, t)}
-    ${dd('arrowUp', 890, 1100, 150, t.num)}${dd('heart', 950, 1300, 80, t.num, 10)}`,
+    ${blob(-200, 820, 700, t.blob)}
+    ${frame(70, 480, 540, 720, t, img(p.images?.[0], p.focus, `photo of @${p.handle || 'handle'}'s product
+(3:4, portrait)`, p.zoom), { rot: -2.5 })}
+    ${tape(250, 456, -4)}
+    ${why(650, 560, 380, 620, p.why, t, 62)}
+    <div class="ab" style="left:650px;top:1010px;width:150px;height:150px;scale:-1 1;z-index:8">${doodle.arrowRight(t.num)}</div>${dd('heart', 900, 1200, 80, t.num, 10)}`,
   // Their Instagram on a phone (a profile or post screenshot), reason on the left.
   phone: (n, p, t) => `${head(n, p, t)}
     ${blob(480, 520, 760, t.blob)}
