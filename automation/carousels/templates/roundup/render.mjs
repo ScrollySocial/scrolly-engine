@@ -145,14 +145,19 @@ for (let i = singles; i < picks.length; i += 2) {
   slides.push(slide(t, pairSlide(i + 1, picks[i], i + 2, picks[i + 1] || {}, t)));
 }
 
-// Last: CTA with the comment word.
+// Last: follow CTA (Mercedes 2026-12-10: "follow me for more small business content"). Set cta.keyword to swap the
+// Follow button for a comment-word box instead.
 const cta = R.cta || {};
+const followBtn = `<div class="ab" style="left:60px;top:1150px;display:flex;align-items:center;gap:30px;z-index:5">
+    <div style="background:${NAVY};color:#fff;font-weight:700;font-size:72px;line-height:1;padding:30px 80px 34px;border-radius:24px;box-shadow:12px 12px 0 #fff">Follow</div>
+    ${aster(0, 0, 80, NAVY).replace('class="ab" ', '').replace(/left:0px;top:0px;/, '')}</div>`;
+const keywordBox = `<div class="ab" style="left:60px;top:1150px;background:${NAVY};color:#fff;padding:22px 34px 26px;z-index:5">
+    <div style="${AN};font-size:96px;line-height:1">Comment ${esc(cta.keyword)}</div>
+    <div style="font-weight:600;font-size:40px;margin-top:8px">${esc(cta.line || '')}</div></div>`;
 slides.push(slide(T.sky, `
-  <div class="ab" style="left:60px;top:80px;width:960px;${AN};font-size:150px;line-height:.92;color:${NAVY};text-transform:uppercase;z-index:4">${esc(cta.title || 'Go show them some love')}</div>
-  ${frame(160, 480, 760, 500, T.sky, `<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;height:100%;gap:6px;background:${NAVY}">${picks.slice(0, 6).map((p) => `<div style="overflow:hidden">${img(p.images?.[0], p.focus, '')}</div>`).join('')}</div>`, { rot: -2 })}
-  <div class="ab" style="left:60px;top:1150px;background:${NAVY};color:#fff;padding:22px 34px 26px;z-index:5">
-    <div style="${AN};font-size:96px;line-height:1">Comment ${esc(cta.keyword || 'KEYWORD')}</div>
-    <div style="font-weight:600;font-size:40px;margin-top:8px">${esc(cta.line || "and I'll send you every link")}</div></div>`));
+  <div class="ab" style="left:60px;top:80px;width:960px;${AN};font-size:130px;line-height:.92;color:${NAVY};text-transform:uppercase;z-index:4">${esc(cta.title || 'Follow me for more small business content')}</div>
+  ${frame(160, 500, 760, 500, T.sky, `<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;height:100%;gap:6px;background:${NAVY}">${picks.slice(0, 6).map((p) => `<div style="overflow:hidden">${img(p.images?.[0], p.focus, '')}</div>`).join('')}</div>`, { rot: -2 })}
+  ${cta.keyword ? keywordBox : followBtn}`));
 
 if (slides.length > 20) throw new Error(`${slides.length} slides: Instagram allows 20.`);
 
