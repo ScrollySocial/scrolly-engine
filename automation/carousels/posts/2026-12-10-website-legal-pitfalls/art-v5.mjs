@@ -112,11 +112,11 @@ const slides = [
     <div class="ab cap" style="left:60px;top:70px;font-size:300px;color:${SKY}">4.5:1</div>
     ${label(70, 400, 'Site colors', OFF, NAVY, 40, -2)}
     <div class="ab body" style="left:70px;top:500px;width:920px;color:${OFF}">Text needs a contrast ratio of at least 4.5 to 1 with its background. Big headlines need 3 to 1.</div>
-    ${fan()}
-    <div class="ab paper" style="z-index:6;left:80px;top:830px;width:440px;height:330px;rotate:-3deg;display:flex;align-items:center;justify-content:center;${torn(51, { amp: 12 })}"><span style="font-weight:600;font-size:64px;color:#c3c8d0">Shop now</span></div>
-    <div class="ab paper" style="z-index:6;left:560px;top:830px;width:440px;height:330px;rotate:3deg;display:flex;align-items:center;justify-content:center;${torn(52, { amp: 12 })}"><span style="font-weight:600;font-size:64px;color:${NAVY}">Shop now</span></div>
-    ${d('cross', 410, 1080, 130, 130, SKY, 0, 7)}${d('tick', 880, 1090, 120, 120, SKY, 0, 7)}
-    <div class="ab hand" style="left:100px;top:1300px;font-size:72px;color:${OFF};rotate:-3deg;z-index:7">pale grey fails</div>
+    <img class="ab" src="${L('cut/color-fan.png')}" style="left:40px;top:600px;width:1000px;z-index:3;filter:drop-shadow(0 18px 24px rgba(0,0,0,.4))">
+    <div class="ab" style="z-index:6;left:80px;top:940px;width:420px;height:240px;background:${OFF};border-radius:12px;box-shadow:0 18px 30px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center"><span style="font-weight:600;font-size:64px;color:#c3c8d0">Shop now</span></div>
+    <div class="ab" style="z-index:6;left:580px;top:940px;width:420px;height:240px;background:${OFF};border-radius:12px;box-shadow:0 18px 30px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center"><span style="font-weight:600;font-size:64px;color:${NAVY}">Shop now</span></div>
+    ${d('cross', 240, 1200, 100, 100, SKY, 0, 7)}${d('tick', 740, 1200, 100, 100, SKY, 0, 7)}
+    <div class="ab hand" style="left:80px;top:1320px;width:420px;text-align:center;font-size:64px;color:${OFF};z-index:7">pale grey fails</div><div class="ab hand" style="left:580px;top:1320px;width:420px;text-align:center;font-size:64px;color:${OFF};z-index:7">dark text passes</div>
   </div>`,
   // 5 tab order: just the Tab and Return keys
   `<div class="s paper">
