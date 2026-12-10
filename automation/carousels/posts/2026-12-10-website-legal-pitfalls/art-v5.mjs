@@ -145,7 +145,7 @@ const slides = [
   // 7 privacy policy
   `<div class="s" style="${navyG}">
     <div class="ab cap" style="left:66px;top:80px;font-size:200px;color:${OFF}">Privacy<br><span style="color:${SKY}">policy</span></div>
-    ${img('cut/padlock-teal.png', 660, 960, 380, 8)}
+    ${img('cut/padlock-teal.png', 690, 90, 330, 10)}
     <div class="ab body" style="left:70px;top:560px;width:900px;color:${OFF};font-size:50px">Collect emails or names? California law requires a posted privacy policy, even if your business is in another state.</div>
     ${label(70, 960, 'link it in your footer', SKY, NAVY, 60, -2)}
     
@@ -155,35 +155,30 @@ const slides = [
     ${label(70, 80, 'Found it on Google?', NAVY, OFF, 44, -2)}
     <div class="ab cap" style="left:62px;top:180px;font-size:200px;color:${NAVY}">$750 to<br><span style="color:${SKY}">$30,000</span></div>
     <div class="ab body" style="left:70px;top:590px;width:620px">per image in copyright damages. Up to $150,000 if willful.</div>
-    ${img('cut/camera-brownie.png', 330, 760, 760, 8)}
+    ${img('cut/camera-hawkeye.png', 470, 700, 540, 6)}
     
     <div class="ab hand" style="left:80px;top:1300px;font-size:78px;color:${NAVY};rotate:-3deg">use your own photos</div>
     ${d('asterisk', 900, 120, 80, 80, SKY)}
   </div>`,
   // 9 marketing emails: checklist
   `<div class="s" style="${skyG}">
-    ${img('cut/mailbox-teal.png', 780, 1000, 300, 0, 'bw', 6)}
-    <div class="ab paper" style="left:70px;top:200px;width:880px;padding:80px 60px 90px;rotate:-1.5deg;box-shadow:0 24px 40px rgba(10,25,48,.3);${torn(71, { amp: 16 })};z-index:4">
+    ${img('cut/mailbox-grey.png', 690, 30, 340, 5, 'bw', 6)}
+    <div class="ab paper" style="left:70px;top:290px;width:880px;padding:70px 60px 80px;rotate:-1.5deg;box-shadow:0 24px 40px rgba(10,25,48,.3);${torn(71, { amp: 16 })};z-index:4">
       <span class="bar" style="background:${NAVY};color:${OFF};font-size:40px">Checklist</span>
       <div class="cap" style="font-size:120px;margin-top:30px">Every<br>marketing email</div>
       <div style="display:flex;flex-direction:column;gap:34px;margin-top:50px;font-weight:600;font-size:46px">
         ${['Your physical mailing address', 'A working unsubscribe link', 'Opt-outs honored within 10 business days'].map((t) => `<div style="display:flex;align-items:center;gap:26px"><span style="flex:none;width:66px;height:66px">${doodle.tick(SKY)}</span>${t}</div>`).join('')}
       </div></div>
     
-    <div class="ab hand" style="left:80px;top:1300px;font-size:74px;color:${NAVY};rotate:-3deg">all three, every time</div>
+    <div class="ab hand" style="left:80px;top:1330px;font-size:70px;color:${NAVY};rotate:-3deg">all three, every time</div>
   </div>`,
   // 10 fake reviews: hand holding a phone
   `<div class="s" style="${navyG}">
     <div class="ab cap" style="left:66px;top:80px;font-size:190px;color:${OFF}">Fake<br><span style="color:${SKY}">reviews</span></div>
-    ${note(70, 520, 560, "Never buy reviews or write your own. The FTC's 2024 rule lets it fine businesses over fake reviews.", 81, -2, 40)}
-    <div class="ab" style="left:600px;top:470px;width:420px;height:870px;rotate:6deg;z-index:5">
-      <div class="ab" style="left:${338*420/777-4}px;top:${21*420/777-4}px;width:${366*420/777+8}px;height:${788*420/777+8}px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px">
-        <div style="color:#f5b400;font-size:40px;letter-spacing:2px">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <div style="color:#f5b400;font-size:40px;letter-spacing:2px">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <div style="color:#f5b400;font-size:40px;letter-spacing:2px">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div>
-      <img src="${L('cut/hand-phone.png')}" class="ab bw" style="left:0;top:0;width:100%"></div>
-    ${label(70, 1200, 'only real customers', SKY, NAVY, 56, -2)}
-    ${d('asterisk', 100, 1340, 70, 70, OFF)}
+    <div class="ab body" style="left:70px;top:500px;width:920px;color:${OFF};font-size:46px">Never buy reviews or write your own. The FTC's 2024 rule lets it fine businesses over fake reviews.</div>
+    ${img('cut/stars-trophy.png', 60, 640, 1000, 0, 'sh', 5)}
+    ${label(70, 1290, 'only real customers', SKY, NAVY, 56, -2)}
+    
   </div>`,
   // 11 CTA (comment word to confirm with Mercedes; Save for now)
   `<div class="s paper">
