@@ -9,7 +9,7 @@ D = pathlib.Path(__file__).parent
 out = pathlib.Path(sys.argv[1])
 notes = json.loads((D / 'slides' / 'notes.json').read_text(encoding='utf8')) if (D / 'slides' / 'notes.json').exists() else []
 prs = Presentation()
-W, H = Emu(6858000), Emu(12192000)  # 7.5 x 13.333 in = 1080 x 1920 at 144 dpi
+W, H = Emu(6858000), Emu(9144000)  # 7.5 x 10 in = 1080 x 1440 (Instagram carousel 3:4)
 prs.slide_width, prs.slide_height = W, H
 blank = prs.slide_layouts[6]
 for i, png in enumerate(sorted((D / 'slides').glob('*.png'))):
