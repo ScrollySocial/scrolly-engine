@@ -45,6 +45,15 @@ const doodle = {
   sparkle: (c) => `<svg viewBox="0 0 100 100" style="width:100%;height:100%;overflow:visible"><path d="M50 6 C 53 38, 62 47, 94 50 C 62 53, 53 62, 50 94 C 47 62, 38 53, 6 50 C 38 47, 47 38, 50 6 Z" fill="${c}"/></svg>`,
   bubble: (c) => `<svg viewBox="0 0 100 100" style="width:100%;height:100%;overflow:visible"><path d="M50 10 C 76 10, 92 26, 92 46 C 92 66, 76 82, 50 82 C 42 82, 34 80, 28 77 L 10 90 L 16 70 C 10 63, 8 55, 8 46 C 8 26, 24 10, 50 10 Z" fill="none" stroke="${c}" stroke-width="7" stroke-linejoin="round"/></svg>`,
 };
+// A hand-drawn arrow from (x1,y1) to its tip at (x2,y2), in slide pixels, so it points exactly at its target.
+// bend = how far the curve bows (px, sign picks the side).
+const arrow = (x1, y1, x2, y2, c, bend = 60) => {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+  const cx = mx - (dy / L) * bend, cy = my + (dx / L) * bend;
+  const tx = x2 - cx, ty = y2 - cy, tl = Math.hypot(tx, ty) || 1, ux = tx / tl, uy = ty / tl, h = 34;
+  const a1 = [x2 - h * (ux * 0.8 - uy * 0.6), y2 - h * (uy * 0.8 + ux * 0.6)], a2 = [x2 - h * (ux * 0.8 + uy * 0.6), y2 - h * (uy * 0.8 - ux * 0.6)];
+  return `<svg class="ab" style="left:0;top:0;width:1080px;height:1440px;overflow:visible;z-index:8;pointer-events:none"><g fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}"/><path d="M${a1[0]} ${a1[1]} L ${x2} ${y2} L ${a2[0]} ${a2[1]}"/></g></svg>`;
+};
 const dd = (kind, x, y, w, c, rot = 0) => `<div class="ab" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;rotate:${rot}deg;z-index:8">${doodle[kind](c)}</div>`;
 const blob = (x, y, w, c) => `<div class="ab" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;border-radius:50%;background:${c};z-index:1"></div>`;
 const tag = (x, y, text, bg, c, rot = 0) => `<div class="ab" style="left:${x}px;top:${y}px;rotate:${rot}deg;background:${bg};color:${c};font-weight:700;font-size:46px;letter-spacing:.02em;text-transform:uppercase;padding:12px 28px;z-index:9;white-space:nowrap">${esc(text)}</div>`;
@@ -96,16 +105,16 @@ const LAYOUTS = {
     ${blob(-200, 820, 700, t.blob)}
     ${singlePhoto(t, img(p.images?.[0], p.focus, `photo of @${p.handle || 'handle'}'s product
 (3:4, portrait)`, p.zoom))}
-    ${why(650, 560, 380, 620, p.why, t, 62)}
-    <div class="ab" style="left:650px;top:1010px;width:150px;height:150px;scale:-1 1;z-index:8">${doodle.arrowRight(t.num)}</div>${dd('heart', 900, 1200, 80, t.num, 10)}`,
+    ${why(650, 640, 380, 620, p.why, t, 62)}
+    ${arrow(800, 600, 650, 560, t.num, -40)}`,
   // Their Instagram on a phone (a profile or post screenshot), reason on the left.
   phone: (n, p, t) => `${head(n, p, t)}
     ${blob(480, 520, 760, t.blob)}
     ${phone(580, 380, 440, t, img(p.images?.[0], p.focus || '50% 0%', `screenshot of @${p.handle || 'handle'}'s Instagram`))}
     ${bar(60, 420, 470, p.what, t)}
-    ${dd('arrowRight', 330, 560, 190, t.num, 5)}
+    ${arrow(260, 600, 560, 690, t.num, 70)}
     ${why(60, 780, 470, 560, p.why, t)}
-    ${dd('sparkle', 70, 1350, 60, t.num)}`,
+    `,
   // Two or three product photos as polaroids.
   polaroids: (n, p, t) => {
     const ims = (p.images?.length ? p.images : [null, null, null]).slice(0, 3);
@@ -113,8 +122,8 @@ const LAYOUTS = {
     return `${head(n, p, t)}
       ${bar(60, 340, 960, p.what, t)}
       ${ims.map((s, i) => polaroid(...spots[i].slice(0, 3), img(s, p.focus, 'product photo\n(square)'), spots[i][3]) + tape(spots[i][0] + spots[i][2] / 2 - 85, spots[i][1] - 22, i % 2 ? 5 : -5)).join('')}
-      ${why(60, 1130, 820, 290, p.why, t)}
-      ${dd('arrowUp', 890, 1110, 150, t.num)}${dd('sparkle', 960, 1320, 60, t.num)}`;
+      ${(() => { const last = spots[ims.length - 1], bottom = last[1] + last[2] + 102, noteY = Math.max(1130, bottom + 70), tipX = last[0] + last[2] * 0.6;
+        return `${why(60, noteY, 820, 1420 - noteY, p.why, t)}${arrow(930, noteY + 40, tipX, bottom + 14, t.num, 50)}`; })()}`;
   },
 };
 // Two accounts on one slide (used only when there are more than 17).
@@ -143,7 +152,7 @@ slides.push(slide(T.paper, C.hand ? `
   <div class="ab" style="left:66px;top:70px;${HW};font-size:128px;color:${NAVY};rotate:-3deg;z-index:5;white-space:nowrap">${esc(C.hand)}</div>
   <div class="ab" style="left:62px;top:240px;width:1000px;${AN};font-size:150px;line-height:.92;color:${NAVY};text-transform:uppercase;z-index:4">${(C.lines || []).map(esc).join('<br>')}</div>
   ${C.bar ? `<div class="ab" style="left:60px;top:560px;rotate:-2deg;background:${NAVY};color:#fff;${AN};font-size:92px;line-height:1;padding:16px 34px 20px;z-index:9;white-space:nowrap;text-transform:uppercase">${esc(C.bar)}</div>` : ''}
-  ${dd('sparkle', 760, 575, 80, SKY)}${dd('heart', 930, 260, 100, NAVY, 12)}
+  ${dd('sparkle', 760, 575, 80, SKY)}
   ${frame(60, 830, 420, 420, T.paper, coverShots[0], { rot: -5, z: 3 })}
   ${frame(400, 790, 380, 380, T.paper, coverShots[1], { rot: 4, z: 4 })}
   ${frame(660, 960, 370, 370, T.paper, coverShots[2], { rot: -3, z: 5 })}` : `
@@ -166,7 +175,7 @@ const H2 = R.hook2 || {};
 slides.push(slide(T.navy, H2.parts ? `${wall}
   <div class="ab" style="left:60px;top:90px;width:960px;z-index:4">${H2.parts.map(([t, k]) => `<div style="${partStyle[k]};margin-bottom:${k === 'big' ? 10 : 6}px">${esc(t)}</div>`).join('')}</div>
   <div class="ab fit" style="left:60px;top:930px;width:940px;max-height:360px;background:${PAPER};color:${NAVY};rotate:-1.5deg;padding:42px 50px;${HW};font-size:78px;z-index:5;box-shadow:14px 14px 0 ${SKY}" data-fit="hook2">${esc(H2.card)}</div>
-  ${dd('arrowDown', 840, 720, 170, SKY, 0)}` : `
+  ${arrow(420, 700, 400, 905, SKY, -50)}` : `
   <div class="ab" style="left:60px;top:110px;width:960px;${AN};font-size:132px;line-height:.95;color:#fff;text-transform:uppercase;z-index:4">${esc(H2.top || 'I spend hours every week on small business accounts')}</div>
   <div class="ab fit" style="left:60px;top:840px;width:900px;max-height:400px;background:${PAPER};color:${NAVY};padding:52px 58px;font-weight:700;font-size:62px;line-height:1.12;z-index:4;box-shadow:14px 14px 0 ${SKY}" data-fit="hook2">${esc(H2.card || 'These are the ones I loved SO much I had to share with you.')}</div>
   ${tag(500, 1290, H2.tag || 'swipe + go follow', SKY, NAVY, -3)}
@@ -210,7 +219,7 @@ slides.push(slide(T.sky, `
     <div style="${AN};font-size:112px;line-height:.95;color:#fff;text-transform:uppercase">${esc(cta.title || 'Follow me for more small business content')}</div></div>
   ${cta.keyword ? keywordBox.replace('top:1230px', 'top:900px') : `<div class="ab" style="left:640px;top:800px;rotate:4deg;background:#fff;color:${NAVY};font-weight:800;font-size:64px;line-height:1;padding:24px 64px 28px;border-radius:22px;z-index:9;box-shadow:10px 10px 0 ${NAVY}">Follow</div>`}
   ${cta.ask === false ? '' : `<div class="ab fit" style="left:60px;top:900px;width:800px;max-height:240px;${HW};font-size:70px;color:${NAVY};rotate:-2deg;z-index:7" data-fit="ask">${esc(cta.ask || 'Who should I share next? Comment a handmade shop you love.')}</div>
-  ${dd('arrowRight', 820, 900, 130, NAVY, 10)}${dd('bubble', 900, 1010, 110, NAVY)}`}`));
+  ${arrow(700, 1140, 880, 1080, NAVY, 30)}${dd('bubble', 890, 1010, 120, NAVY)}`}`));
 
 if (slides.length > 20) throw new Error(`${slides.length} slides: Instagram allows 20.`);
 
