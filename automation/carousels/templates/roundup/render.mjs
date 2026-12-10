@@ -80,14 +80,22 @@ const bar = (x, y, w, text, t) => `<div class="ab fit" style="left:${x}px;top:${
 // Her commentary, handwritten straight on the background (Mercedes 2026-12-10: handwritten font + doodles, no card).
 const why = (x, y, w, h, text, t, fs = 66) => `<div class="ab fit" style="left:${x}px;top:${y}px;width:${w}px;max-height:${h}px;${HW};color:${t.title};font-size:${fs}px;rotate:-1.5deg;z-index:6" data-fit="why">${esc(text)}</div>`;
 
+// How a single photo is shown. FRAMESTYLE env picks a look for comparison; default is the chosen one.
+const SINGLE = process.env.FRAMESTYLE || R.singlePhoto || 'polaroid';
+const singlePhoto = (t, inner) => ({
+  // one big polaroid, white border + caption space, taped (same family as the 2-3 polaroid slides)
+  polaroid: `<div class="ab" style="left:60px;top:470px;width:560px;rotate:-3deg;background:#fff;padding:26px 26px 96px;box-shadow:0 22px 40px rgba(10,25,48,.35);z-index:4"><div style="width:100%;aspect-ratio:3/4;overflow:hidden">${inner}</div></div>${tape(250, 448, -4)}`,
+  // soft rounded photo, no border, soft shadow (like a printed photo card)
+  soft: `<div class="ab" style="left:60px;top:470px;width:560px;height:746px;rotate:-2deg;border-radius:36px;overflow:hidden;box-shadow:0 26px 50px rgba(10,25,48,.4);z-index:4">${inner}</div>`,
+  frame: `${frame(70, 480, 540, 720, t, inner, { rot: -2.5 })}${tape(250, 456, -4)}`,
+})[SINGLE];
 const LAYOUTS = {
   // One tall photo (3:4), tilted and taped, on the left; her note on the right. (Mercedes 2026-12-10: no wide photos.)
   frame: (n, p, t) => `${head(n, p, t)}
     ${bar(60, 340, 960, p.what, t)}
     ${blob(-200, 820, 700, t.blob)}
-    ${frame(70, 480, 540, 720, t, img(p.images?.[0], p.focus, `photo of @${p.handle || 'handle'}'s product
-(3:4, portrait)`, p.zoom), { rot: -2.5 })}
-    ${tape(250, 456, -4)}
+    ${singlePhoto(t, img(p.images?.[0], p.focus, `photo of @${p.handle || 'handle'}'s product
+(3:4, portrait)`, p.zoom))}
     ${why(650, 560, 380, 620, p.why, t, 62)}
     <div class="ab" style="left:650px;top:1010px;width:150px;height:150px;scale:-1 1;z-index:8">${doodle.arrowRight(t.num)}</div>${dd('heart', 900, 1200, 80, t.num, 10)}`,
   // Their Instagram on a phone (a profile or post screenshot), reason on the left.
