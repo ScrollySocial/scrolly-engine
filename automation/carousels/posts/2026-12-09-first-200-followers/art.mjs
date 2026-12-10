@@ -197,7 +197,7 @@ const inside = [
   // 12  CTA
   `<div class="s" style="${G.stripes}">
     ${big(70, 150, 170, `Comment<br><span style="color:${SKY}">PLAN</span>`, -3)}
-    ${card(90, 640, 840, "Comment PLAN and I'll send you the plan for your first $1,000, week by week.", { rot: 1.5, fs: 62, bg: OFF })}
+    ${card(90, 640, 840, "Comment PLAN and I'll send you my $1K Club: my $10 plan for your first $1,000.", { rot: 1.5, fs: 62, bg: OFF })}
     ${pin(460, 600, 2)}
     ${cut(PAPER('sudsy-unscented-dish.png'), 560, 1020, 560, -6)}
     ${foil(820, 470, 11, 150, 14)}${foil(100, 1180, 4, 120, -8)}
