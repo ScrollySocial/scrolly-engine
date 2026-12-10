@@ -9,7 +9,7 @@
 //   node templates/roundup/render.mjs posts/<id>/roundup.json [2,5]        (a real post; optional slide numbers)
 // Writes slide-NN.png + overview.png + preview.html to OneDrive/Scrolly Media/exports/carousels/<id>/.
 import path from 'node:path';
-import { mkdirSync, writeFileSync, readdirSync, rmSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readdirSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { fileUrl, launch, readJson, esc, cfg } from '../../lib/common.mjs';
 
 const file = path.resolve(process.argv[2] || 'templates/roundup/sample.json');
@@ -187,6 +187,7 @@ for (const [i, body] of slides.entries()) {
   });
   issues.forEach((m) => problems.push(`slide ${n}: ${m}`));
   await p.screenshot({ path: path.join(out, name), clip: { x: 0, y: 0, width: 1080, height: 1440 } });
+  await p.screenshot({ path: path.join(work, name.replace('.png', '.jpg')), type: 'jpeg', quality: 80, clip: { x: 0, y: 0, width: 1080, height: 1440 } }); // embedded in preview.html
   await p.close();
 }
 
@@ -201,6 +202,7 @@ await new Promise((r) => setTimeout(r, 300));
 await ov.screenshot({ path: path.join(out, 'overview.png'), fullPage: true });
 await browser.close();
 
+const inline = (f) => { const j = path.join(work, f.replace('.png', '.jpg')); return existsSync(j) ? 'data:image/jpeg;base64,' + readFileSync(j).toString('base64') : f; };
 const caption = [R.caption, (R.hashtags || []).join(' ')].filter(Boolean).join('\n\n');
 writeFileSync(path.join(out, 'caption.txt'), caption + '\n');
 writeFileSync(path.join(out, 'preview.html'), `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(id)}</title><style>
@@ -208,8 +210,8 @@ body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f4f4f5;color:#18181
 .phone{width:min(390px,100%);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:28px}
 .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.rail img{width:100%;flex:none;scroll-snap-align:start}
 .cap{padding:12px 14px;white-space:pre-wrap;font-size:15px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.grid img{width:100%;border-radius:8px}
-</style></head><body><main><h1>${esc(id)}</h1><div class="phone"><div class="rail">${names.map((f) => `<img src="${f}">`).join('')}</div><div class="cap">${esc(caption)}</div></div>
-<div class="grid">${names.map((f) => `<img src="${f}">`).join('')}</div></main></body></html>`);
+</style></head><body><main><h1>${esc(id)}</h1><div class="phone"><div class="rail">${names.map((f) => `<img src="${inline(f)}">`).join('')}</div><div class="cap">${esc(caption)}</div></div>
+<div class="grid">${names.map((f) => `<img src="${inline(f)}">`).join('')}</div></main></body></html>`);
 
 console.log(`${slides.length} slides (${singles} single, ${picks.length - singles} paired) -> ${out}`);
 if (problems.length) { console.log('FIX (split or shorten, never shrink):'); problems.forEach((m) => console.log('  ' + m)); process.exitCode = 1; }
