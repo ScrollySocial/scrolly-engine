@@ -149,6 +149,7 @@ const slides = [
     ${img('cut/padlock-teal.png', 690, 90, 330, 10)}
     <div class="ab body" style="left:70px;top:560px;width:900px;color:${OFF};font-size:50px">Collect emails or names? California law requires a posted privacy policy, even if your business is in another state.</div>
     ${label(70, 960, 'link it in your footer', SKY, NAVY, 60, -2)}
+    <img class="ab" src="${L('cut/california-sky.png')}" style="left:700px;top:820px;width:330px;z-index:4">
     
   </div>`,
   // 8 images from Google
@@ -186,7 +187,13 @@ const slides = [
     <div class="ab" style="left:0;top:0;width:1080px;height:640px;${navyG};${torn(91, { top: false, amp: 26 })}"></div>
     <div class="ab cap" style="left:66px;top:90px;font-size:260px;color:${OFF}">Save<br><span style="color:${SKY}">this</span></div>
     ${judge(380, 890, 780)}
-    ${note(60, 740, 560, 'Go through your site one pitfall at a time.', 95, -1.5, 56)}
+    <div class="ab" style="left:50px;top:720px;width:620px;background:#fff;border-radius:28px;padding:34px 34px 30px;box-shadow:0 20px 34px rgba(10,25,48,.3);z-index:6;display:flex;gap:22px;font-family:Jost,sans-serif;color:#111">
+      <div style="flex:none;position:relative;width:96px;height:96px"><div style="position:absolute;inset:0;border-radius:50%;background:url('${L('cut/judge-ford-top.png')}') -128px -21px/366px auto,#ddd;filter:grayscale(1)"></div>${d('shades', 11, 34, 74, 23.5, SKY, -6, 2)}</div>
+      <div style="flex:1"><div style="font-size:32px"><b>the.judge</b> <span style="color:#8e8e8e">2h</span></div>
+        <div style="font-size:40px;line-height:1.25;margin-top:6px">Save this. Check your site one pitfall at a time, before it ends up in my courtroom.</div>
+        <div style="font-size:28px;color:#8e8e8e;margin-top:14px;font-weight:600">Reply</div></div>
+      <svg viewBox="0 0 24 24" style="flex:none;width:34px;height:34px;margin-top:8px"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z" fill="none" stroke="#8e8e8e" stroke-width="2"/></svg>
+    </div>
     
   </div>`,
 ];
