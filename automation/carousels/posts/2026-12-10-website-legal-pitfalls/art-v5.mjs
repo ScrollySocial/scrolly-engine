@@ -1,6 +1,6 @@
 // Zine look from Mercedes's template grid (2026-12-09, black/white/pink: torn paper, condensed caps, B&W cut-outs
 // with doodles, label bars, checklists, hands holding things). Done in brand colours: navy for black, sky for pink,
-// off-white paper. Cover = a real judge (her ask): Sir Charles Lilley, public-domain photo, sunglasses on his eyes.
+// off-white paper. Cover = a real US judge (her ask): Judge John Ford, 1915, public-domain LOC photo, sunglasses on his eyes.
 // Tab slide = only the real Tab and Return keys (her ask), cropped from keyboard photos.
 // Photos: OneDrive stock/legal (CC0/PD, credits.json). Renders slide-N.png (final) into photos/scrapbook/<id>/.
 // Usage (from automation/carousels): node posts/2026-12-10-website-legal-pitfalls/art-v5.mjs [1,5]
@@ -57,13 +57,18 @@ const img = (f, x, y, w, rot = 0, cls = 'bw', z = 5) => `<img class="ab ${cls}" 
 const navyG = `background-color:${NAVY};background-image:${grain}`;
 const skyG = `background-color:${SKY};background-image:${grain}`;
 
-// judge cut-out (cut/judge-wig.png, 827x997): eye centres measured at (377,258) and (510,258)
+// judge cut-out (cut/judge-ford-top.png, 1370x1010): eye centres measured at (592,244) and (724,230)
 function judge(x, y, w) {
-  const k = w / 827, gw = 133 * k / (104 / 220); // glasses width so the lenses sit on both eyes
-  const gx = x + 377 * k - (58 / 220) * gw, gy = y + 258 * k - (40 / 70) * (gw * 70 / 220);
-  return `${img('cut/judge-wig.png', x, y, w, 0, 'bw', 5)}${d('shades', gx, gy, gw, gw * 70 / 220, SKY, 0, 6)}`;
+  const k = w / 1370, dx = 132 * k, dy = -14 * k;
+  const gw = Math.hypot(dx, dy) / (104 / 220), gh = gw * 70 / 220; // lenses 104 apart in the 220-wide shades
+  const mx = x + 658 * k, my = y + 237 * k, rot = Math.atan2(dy, dx) * 180 / Math.PI;
+  return `${img('cut/judge-ford-top.png', x, y, w, 0, 'bw', 5)}${d('shades', mx - gw / 2, my - (30 / 70) * gh, gw, gh, SKY, rot, 6)}`;
 }
-
+// dark keycap like her references (Tab with both arrows, Enter with the return arrow)
+const arrowR = '<svg viewBox="0 0 120 30" style="width:150px;height:36px"><path d="M4 15 H104 M84 3 L106 15 L84 27 M112 2 V28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const arrowL = '<svg viewBox="0 0 120 30" style="width:150px;height:36px"><path d="M116 15 H16 M36 3 L14 15 L36 27 M8 2 V28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const enterArrow = '<svg viewBox="0 0 70 50" style="width:80px;height:56px"><path d="M62 4 V28 H10 M26 12 L8 28 L26 44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const key = (x, y, w, h, inner, rot) => `<div class="ab" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;rotate:${rot}deg;z-index:5;border-radius:30px;background:linear-gradient(#3a3a3a,#111);padding:10px 14px 26px;box-shadow:0 26px 40px rgba(10,25,48,.4)"><div style="width:100%;height:100%;border-radius:22px;background:linear-gradient(160deg,#4a4a4a,#262626 60%);color:#fff;font-family:Jost,sans-serif;font-weight:500;padding:26px 34px;display:flex;flex-direction:column;gap:14px">${inner}</div></div>`;
 const slides = [
   // 1 cover: her title word for word, the judge in sunglasses
   `<div class="s" style="${navyG}">
@@ -71,9 +76,8 @@ const slides = [
     ${label(70, 70, 'Small Business', SKY, NAVY, 34)}
     <div class="ab cap" style="left:66px;top:150px;font-size:178px;color:${OFF};z-index:6">Website<br><span style="color:${SKY}">Legal<br>Pitfalls</span></div>
     ${label(70, 700, 'you Need to Know!', OFF, NAVY, 54, -2)}
-    ${judge(480, 520, 720)}
+    ${judge(150, 660, 1060)}
     ${d('bolt', 960, 180, 70, 120, SKY, 12)}${d('asterisk', 850, 110, 70, 70, OFF, 0)}
-    <div class="ab" style="left:60px;top:1130px;width:380px;height:230px;border-radius:50%;background:${OFF};rotate:-6deg;display:flex;align-items:center;justify-content:center;text-align:center;z-index:8"><span style="font-weight:600;font-size:36px;line-height:1.2">8 things to check<br>on your site</span></div>
   </div>`,
   // 2 second hook: the lawsuit number
   `<div class="s" style="${skyG}">
@@ -114,11 +118,11 @@ const slides = [
     <div class="ab cap" style="left:66px;top:70px;font-size:220px;color:${NAVY};z-index:4">Press <span style="color:${OFF}">Tab</span></div>
     ${d('underline', 60, 300, 640, 40, SKY, -1)}
     <div class="ab body" style="left:70px;top:370px;width:920px">Put your mouse away. You should reach every link and button, in an order that makes sense.</div>
-    ${img('key-tab.png'.replace(/^/, 'cut/'), 90, 650, 560, -7, 'sh', 5)}
-    <div class="ab hand" style="left:120px;top:920px;font-size:70px;color:${NAVY};rotate:-5deg">jumps to the next link</div>
+    ${key(100, 600, 420, 300, `<span style="font-size:64px">Tab</span>${arrowR}${arrowL}`, -6)}
+    <div class="ab hand" style="left:110px;top:940px;font-size:70px;color:${NAVY};rotate:-5deg">jumps to the next link</div>
     ${d('arrow', 690, 760, 200, 146, SKY, 20)}
-    ${img('cut/key-return.png', 450, 1020, 560, 6, 'sh', 5)}
-    <div class="ab hand" style="left:150px;top:1140px;font-size:70px;color:${NAVY};rotate:-4deg">clicks it</div>
+    ${key(560, 1000, 440, 230, `<div style="display:flex;align-items:center;gap:18px;margin:auto 0">${enterArrow}<span style="font-size:64px">Enter</span></div>`, 5)}
+    <div class="ab hand" style="left:250px;top:1110px;font-size:70px;color:${NAVY};rotate:-4deg">clicks it</div>
     ${label(70, 1300, 'try it on your site', NAVY, OFF, 40, -1.5)}
     ${d('bolt', 960, 560, 60, 100, SKY, 14)}
   </div>`,
@@ -183,9 +187,8 @@ const slides = [
   `<div class="s paper">
     <div class="ab" style="left:0;top:0;width:1080px;height:640px;${navyG};${torn(91, { top: false, amp: 26 })}"></div>
     <div class="ab cap" style="left:66px;top:90px;font-size:260px;color:${OFF}">Save<br><span style="color:${SKY}">this</span></div>
-    ${judge(560, 120, 520)}
+    ${judge(380, 890, 780)}
     ${note(70, 740, 900, 'Go through your site one pitfall at a time.', 95, -1.5, 60)}
-    ${img('cut/gavel.png', 330, 1010, 780, -10)}
     ${d('bolt', 120, 1180, 70, 120, NAVY, -10)}
   </div>`,
 ];
