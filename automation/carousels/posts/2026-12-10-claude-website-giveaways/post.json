@@ -1,0 +1,113 @@
+{
+  "id": "2026-12-10-claude-website-giveaways",
+  "style": "D",
+  "palette": "offwhite",
+  "brief": {
+    "source": "Mercedes's topic and her own list (2026-12-09 chat), checked against the ClaudeCMS example pages and sites on the Web Design Awards 'Top Claude websites' list. Mirrors her own design rules (vault brand/visual-system.md, sections fit one screen).",
+    "reader": "Small business owners who want to build their website with Claude",
+    "problem": "Claude-built sites share the same handful of design habits, so they read as AI-made at a glance",
+    "outcome": "They can spot the 10 habits and tell Claude to leave them out",
+    "topic": "10 design giveaways that a website was built by Claude",
+    "mainPoint": "Ten repeat habits give Claude sites away; take them out before you publish",
+    "structure": "numbered list of 10, each shown on a real public site, two scrolling video slides",
+    "ending": "save CTA (keyword to confirm with Mercedes)",
+    "slide2Check": "Taped note on navy stripes asks the reader directly (using Claude?) and promises the 10 removals: works as a cover without slide 1",
+    "look": "Collage look (first-200-followers art.mjs). Art in posts/<id>/art.mjs, screenshots from capture.mjs (public sites, no blur, Mercedes 2026-12-09). Slides 9 and 11 are MP4s; export.mjs replaces build.mjs for this post."
+  },
+  "media": {},
+  "slides": [
+    {
+      "layout": "image",
+      "media": null,
+      "text": "10 signs Claude built your website",
+      "design": "cover"
+    },
+    {
+      "layout": "image",
+      "media": null,
+      "text": "Using Claude to build your website? Take these 10 things out before anyone sees it.",
+      "design": "note"
+    },
+    {
+      "layout": "image",
+      "media": null,
+      "text": "1 Eyebrow text: tiny spaced-out capitals sitting on top of a heading.",
+      "design": "screenshot"
+    },
+    {
+      "layout": "image",
+      "media": null,
+      "text": "2 Decorative lines: little dividers that don't separate anything.",
+      "design": "screenshot"
+    },
+    {
+      "layout": "image",
+      "media": null,
+      "text": "3 One word set apart: in italics, in a new colour, or both.",
+      "design": "screenshots"
+    },
+    {
+      "layout": "image",
+      "media": null,
+      "text": "4 Two buttons in the hero: side by side, one filled, one outlined.",
+      "design": "screenshots"
+    },
+    {
+      "layout": "image",
+      "media": null,
+      "text": "5 Em dashes: one of these example pages has 69 of them.",
+      "design": "screenshots"
+    },
+    {
+      "layout": "image",
+      "media": null,
+      "text": "6 An arrow on every button, even when it goes nowhere new.",
+      "design": "screenshots"
+    },
+    {
+      "layout": "image",
+      "media": null,
+      "text": "7 A box around everything: every point gets its own card.",
+      "design": "video",
+      "video": true
+    },
+    {
+      "layout": "image",
+      "media": null,
+      "text": "8 Overexplaining: a little reassurance tucked into every sentence.",
+      "design": "screenshots"
+    },
+    {
+      "layout": "image",
+      "media": null,
+      "text": "9 Sections taller than your screen: you keep scrolling and it still hasn't ended.",
+      "design": "video",
+      "video": true
+    },
+    {
+      "layout": "image",
+      "media": null,
+      "text": "10 Checkmark promises: a row of tiny reassurances under the buttons.",
+      "design": "screenshots"
+    },
+    {
+      "layout": "image",
+      "media": null,
+      "text": "Save this for when you build yours. Ask Claude to leave all 10 out.",
+      "design": "cta"
+    }
+  ],
+  "cta": {
+    "type": "save",
+    "keyword": null,
+    "_note": "Every post ends on a comment word (Mercedes 2026-10-27); none of the live keywords fits a website topic yet. Ask her."
+  },
+  "tigerNod": null,
+  "caption": "Save this for the day you build your website with Claude, and send it to a friend who's building one. Every example here is a real, public site built with Claude: the ClaudeCMS example pages and sites from the Web Design Awards list of Claude websites. None of these habits is wrong on its own. Put together, they make your site look like every other AI site, so visitors notice the template before they notice your business. When you prompt Claude, paste in this list and ask it to leave all 10 out.",
+  "hashtags": [
+    "#smallbusinesswebsite",
+    "#webdesigntips",
+    "#claudeai"
+  ],
+  "notionUrl": null
+}
