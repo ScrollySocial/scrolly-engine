@@ -184,11 +184,11 @@ COVERS.ransom = `<div class="s" style="background:${OFF}">
 const PF = "font-family:'Playfair Display',serif;color:" + NAVY + ";line-height:.95;letter-spacing:-.01em";
 const curl = `<svg viewBox="0 0 200 200" style="width:100%;height:100%"><path d="M30 10 C 0 80, 40 150, 150 160" fill="none" stroke="${NAVY}" stroke-width="7" stroke-linecap="round"/><path d="M118 132 L 156 160 L 116 182" fill="none" stroke="${NAVY}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 COVERS.tile = `<div class="s" style="background:${SKY}">
-  <div class="ab" style="left:80px;top:150px;${PF};font-weight:900;font-size:230px">10 signs</div>
+  <div class="ab" style="left:80px;top:150px;${PF};font-weight:900;font-size:230px;-webkit-text-stroke:22px #fff;paint-order:stroke fill">10 signs</div>
   <div class="ab" style="left:84px;top:390px;${PF};font-weight:800;font-size:116px">Claude built</div>
   <div class="ab" style="left:84px;top:520px;${PF};font-weight:900;font-size:116px">YOUR WEBSITE</div>
   <div class="ab" style="left:110px;top:680px;width:190px;height:190px">${curl}</div>
-  <div class="ab" style="left:320px;top:800px;rotate:-6deg;background:#fff;padding:18px 34px 22px;${PF};font-weight:800;font-size:72px;box-shadow:0 14px 24px rgba(10,25,48,.25)">real examples</div>
+  <div class="ab" style="left:320px;top:800px;rotate:-6deg;background:#fff;padding:20px 36px 26px;${PF};font-weight:800;font-size:66px;line-height:1.05;box-shadow:0 14px 24px rgba(10,25,48,.25)">Does your site<br>have these?</div>
   ${c('restHero', 470, 1010, 700, { rot: -9, rings: heroRings, ringColor: SKY, z: 4 })}
 </div>`;
 slides[1] = COVERS[process.env.COVER || 'tile'];
