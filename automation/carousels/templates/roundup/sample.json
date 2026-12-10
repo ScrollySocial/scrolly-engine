@@ -1,0 +1,125 @@
+{
+  "id": "_template-roundup",
+  "_how": "Copy this file to posts/<id>/roundup.json, set id, fill one entry per account (10 to 17 fits one per slide; up to 34 pairs up). images: paths relative to this file. kind: screenshot (their IG on a phone) or photo. layout (optional): frame, phone or polaroids. Then: node templates/roundup/render.mjs posts/<id>/roundup.json",
+  "cover": {
+    "lines": [
+      "small shops",
+      "I can't stop",
+      "sharing"
+    ],
+    "bar": "makers + creators worth a follow"
+  },
+  "hook2": {
+    "top": "I spend hours every week on small business accounts",
+    "card": "These are the ones I loved SO much I had to share with you.",
+    "tag": "swipe + go follow"
+  },
+  "picks": [
+    {
+      "handle": "shop.handle.1",
+      "name": "Business name",
+      "what": "What they make, in a few words",
+      "why": "One or two sentences on why you love them: the thing that made you stop scrolling.",
+      "kind": "photo",
+      "images": []
+    },
+    {
+      "handle": "shop.handle.2",
+      "name": "Business name",
+      "what": "What they make, in a few words",
+      "why": "One or two sentences on why you love them: the thing that made you stop scrolling.",
+      "kind": "screenshot",
+      "images": []
+    },
+    {
+      "handle": "shop.handle.3",
+      "name": "Business name",
+      "what": "What they make, in a few words",
+      "why": "One or two sentences on why you love them: the thing that made you stop scrolling.",
+      "kind": "photo",
+      "images": [],
+      "layout": "polaroids"
+    },
+    {
+      "handle": "shop.handle.4",
+      "name": "Business name",
+      "what": "What they make, in a few words",
+      "why": "One or two sentences on why you love them: the thing that made you stop scrolling.",
+      "kind": "photo",
+      "images": []
+    },
+    {
+      "handle": "shop.handle.5",
+      "name": "Business name",
+      "what": "What they make, in a few words",
+      "why": "One or two sentences on why you love them: the thing that made you stop scrolling.",
+      "kind": "screenshot",
+      "images": []
+    },
+    {
+      "handle": "shop.handle.6",
+      "name": "Business name",
+      "what": "What they make, in a few words",
+      "why": "One or two sentences on why you love them: the thing that made you stop scrolling.",
+      "kind": "photo",
+      "images": [],
+      "layout": "polaroids"
+    },
+    {
+      "handle": "shop.handle.7",
+      "name": "Business name",
+      "what": "What they make, in a few words",
+      "why": "One or two sentences on why you love them: the thing that made you stop scrolling.",
+      "kind": "photo",
+      "images": []
+    },
+    {
+      "handle": "shop.handle.8",
+      "name": "Business name",
+      "what": "What they make, in a few words",
+      "why": "One or two sentences on why you love them: the thing that made you stop scrolling.",
+      "kind": "photo",
+      "images": []
+    },
+    {
+      "handle": "shop.handle.9",
+      "name": "Business name",
+      "what": "What they make, in a few words",
+      "why": "One or two sentences on why you love them: the thing that made you stop scrolling.",
+      "kind": "screenshot",
+      "images": []
+    },
+    {
+      "handle": "shop.handle.10",
+      "name": "Business name",
+      "what": "What they make, in a few words",
+      "why": "One or two sentences on why you love them: the thing that made you stop scrolling.",
+      "kind": "photo",
+      "images": [],
+      "layout": "polaroids"
+    },
+    {
+      "handle": "shop.handle.11",
+      "name": "Business name",
+      "what": "What they make, in a few words",
+      "why": "One or two sentences on why you love them: the thing that made you stop scrolling.",
+      "kind": "photo",
+      "images": []
+    },
+    {
+      "handle": "shop.handle.12",
+      "name": "Business name",
+      "what": "What they make, in a few words",
+      "why": "One or two sentences on why you love them: the thing that made you stop scrolling.",
+      "kind": "screenshot",
+      "images": []
+    }
+  ],
+  "cta": {
+    "title": "Go show them some love",
+    "keyword": "KEYWORD",
+    "line": "and I'll send you every link"
+  },
+  "caption": "",
+  "hashtags": []
+}
