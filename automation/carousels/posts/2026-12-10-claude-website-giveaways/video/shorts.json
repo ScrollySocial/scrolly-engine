@@ -1,96 +1,206 @@
 {
- "_": "Shorts cut from the LandEarly review (output-time windows of build.py's timeline). hook = card on the first 3.5 s; the last 3 s get the DESIGN card.",
+ "_": "Shorts cut from the LandEarly review. seq = source spans [clip, from_s, to_s] picked by hand from the small.en transcript (work/tx) to drop restarts, fillers and coughs; build.py cuts inside them on real silence. Opens on her full screen with the hook card for 3.5 s; the last 3 s get the DESIGN card.",
  "site": "landearly.com",
  "shorts": [
   {
    "id": "le-01-eyebrow",
    "n": 1,
    "name": "Eyebrow text",
-   "from": 96.8,
-   "to": 127.6,
    "caption": "Comment DESIGN and I'll send you my rules file for Claude, so it leaves all 10 giveaways out of your site. Sign #1 that Claude built a website: eyebrow text, the small spaced-out capitals sitting above a heading. LandEarly, the top-ranked Claude site on Web Design Awards, only uses it once, which surprised me because Claude loves it.",
    "hashtags": [
     "#claudeai",
     "#webdesign",
     "#aitools"
+   ],
+   "seq": [
+    [
+     "W",
+     7.0,
+     24.74
+    ],
+    [
+     "W",
+     24.92,
+     49.3
+    ]
    ]
   },
   {
    "id": "le-02-lines",
    "n": 2,
    "name": "Decorative lines",
-   "from": 129.6,
-   "to": 175.0,
    "caption": "Comment DESIGN and I'll send you my rules file for Claude, so it leaves all 10 giveaways out of your site. Sign #2: decorative lines. Not dashes, just little lines Claude adds as section breaks or between headings. LandEarly has a tasteful amount, and it looks good, but once you notice them you'll see them on every Claude site.",
    "hashtags": [
     "#claudeai",
     "#webdesign",
     "#aitools"
+   ],
+   "seq": [
+    [
+     "W",
+     49.5,
+     75.7
+    ],
+    [
+     "W",
+     81.0,
+     102.1
+    ]
    ]
   },
   {
    "id": "le-04-two-buttons",
    "n": 4,
    "name": "Two buttons in the hero",
-   "from": 204.2,
-   "to": 242.7,
    "caption": "Comment DESIGN and I'll send you my rules file for Claude, so it leaves all 10 giveaways out of your site. Sign #4: two buttons in the hero. Claude puts two side by side almost every time. I think your hero should have one button, the one thing you want people to click, so nothing competes with it.",
    "hashtags": [
     "#claudeai",
     "#webdesign",
     "#aitools"
+   ],
+   "seq": [
+    [
+     "W",
+     148.2,
+     190.1
+    ],
+    [
+     "W",
+     200.5,
+     202.6
+    ]
    ]
   },
   {
    "id": "le-05-em-dashes",
    "n": 5,
    "name": "Em dashes",
-   "from": 242.8,
-   "to": 273.2,
    "caption": "Comment DESIGN and I'll send you my rules file for Claude, so it leaves all 10 giveaways out of your site. Sign #5: em dashes. LandEarly swapped most of them for hyphens, but there are still a couple of true sentence-style dashes on the home page, and we all know by now that's a dead giveaway.",
    "hashtags": [
     "#claudeai",
     "#webdesign",
     "#aitools"
+   ],
+   "seq": [
+    [
+     "W",
+     203.4,
+     206.62
+    ],
+    [
+     "W",
+     247.5,
+     264.2
+    ],
+    [
+     "W",
+     265.4,
+     270.9
+    ],
+    [
+     "W",
+     273.36,
+     274.7
+    ],
+    [
+     "W",
+     275.9,
+     280.7
+    ]
    ]
   },
   {
    "id": "le-07-boxes",
    "n": 7,
    "name": "A box around everything",
-   "from": 296.0,
-   "to": 365.7,
    "caption": "Comment DESIGN and I'll send you my rules file for Claude, so it leaves all 10 giveaways out of your site. Sign #7: a box around everything. Boxes aren't bad on their own, but when every section on the page puts each point in its own decorative box, especially with coloured borders, that's Claude's habit showing.",
    "hashtags": [
     "#claudeai",
     "#webdesign",
     "#aitools"
+   ],
+   "seq": [
+    [
+     "P",
+     2.0,
+     73.3
+    ]
    ]
   },
   {
    "id": "le-08-over-explaining",
    "n": 8,
    "name": "Over-explaining",
-   "from": 365.7,
-   "to": 443.1,
    "caption": "Comment DESIGN and I'll send you my rules file for Claude, so it leaves all 10 giveaways out of your site. Sign #8: over-explaining. Two sentences above the buttons, a qualifier under them, an explanation next to every button. A hero works best short, and the rest of the page can do the explaining. Sign #10, checkmark promises, usually comes with it.",
    "hashtags": [
     "#claudeai",
     "#webdesign",
     "#aitools"
+   ],
+   "seq": [
+    [
+     "W",
+     322.35,
+     323.45
+    ],
+    [
+     "W",
+     324.8,
+     325.7
+    ],
+    [
+     "W",
+     328.8,
+     366.7
+    ],
+    [
+     "W",
+     369.1,
+     375.0
+    ],
+    [
+     "W",
+     377.75,
+     386.8
+    ],
+    [
+     "W",
+     394.4,
+     406.0
+    ],
+    [
+     "W",
+     421.8,
+     427.5
+    ],
+    [
+     "W",
+     429.1,
+     431.0
+    ]
    ]
   },
   {
    "id": "le-09-tall-sections",
    "n": 9,
    "name": "Sections taller than your screen",
-   "from": 443.1,
-   "to": 486.0,
    "caption": "Comment DESIGN and I'll send you my rules file for Claude, so it leaves all 10 giveaways out of your site. Sign #9: sections taller than your screen. Claude leaves so much space between things that one section won't fit in your browser window. Building by hand you'd never make it that tall, so I keep having to ask it to tighten things up.",
    "hashtags": [
     "#claudeai",
     "#webdesign",
     "#aitools"
+   ],
+   "seq": [
+    [
+     "P",
+     74.0,
+     85.7
+    ],
+    [
+     "P",
+     86.44,
+     118.9
+    ]
    ]
   }
  ]
