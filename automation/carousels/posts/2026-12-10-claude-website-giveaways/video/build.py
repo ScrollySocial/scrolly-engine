@@ -96,7 +96,8 @@ if which == 'long': SEQ, HOOK = LONG, None
 else:
     sh = next(s for s in json.loads((V / 'shorts.json').read_text(encoding='utf8'))['shorts'] if s['id'] == which)
     SEQ, HOOK = [tuple(x) for x in sh['seq']], Image.open(WK / f'hook-{which}.png')
-FULL_S = 3.5 if HOOK else 0  # short: her full screen first, with the hook card
+FULL_S = 3.5 if HOOK else 0
+HOOK_S = HOOK.resize((int(HOOK.width * 0.7), int(HOOK.height * 0.7)), Image.LANCZOS) if HOOK else None  # short: her full screen first, with the hook card
 if which == 'long': FULL_S = None  # long: full screen through the intro clip (until the site is named)
 
 # ---- audio energy + words per clip
@@ -246,8 +247,8 @@ for f in range(int(TOTAL * FPS)):
     hf = Image.fromarray(cache[1].get(k - base_k))
     if full:
         bg = hf
-        if HOOK and t < 3.5: bg.paste(HOOK, ((FW - HOOK.width) // 2, 1400), HOOK)
-        caption(bg, t, 1200)
+        if HOOK and t < 3.5: bg.paste(HOOK_S, ((FW - HOOK_S.width) // 2, 24), HOOK_S)  # above her head
+        caption(bg, t, 1490)  # below her chin, above Instagram's bottom bar
     else:
         site, tgt, spot, tag = target(c, st)
         if cam is None or cam[0] != site: cam = [site, tgt.copy()]
