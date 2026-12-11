@@ -1,0 +1,125 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"entry","type":"number","label":"Entry number","default":3,"min":1,"max":999,"step":1},{"id":"look","type":"enum","label":"Pattern","default":"dots","options":[{"value":"dots","label":"Polka dots"},{"value":"check","label":"Checkerboard"},{"value":"icons","label":"Business icons"}]}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Overlay D: BIG condensed pattern-filled lettering across the top + a padlock holding the entry number. Navy + sky only. Transparent. */
+      @font-face { font-family: "Bric"; src: url("assets/fonts/bricolage-800.woff2") format("woff2"); font-weight: 800; }
+      :root { --navy: #0a1930; --sky: #4da3ff; --cream: #f7f3ec; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .line {
+        position: absolute; left: 50%; white-space: nowrap; text-transform: uppercase;
+        font-family: "Bric", sans-serif; font-weight: 800; line-height: 0.86; letter-spacing: -0.01em;
+        transform: translateX(-50%) scaleX(0.8); transform-origin: 50% 0;
+      }
+      .l {
+        display: inline-block; color: transparent;
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-stroke: 12px var(--navy); paint-order: stroke fill;
+        filter: drop-shadow(0 9px 0 var(--navy));
+      }
+      #l1 .l { -webkit-text-stroke-width: 8px; filter: drop-shadow(0 6px 0 var(--navy)); background-color: var(--sky); }
+      .sp { display: inline-block; width: 0.22em; }
+
+      /* pattern looks: the big word carries the pattern */
+      .dots #l2 .l { background-color: var(--sky); background-image: radial-gradient(circle, var(--cream) 11px, transparent 12px); background-size: 42px 42px; }
+      .dots #l1 .l { background-color: var(--cream); }
+      .check #l2 .l {
+        background-color: var(--cream);
+        background-image: conic-gradient(var(--sky) 25%, transparent 0 50%, var(--sky) 0 75%, transparent 0);
+        background-size: 56px 56px;
+      }
+      .icons #l2 .l {
+        background-color: var(--cream);
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><text x='14' y='48' font-family='Arial Black,Arial' font-weight='900' font-size='40' fill='%230a1930'>$</text><path d='M86 10 L 90.5 21 L 102 21.5 L 93 29 L 96 40.5 L 86 34 L 76 40.5 L 79 29 L 70 21.5 L 81.5 21 Z' fill='%234da3ff'/><circle cx='30' cy='80' r='13' fill='%234da3ff'/><rect x='24' y='93' width='12' height='10' rx='2' fill='%230a1930'/><path d='M74 76 h26 l-3 30 h-20 z' fill='%230a1930'/><path d='M80 76 v-5 a7 7 0 0 1 14 0 v5' fill='none' stroke='%234da3ff' stroke-width='4'/></svg>");
+        background-size: 120px 120px;
+      }
+
+      /* padlock */
+      #lock { position: absolute; width: 250px; height: 290px; }
+      #lock svg { position: absolute; left: 0; top: 0; width: 250px; height: 290px; overflow: visible; }
+      #shackle { fill: none; stroke: var(--navy); stroke-width: 30; stroke-linecap: round; }
+      #shackleIn { fill: none; stroke: var(--sky); stroke-width: 9; stroke-linecap: round; }
+      #lockNum {
+        position: absolute; left: 0; right: 0; top: 150px; text-align: center;
+        font-family: "Bric", sans-serif; font-weight: 800; font-size: 112px; line-height: 1; color: var(--navy); white-space: nowrap;
+      }
+      #lockNum .h { font-size: 64px; vertical-align: 0.38em; margin-right: 4px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1080" data-height="1920">
+      <div id="ov" class="clip dots" data-start="0" data-duration="4" data-track-index="0" data-track-kind="graphics" data-layout-allow-overlap data-layout-allow-overflow>
+        <div class="line" id="l1"><span class="l">S</span><span class="l">m</span><span class="l">a</span><span class="l">l</span><span class="l">l</span><span class="sp"></span><span class="l">B</span><span class="l">u</span><span class="l">s</span><span class="l">i</span><span class="l">n</span><span class="l">e</span><span class="l">s</span><span class="l">s</span></div>
+        <div class="line" id="l2"><span class="l">D</span><span class="l">i</span><span class="l">a</span><span class="l">r</span><span class="l">i</span><span class="l">e</span><span class="l">s</span></div>
+        <div id="lock">
+          <svg viewBox="0 0 250 290">
+            <g id="shackleG">
+              <path id="shackle" d="M70 140 V 84 A 55 55 0 0 1 180 84 V 140" />
+              <path id="shackleIn" d="M70 128 V 84 A 55 55 0 0 1 124 29" />
+            </g>
+            <rect x="14" y="120" width="222" height="166" rx="30" fill="#0a1930" />
+            <rect x="26" y="132" width="198" height="142" rx="22" fill="#4da3ff" />
+          </svg>
+          <div id="lockNum"><span class="h">#</span><span data-var-text="entry">3</span></div>
+        </div>
+      </div>
+      <audio id="sPop1" class="clip" data-start="0" data-duration="0.6" data-track-index="1" data-volume="0.6" src="assets/sfx/pop-light.mp3"></audio>
+      <audio id="sPop2" class="clip" data-start="0.4" data-duration="0.8" data-track-index="2" data-volume="0.7" src="assets/sfx/pop-bubble.mp3"></audio>
+      <audio id="sClick" class="clip" data-start="1.38" data-duration="0.4" data-track-index="1" data-volume="0.9" src="assets/sfx/mouse-click.mp3"></audio>
+      <audio id="sOut" class="clip" data-start="3.45" data-duration="0.4" data-track-index="2" data-volume="0.5" src="assets/sfx/whoosh-fast.mp3"></audio>
+    </div>
+    <script>
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const look = ["dots", "check", "icons"].includes(vars.look) ? vars.look : "dots";
+      const ov = document.getElementById("ov");
+      ov.classList.remove("dots"); ov.classList.add(look);
+
+      // size both lines to the frame width (after the 0.8 condense), as big as they can go
+      const SQ = 0.8, TOP = 205;
+      function fit(el, width) {
+        el.style.fontSize = "100px";
+        const w = el.scrollWidth * SQ;
+        const size = Math.floor((100 * width) / w);
+        el.style.fontSize = size + "px";
+        return size;
+      }
+      const s1 = fit(document.getElementById("l1"), 960);
+      const s2 = fit(document.getElementById("l2"), 1030);
+      document.getElementById("l1").style.top = TOP + "px";
+      const top2 = TOP + Math.round(s1 * 0.86) + 6;
+      document.getElementById("l2").style.top = top2 + "px";
+      const lock = document.getElementById("lock");
+      lock.style.left = "800px";
+      lock.style.top = top2 + Math.round(s2 * 0.62) + "px";
+
+      const tl = gsap.timeline({ paused: true });
+      const tilt = [-5, 4, -3, 6, -4, 3, -6, 5, -3, 4, -5, 3, -4];
+
+      document.querySelectorAll("#l1 .l").forEach((el, i) => {
+        tl.fromTo(el, { scale: 0, rotation: tilt[i] * 3 }, { scale: 1, rotation: tilt[i] * 0.5, duration: 0.26, ease: "back.out(2.8)" }, i * 0.035);
+      });
+      document.querySelectorAll("#l2 .l").forEach((el, i) => {
+        tl.fromTo(el, { scale: 0, rotation: tilt[i] * 3, y: 60 }, { scale: 1, rotation: tilt[i] * 0.8, y: 0, duration: 0.32, ease: "back.out(2.4)" }, 0.38 + i * 0.07);
+      });
+      tl.fromTo("#lock", { scale: 0, rotation: -40 }, { scale: 1, rotation: 10, duration: 0.36, ease: "back.out(2)" }, 0.95);
+      tl.fromTo("#shackleG", { y: -30 }, { y: 0, duration: 0.08, ease: "power2.in" }, 1.36);
+      tl.to("#lock", { rotation: 6, scale: 1.07, duration: 0.07 }, 1.42);
+      tl.to("#lock", { scale: 1, duration: 0.18, ease: "back.out(3)" }, 1.49);
+
+      tl.to("#lock", { scale: 0, rotation: 30, duration: 0.2, ease: "power2.in" }, 3.4);
+      tl.to("#l2 .l", { scale: 0, duration: 0.18, ease: "power2.in", stagger: 0.03 }, 3.45);
+      tl.to("#l1 .l", { scale: 0, duration: 0.16, ease: "power2.in", stagger: 0.015 }, 3.5);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
