@@ -1,0 +1,71 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"entry","type":"number","label":"Entry number","default":3,"min":1,"max":999,"step":1}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Overlay C: Bookmark. A pink diary ribbon swings down from the top edge carrying the entry number; a navy diary label slides in beside it. Transparent. */
+      @font-face { font-family: "JostV"; src: url("assets/fonts/jost.ttf") format("truetype"); font-weight: 100 900; }
+      @font-face { font-family: "InstSerif"; src: url("assets/fonts/instrument-serif.ttf") format("truetype"); }
+      @font-face { font-family: "Hand"; src: url("assets/fonts/covered-by-your-grace.woff2") format("woff2"); }
+      :root { --navy: #0a1930; --sky: #4da3ff; --pink: #ff3b7f; --cream: #f7f3ec; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #ribbon {
+        position: absolute; left: 130px; top: -20px; width: 170px; height: 640px;
+        background: linear-gradient(90deg, #d92c68 0%, #f0346f 30%, #ff3b7f 50%, #f0346f 70%, #d92c68 100%);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+        box-shadow: 0 10px 30px rgba(10, 25, 48, 0.3);
+        transform-origin: 50% 0%;
+        color: #fff; text-align: center;
+      }
+      #ribbon .no { position: absolute; left: 0; right: 0; top: 330px; font-family: "Hand", cursive; font-size: 60px; line-height: 1; }
+      #ribbon .n { position: absolute; left: 0; right: 0; top: 380px; font-family: "InstSerif", serif; font-size: 150px; line-height: 1; }
+      #plate {
+        position: absolute; left: 330px; top: 300px; width: 600px; height: 250px; border-radius: 22px;
+        background: var(--navy); color: #fff; text-align: center;
+        box-shadow: inset 0 0 0 6px var(--navy), inset 0 0 0 9px rgba(77, 163, 255, 0.9), 0 14px 34px rgba(10, 25, 48, 0.35);
+      }
+      #plate .k { position: absolute; left: 0; right: 0; top: 40px; font-family: "JostV", sans-serif; font-weight: 800; font-size: 34px; letter-spacing: 0.2em; color: var(--sky); text-transform: uppercase; padding-left: 0.2em; }
+      #plate .t { position: absolute; left: 0; right: 0; top: 78px; font-family: "InstSerif", serif; font-size: 150px; line-height: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1080" data-height="1920">
+      <div id="ov" class="clip" data-start="0" data-duration="4" data-track-index="0" data-track-kind="graphics" data-layout-allow-overlap data-layout-allow-overflow>
+        <div id="plate">
+          <div class="k">Small Business</div>
+          <div class="t">Diaries</div>
+        </div>
+        <div id="ribbon">
+          <div class="no">entry</div>
+          <div class="n"><span data-var-text="entry">3</span></div>
+        </div>
+      </div>
+      <audio id="sIn" class="clip" data-start="0" data-duration="0.6" data-track-index="1" data-volume="0.6" src="assets/sfx/swoosh-in.mp3"></audio>
+      <audio id="sSpark" class="clip" data-start="0.75" data-duration="0.9" data-track-index="2" data-volume="0.5" src="assets/sfx/sparkle.mp3"></audio>
+      <audio id="sOut" class="clip" data-start="3.55" data-duration="0.4" data-track-index="1" data-volume="0.5" src="assets/sfx/whoosh-fast.mp3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // label slides in from the right
+      tl.fromTo("#plate", { x: 760, rotation: 6 }, { x: 0, rotation: -2, duration: 0.4, ease: "power3.out" }, 0);
+      // ribbon drops from the top edge and swings like it hangs from the book
+      tl.fromTo("#ribbon", { y: -680, rotation: 0 }, { y: 0, duration: 0.38, ease: "power2.out" }, 0.25);
+      tl.to("#ribbon", { rotation: 9, duration: 0.2, ease: "power1.out" }, 0.55);
+      tl.to("#ribbon", { rotation: -5, duration: 0.3, ease: "sine.inOut" }, 0.75);
+      tl.to("#ribbon", { rotation: 2, duration: 0.28, ease: "sine.inOut" }, 1.05);
+      tl.to("#ribbon", { rotation: 0, duration: 0.25, ease: "sine.out" }, 1.33);
+      // exit: ribbon pulls up, label slides off
+      tl.to("#ribbon", { y: -700, duration: 0.3, ease: "power3.in" }, 3.55);
+      tl.to("#plate", { x: 760, duration: 0.32, ease: "power3.in" }, 3.6);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
