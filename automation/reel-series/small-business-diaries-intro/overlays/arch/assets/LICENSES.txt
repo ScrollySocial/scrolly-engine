@@ -1,0 +1,1 @@
+Fonts: Google Fonts, SIL Open Font License (Chewy: Apache 2.0). Icons: Phosphor Icons (MIT), github.com/phosphor-icons/core.

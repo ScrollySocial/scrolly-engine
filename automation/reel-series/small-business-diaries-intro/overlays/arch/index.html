@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1620, height=1920" />
+    <style>
+      /* #3 arch layout in six fun fonts, with Phosphor duotone icons in navy + sky. Still sheet, 3 x 2 on her footage. */
+      @font-face { font-family: "RubikBubbles"; src: url("assets/fonts/RubikBubbles-Regular.ttf") format("truetype"); }
+      @font-face { font-family: "BagelFat"; src: url("assets/fonts/BagelFatOne-Regular.ttf") format("truetype"); }
+      @font-face { font-family: "TitanOne"; src: url("assets/fonts/TitanOne-Regular.ttf") format("truetype"); }
+      @font-face { font-family: "ChewyF"; src: url("assets/fonts/Chewy-Regular.ttf") format("truetype"); }
+      @font-face { font-family: "LilitaOne"; src: url("assets/fonts/LilitaOne-Regular.ttf") format("truetype"); }
+      @font-face { font-family: "Corben"; src: url("assets/fonts/corben-bold.ttf") format("truetype"); font-weight: 700; }
+      @font-face { font-family: "JostV"; src: url("assets/fonts/jost.ttf") format("truetype"); font-weight: 100 900; }
+      :root { --navy: #0a1930; --sky: #4da3ff; --cream: #f7f3ec; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1620px; height: 1920px; overflow: hidden; background: #111; }
+      #root { position: relative; width: 1620px; height: 1920px; }
+      #grid { position: absolute; left: 0; top: 0; width: 3240px; height: 3840px; transform: scale(0.5); transform-origin: 0 0; }
+      .p { position: absolute; width: 1080px; height: 1920px; overflow: hidden; background: url("assets/talk.jpg") center / cover; outline: 6px solid #111; }
+      .name {
+        position: absolute; left: 40px; bottom: 60px; padding: 18px 34px; border-radius: 999px;
+        background: #fff; color: #111; font-family: "JostV", sans-serif; font-weight: 800; font-size: 54px;
+      }
+      .arcsvg { position: absolute; left: 0; top: 20px; width: 1080px; height: 440px; overflow: visible; }
+      .arcsvg text { fill: var(--sky); stroke: var(--navy); stroke-width: 13px; paint-order: stroke; stroke-linejoin: round; }
+      .word { position: absolute; left: 0; right: 0; top: 400px; text-align: center; white-space: nowrap; line-height: 1; }
+      .word .l {
+        display: inline-block; color: transparent; -webkit-background-clip: text; background-clip: text;
+        background-image: repeating-linear-gradient(-45deg, var(--sky) 0 16px, var(--cream) 16px 32px);
+        filter: drop-shadow(6px 0 0 #0a1930) drop-shadow(-6px 0 0 #0a1930) drop-shadow(0 6px 0 #0a1930) drop-shadow(0 -6px 0 #0a1930) drop-shadow(0 10px 0 #0a1930);
+      }
+      .ic { position: absolute; width: 150px; height: 150px; filter: drop-shadow(5px 0 0 #0a1930) drop-shadow(-5px 0 0 #0a1930) drop-shadow(0 5px 0 #0a1930) drop-shadow(0 -5px 0 #0a1930) drop-shadow(0 8px 0 #0a1930); }
+      .ic i { position: absolute; inset: 0; background: var(--sky); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+      .lock { position: absolute; left: 470px; top: 262px; width: 140px; height: 140px; border-radius: 50%; background: var(--cream); box-shadow: 0 0 0 9px var(--navy), 0 10px 0 9px var(--navy); }
+      .lock i { position: absolute; left: 50%; top: -46px; width: 70px; height: 70px; margin-left: -35px; background: var(--sky); -webkit-mask: url("assets/icons/lock-simple-fill.svg") center / contain no-repeat; mask: url("assets/icons/lock-simple-fill.svg") center / contain no-repeat; filter: drop-shadow(0 0 0 #0a1930); }
+      .lock b { position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 92px; color: var(--navy); line-height: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1620" data-height="1920" data-no-timeline>
+      <div id="grid">
+        <div class="p clip" data-start="0" data-duration="1" data-track-index="0" data-font="RubikBubbles" data-label="1 Rubik Bubbles" style="left:0;top:0"></div>
+        <div class="p clip" data-start="0" data-duration="1" data-track-index="1" data-font="BagelFat" data-label="2 Bagel Fat One" style="left:1080px;top:0"></div>
+        <div class="p clip" data-start="0" data-duration="1" data-track-index="2" data-font="TitanOne" data-label="3 Titan One" style="left:2160px;top:0"></div>
+        <div class="p clip" data-start="0" data-duration="1" data-track-index="3" data-font="ChewyF" data-label="4 Chewy" style="left:0;top:1920px"></div>
+        <div class="p clip" data-start="0" data-duration="1" data-track-index="4" data-font="LilitaOne" data-label="5 Lilita One" style="left:1080px;top:1920px"></div>
+        <div class="p clip" data-start="0" data-duration="1" data-track-index="5" data-font="Corben" data-label="6 Corben" style="left:2160px;top:1920px"></div>
+      </div>
+    </div>
+    <script>
+      const tilt = [-7, 5, -4, 6, -5, 4, -6];
+      const icons = [
+        ["lightbulb", 40, 70, -12], ["star", 890, 60, 10],
+        ["notebook", 20, 620, 8], ["pencil-simple", 910, 610, -14],
+        ["coins", 40, 860, -6], ["shopping-bag", 890, 850, 7],
+      ];
+      document.querySelectorAll(".p").forEach((p, n) => {
+        const f = p.dataset.font;
+        const letters = "Diaries".split("").map((c, i) => `<span class="l" style="transform:rotate(${tilt[i]}deg) translateY(${i % 2 ? -10 : 12}px)">${c}</span>`).join("");
+        p.innerHTML = `
+          <svg class="arcsvg" viewBox="0 0 1080 440"><defs><path id="arc${n}" d="M90 400 A 470 300 0 0 1 990 400"/></defs>
+            <text style="font-family:${f};font-size:100px"><textPath href="#arc${n}" startOffset="50%" text-anchor="middle" textLength="880" lengthAdjust="spacing">Small Business</textPath></text></svg>
+          <div class="word" data-fit="860" style="font-family:${f}">${letters}</div>
+          <div class="lock"><b style="font-family:${f}">3</b></div>
+          ${icons.map(([k, x, y, r]) => `<div class="ic" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><i style="--m:url('assets/icons/${k}-fill.svg')"></i></div>`).join("")}
+          <div class="name">${p.dataset.label}</div>`;
+      });
+      function fitAll() {
+        document.querySelectorAll("[data-fit]").forEach((el) => {
+          el.style.fontSize = "100px";
+          const w = Array.from(el.children).reduce((a, c) => a + c.getBoundingClientRect().width, 0) / 0.5;
+          el.style.fontSize = Math.min(300, Math.floor((100 * Number(el.dataset.fit)) / w)) + "px";
+        });
+      }
+      fitAll();
+      document.fonts.ready.then(fitAll);
+    </script>
+  </body>
+</html>
