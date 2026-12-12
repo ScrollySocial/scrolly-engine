@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1620, height=1920" />
+    <style>
+      /* Six ONE-ELEMENT concepts for the Small Business Diaries intro: each is a single compact object. Still sheet, 3 x 2 on her footage. */
+      @font-face { font-family: "Titan"; src: url("assets/fonts/TitanOne-Regular.ttf") format("truetype"); }
+      @font-face { font-family: "JostV"; src: url("assets/fonts/jost.ttf") format("truetype"); font-weight: 100 900; }
+      :root { --navy: #0a1930; --sky: #4da3ff; --cream: #f7f3ec; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1620px; height: 1920px; overflow: hidden; background: #111; }
+      #root { position: relative; width: 1620px; height: 1920px; }
+      #grid { position: absolute; left: 0; top: 0; width: 3240px; height: 3840px; transform: scale(0.5); transform-origin: 0 0; }
+      .p { position: absolute; width: 1080px; height: 1920px; overflow: hidden; background: url("assets/talk.jpg") center / cover; outline: 6px solid #111; font-family: "Titan", sans-serif; }
+      .name { position: absolute; left: 40px; bottom: 50px; padding: 18px 34px; border-radius: 999px; background: #fff; color: #111; font-family: "JostV", sans-serif; font-weight: 800; font-size: 54px; }
+      .abs { position: absolute; }
+      .c { text-align: center; white-space: nowrap; line-height: 1; }
+      .fit { display: inline-block; }
+      /* pattern-filled letters */
+      .pat { color: transparent; -webkit-background-clip: text !important; background-clip: text !important; }
+      .out { filter: drop-shadow(5px 0 0 #0a1930) drop-shadow(-5px 0 0 #0a1930) drop-shadow(0 5px 0 #0a1930) drop-shadow(0 -5px 0 #0a1930) drop-shadow(0 9px 0 #0a1930); }
+      .stripes { background-image: repeating-linear-gradient(-45deg, var(--sky) 0 14px, var(--cream) 14px 28px); }
+      .stripesN { background-image: repeating-linear-gradient(-45deg, var(--sky) 0 13px, var(--navy) 13px 26px); }
+      .dots { background-color: var(--sky); background-image: radial-gradient(circle, var(--cream) 0 7px, transparent 8px); background-size: 26px 26px; }
+      .checker { background-image: conic-gradient(var(--sky) 25%, var(--cream) 0 50%, var(--sky) 0 75%, var(--cream) 0); background-size: 34px 34px; }
+      .icon { position: absolute; background: var(--sky); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+      .shadow { filter: drop-shadow(0 12px 0 rgba(10,25,48,.35)); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1620" data-height="1920" data-no-timeline>
+      <div id="grid">
+
+        <!-- 1 SEAL: round badge, words around the rim, DIARIES ribbon across -->
+        <div class="p clip" data-start="0" data-duration="1" data-track-index="0" style="left:0;top:0">
+          <div class="abs shadow" style="left:300px;top:40px;width:480px;height:480px">
+            <div class="abs" style="inset:0;border-radius:50%;background:var(--sky);box-shadow:0 0 0 12px var(--navy)"></div>
+            <div class="abs" style="inset:26px;border-radius:50%;border:6px dashed var(--cream)"></div>
+            <svg class="abs" viewBox="0 0 480 480" style="inset:0;width:480px;height:480px">
+              <defs><path id="sTop" d="M70 240 A170 170 0 0 1 410 240"/><path id="sBot" d="M48 240 A192 192 0 0 0 432 240"/></defs>
+              <text style="font-family:Titan;font-size:44px;fill:var(--navy)"><textPath href="#sTop" startOffset="50%" text-anchor="middle">SMALL BUSINESS</textPath></text>
+              <text style="font-family:Titan;font-size:40px;fill:var(--cream)"><textPath href="#sBot" startOffset="50%" text-anchor="middle">ENTRY Nº 3</textPath></text>
+            </svg>
+            <div class="abs c" style="left:-90px;right:-90px;top:182px;height:132px;background:var(--cream);border:10px solid var(--navy);border-radius:14px;padding-top:12px">
+              <span class="fit pat stripes out" data-fit="540" style="font-size:110px">DIARIES</span>
+            </div>
+            <div class="icon" style="--m:url('assets/icons/star-fill.svg');left:205px;top:120px;width:70px;height:70px;background:var(--cream)"></div>
+          </div>
+          <div class="name">1 Seal badge</div>
+        </div>
+
+        <!-- 2 STICKER: one die-cut sticker, tilted, notebook tucked on the corner -->
+        <div class="p clip" data-start="0" data-duration="1" data-track-index="1" style="left:1080px;top:0">
+          <div class="abs shadow" style="left:110px;top:70px;width:860px;height:400px;transform:rotate(-5deg)">
+            <div class="abs" style="inset:0;background:var(--cream);border:12px solid var(--navy);border-radius:60px"></div>
+            <div class="abs c" style="left:0;right:0;top:46px;font-size:76px;color:var(--navy)">SMALL BUSINESS</div>
+            <div class="abs c" style="left:0;right:0;top:136px"><span class="fit pat dots out" data-fit="720" style="font-size:180px">DIARIES</span></div>
+            <div class="abs c" style="left:290px;top:352px;width:280px;padding:16px 0 12px;background:var(--sky);border:9px solid var(--navy);border-radius:999px;font-size:58px;color:var(--navy);transform:rotate(3deg)">ENTRY 3</div>
+            <div class="icon" style="--m:url('assets/icons/notebook-fill.svg');left:-50px;top:-60px;width:150px;height:150px;transform:rotate(-14deg);filter:drop-shadow(0 0 0 #000)"></div>
+          </div>
+          <div class="name">2 Die-cut sticker</div>
+        </div>
+
+        <!-- 3 TICKET: admit-one ticket, number on the torn stub -->
+        <div class="p clip" data-start="0" data-duration="1" data-track-index="2" style="left:2160px;top:0">
+          <div class="abs shadow" style="left:60px;top:90px;width:960px;height:340px;transform:rotate(-3deg)">
+            <div class="abs" style="inset:0;background:var(--navy);border-radius:24px;-webkit-mask:radial-gradient(circle at 0 50%, transparent 46px, #000 47px) left/51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 46px, #000 47px) right/51% 100% no-repeat;"></div>
+            <div class="abs" style="left:24px;top:24px;width:668px;height:292px;border:4px solid var(--sky);border-radius:14px"></div>
+            <div class="abs c" style="left:24px;width:668px;top:58px;font-size:66px;color:var(--cream)">SMALL BUSINESS</div>
+            <div class="abs c" style="left:24px;width:668px;top:138px"><span class="fit pat checker out" data-fit="570" style="font-size:160px">DIARIES</span></div>
+            <div class="abs" style="left:716px;top:22px;bottom:22px;border-left:8px dashed var(--sky)"></div>
+            <div class="abs c" style="left:732px;width:228px;top:64px;font-size:44px;color:var(--sky)">ENTRY</div>
+            <div class="abs c" style="left:732px;width:228px;top:118px;font-size:170px;color:var(--cream)">3</div>
+          </div>
+          <div class="name">3 Ticket</div>
+        </div>
+
+        <!-- 4 SPEECH BUBBLE: comic bubble coming from her, number in a burst -->
+        <div class="p clip" data-start="0" data-duration="1" data-track-index="3" style="left:0;top:1920px">
+          <div class="abs shadow" style="left:80px;top:70px;width:860px;height:420px">
+            <svg class="abs" viewBox="0 0 860 420" style="inset:0;width:860px;height:420px;overflow:visible">
+              <path d="M90 20 H770 Q840 20 840 90 V280 Q840 350 770 350 H560 L610 440 L460 350 H90 Q20 350 20 280 V90 Q20 20 90 20 Z" fill="#f7f3ec" stroke="#0a1930" stroke-width="14" stroke-linejoin="round"/>
+            </svg>
+            <div class="abs c" style="left:20px;right:20px;top:60px;font-size:74px;color:var(--navy)">SMALL BUSINESS</div>
+            <div class="abs c" style="left:20px;right:20px;top:142px"><span class="fit pat stripes out" data-fit="700" style="font-size:170px">DIARIES</span></div>
+            <div class="abs" style="left:740px;top:-110px;width:210px;height:210px;transform:rotate(12deg)">
+              <div class="abs" style="inset:0;background:var(--navy);clip-path:polygon(50% 0,61% 19%,82% 9%,80% 32%,100% 40%,85% 57%,97% 77%,74% 79%,68% 100%,50% 87%,32% 100%,26% 79%,3% 77%,15% 57%,0 40%,20% 32%,18% 9%,39% 19%)"></div>
+              <div class="abs" style="inset:16px;background:var(--sky);clip-path:polygon(50% 0,61% 19%,82% 9%,80% 32%,100% 40%,85% 57%,97% 77%,74% 79%,68% 100%,50% 87%,32% 100%,26% 79%,3% 77%,15% 57%,0 40%,20% 32%,18% 9%,39% 19%)"></div>
+              <div class="abs c" style="left:0;right:0;top:56px;font-size:96px;color:var(--navy)">#3</div>
+            </div>
+          </div>
+          <div class="name">4 Speech bubble</div>
+        </div>
+
+        <!-- 5 HANG TAG: shop price tag hanging on a string -->
+        <div class="p clip" data-start="0" data-duration="1" data-track-index="4" style="left:1080px;top:1920px">
+          <div class="abs" style="left:150px;top:-20px;width:8px;height:250px;background:var(--navy);transform:rotate(-38deg);transform-origin:top"></div>
+          <div class="abs shadow" style="left:150px;top:120px;width:860px;height:360px;transform:rotate(-7deg)">
+            <div class="abs out" style="inset:0">
+              <div class="abs" style="inset:0;background:var(--cream);clip-path:polygon(16% 0,100% 0,100% 100%,16% 100%,0 50%)"></div>
+            </div>
+            <div class="abs" style="left:66px;top:150px;width:60px;height:60px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 8px var(--sky)"></div>
+            <div class="abs" style="left:150px;top:28px;bottom:28px;border-left:6px dashed var(--navy)"></div>
+            <div class="abs c" style="left:170px;right:20px;top:44px;font-size:68px;color:var(--navy)">SMALL BUSINESS</div>
+            <div class="abs c" style="left:170px;right:20px;top:124px"><span class="fit pat stripes out" data-fit="610" style="font-size:160px">DIARIES</span></div>
+            <div class="abs c" style="left:170px;right:20px;top:282px;font-size:50px;color:var(--navy)">ENTRY Nº 3</div>
+          </div>
+          <div class="name">5 Price tag</div>
+        </div>
+
+        <!-- 6 SHOP SIGN: striped awning over a sign, entry plaque hanging below -->
+        <div class="p clip" data-start="0" data-duration="1" data-track-index="5" style="left:2160px;top:1920px">
+          <div class="abs shadow" style="left:90px;top:40px;width:900px;height:560px">
+            <div class="abs" style="left:70px;top:130px;width:760px;height:270px;background:var(--cream);border:12px solid var(--navy);border-radius:20px"></div>
+            <div class="abs" style="left:0;top:0;width:900px;height:170px;background:var(--navy);-webkit-mask:radial-gradient(circle at 50% 0, #000 44px, transparent 45px) 0 126px / 90px 90px repeat-x, linear-gradient(#000,#000) 0 0 / 100% 128px no-repeat;"></div>
+            <div class="abs" style="left:12px;top:12px;width:876px;height:146px;background:repeating-linear-gradient(90deg, var(--sky) 0 45px, var(--cream) 45px 90px);-webkit-mask:radial-gradient(circle at 50% 0, #000 32px, transparent 33px) -2px 114px / 90px 90px repeat-x, linear-gradient(#000,#000) 0 0 / 100% 116px no-repeat;"></div>
+            <div class="abs c" style="left:70px;width:760px;top:186px;font-size:54px;color:var(--navy)">SMALL BUSINESS</div>
+            <div class="abs c" style="left:70px;width:760px;top:252px"><span class="fit pat dots out" data-fit="520" style="font-size:120px">DIARIES</span></div>
+            <div class="abs" style="left:350px;top:400px;width:6px;height:46px;background:var(--navy)"></div>
+            <div class="abs" style="left:544px;top:400px;width:6px;height:46px;background:var(--navy)"></div>
+            <div class="abs c" style="left:310px;top:440px;width:280px;padding:18px 0 14px;background:var(--sky);border:9px solid var(--navy);border-radius:16px;font-size:56px;color:var(--navy)">ENTRY 3</div>
+          </div>
+          <div class="name">6 Shop sign</div>
+        </div>
+
+      </div>
+    </div>
+    <script>
+      function fitAll() {
+        document.querySelectorAll("[data-fit]").forEach((el) => {
+          el.style.fontSize = "100px";
+          const w = el.getBoundingClientRect().width / 0.5;
+          el.style.fontSize = Math.min(220, Math.floor((100 * Number(el.dataset.fit)) / w)) + "px";
+        });
+      }
+      fitAll();
+      document.fonts.ready.then(fitAll);
+    </script>
+  </body>
+</html>
