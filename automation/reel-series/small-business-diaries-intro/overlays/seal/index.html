@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <style>
+      /* Seal badge, readability pass: thick navy rim with big cream words, solid DIARIES ribbon, big entry number. */
+      @font-face { font-family: "Titan"; src: url("assets/fonts/TitanOne-Regular.ttf") format("truetype"); }
+      :root { --navy: #0a1930; --sky: #4da3ff; --cream: #f7f3ec; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+      #root { position: relative; width: 1080px; height: 1920px; background: url("assets/talk.jpg") center / cover; font-family: "Titan", sans-serif; }
+      .abs { position: absolute; }
+      .c { text-align: center; white-space: nowrap; line-height: 1; }
+      .icon { position: absolute; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-no-timeline>
+      <div id="badge" class="abs clip" data-start="0" data-duration="1" data-track-index="0" style="left:240px;top:30px;width:600px;height:600px;filter:drop-shadow(0 14px 0 rgba(10,25,48,.35))">
+        <div class="abs" style="inset:0;border-radius:50%;background:var(--navy)"></div>
+        <div class="abs" style="inset:78px;border-radius:50%;background:var(--sky);box-shadow:inset 0 0 0 8px var(--cream)"></div>
+        <svg class="abs" viewBox="0 0 600 600" style="inset:0;width:600px;height:600px">
+          <defs><path id="top" d="M58 300 A242 242 0 0 1 542 300"/></defs>
+          <text style="font-family:Titan;font-size:58px;fill:#f7f3ec;letter-spacing:2px"><textPath href="#top" startOffset="50%" text-anchor="middle">SMALL BUSINESS</textPath></text>
+        </svg>
+        <div class="icon" style="--m:url('assets/icons/star-fill.svg');background:var(--sky);left:409px;top:505px;width:44px;height:44px"></div>
+        <div class="icon" style="--m:url('assets/icons/star-fill.svg');background:var(--sky);left:278px;top:540px;width:44px;height:44px"></div>
+        <div class="icon" style="--m:url('assets/icons/star-fill.svg');background:var(--sky);left:147px;top:505px;width:44px;height:44px"></div>
+        <div class="icon" style="--m:url('assets/icons/storefront-fill.svg');background:var(--navy);left:250px;top:104px;width:100px;height:100px"></div>
+        <!-- ribbon tails -->
+        <div class="abs" style="left:-130px;top:252px;width:170px;height:130px;background:var(--navy);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,28% 50%)"></div>
+        <div class="abs" style="right:-130px;top:252px;width:170px;height:130px;background:var(--navy);clip-path:polygon(0 0,100% 0,72% 50%,100% 100%,0 100%)"></div>
+        <!-- ribbon -->
+        <div class="abs c" style="left:-80px;right:-80px;top:206px;height:170px;background:var(--cream);border:12px solid var(--navy);border-radius:18px;padding-top:12px">
+          <span id="word" style="display:inline-block;font-size:140px;color:transparent;background-color:var(--sky);background-image:radial-gradient(circle,var(--cream) 0 5px,transparent 6px);background-size:24px 24px;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(5px 0 0 #0a1930) drop-shadow(-5px 0 0 #0a1930) drop-shadow(0 5px 0 #0a1930) drop-shadow(0 -5px 0 #0a1930) drop-shadow(0 9px 0 #0a1930)">DIARIES</span>
+        </div>
+        <div class="abs c" style="left:0;right:0;top:402px;font-size:62px;color:var(--navy)">ENTRY 3</div>
+      </div>
+    </div>
+    <script>
+      function fit() {
+        const el = document.getElementById("word");
+        el.style.fontSize = "100px";
+        el.style.fontSize = Math.min(170, Math.floor(100 * 660 / el.getBoundingClientRect().width)) + "px";
+      }
+      fit(); document.fonts.ready.then(fit);
+    </script>
+  </body>
+</html>
