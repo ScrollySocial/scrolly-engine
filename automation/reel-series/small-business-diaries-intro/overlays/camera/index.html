@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"entry","type":"number","label":"Entry number","default":3,"min":1,"max":999,"step":1}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Small Business Diaries intro, instant-camera idea (from her "Solo Diaries" reference): her real camera prop in sky,
+         a photo of her rolls out, script title types in, entry number handwritten on the photo. */
+      @font-face { font-family: "Kaushan"; src: url("assets/fonts/KaushanScript-Regular.ttf") format("truetype"); }
+      @font-face { font-family: "Grace"; src: url("assets/fonts/covered-by-your-grace.woff2") format("woff2"); }
+      :root { --navy: #0a1930; --butter: #f7e6a9; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #bgwrap { position: absolute; inset: 0; }
+      #bg { width: 1080px; height: 1920px; object-fit: cover; }
+      #rig { position: absolute; inset: 0; }
+      #photo { position: absolute; left: 340px; top: 440px; width: 400px; height: 602px; }
+      #photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #pwin { position: absolute; left: 34px; top: 50px; width: 333px; height: 430px; overflow: hidden; background: #333; }
+      #pv { width: 100%; height: 100%; object-fit: cover; }
+      #entry { position: absolute; left: 0; right: 0; top: 488px; text-align: center; font-family: "Grace", cursive; font-size: 74px; line-height: 1; color: var(--navy); clip-path: inset(0 100% 0 0); }
+      #cam { position: absolute; left: 230px; top: 1010px; width: 620px; height: 635px; filter: drop-shadow(0 24px 30px rgba(0,0,0,.35)); }
+      #cam img { width: 100%; height: 100%; filter: hue-rotate(92deg) saturate(2.4) brightness(0.93); }
+      .title { position: absolute; left: 0; right: 0; text-align: center; font-family: "Kaushan", cursive; color: var(--butter); line-height: 1; white-space: nowrap;
+               text-shadow: 4px 0 0 #0a1930, -4px 0 0 #0a1930, 0 4px 0 #0a1930, 0 -4px 0 #0a1930, 3px 3px 0 #0a1930, -3px 3px 0 #0a1930, 3px -3px 0 #0a1930, -3px -3px 0 #0a1930, 0 10px 0 #0a1930, 0 14px 28px rgba(0,0,0,.35); }
+      #t1 { top: 300px; font-size: 138px; }
+      #t2 { top: 1235px; font-size: 230px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.6" data-width="1080" data-height="1920">
+      <div id="bgwrap"><video id="bg" class="clip" data-start="0" data-duration="4.6" data-track-index="0" data-has-audio="true" src="assets/talk.mp4"></video></div>
+      <div id="rig">
+        <div id="photo">
+          <img src="assets/props/instant-photo-blank.png" alt="" />
+          <div id="pwin"><video id="pv" class="clip" data-start="0" data-duration="4.6" data-track-index="1" muted src="assets/talk-photo.mp4"></video></div>
+          <div id="entry">Entry #<span data-var-text="entry">3</span></div>
+        </div>
+        <div id="cam"><img src="assets/props/instant-camera.png" alt="" /></div>
+      </div>
+      <div id="t1" class="title">Small Business</div>
+      <div id="t2" class="title">Diaries</div>
+      <audio id="sIn" class="clip" data-start="0" data-duration="0.8" data-track-index="2" data-volume="0.6" src="assets/sfx/swoosh-in.mp3"></audio>
+      <audio id="sPop" class="clip" data-start="0.5" data-duration="0.18" data-track-index="3" data-volume="0.5" src="assets/sfx/pop-light.mp3"></audio>
+      <audio id="sSpark" class="clip" data-start="1.9" data-duration="1" data-track-index="2" data-volume="0.45" src="assets/sfx/sparkle.mp3"></audio>
+      <audio id="sOut" class="clip" data-start="4.0" data-duration="0.5" data-track-index="3" data-volume="0.5" src="assets/sfx/whoosh-fast.mp3"></audio>
+    </div>
+    <script>
+      const v = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      if (v.entry != null) document.querySelector('[data-var-text="entry"]').textContent = v.entry;
+      function letters(id) {
+        const el = document.getElementById(id);
+        el.innerHTML = el.textContent.split("").map((c) => `<span class="ch">${c === " " ? "&nbsp;" : c}</span>`).join("");
+        return el.querySelectorAll(".ch");
+      }
+      const l1 = letters("t1"), l2 = letters("t2");
+      const tl = gsap.timeline({ paused: true });
+      // camera rises into frame, the footage behind dims
+      tl.fromTo("#rig", { y: 900, rotation: -6 }, { y: 0, rotation: 0, duration: 0.55, ease: "back.out(1.4)" }, 0);
+      tl.fromTo("#bgwrap", { filter: "brightness(1) blur(0px)" }, { filter: "brightness(0.6) blur(7px)", duration: 0.5, ease: "power1.out" }, 0);
+      // photo rolls out of the slot in two pushes, like a real instant print
+      tl.set("#photo", { autoAlpha: 0 }, 0); tl.set("#photo", { autoAlpha: 1 }, 0.5);
+      tl.fromTo("#photo", { y: 600 }, { y: 260, duration: 0.45, ease: "power1.inOut" }, 0.5);
+      tl.to("#photo", { y: 0, duration: 0.55, ease: "power2.out" }, 1.0);
+      tl.to("#photo", { rotation: -3, duration: 0.4, ease: "sine.inOut" }, 1.5);
+      // script title types in letter by letter
+      tl.fromTo(l1, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.055 }, 0.55);
+      tl.fromTo(l2, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.075 }, 1.35);
+      // entry number writes itself on the photo strip
+      tl.to("#entry", { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "none" }, 1.9);
+      // out: everything drops away, footage comes back
+      tl.to("#rig", { y: 1100, rotation: 5, duration: 0.45, ease: "power2.in" }, 4.05);
+      tl.to(["#t1", "#t2"], { opacity: 0, duration: 0.3 }, 4.05);
+      tl.to("#bgwrap", { filter: "brightness(1) blur(0px)", duration: 0.4, ease: "power1.inOut" }, 4.1);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
