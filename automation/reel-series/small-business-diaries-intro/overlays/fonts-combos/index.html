@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1620, height=760"/>
+<style>
+/* Font picker: nine handwriting/diary fonts on the series title. */
+@font-face { font-family:"Gochi"; src:url("assets/fonts/GochiHand-Regular.ttf") format("truetype"); }
+@font-face { font-family:"CaveatB"; src:url("assets/fonts/CaveatBrush-Regular.ttf") format("truetype"); }
+@font-face { font-family:"PMarker"; src:url("assets/fonts/PermanentMarker-Regular.ttf") format("truetype"); }
+@font-face { font-family:"Gloria"; src:url("assets/fonts/GloriaHallelujah.ttf") format("truetype"); }
+@font-face { font-family:"Amatic"; src:url("assets/fonts/AmaticSC-Bold.ttf") format("truetype"); }
+@font-face { font-family:"Sniglet"; src:url("assets/fonts/Sniglet-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family:"Pangolin"; src:url("assets/fonts/Pangolin-Regular.ttf") format("truetype"); }
+@font-face { font-family:"Schoolbell"; src:url("assets/fonts/Schoolbell-Regular.ttf") format("truetype"); }
+@font-face { font-family:"ChewyF"; src:url("assets/fonts/Chewy-Regular.ttf") format("truetype"); }
+@font-face { font-family:"JostV"; src:url("assets/fonts/jost.ttf"); }
+*{margin:0;padding:0;box-sizing:border-box} html,body{width:1620px;height:760px;overflow:hidden;background:#111}
+#root{position:relative;width:1620px;height:760px} #grid{position:absolute;left:0;top:0;width:3240px;height:3840px;transform:scale(.5);transform-origin:0 0}
+.t{position:absolute;width:1080px;height:1280px;background:#f7f3ec;outline:6px solid #111;color:#0a1930;text-align:center;padding-top:200px}
+.fit{display:inline-block;white-space:nowrap;line-height:1.1} .sb{font-size:120px} .d{font-size:260px;color:#4da3ff;margin-top:10px}
+.e{font-size:110px;margin-top:30px} .lab{position:absolute;left:40px;bottom:40px;font-family:Arial,sans-serif;font-weight:700;font-size:60px;background:#0a1930;color:#fff;padding:12px 30px;border-radius:999px}
+</style><style>.am{font-family:Amatic;color:#0a1930;line-height:1.05}.sn{font-family:Sniglet}.t .d{color:#4da3ff;margin:20px 0}
+.out{filter:drop-shadow(6px 0 0 #0a1930) drop-shadow(-6px 0 0 #0a1930) drop-shadow(0 6px 0 #0a1930) drop-shadow(0 -6px 0 #0a1930) drop-shadow(0 12px 0 #0a1930)}
+.n{display:inline-block;font-size:170px;color:#f7f3ec;background:#4da3ff;border:8px solid #0a1930;border-radius:50%;width:210px;height:210px;line-height:200px;vertical-align:middle}</style></head><body>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1620" data-height="760" data-no-timeline><div id="grid" style="height:1520px">
+<div class="t" style="left:0px;top:0;height:1520px;padding-top:240px"><div class="am fit" data-fit="820" style="font-size:150px">SMALL BUSINESS</div><div class="sn d fit" data-fit="900">Diaries</div><div class="am" style="font-size:130px">ENTRY #3</div><div class="lab">A</div></div>
+<div class="t" style="left:1080px;top:0;height:1520px;padding-top:240px"><div class="sn fit" data-fit="860" style="font-size:120px">Small Business</div><div class="am d fit" data-fit="760">DIARIES</div><div class="sn" style="font-size:110px">Entry #3</div><div class="lab">B</div></div>
+<div class="t" style="left:2160px;top:0;height:1520px;padding-top:240px"><div class="am fit" data-fit="820" style="font-size:150px">SMALL BUSINESS</div><div class="sn d fit out" data-fit="880">Diaries</div><div class="am" style="font-size:120px">ENTRY <span class="sn n">3</span></div><div class="lab">C</div></div>
+</div></div>
+<script>
+function fit(){document.querySelectorAll("[data-fit]").forEach(el=>{el.style.fontSize="100px";const w=el.getBoundingClientRect().width/0.5;el.style.fontSize=Math.min(el.classList.contains("d")?320:150,Math.floor(100*Number(el.dataset.fit)/w))+"px";});}
+fit();document.fonts.ready.then(fit);
+</script></body></html>
