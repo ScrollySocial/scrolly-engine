@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"entry","type":"number","label":"Entry number","default":3,"min":1,"max":999,"step":1}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Small Business Diaries title, her font pick C: Amatic SC (small words) + Sniglet ExtraBold "Diaries" with navy
+         outline + entry number in a sky circle. Motion test over her footage; the diary object comes next. */
+      @font-face { font-family: "Amatic"; src: url("assets/fonts/AmaticSC-Bold.ttf") format("truetype"); }
+      @font-face { font-family: "Sniglet"; src: url("assets/fonts/Sniglet-ExtraBold.ttf") format("truetype"); }
+      :root { --navy: #0a1930; --sky: #4da3ff; --cream: #f7f3ec; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .row { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; line-height: 1; }
+      .o4 { filter: drop-shadow(4px 0 0 #0a1930) drop-shadow(-4px 0 0 #0a1930) drop-shadow(0 4px 0 #0a1930) drop-shadow(0 -4px 0 #0a1930) drop-shadow(0 7px 0 #0a1930); }
+      .o6 { filter: drop-shadow(7px 0 0 #0a1930) drop-shadow(-7px 0 0 #0a1930) drop-shadow(0 7px 0 #0a1930) drop-shadow(0 -7px 0 #0a1930) drop-shadow(0 14px 0 #0a1930); }
+      #sb { top: 228px; font-family: "Amatic", sans-serif; font-size: 150px; color: var(--cream); letter-spacing: 4px; }
+      #di { top: 360px; font-family: "Sniglet", sans-serif; font-size: 250px; color: var(--sky); }
+      #en { top: 600px; font-family: "Amatic", sans-serif; font-size: 120px; color: var(--cream); }
+      .ch { display: inline-block; }
+      #num { display: inline-block; vertical-align: middle; margin-left: 18px; width: 165px; height: 165px; border-radius: 50%; background: var(--sky);
+             border: 9px solid var(--navy); box-shadow: 0 10px 0 var(--navy); font-family: "Sniglet", sans-serif; font-size: 122px; line-height: 145px; color: var(--cream); text-align: center; }
+      #enw { display: inline-block; vertical-align: middle; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.8" data-width="1080" data-height="1920">
+      <video id="bg" class="clip" data-start="0" data-duration="3.8" data-track-index="0" data-has-audio="true" src="assets/talk.mp4"></video>
+      <div id="sb" class="row o4">SMALL BUSINESS</div>
+      <div id="di" class="row o6">Diaries</div>
+      <div id="en" class="row"><span id="enw" class="o4">ENTRY</span><span id="num"><span data-var-text="entry">3</span></span></div>
+      <audio id="sIn" class="clip" data-start="0" data-duration="0.7" data-track-index="1" data-volume="0.45" src="assets/sfx/swoosh-in.mp3"></audio>
+      <audio id="sPop" class="clip" data-start="1.05" data-duration="0.18" data-track-index="2" data-volume="0.6" src="assets/sfx/pop-light.mp3"></audio>
+      <audio id="sSpark" class="clip" data-start="1.15" data-duration="1" data-track-index="3" data-volume="0.35" src="assets/sfx/sparkle.mp3"></audio>
+      <audio id="sOut" class="clip" data-start="3.4" data-duration="0.4" data-track-index="1" data-volume="0.45" src="assets/sfx/whoosh-fast.mp3"></audio>
+    </div>
+    <script>
+      const v = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      if (v.entry != null) document.querySelector('[data-var-text="entry"]').textContent = v.entry;
+      function split(id) { const el = document.getElementById(id); el.innerHTML = el.textContent.split("").map(c => `<span class="ch">${c === " " ? "&nbsp;" : c}</span>`).join(""); return el.querySelectorAll(".ch"); }
+      const sb = split("sb"), di = split("di");
+      const tl = gsap.timeline({ paused: true });
+      tl.from(sb, { y: -60, opacity: 0, duration: 0.3, ease: "back.out(2)", stagger: 0.03 }, 0);
+      tl.from(di, { scale: 0, y: 40, rotation: (i) => (i % 2 ? 12 : -12), duration: 0.42, ease: "back.out(2.4)", stagger: 0.07, transformOrigin: "50% 80%" }, 0.35);
+      tl.from("#enw", { x: -80, opacity: 0, duration: 0.3, ease: "power2.out" }, 0.9);
+      tl.from("#num", { scale: 0, rotation: -120, duration: 0.45, ease: "back.out(2.2)" }, 1.02);
+      tl.to("#num", { rotation: 8, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.6);
+      tl.to(di, { y: -14, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.05 }, 2.2);
+      tl.to(["#sb", "#di", "#en"], { opacity: 0, y: -60, duration: 0.3, ease: "power2.in", stagger: 0.05 }, 3.4);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
