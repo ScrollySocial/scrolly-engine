@@ -1,0 +1,91 @@
+{
+  "id": "2026-12-16-replaced-manychat",
+  "style": "D",
+  "palette": "offwhite",
+  "brief": {
+    "source": "Mercedes's topic and her own hooks for slides 1 and 2 (2026-12-16); facts from her live guide /guides/replace-manychat-with-claude/ and the Chat Manager kit; see research.md",
+    "reader": "Small business owners and creators paying for ManyChat, or put off by its price",
+    "problem": "ManyChat's price climbs with the number of people who message you, and it has no YouTube",
+    "outcome": "They see what a Claude-built version does and costs, and how to get the guide",
+    "topic": "How I replaced ManyChat with Claude: what's inside my prebuilt version",
+    "mainPoint": "Your own comment-to-DM tool does the main ManyChat jobs for a flat $6 a month, plus YouTube",
+    "structure": "two hooks, cost chart, how it runs, then five real product screens",
+    "ending": "Comment CHATTY for the guide",
+    "slide2Check": "Her line: $6 in giant type plus the YouTube surprise; works as a cover without slide 1",
+    "look": "Blue and white, left-aligned (her ask). Message-bubble words, real screens from capture.mjs, art in art.mjs. Differs from 2026-12-08-pinned-chat-manager: that one tells why she built it and the price, this one shows what's inside."
+  },
+  "media": {},
+  "slides": [
+    {
+      "layout": "image",
+      "media": "ee5ff9c94e",
+      "text": "How I replaced ManyChat with Claude",
+      "design": "cover, chat bubbles"
+    },
+    {
+      "layout": "image",
+      "media": "c95b3bcabe",
+      "text": "I built my own version of ManyChat for $6 a month... oh and it works with YouTube too...",
+      "design": "giant number"
+    },
+    {
+      "layout": "image",
+      "media": "c55587ebab",
+      "text": "ManyChat costs more as more people message you. ManyChat a month: $17 for 250 people, $39 for 2,500, $99 for 7,500, $199 for 25,000. Mine: $6 at every size.",
+      "design": "bar chart"
+    },
+    {
+      "layout": "image",
+      "media": "80e574da31",
+      "text": "What runs it instead: Claude builds it. n8n runs it on your own $6 a month server, on day and night. Instagram sends it through its official API, so it's allowed.",
+      "design": "three parts"
+    },
+    {
+      "layout": "image",
+      "media": "40bd40a1d0",
+      "text": "They comment a word. It sends the DM. They say READY, and if they forget, it reminds them.",
+      "design": "phone DM"
+    },
+    {
+      "layout": "image",
+      "media": "e73c7ca5e3",
+      "text": "Their email joins your list. They type it in, the freebie opens right away, and you can write to them again. Works with MailerLite, Kit, Mailchimp, beehiiv and Flodesk.",
+      "design": "signup form"
+    },
+    {
+      "layout": "image",
+      "media": "5b77d0fbb3",
+      "text": "It answers YouTube comments too. YouTube has no DMs, so the link goes in a public reply. ManyChat doesn't do YouTube. One tick turns it on.",
+      "design": "YouTube reply"
+    },
+    {
+      "layout": "image",
+      "media": "c88ff5cb20",
+      "text": "Every comment and DM in one inbox. Instagram, YouTube and TikTok. TikTok doesn't allow automatic replies, so you paste those in yourself.",
+      "design": "inbox"
+    },
+    {
+      "layout": "image",
+      "media": "e61b941004",
+      "text": "Want it to look different? Ask Claude. It's your own copy of the software. Change the colors, add a chart, add a feature.",
+      "design": "two looks"
+    },
+    {
+      "layout": "image",
+      "media": "5bb1d053d4",
+      "text": "Comment CHATTY. I'll send you my full guide to replacing ManyChat with Claude: what it does, what it costs, the setup traps. Build your own from it, or copy the one I built.",
+      "design": "CTA"
+    }
+  ],
+  "cta": {
+    "type": "comment",
+    "keyword": "CHATTY"
+  },
+  "tigerNod": null,
+  "caption": "Comment CHATTY and I'll send you my full guide to replacing ManyChat with Claude. The $6 a month is the server it runs on. You also need a paid Claude plan for the setup and any changes, but the daily replies run without Claude. ManyChat is still the better pick if your business depends on automated TikTok DMs or WhatsApp, because mine can't do those. The screens here show my demo shop, so the names and numbers are made up. What would your comment word be?",
+  "hashtags": [
+    "#manychat",
+    "#claudeai",
+    "#smallbusinesstips"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "builtAt": "2026-12-16T23:56:02.371Z",
+  "exportDir": "C:\\Users\\merce\\OneDrive\\Scrolly Media\\exports\\carousels\\2026-12-16-replaced-manychat",
+  "mediaUsed": [
+    "ee5ff9c94e",
+    "c95b3bcabe",
+    "c55587ebab",
+    "80e574da31",
+    "40bd40a1d0",
+    "e73c7ca5e3",
+    "5b77d0fbb3",
+    "c88ff5cb20",
+    "e61b941004",
+    "5bb1d053d4"
+  ],
+  "fit": [
+    {
+      "i": 0,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 1,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 2,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 3,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 4,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 5,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 6,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 7,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 8,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 9,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    }
+  ],
+  "problems": [
+    "font \"Instrument Serif\" did not load (offline? sandbox?)"
+  ]
+}
