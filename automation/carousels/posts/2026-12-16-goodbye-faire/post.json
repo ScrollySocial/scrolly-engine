@@ -11,36 +11,36 @@
     "mainPoint": "One page on your own site can take wholesale orders, enforce your minimum, handle resale certificates and collect payment with no commission",
     "structure": "two hooks, the fee, then one order followed from footer link to checkout, then the honest limit",
     "ending": "Comment WHOLESALE for the prompt",
-    "slide2Check": "Her line 'Goodbye FAIRE. You don't need it anymore, here's why...' over the order form running; works without slide 1",
-    "look": "v2 after her notes that v1 (soap box on powder blue and yellow) was boring and off brand: every slide is full-screen video, her recording edge to edge with camera moves, navy #0a1930, sky #4da3ff, Instrument Serif headlines. Cover line is hers (Claude replaced FAIRE by building a wholesale checkout on my site). Art in art.mjs."
+    "slide2Check": "Her line 'Goodbye FAIRE. You don't need it anymore, here's why...' with FAIRE falling off; works without slide 1",
+    "look": "v3, direction 1, picked by Mercedes: her own striped-sweater video with her Reel-cover lettering (Anton, navy and white edges), face 1 on the cover, then 5, then 6. Demo slides = her recording full width under a solid navy header with her reacting in a circle. No fades or glow. Art in art.mjs."
   },
   "media": {},
   "slides": [
     {
       "layout": "image",
       "media": null,
-      "text": "Claude replaced FAIRE by building a wholesale checkout on my site",
-      "design": "wall of moving phones",
+      "text": "Claude replaced FAIRE",
+      "design": "her video, face 1",
       "video": true
     },
     {
       "layout": "image",
       "media": "recording",
       "text": "Goodbye FAIRE. You don't need it anymore, here's why...",
-      "design": "FAIRE falls off over the form",
+      "design": "her video, face 5, FAIRE falls off",
       "video": true
     },
     {
       "layout": "image",
       "media": null,
-      "text": "FAIRE's cut of one $108 order from a new shop: $26.20. 15% commission, plus a one-time $10 for a new shop. Then 15% again every time they reorder.",
-      "design": "big number over soap cutting",
+      "text": "FAIRE's cut of one $108 order: $26.20. That's from a new shop: 15% commission plus a one-time $10. Then 15% again every time they reorder.",
+      "design": "her video, face 6",
       "video": true
     },
     {
       "layout": "image",
       "media": null,
-      "text": "My wholesale page is one link.",
+      "text": "My wholesale page is one link. No app. No marketplace.",
       "design": "footer zoom",
       "video": true
     },
@@ -54,43 +54,43 @@
     {
       "layout": "image",
       "media": null,
-      "text": "The form does the minimum for me. Only one set? It tells them.",
+      "text": "The form handles my minimum. Only one set? It tells them.",
       "design": "form total",
       "video": true
     },
     {
       "layout": "image",
       "media": null,
-      "text": "Got a resale certificate? They add it, the sales tax comes off.",
+      "text": "Got a resale certificate? They add it and skip sales tax.",
       "design": "certificate zoom",
       "video": true
     },
     {
       "layout": "image",
       "media": null,
-      "text": "Every question is already answered.",
+      "text": "Every question is already answered. Right there on the page.",
       "design": "rules scroll",
       "video": true
     },
     {
       "layout": "image",
       "media": null,
-      "text": "They pay right there at checkout. $9 a bar drops to $4.50 by itself. No invoice and no commission. I only pay the card fee.",
+      "text": "They pay right there at checkout. $9 a bar drops to $4.50. No commission, only the card fee.",
       "design": "checkout zoom",
       "video": true
     },
     {
       "layout": "image",
       "media": null,
-      "text": "FAIRE does one thing your page can't: find you new shops. So that part is on you. Send the link to 10 shops you love. Tell Airbnb hosts and wedding planners. Put it in your footer, your bio and your email signature.",
-      "design": "list over soap bars",
+      "text": "Your page can't find new shops. FAIRE does that part. Without it, you do: Send the link to 10 shops you love. Tell Airbnb hosts and wedding planners. Put it in your footer, bio and packages.",
+      "design": "her video + list",
       "video": true
     },
     {
       "layout": "image",
       "media": null,
       "text": "Comment WHOLESALE. I'll send you the prompt I'd give Claude to build a wholesale checkout like mine.",
-      "design": "CTA wall",
+      "design": "her video, CTA",
       "video": true
     }
   ],
