@@ -6774,6 +6774,20 @@
       "tags": [],
       "notes": "",
       "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "a226601855",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-16-replaced-manychat/slide-2.png",
+      "folder": "scrapbook",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-17",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
       "missing": false
     },
     {
@@ -6792,6 +6806,20 @@
     },
     {
       "id": "fca8dff3aa",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-16-replaced-manychat/slide-3.png",
+      "folder": "scrapbook",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-17",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "732407cd8c",
       "type": "photo",
       "root": "photosDir",
       "file": "scrapbook/2026-12-16-replaced-manychat/slide-3.png",
@@ -6960,6 +6988,20 @@
     },
     {
       "id": "9e7405045d",
+      "type": "photo",
+      "root": "photosDir",
+      "file": "scrapbook/2026-12-16-replaced-manychat/slide-9.png",
+      "folder": "scrapbook",
+      "width": 1080,
+      "height": 1440,
+      "addedAt": "2026-12-17",
+      "tags": [],
+      "notes": "",
+      "textSpace": [],
+      "missing": true
+    },
+    {
+      "id": "2e3b95c127",
       "type": "photo",
       "root": "photosDir",
       "file": "scrapbook/2026-12-16-replaced-manychat/slide-9.png",

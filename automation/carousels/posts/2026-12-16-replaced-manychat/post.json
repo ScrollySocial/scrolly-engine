@@ -12,7 +12,7 @@
     "structure": "two hooks, cost chart, how it runs, then five real product screens",
     "ending": "Comment CHATTY for the guide",
     "slide2Check": "Her line: $6 in giant type plus the YouTube surprise; works as a cover without slide 1",
-    "look": "Blue and white, left-aligned (her ask). v2 after her note that v1's cobalt was hard on the eyes and a tiny bit boring: painted skies and Hokusai's Great Wave in soft blues, envelopes as messages, real screens from capture.mjs. Art in assets.py + art.mjs. Differs from 2026-12-08-pinned-chat-manager: that one tells why she built it and the price, this one shows what's inside."
+    "look": "Blue and white, left-aligned (her ask). v2 after her note that v1's cobalt was hard on the eyes and a tiny bit boring: painted skies in soft blues (v3: the Great Wave came out, she said it doesn't fit the topic), envelopes as messages, real screens from capture.mjs. Art in assets.py + art.mjs. Differs from 2026-12-08-pinned-chat-manager: that one tells why she built it and the price, this one shows what's inside."
   },
   "media": {},
   "slides": [
@@ -24,15 +24,15 @@
     },
     {
       "layout": "image",
-      "media": "6432481999",
+      "media": "a226601855",
       "text": "I built my own version of ManyChat for $6 a month... oh and it works with YouTube too...",
-      "design": "wave-filled number"
+      "design": "sky-filled number"
     },
     {
       "layout": "image",
-      "media": "fca8dff3aa",
+      "media": "732407cd8c",
       "text": "ManyChat costs more as more people message you. $17 for 250 people, $39 for 2,500, $99 for 7,500, $199 for 25,000. Mine stays at $6.",
-      "design": "prices climbing the wave"
+      "design": "envelope stacks as price chart"
     },
     {
       "layout": "image",
@@ -66,9 +66,9 @@
     },
     {
       "layout": "image",
-      "media": "9e7405045d",
+      "media": "2e3b95c127",
       "text": "Want it to look different? Ask Claude. It's your own copy of the software. Change the colors, add a chart, add a feature.",
-      "design": "dashboard matches painting"
+      "design": "dashboard changes color"
     },
     {
       "layout": "image",

@@ -1,5 +1,5 @@
 // "How I replaced ManyChat with Claude" (Mercedes's hooks, blue + white, left-aligned). v2 2026-12-16: she found the
-// bright cobalt hard on the eyes and v1 "a tiny bit boring", so: painted skies and Hokusai's wave in soft blues
+// bright cobalt hard on the eyes and v1 "a tiny bit boring", so: painted skies in soft blues
 // (assets.py), messages flying as envelopes. Product pictures are real Chat Manager screens (capture.mjs, demo shop).
 // Renders slide-N.png into photos/scrapbook/<id>/. Usage (from automation/carousels):
 //   node posts/2026-12-16-replaced-manychat/art.mjs [1,5]
@@ -35,7 +35,11 @@ const shot = (f, x, y, w, r = 28, extra = '') => `<img class="shot" src="${S(f)}
 // an envelope = one message on its way; n puts the unread badge on it
 const env = (x, y, w, rot, n = '', f = 'env-white') => `<div class="env" style="left:${x}px;top:${y}px;width:${w}px;rotate:${rot}deg"><img src="${S(f)}">${n ? `<b style="font-size:${w * 0.14}px">${n}</b>` : ''}</div>`;
 const arrow = (x, y, w, h, d, head, c) => `<svg class="ab" style="left:${x}px;top:${y}px" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/><path d="${head}"/></svg>`;
-const tag = (x, y, rot, n, c) => `<div class="tag" style="left:${x}px;top:${y}px;rotate:${rot}deg"><b>$${c}</b>${n} people</div>`;
+// a stack of messages as tall as the ManyChat price: one envelope for each $17
+const stack = (x, n, c) => { const k = Math.round(c / 17), base = 1010, w = 206, step = 46;
+  return Array.from({ length: k }, (_, i) => env(x + ((i * 7) % 5) * 3 - 6, base - i * step, w, [-3, 2, -1, 3, -2][i % 5])).join('')
+    + `<div class="ab" style="left:${x}px;top:${base - (k - 1) * step - 96}px;font-weight:800;font-size:76px;letter-spacing:-.03em;line-height:1">$${c}</div>
+    <div class="ab" style="left:${x}px;top:${base + 136}px;font-weight:700;font-size:38px;line-height:1.1">${n}<br><span style="font-weight:500">people</span></div>`; };
 const part = (y, a, b, pic) => `${pic}<div class="ab" style="left:420px;top:${y}px;width:590px"><div style="font-weight:800;font-size:68px;letter-spacing:-.025em;line-height:1;white-space:nowrap">${a}</div><div style="font-weight:500;font-size:39px;line-height:1.28;margin-top:14px">${b}</div></div>`;
 
 const slides = [
@@ -46,18 +50,16 @@ const slides = [
     ${env(826, 130, 150, 14)}${env(86, 960, 190, -12)}${env(330, 1180, 250, 8)}${env(590, 968, 400, -9, '1')}`],
   // 2 her second hook: $6 filled with the painted sky
   ['', `<h1 style="top:92px;font-size:90px;line-height:1.06">I built my own version<br>of ManyChat for</h1>
-    <h1 style="top:308px;left:62px;font-size:500px;line-height:1;letter-spacing:-.05em;background:url('${S('wave-deep.jpg')}') 62% 78%/1900px auto;-webkit-background-clip:text;color:transparent;padding-right:40px">$6</h1>
+    <h1 style="top:308px;left:62px;font-size:500px;line-height:1;letter-spacing:-.05em;background:url('${S('sky-deep.jpg')}') 60% 60%/1500px auto;-webkit-background-clip:text;color:transparent;padding-right:40px">$6</h1>
     <h1 style="top:806px;font-size:120px">a month...</h1>
     <div class="ab hand" style="left:84px;top:996px;font-size:86px;rotate:-2deg;color:${MID}">oh and it works with<br>YouTube too...</div>
     ${arrow(560, 1084, 180, 100, 'M8 18 C 70 10, 130 26, 148 82', 'M118 62 L150 88 L170 52', MID)}
     <div class="ab" style="left:80px;top:1200px;width:920px;border-radius:32px;overflow:hidden;box-shadow:0 20px 44px rgba(27,51,90,.2)"><img src="${S('yt-row')}" style="display:block;width:100%"></div>`],
-  // 3 the bill climbs the wave
-  ['', `<div class="ab" style="inset:0;background:#e6f1fb;z-index:-2"></div>
-    <img class="ab" src="${S('wave.jpg')}" style="left:-560px;top:300px;width:1810px;z-index:-1;-webkit-mask-image:linear-gradient(transparent,#000 120px)">
-    <h1 style="top:84px">ManyChat costs more<br>as more people<br>message you.</h1>
-    ${tag(60, 960, -5, '250', 17)}${tag(250, 790, 4, '2,500', 39)}${tag(450, 600, -4, '7,500', 99)}${tag(690, 420, 5, '25,000', 199)}
-    <div class="ab" style="left:80px;top:1196px;width:920px;background:${NAVY};color:#fff;border-radius:36px;padding:26px 44px 32px"><div style="font-weight:800;font-size:72px;letter-spacing:-.025em;line-height:1.1">Mine stays at $6.</div></div>
-    <div class="ab" style="left:80px;top:1362px;width:920px;font-size:28px;font-weight:600"><span style="background:#fff;border-radius:12px;padding:6px 16px">Monthly cost by people messaging you. ManyChat plans, Oct 2026.</span></div>`],
+  // 3 the stack of messages gets taller, and so does the bill
+  ['', `${ground('sky-b')}<h1 style="top:84px">ManyChat costs more<br>as more people<br>message you.</h1>
+    ${stack(80, '250', 17)}${stack(318, '2,500', 39)}${stack(556, '7,500', 99)}${stack(794, '25,000', 199)}
+    <div class="ab" style="left:80px;top:1254px;width:920px;background:${NAVY};color:#fff;border-radius:36px;border-bottom-right-radius:12px;padding:16px 44px 24px;font-weight:800;font-size:68px;letter-spacing:-.025em;line-height:1.1">Mine stays at $6.</div>
+    <div class="ab" style="left:80px;top:1382px;font-size:28px;font-weight:600">Monthly cost by people messaging you. ManyChat plans, Oct 2026.</div>`],
   // 4 who does what
   ['', `${ground('sky-c')}<h1 style="top:84px">What runs it<br>instead</h1>
     ${part(390, 'Claude builds it.', 'It sets everything up with you. After that, you only go back to Claude for changes.', `<div class="ab" style="left:80px;top:400px;width:290px"><span class="say" style="font-size:40px;padding:24px 30px 28px">Set up my Chat Manager.</span></div>`)}
@@ -87,13 +89,12 @@ const slides = [
     <p style="top:306px;width:900px">Instagram, YouTube and TikTok. TikTok doesn’t allow automatic replies, so you paste those in yourself.</p>
     ${env(90, 560, 210, -14)}${env(400, 530, 250, 7, '5')}${env(760, 556, 220, -8)}
     ${shot('inbox', 80, 690, 920, 36)}`],
-  // 9 your own software: the dashboard takes the wave's colors
+  // 9 your own software: ask, and the same dashboard changes color
   ['', `<h1 style="top:84px;font-size:88px">Want it to look<br>different? Ask Claude.</h1>
     <p style="top:296px;width:900px">It’s your own copy of the software. Change the colors, add a chart, add a feature.</p>
-    <div class="ab" style="left:84px;top:510px;width:400px;background:#fff;padding:20px 20px 64px;rotate:-5deg;box-shadow:0 22px 44px rgba(27,51,90,.26)"><div style="height:400px;background:url('${S('wave.jpg')}') 78% 30%/820px auto"></div></div>
-    <div class="ab" style="left:80px;top:1040px;width:440px"><span class="say">Make my dashboard match this painting.</span></div>
-    ${arrow(400, 1262, 150, 90, 'M8 50 C 40 82, 90 82, 128 48', 'M94 40 L130 46 L124 82', MID)}
-    ${shot('look-sky', 572, 500, 428, 36)}`],
+    <div class="ab" style="left:80px;top:468px"><span class="say">Make my dashboard sky blue.</span></div>
+    ${shot('look-light', 80, 660, 360, 32, 'rotate:-3deg')}${shot('look-sky', 580, 580, 420, 36)}
+    ${arrow(462, 940, 90, 70, 'M8 34 C 30 24, 52 24, 76 34', 'M52 12 L80 35 L50 58', MID)}`],
   // 10 CTA
   ['', `${ground('sky-a')}<h1 style="top:76px;font-size:160px">Comment</h1><h1 style="top:258px;font-size:190px"><span class="bub l">CHATTY</span></h1>
     <p style="top:576px;width:920px;font-size:54px;font-weight:600">I’ll send you my full guide to replacing ManyChat with Claude: what it does, what it costs and the setup traps.</p>
