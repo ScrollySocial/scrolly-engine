@@ -1,6 +1,44 @@
 {
  "ideas": [
   {
+   "id": "8f8b2409c504",
+   "title": "Reel: 6 expenses Claude replaced",
+   "format": "Reel",
+   "hook": "6 expenses Claude replaced for me as a small business owner:",
+   "cta": "Comment CHATTY",
+   "keyword": "CHATTY",
+   "notes": "5-second silent b-roll Reel, the list is in the caption. Draft rendered 2026-12-16, waiting for her OK. Add a sound when posting. Built by automation/reel-series/hook-broll/build.mjs.",
+   "product": "Chat Manager",
+   "series": "",
+   "link": "C:\\Users\\merce\\OneDrive\\Scrolly Media\\exports\\reels\\2026-12-16-6-expenses",
+   "filmingNotes": "",
+   "editNotes": "",
+   "reelFolder": "automation/reel-series/hook-broll",
+   "mediaUrl": "",
+   "order": null,
+   "carouselId": "",
+   "mediaUsed": "broll/IMG_2078.MOV (35.8 to 40.8 s)",
+   "notionId": "",
+   "fromNotion": null,
+   "archived": false,
+   "createdAt": "2026-12-17T01:49:12.590Z",
+   "updatedAt": "2026-12-17T01:49:12.590Z",
+   "lanes": {
+    "instagram": {
+     "stage": "Edit",
+     "date": "",
+     "caption": "Here are 6 small business expenses I replaced with Claude, and what Claude built for me in their place. Comment CHATTY and I'll send you my full guide to number 3.\n\n1. Subscription management software\nCustomers on my soap shop can subscribe, pick their scents and choose delivery every 1, 2 or 3 months. They can change their own bars from their account too. Claude built it on top of a free WordPress plugin.\n\n2. Wholesale management software\nShops order in sets of 12, add their resale certificate and pay at my normal checkout. The form handles my minimum order, and I pay no marketplace commission.\n\n3. DM automation software\nSomeone comments a word on my post and the DM goes out with the link. It runs on a $6 a month server, and the price stays the same however many people message me.\n\n4. Canva\nClaude makes my carousels, Reel covers and Pins in my own fonts and colors. I give the notes, Claude makes the changes.\n\n5. Website themes and premium website builders\nClaude coded the whole theme for my soap shop, plus the pages on my business website. When I want something changed, I just ask.\n\n6. Paid form builders\nMy contact form, wholesale order form and email signup box are all custom. The contact form even filters out sales pitches.\n\nWhat I still pay for: my Claude plan, web hosting, that $6 server and card processing fees.\n\nIf you want to try this, start with the one subscription that annoys you most. Write down the features you really use, then ask Claude to build only those.\n\nWhich one would you replace first? Save this list for the next time you're looking for ways to use Claude AI to cut software costs in your small business.",
+     "title": "",
+     "bufferId": "",
+     "page": "",
+     "byHand": true
+    },
+    "tiktok": null,
+    "youtube": null,
+    "pinterest": null
+   }
+  },
+  {
    "id": "dc050c8cacd5",
    "title": "How I replaced ManyChat with Claude (carousel)",
    "format": "Carousel",
