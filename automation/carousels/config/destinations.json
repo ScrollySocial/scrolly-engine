@@ -207,13 +207,13 @@
     },
     {
       "keyword": "WHOLESALE",
-      "freebie": "Prompt for Claude to build your own wholesale page. Source automation/carousels/posts/2026-12-16-goodbye-faire/freebie/wholesale-page-prompt.md",
-      "url": "",
+      "freebie": "Prompt for Claude to build your own wholesale page (.md file in a zip), WP media 2321. Source automation/carousels/posts/2026-12-16-goodbye-faire/freebie/wholesale-page-prompt.md",
+      "url": "https://theambitiondepartment.com/wp-content/uploads/2026/12/wholesale-page-prompt.zip",
       "leadsTo": "",
-      "live": false,
-      "dmApproved": false,
+      "live": true,
+      "dmApproved": true,
       "dm": "Here's the prompt for your own wholesale page. Fill in the brackets with your prices and minimum, then paste it into Claude. {url}",
-      "_note": "Draft 2026-12-16 for the Goodbye FAIRE carousel. Needs Mercedes's OK on the word, the prompt and the DM; then upload, and set up as email signup like DESIGN."
+      "_note": "Mercedes OK'd the word, prompt and DM 2026-12-16. Live on her dashboard the same day: email signup like DESIGN (reply READY, signup page /inbox/s/WHOLESALE, MailerLite group 'Freebie: WHOLESALE' 207064724301415717, 60-min reminder). For the Goodbye FAIRE carousel. WP media 2322 is an identical accidental double upload."
     }
   ],
   "engagementCtas": [

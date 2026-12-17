@@ -221,6 +221,43 @@
       "plannerId": "dc050c8cacd5",
       "notionUrl": null,
       "status": "approved"
+    },
+    {
+      "id": "2026-12-16-goodbye-faire",
+      "date": "2026-12-17",
+      "style": "D",
+      "format": null,
+      "palette": "navy",
+      "reader": "Handmade and product sellers who sell wholesale on FAIRE, or think they have to",
+      "problem": "FAIRE takes 15% of every order it brings in, plus $10 on a new shop's first order",
+      "outcome": "They see every part of a self-serve wholesale page and can ask Claude to build one",
+      "topic": "Goodbye FAIRE: inside my own wholesale page built with Claude",
+      "mainPoint": "One page on your own site can take wholesale orders, enforce your minimum, handle resale certificates and collect payment with no commission",
+      "structure": "two hooks, the fee, then one order followed from footer link to checkout, then the honest limit",
+      "ending": "Comment WHOLESALE for the prompt",
+      "hook": "Claude replaced FAIRE",
+      "slide2": "Goodbye FAIRE. You don't need it anymore, here's why...",
+      "slides": 11,
+      "cta": {
+        "type": "comment",
+        "keyword": "WHOLESALE",
+        "freebie": "freebie/wholesale-page-prompt.md",
+        "_note": "Keyword live 2026-12-16"
+      },
+      "tigerNod": null,
+      "hashtags": [
+        "#wholesale",
+        "#handmadebusiness",
+        "#smallbusinesstips"
+      ],
+      "media": [
+        "wholesale-portal-recording-MPNT9117.mp4",
+        "IMG_2508.MOV",
+        "cutting clips.mp4"
+      ],
+      "plannerId": "6c1be944dfd4",
+      "notionUrl": null,
+      "status": "approved"
     }
   ]
 }
