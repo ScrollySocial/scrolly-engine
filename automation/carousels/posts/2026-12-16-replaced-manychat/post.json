@@ -12,69 +12,69 @@
     "structure": "two hooks, cost chart, how it runs, then five real product screens",
     "ending": "Comment CHATTY for the guide",
     "slide2Check": "Her line: $6 in giant type plus the YouTube surprise; works as a cover without slide 1",
-    "look": "Blue and white, left-aligned (her ask). Message-bubble words, real screens from capture.mjs, art in art.mjs. Differs from 2026-12-08-pinned-chat-manager: that one tells why she built it and the price, this one shows what's inside."
+    "look": "Blue and white, left-aligned (her ask). v2 after her note that v1's cobalt was hard on the eyes and a tiny bit boring: painted skies and Hokusai's Great Wave in soft blues, envelopes as messages, real screens from capture.mjs. Art in assets.py + art.mjs. Differs from 2026-12-08-pinned-chat-manager: that one tells why she built it and the price, this one shows what's inside."
   },
   "media": {},
   "slides": [
     {
       "layout": "image",
-      "media": "ee5ff9c94e",
+      "media": "75f6bc590a",
       "text": "How I replaced ManyChat with Claude",
-      "design": "cover, chat bubbles"
+      "design": "cover, painted sky + envelopes"
     },
     {
       "layout": "image",
-      "media": "c95b3bcabe",
+      "media": "6432481999",
       "text": "I built my own version of ManyChat for $6 a month... oh and it works with YouTube too...",
-      "design": "giant number"
+      "design": "wave-filled number"
     },
     {
       "layout": "image",
-      "media": "c55587ebab",
-      "text": "ManyChat costs more as more people message you. ManyChat a month: $17 for 250 people, $39 for 2,500, $99 for 7,500, $199 for 25,000. Mine: $6 at every size.",
-      "design": "bar chart"
+      "media": "fca8dff3aa",
+      "text": "ManyChat costs more as more people message you. $17 for 250 people, $39 for 2,500, $99 for 7,500, $199 for 25,000. Mine stays at $6.",
+      "design": "prices climbing the wave"
     },
     {
       "layout": "image",
-      "media": "80e574da31",
+      "media": "c7d8483ba3",
       "text": "What runs it instead: Claude builds it. n8n runs it on your own $6 a month server, on day and night. Instagram sends it through its official API, so it's allowed.",
       "design": "three parts"
     },
     {
       "layout": "image",
-      "media": "40bd40a1d0",
+      "media": "1383a6cd67",
       "text": "They comment a word. It sends the DM. They say READY, and if they forget, it reminds them.",
       "design": "phone DM"
     },
     {
       "layout": "image",
-      "media": "e73c7ca5e3",
+      "media": "72e0766899",
       "text": "Their email joins your list. They type it in, the freebie opens right away, and you can write to them again. Works with MailerLite, Kit, Mailchimp, beehiiv and Flodesk.",
-      "design": "signup form"
+      "design": "form in envelope"
     },
     {
       "layout": "image",
-      "media": "5b77d0fbb3",
+      "media": "27ee0410b0",
       "text": "It answers YouTube comments too. YouTube has no DMs, so the link goes in a public reply. ManyChat doesn't do YouTube. One tick turns it on.",
       "design": "YouTube reply"
     },
     {
       "layout": "image",
-      "media": "c88ff5cb20",
+      "media": "9bb11893ff",
       "text": "Every comment and DM in one inbox. Instagram, YouTube and TikTok. TikTok doesn't allow automatic replies, so you paste those in yourself.",
-      "design": "inbox"
+      "design": "inbox + envelopes"
     },
     {
       "layout": "image",
-      "media": "e61b941004",
+      "media": "9e7405045d",
       "text": "Want it to look different? Ask Claude. It's your own copy of the software. Change the colors, add a chart, add a feature.",
-      "design": "two looks"
+      "design": "dashboard matches painting"
     },
     {
       "layout": "image",
-      "media": "5bb1d053d4",
+      "media": "209124facb",
       "text": "Comment CHATTY. I'll send you my full guide to replacing ManyChat with Claude: what it does, what it costs, the setup traps. Build your own from it, or copy the one I built.",
-      "design": "CTA"
+      "design": "CTA sky"
     }
   ],
   "cta": {

@@ -14,7 +14,7 @@ const tmp = mkdtempSync(path.join(os.tmpdir(), 'cm-shots-'));
 const cfg = path.join(tmp, 'config'), data = path.join(tmp, 'data');
 seed(cfg, data);
 const edit = (f, fn) => writeFileSync(f, fn(readFileSync(f, 'utf8')));
-edit(path.join(cfg, 'profile.json'), (t) => { const p = JSON.parse(t); p.look = { background: '#e8f2ff', card: '#ffffff', text: '#0a1930', muted: '#4a5a75', button: '#1457d9', buttonText: '#ffffff', headingFont: 'Jost', bodyFont: 'Jost', fontsUrl: 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap' }; return JSON.stringify(p); });
+edit(path.join(cfg, 'profile.json'), (t) => { const p = JSON.parse(t); p.look = { background: '#edf4fb', card: '#ffffff', text: '#1b335a', muted: '#4a5a75', button: '#3f6da3', buttonText: '#ffffff', headingFont: 'Jost', bodyFont: 'Jost', fontsUrl: 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap' }; return JSON.stringify(p); });
 edit(path.join(data, 'inbox.json'), (t) => t.replace(/\.demo"/g, '"').replace(/colour/g, 'color'));
 // the YouTube box ticked, the way Mercedes runs hers
 edit(path.join(cfg, 'keywords-all.json'), (t) => { const k = JSON.parse(t); k.keywords[0].where.ytComments = true; k.keywords[0].yt = { text: 'Here you go! Grab it here: {link}' }; return JSON.stringify(k); });
@@ -23,7 +23,7 @@ const b = await launch();
 try {
   await new Promise((r) => setTimeout(r, 1500));
   const p = await b.newPage();
-  const open = async (url, w, h = 900, s = 3) => { await p.setViewport({ width: w, height: h, deviceScaleFactor: s }); await p.goto('about:blank'); await p.goto('http://localhost:5698/inbox' + url); await new Promise((r) => setTimeout(r, 1200)); await p.evaluate(() => { for (const e of document.querySelectorAll('span')) if (/: signed up$/.test(e.textContent) && !e.children.length) Object.assign(e.style, { background: '#dcebff', color: '#0a1930' }); return document.fonts.ready.then(() => 1); }); };
+  const open = async (url, w, h = 900, s = 3) => { await p.setViewport({ width: w, height: h, deviceScaleFactor: s }); await p.goto('about:blank'); await p.goto('http://localhost:5698/inbox' + url); await new Promise((r) => setTimeout(r, 1200)); await p.evaluate(() => { for (const e of document.querySelectorAll('span')) if (/: signed up$/.test(e.textContent) && !e.children.length) Object.assign(e.style, { background: '#dcebff', color: '#1b335a' }); for (const e of document.querySelectorAll('body *')) { const [r, g, b] = getComputedStyle(e).color.match(/\d+/g).map(Number); if (g > r + 30 && g > b + 15) e.style.color = '#3f6da3'; } return document.fonts.ready.then(() => 1); }); };
   // smallest element whose box holds all these texts
   const box = async (name, texts) => {
     const h = await p.evaluateHandle((ts) => [...document.querySelectorAll('body *')].filter((e) => ts.every((t) => e.textContent.includes(t)) && e.offsetWidth > 250).sort((a, c) => a.offsetWidth * a.offsetHeight - c.offsetWidth * c.offsetHeight)[0], texts);
@@ -40,10 +40,10 @@ try {
   const hide = () => p.evaluate(() => { const d = [...document.querySelectorAll('body *')].find((e) => e.children.length < 3 && e.textContent.startsWith('Demo: a made-up shop')); if (d) d.style.display = 'none'; });
   const base = { buttonText: '#ffffff', headingFont: 'Jost', bodyFont: 'Jost', fontsUrl: 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap' };
   for (const [name, look] of Object.entries({
-    'look-light': { background: '#e8f2ff', card: '#ffffff', text: '#0a1930', muted: '#4a5a75', button: '#1457d9' },
-    'look-sky': { background: '#4da3ff', card: '#ffffff', text: '#0a1930', muted: '#4a5a75', button: '#0a1930' },
+    'look-light': { background: '#edf4fb', card: '#ffffff', text: '#1b335a', muted: '#4a5a75', button: '#3f6da3' },
+    'look-sky': { background: '#a9cdea', card: '#ffffff', text: '#1b335a', muted: '#4a5a75', button: '#1b335a' },
   })) {
     edit(path.join(cfg, 'profile.json'), (t) => JSON.stringify({ ...JSON.parse(t), look: { ...base, ...look } }));
-    await open('#stats', 400, 630, 3); await hide(); await p.screenshot({ path: path.join(HERE, 'shots', name + '.png') });
+    await open('#stats', 400, 775, 3); await hide(); await p.screenshot({ path: path.join(HERE, 'shots', name + '.png') });
   }
 } finally { await b.close(); srv.kill(); }

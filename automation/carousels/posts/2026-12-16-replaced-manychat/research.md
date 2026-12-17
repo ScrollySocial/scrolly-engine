@@ -10,3 +10,5 @@
 | CHATTY sends the guide | config/destinations.json | live: true, dmApproved: true |
 
 Screens: demo shop "Bloom Studio", made-up people and numbers (said in the caption).
+
+Art (public domain, The Met Open Access): Hokusai, Under the Wave off Kanagawa (45434); Sisley (901617, 437680); Pissarro (437299). Recoloured in assets.py.
