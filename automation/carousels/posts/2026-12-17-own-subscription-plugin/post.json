@@ -1,0 +1,105 @@
+{
+  "id": "2026-12-17-own-subscription-plugin",
+  "style": "D",
+  "palette": "offwhite",
+  "brief": {
+    "source": "Mercedes's topic (2026-12-17). Facts from the Provincial Goods project: website/theme-src/subscribe*.php, the Sudsy Day project memory (build + Stripe test 2026-11-24), the live bar page sudsyday.com/product/crimson-cinnamon/ (captured 2026-12-17), WooCommerce.com and wordpress.org/plugins/subscription/. See research.md",
+    "reader": "Product sellers on WordPress/WooCommerce who want subscriptions but balk at a yearly plugin fee",
+    "problem": "The official WooCommerce Subscriptions extension is $279 a year, and free plugins don't do everything a small shop needs",
+    "outcome": "They see exactly what a free plugin plus Claude-built code can do, the honest upkeep cost, and can get the prompt",
+    "topic": "Why I built my own subscription plugin for my soap shop",
+    "mainPoint": "A free subscription plugin handles the payments; Claude can build the shop-specific parts on top, with no yearly fee, as long as you test after updates",
+    "structure": "two hooks, what the free one lacked, then the five things Claude built shown one by one, the test, the honest catch",
+    "ending": "Comment SUBSCRIBE for the prompt (keyword not live yet, needs Mercedes's OK)",
+    "slide2Check": "$279 a year in giant type plus 'So I used a free one and had Claude build the rest': works as a cover without slide 1",
+    "look": "Fresh for this post: powder blue + navy, hard edges, her real Sudsy Day bar cut-outs as one idea (bars landing on a month calendar = subscription), real Subscribe box captured from the live site. No skies/envelopes (ManyChat post), no faces. Art in art.mjs. Sibling of 2026-12-16-goodbye-faire (same 'Claude replaced a paid tool' angle, different tool and product)."
+  },
+  "media": {},
+  "slides": [
+    {
+      "layout": "image",
+      "media": "f8928219ef",
+      "text": "Why I built my own subscription plugin (for my soap shop)",
+      "design": "cover, bars on a month calendar"
+    },
+    {
+      "layout": "image",
+      "media": "444f3adea4",
+      "text": "The official plugin costs $279 a year. So I used a free one and had Claude build the rest.",
+      "design": "giant $279, three bars"
+    },
+    {
+      "layout": "image",
+      "media": "ce239d21b4",
+      "text": "The free plugin runs the payments. It didn't: let customers pick every 1, 2 or 3 months; mix any scents in one subscription; put subscription and one-time bars in one bag; let them skip an order or change the date; add my shipping rules to every renewal. Claude built all five on top of it.",
+      "design": "checklist"
+    },
+    {
+      "layout": "image",
+      "media": "4a5a0778c7",
+      "text": "One tick on any bar page. They pick every month, 2 months or 3, and save $1 a bar.",
+      "design": "real Subscribe box from sudsyday.com"
+    },
+    {
+      "layout": "image",
+      "media": "e141359875",
+      "text": "Any mix of scents. One subscription. Every bar is $1 off, and 3 or more get my bundle price too. That price stays locked in on every renewal.",
+      "design": "bars x2 x1 x1"
+    },
+    {
+      "layout": "image",
+      "media": "61dcfbfa7d",
+      "text": "One checkout for everything: subscription bars, one-time bars and a soap bag. No account needed first. Checkout makes one for them, so they can manage it later.",
+      "design": "checklist + bar"
+    },
+    {
+      "layout": "image",
+      "media": "24238c612d",
+      "text": "They change it themselves. In My Account, next to Cancel: Skip next order, Change date, Change your bars. No email to me needed.",
+      "design": "My Account buttons (real labels)"
+    },
+    {
+      "layout": "image",
+      "media": "3bfb3b7aa6",
+      "text": "Changes lock 2 days before the next order, so the order I'm packing doesn't change under me. I only get an email if they change it while an order is paid and waiting to ship.",
+      "design": "two-week calendar"
+    },
+    {
+      "layout": "image",
+      "media": "89829f2635",
+      "text": "Every renewal follows my shipping rules. $50 and over ships free. Under that, it adds $7.95. Alaska, Hawaii and U.S. territories get their own rate.",
+      "design": "big $50"
+    },
+    {
+      "layout": "image",
+      "media": "9d236cb29f",
+      "text": "Then I tested it. Claude placed a test order on a Stripe test card, then made the renewal happen early. The renewal charged the saved card by itself, kept the scents, and added shipping and tax. Then we refunded both.",
+      "design": "checklist"
+    },
+    {
+      "layout": "image",
+      "media": "5878a50652",
+      "text": "The catch: custom code is yours to look after. When the free plugin updates, run a test renewal again before you trust it. If you sell one product on one schedule, the free plugin alone may be enough.",
+      "design": "navy, honest limit"
+    },
+    {
+      "layout": "image",
+      "media": "dc51a502e2",
+      "text": "Comment SUBSCRIBE. I'll send you the prompt I'd give Claude to build subscriptions like mine.",
+      "design": "CTA, bars on repeat"
+    }
+  ],
+  "cta": {
+    "type": "comment",
+    "keyword": "SUBSCRIBE",
+    "freebie": "freebie/subscriptions-prompt.md",
+    "_note": "NOT live: needs Mercedes's OK, a prompt file, a DM and a MailerLite group like WHOLESALE"
+  },
+  "tigerNod": null,
+  "caption": "Comment SUBSCRIBE and I'll send you the prompt I'd give Claude to build subscriptions like mine. This is Subscribe & Save on my soap shop, Sudsy Day, which runs on WordPress and WooCommerce.\n\nThe free plugin is WPSubscription. It handles the Stripe auto-renewals, and Claude wrote the extra parts as code in my theme, so I pay no yearly plugin fee. You do need a paid Claude plan to build it and make changes.\n\nThe $279 is WooCommerce's own Subscriptions extension, 1-year plan, as listed on WooCommerce.com in December 2026. If you want a company to fix it when something breaks, that's what the fee buys you.\n\nDo you sell anything people run out of?",
+  "hashtags": [
+    "#woocommerce",
+    "#smallbusinesstips",
+    "#handmadebusiness"
+  ]
+}

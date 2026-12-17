@@ -1,0 +1,107 @@
+{
+  "builtAt": "2026-12-17T22:23:32.595Z",
+  "exportDir": "C:\\Users\\merce\\OneDrive\\Scrolly Media\\exports\\carousels\\2026-12-17-own-subscription-plugin",
+  "mediaUsed": [
+    "f8928219ef",
+    "444f3adea4",
+    "ce239d21b4",
+    "4a5a0778c7",
+    "e141359875",
+    "61dcfbfa7d",
+    "24238c612d",
+    "3bfb3b7aa6",
+    "89829f2635",
+    "9d236cb29f",
+    "5878a50652",
+    "dc51a502e2"
+  ],
+  "fit": [
+    {
+      "i": 0,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 1,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 2,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 3,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 4,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 5,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 6,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 7,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 8,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 9,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 10,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 11,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    }
+  ],
+  "problems": [
+    "font \"Instrument Serif\" did not load (offline? sandbox?)"
+  ]
+}
