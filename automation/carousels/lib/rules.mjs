@@ -119,7 +119,7 @@ export function lint(post) {
   // Caption + hashtags
   if (!post.caption || post.caption.length < 200) Wn('caption is short; it should add context, an example, a caveat or an application');
   const tags = post.hashtags || [];
-  if (tags.length !== brand.hashtagsPerPost) E(`${tags.length} hashtags; exactly ${brand.hashtagsPerPost} required`);
+  if (tags.length && tags.length !== brand.hashtagsPerPost) E(`${tags.length} hashtags; use ${brand.hashtagsPerPost}, or none when Mercedes asks for none`);
   tags.forEach((t) => { if (!/^#[A-Za-z0-9_]+$/.test(t)) E(`bad hashtag "${t}"`); });
   if (/#\w/.test(post.caption || '')) E('hashtags belong in post.hashtags, not inside the caption text');
 

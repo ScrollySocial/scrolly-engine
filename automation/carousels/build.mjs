@@ -65,7 +65,7 @@ for (const [i, el] of sections.entries()) await el.screenshot({ path: path.join(
 await browser.close();
 
 // 3. Caption + preview
-const caption = `${post.caption.trim()}\n\n${post.hashtags.join(' ')}`;
+const caption = `${post.caption.trim()}\n\n${post.hashtags.join(' ')}`.trim();
 writeFileSync(path.join(out, 'caption.txt'), caption);
 const pngs = post.slides.map((_, i) => `slide-${String(i + 1).padStart(2, '0')}.png`);
 writeFileSync(path.join(out, 'preview.html'), `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
