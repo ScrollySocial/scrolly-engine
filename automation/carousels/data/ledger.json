@@ -179,6 +179,48 @@
       "plannerId": "c1078f780db5",
       "notionUrl": null,
       "status": "approved"
+    },
+    {
+      "id": "2026-12-16-replaced-manychat",
+      "date": "2026-12-17",
+      "style": "D",
+      "format": null,
+      "palette": "offwhite",
+      "reader": "Small business owners and creators paying for ManyChat, or put off by its price",
+      "problem": "ManyChat's price climbs with the number of people who message you, and it has no YouTube",
+      "outcome": "They see what a Claude-built version does and costs, and how to get the guide",
+      "topic": "How I replaced ManyChat with Claude: what's inside my prebuilt version",
+      "mainPoint": "Your own comment-to-DM tool does the main ManyChat jobs for a flat $6 a month, plus YouTube",
+      "structure": "two hooks, cost chart, how it runs, then five real product screens",
+      "ending": "Comment CHATTY for the guide",
+      "hook": "How I replaced ManyChat with Claude",
+      "slide2": "I built my own version of ManyChat for $6 a month... oh and it works with YouTube too...",
+      "slides": 10,
+      "cta": {
+        "type": "comment",
+        "keyword": "CHATTY"
+      },
+      "tigerNod": null,
+      "hashtags": [
+        "#manychat",
+        "#claudeai",
+        "#smallbusinesstips"
+      ],
+      "media": [
+        "75f6bc590a",
+        "a226601855",
+        "732407cd8c",
+        "c7d8483ba3",
+        "1383a6cd67",
+        "72e0766899",
+        "27ee0410b0",
+        "9bb11893ff",
+        "2e3b95c127",
+        "209124facb"
+      ],
+      "plannerId": "dc050c8cacd5",
+      "notionUrl": null,
+      "status": "approved"
     }
   ]
 }
