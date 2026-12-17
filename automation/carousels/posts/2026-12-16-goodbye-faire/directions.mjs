@@ -37,6 +37,11 @@ S.c1 = C(150, 0, 'cut_2508_113', 1080, -60, -590, `${st('CLAUDE REPLACED', 150, 
 S.c2 = C(978, -300, 'cut_2508_133', 1080, 0, -400, `${st('GOODBYE', 150, 60, 66, { c: '#fff', n: 28, w: 0, r: -3 })}${st('FAIRE', 210, 560, 22, { n: 30, w: 50, r: -3 })}${st('YOU DON’T NEED IT', 118, 130, 1070, { c: '#fff', w: 0, n: 26, r: -2 })}${st('HERE’S WHY...', 170, 140, 1216, { r: -2, n: 22, w: 38 })}`, [150, 480, 780]);
 S.c3 = `${awn}${phone(262, 60, 330, 800, -330)}${st('SHOPS PICK THEIR', 110, 50, 34, { c: '#fff', n: 26, w: 0 })}${st('OWN SCENTS', 150, 50, 160, { n: 26, w: 46 })}${img('me/cut_2506_223.png', 760, 400, 420)}`;
 
+// Cover face options (her pick decides the cover clip): [centre x, centre y] of her face as fractions of the frame
+const FACES = [[.59, .489], [.598, .468], [.562, .485], [.604, .502], [.58, .54], [.604, .54]];
+FACES.forEach(([cx, cy], i) => { const w = 1270, h = w * 16 / 9, fx = Math.max(540, 1082 - (1 - cx) * w);
+  S['f' + (i + 1)] = img(`me/face${i + 1}.png`, w, fx - cx * w, 440 - cy * h) + st('CLAUDE REPLACED', 138, 100, 866, { c: '#fff', w: 0, n: 26, r: -3 }) + st('FAIRE', 360, 170, 1020, { r: -3, n: 30, w: 58 }); });
+
 const html = `<!doctype html><meta charset="utf8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Jost:wght@500;600;700&display=block"><style>
 *{margin:0;padding:0;box-sizing:border-box}.s{position:relative;width:1080px;height:1440px;overflow:hidden;background:${SKY};font-family:Jost}.ab{position:absolute}
 .st{position:absolute;font-family:Anton;line-height:1;white-space:nowrap;letter-spacing:.005em}.st>*{font-style:normal;font-weight:400;text-decoration:none;-webkit-text-stroke-linejoin:round;paint-order:stroke fill}
