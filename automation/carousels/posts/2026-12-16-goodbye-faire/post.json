@@ -12,7 +12,7 @@
     "structure": "two hooks, the fee, then one order followed from footer link to checkout, then the honest limit",
     "ending": "Comment WHOLESALE for the prompt",
     "slide2Check": "Her line 'Goodbye FAIRE. You don't need it anymore, here's why...' with FAIRE falling off; works without slide 1",
-    "look": "v3, direction 1, picked by Mercedes: her own striped-sweater video with her Reel-cover lettering (Anton, navy and white edges), face 1 on the cover, then 5, then 6. Demo slides = her recording full width under a solid navy header with her reacting in a circle. No fades or glow. Art in art.mjs."
+    "look": "v4, direction 1, picked by Mercedes: her three chosen striped-sweater frames (the only faces) with her Reel-cover lettering (Anton, navy and white edges), face 1 on the cover, then 5, then 6. Demo slides = her recording full width under a solid navy header. No fades or glow. Art in art.mjs."
   },
   "media": {},
   "slides": [
@@ -20,21 +20,21 @@
       "layout": "image",
       "media": null,
       "text": "Claude replaced FAIRE",
-      "design": "her video, face 1",
+      "design": "her photo, face 1",
       "video": true
     },
     {
       "layout": "image",
       "media": "recording",
       "text": "Goodbye FAIRE. You don't need it anymore, here's why...",
-      "design": "her video, face 5, FAIRE falls off",
+      "design": "her photo, face 5, FAIRE falls off",
       "video": true
     },
     {
       "layout": "image",
       "media": null,
       "text": "FAIRE's cut of one $108 order: $26.20. That's from a new shop: 15% commission plus a one-time $10. Then 15% again every time they reorder.",
-      "design": "her video, face 6",
+      "design": "her photo, face 6",
       "video": true
     },
     {
@@ -83,14 +83,14 @@
       "layout": "image",
       "media": null,
       "text": "Your page can't find new shops. FAIRE does that part. Without it, you do: Send the link to 10 shops you love. Tell Airbnb hosts and wedding planners. Put it in your footer, bio and packages.",
-      "design": "her video + list",
+      "design": "slicing soap + list",
       "video": true
     },
     {
       "layout": "image",
       "media": null,
       "text": "Comment WHOLESALE. I'll send you the prompt I'd give Claude to build a wholesale checkout like mine.",
-      "design": "her video, CTA",
+      "design": "order form, CTA",
       "video": true
     }
   ],
