@@ -214,6 +214,16 @@
       "dmApproved": true,
       "dm": "Here's the prompt for your own wholesale page. Fill in the brackets with your prices and minimum, then paste it into Claude. {url}",
       "_note": "Mercedes OK'd the word, prompt and DM 2026-12-16. Live on her dashboard the same day: email signup like DESIGN (reply READY, signup page /inbox/s/WHOLESALE, MailerLite group 'Freebie: WHOLESALE' 207064724301415717, 60-min reminder). For the Goodbye FAIRE carousel. WP media 2322 is an identical accidental double upload."
+    },
+    {
+      "keyword": "COLORS",
+      "freebie": "Prompt for Claude to check a website's color contrast against WCAG 2.1 AA (.md file in a zip), WP media 2329. Source automation/carousels/freebies/colors/website-color-contrast-prompt.md",
+      "url": "https://theambitiondepartment.com/wp-content/uploads/2026/12/website-color-contrast-prompt.zip",
+      "leadsTo": "",
+      "live": true,
+      "dmApproved": true,
+      "dm": "Here's the prompt for checking your website's colors. Fill in the brackets, then paste it into Claude. It measures every text and button color against the contrast rules (WCAG 2.1 AA) and suggests fixes that keep your brand look. {url}",
+      "_note": "Mercedes asked for it 2026-12-17. Live on her dashboard the same day: email signup like DESIGN (reply READY, signup page /inbox/s/COLORS, MailerLite group Freebie: COLORS 207147803096384601, 60-min reminder). No post uses it yet. Server backup: config/keywords-all.before-colors-2026-12-17.json"
     }
   ],
   "engagementCtas": [
