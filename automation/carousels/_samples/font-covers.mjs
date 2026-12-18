@@ -95,15 +95,14 @@ const chRow = (t, px, c, extra = '') => `<div class="fit lk" style="font-family:
 function title3({ top, c, outline = 0, swap = false }) {
   const o = outline ? OL(outline) : '';
   const rows = swap
-    ? chRow('ManyChat', 205, c, o + 'margin-right:70px') + msRow('{A.tail}l{t.loop}ernative', 220, c, o + (outline ? 'margin-top:-20px' : 'margin-top:34px') + ';padding-bottom:40px')
+    ? chRow('ManyChat', 205, c, o + 'margin-right:70px') + msRow('{A.tail}l{t.loop}ernative', 220, c, o + (outline ? 'margin-top:12px' : 'margin-top:34px') + ';padding-bottom:40px')
     : msRow('{M.curl}anyCha{t.end}', 250, c, o) + msRow('{A.tail}l{t.loop}ernative', 220, c, o + 'margin-top:-18px;padding-bottom:40px');
-  return `${MS('What you actually', 104, 'color:' + top + ';' + (outline ? OL(outline * 0.6) : ''))}${MS('get with my', 104, 'color:' + top + ';margin-bottom:40px;' + (outline ? OL(outline * 0.6) : ''))}<div style="display:flex;flex-direction:column;align-items:center">${rows}</div>`;
+  return `${MS('What you actually', 104, 'color:' + top + ';')}${MS('get with my', 104, 'color:' + top + ';margin-bottom:40px;')}<div style="display:flex;flex-direction:column;align-items:center">${rows}</div>`;
 }
-const note3 = (c, outline) => `<div style="margin-top:70px">${NOTE('all in one download', 76, c, outline ? OL(10) : '')}</div>`;
+const note3 = (c, outline) => `<div style="margin-top:70px">${NOTE('all in one download', 76, c)}</div>`;
 const COVERS3 = [
   ['One colour, sky', slide(PALE, NAVY, `${mid(title3({ top: NAVY, c: DENIM }) + note3(NAVY))}`)],
   ['One colour, navy ground', slide(NAVY, WHITE, `${mid(title3({ top: WHITE, c: POWDER }) + note3(POWDER))}`)],
-  ['White outline, navy', slide(PALE, NAVY, `${mid(title3({ top: NAVY, c: NAVY, outline: 20 }) + note3(NAVY, true))}`)],
   ['White outline, sky', slide(PALE, NAVY, `${mid(title3({ top: NAVY, c: DENIM, outline: 20 }) + note3(NAVY, true))}`)],
   ['Swapped: Chocolate ManyChat', slide(WHITE, NAVY, `${mid(title3({ top: NAVY, c: NAVY, swap: true }) + note3(DENIM))}`)],
   ['Swapped + white outline', slide(PALE, NAVY, `${mid(title3({ top: NAVY, c: DENIM, swap: true, outline: 20 }) + note3(NAVY, true))}`)],
