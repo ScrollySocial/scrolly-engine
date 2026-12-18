@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0a1930; --sky:#4da3ff; --mist:#dfe4f0; --soft:#c4defd; --white:#fff; }
+  * { box-sizing:border-box; margin:0; }
+  body { width:1920px; font-family:Jost, sans-serif; background:#000; }
+  .frame { width:1920px; height:1080px; position:relative; overflow:hidden; }
+  .her { position:absolute; inset:0; background:url(her.jpg) center/cover; }
+  /* captions: white pill, navy text, bottom centre */
+  .cap { position:absolute; left:50%; bottom:64px; transform:translateX(-50%); background:var(--white); color:var(--navy);
+         font:600 46px/1.2 Jost; padding:14px 30px; border-radius:18px; box-shadow:0 6px 24px rgba(10,25,48,.18); white-space:nowrap; }
+  .cap b { background:linear-gradient(transparent 55%, rgba(77,163,255,.55) 55%); font-weight:700; }
+  .label { position:absolute; top:0; left:0; background:var(--navy); color:#fff; font:500 26px Jost; padding:10px 18px; z-index:9; }
+  /* browser window card */
+  .win { position:absolute; background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 30px 70px rgba(10,25,48,.28); }
+  .win .bar { height:44px; background:var(--soft); display:flex; align-items:center; gap:10px; padding:0 18px; }
+  .win .bar i { width:14px; height:14px; border-radius:50%; background:#fff; display:block; }
+  .win .bar span { margin-left:14px; font:500 18px Jost; color:var(--navy); opacity:.75; }
+  .win .shot { background-size:100% auto; background-repeat:no-repeat; }
+  /* A: full screen */
+  .a { background:var(--mist); }
+  .a .win { left:220px; top:70px; width:1480px; }
+  .a .shot { height:800px; background-image:url(../shots/conversation.png); background-position:0 -150px; }
+  .a .pip { position:absolute; right:60px; bottom:170px; width:340px; height:340px; border-radius:28px; background:url(her.jpg) -255px -179px/1020px 574px; border:6px solid #fff; box-shadow:0 20px 50px rgba(10,25,48,.3); }
+  /* B: split */
+  .b { background:var(--mist); }
+  .b .side { position:absolute; left:60px; top:90px; width:820px; height:760px; border-radius:28px; background:url(her.jpg) -390px -290px/1920px 1080px; box-shadow:0 20px 50px rgba(10,25,48,.25); }
+  .b .win { left:940px; top:90px; width:920px; }
+  .b .shot { height:716px; background-image:url(../shots/conversation.png); background-size:155% auto; background-position:-215px -250px; }
+  /* C: phone beside her */
+  .c .phone { position:absolute; right:150px; top:110px; width:400px; height:820px; border-radius:56px; background:#0a1930; padding:16px; box-shadow:0 30px 70px rgba(10,25,48,.35); }
+  .c .phone div { width:100%; height:100%; border-radius:42px; background:url(../shots/signup-phone.png) top/100% auto #fff; }
+</style></head><body>
+<div class="frame"><div class="her"></div><div class="label">1 · Captions on the talking head</div>
+  <div class="cap">Someone comments a <b>keyword</b> under my post</div></div>
+<div class="frame a"><div class="label">2 · Full-screen dashboard (you in a small rounded square)</div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>yourname.duckdns.org/inbox</span></div><div class="shot"></div></div>
+  <div class="pip"></div><div class="cap">and then a few seconds later, a <b>DM</b> arrives</div></div>
+<div class="frame b"><div class="label">3 · Split: you left, dashboard right</div>
+  <div class="side"></div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>yourname.duckdns.org/inbox</span></div><div class="shot"></div></div>
+  <div class="cap">and then a few seconds later, a <b>DM</b> arrives</div></div>
+<div class="frame c"><div class="her"></div><div class="label">4 · Phone pops up beside you</div>
+  <div class="phone"><div></div></div><div class="cap">They sign up with their <b>email</b></div></div>
+</body></html>
