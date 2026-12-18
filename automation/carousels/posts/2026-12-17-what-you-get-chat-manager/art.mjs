@@ -37,6 +37,7 @@ h1{position:absolute;left:80px;line-height:1.04;font-size:92px;${H1}}
 .s.n h1{-webkit-text-stroke:0;text-shadow:none}
 p{position:absolute;left:80px;font-weight:500;font-size:46px;line-height:1.28}
 .hand{font-family:'Covered By Your Grace',cursive;font-weight:400;line-height:1;letter-spacing:0}
+${THEME === 'b' ? `.hand{font-family:Jost,sans-serif;font-weight:700;line-height:1.15;rotate:0deg!important;font-size:44px!important}` : ''}
 .fold{position:absolute}
 .fold .tab{display:inline-block;height:78px;padding:16px 44px 0;border-radius:26px 26px 0 0;font-weight:700;font-size:40px;line-height:1.1;white-space:nowrap}
 .fold .body{border-radius:0 30px 30px 30px;padding:40px;box-shadow:0 22px 44px rgba(27,51,90,.16)}
@@ -51,6 +52,12 @@ const fold = (x, y, w, label, inner, bg = POWDER, ink = NAVY, h = '') => `<div c
 const stack = (x, y, labels) => labels.map(([l, bg, ink], i) => `<div class="fold" style="left:${x + i * 40}px;top:${y + i * 112}px;width:${920 - i * 40}px"><span class="tab" style="background:${bg};color:${ink};margin-left:${i * 120}px">${l}</span><div class="body" style="background:${bg};height:${520 - i * 112}px;box-shadow:0 -6px 20px rgba(27,51,90,.12)"></div></div>`).join('');
 
 const tick = (items, mark = '✓') => items.map(([t, sub]) => `<div style="display:flex;gap:26px;align-items:flex-start;padding:28px 0;border-bottom:3px solid rgba(27,51,90,.12)"><span style="flex:none;width:58px;height:58px;border-radius:50%;background:${NAVY};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:36px">${mark}</span><span style="font-weight:700;font-size:50px;line-height:1.2">${t}${sub ? `<br><span style="font-weight:500;font-size:40px;opacity:.8">${sub}</span>` : ''}</span></div>`).join('');
+const clock = (x, y, d, deg) => { const r = d / 2, c = r, R = r - 40, rad = (g) => (g - 90) * Math.PI / 180;
+  const pt = (g, k) => `${(c + k * Math.cos(rad(g))).toFixed(1)} ${(c + k * Math.sin(rad(g))).toFixed(1)}`;
+  const wedge = deg > 0 ? `<path d="M${c} ${c} L${pt(0, R)} A${R} ${R} 0 ${deg > 180 ? 1 : 0} 1 ${pt(deg, R)} Z" fill="${POWDER}"/>` : '';
+  const ticks = Array.from({ length: 12 }, (_, i) => `<line x1="${pt(i * 30, R - 4).split(' ')[0]}" y1="${pt(i * 30, R - 4).split(' ')[1]}" x2="${pt(i * 30, R - (i % 3 ? 34 : 60)).split(' ')[0]}" y2="${pt(i * 30, R - (i % 3 ? 34 : 60)).split(' ')[1]}" stroke="${NAVY}" stroke-width="${i % 3 ? 10 : 16}" stroke-linecap="round"/>`).join('');
+  const hand = (g, k, w) => `<line x1="${c}" y1="${c}" x2="${pt(g, k).split(' ')[0]}" y2="${pt(g, k).split(' ')[1]}" stroke="${NAVY}" stroke-width="${w}" stroke-linecap="round"/>`;
+  return `<svg class="ab" style="left:${x}px;top:${y}px;filter:drop-shadow(0 24px 40px rgba(27,51,90,.2))" width="${d}" height="${d}" viewBox="0 0 ${d} ${d}"><circle cx="${c}" cy="${c}" r="${r - 14}" fill="#fff" stroke="${NAVY}" stroke-width="26"/>${wedge}${ticks}${hand(deg, R * 0.55, 26)}${hand(deg * 12 % 360, R * 0.8, 16)}<circle cx="${c}" cy="${c}" r="22" fill="${DENIM}"/></svg>`; };
 const slides = [
   // 1 cover: her photo (Nov 4 session) when PHOTO is set
   process.env.PHOTO ? ['photo', `<img class="ab" src="${S(process.env.PHOTO + '.jpg')}" style="left:0;top:0;width:1080px;height:1440px;object-fit:cover;object-position:${process.env.POS || '50% 30%'}">
@@ -65,7 +72,7 @@ const slides = [
       <div style="${DISP};font-size:330px;line-height:.95">$6</div>
       <div style="${DISP};font-size:84px;line-height:1.05">a month!</div></div>
     <div class="ab" style="left:80px;top:860px;width:920px;background:${NAVY};color:#fff;border-radius:34px;padding:40px 48px;font-weight:600;font-size:50px;line-height:1.28;box-shadow:0 22px 44px rgba(27,51,90,.2)">I built my own Comment to DM Software using AI and you can too... here’s how</div>
-    <div class="ab" style="left:80px;top:1250px;background:${NAVY};border-radius:999px;padding:16px 44px 20px;rotate:-2deg;box-shadow:0 12px 26px rgba(27,51,90,.2)"><span class="hand" style="font-size:62px;color:#6cc0ff">Price goes up January 1st</span></div>`],
+    <div class="ab" style="left:80px;top:1250px;background:${NAVY};border-radius:999px;padding:16px 44px 20px;rotate:-2deg;box-shadow:0 12px 26px rgba(27,51,90,.2)"><span style="font-weight:700;font-size:54px;color:#6cc0ff">Price goes up January 1st</span></div>`],
   // 3 it's instructions for Claude
   ['', `<h1 style="top:84px;font-size:80px">It’s a set of instructions<br>for Claude.</h1>
     <p style="top:330px;width:920px">You open the download in Claude and say one sentence. Claude follows the steps to build a comment-to-DM chatbot that’s yours.</p>
@@ -81,11 +88,11 @@ const slides = [
     <div class="ab hand" style="left:84px;top:500px;font-size:60px;color:${DENIM};rotate:-2deg">your part:</div>
     ${[['1', 'Sign in'], ['2', 'Paste a few keys'], ['3', 'Click approve']].map(([n, t], i) => `<div class="ab" style="left:${80 + i * 60}px;top:${600 + i * 190}px;display:flex;align-items:center;gap:34px;background:${i === 2 ? NAVY : '#fff'};color:${i === 2 ? '#fff' : NAVY};border-radius:999px;padding:20px 56px 20px 22px;box-shadow:0 14px 30px rgba(27,51,90,.16)"><span style="${DISP};width:110px;height:110px;border-radius:50%;background:${i === 2 ? DENIM : PALE};color:${i === 2 ? '#fff' : NAVY};display:flex;align-items:center;justify-content:center;font-size:66px">${n}</span><span style="font-weight:700;font-size:56px">${t}</span></div>`).join('')}
     <div class="ab hand" style="left:84px;top:1230px;font-size:58px;color:${DENIM};rotate:-2deg">no code to write</div>`],
-  // 6 about an hour
+  // 6 about an hour: a clock with the hour from 12 to 1 shaded (HAND env = hour-hand angle, for a video version)
   ['', `<h1 style="top:84px;font-size:86px">How long it takes:</h1>
-    <div class="ab" style="left:70px;top:250px;${DISP};font-size:420px;line-height:1;color:${NAVY}">1 hr</div>
-    <p style="top:760px;width:920px">Plan on about an hour, start to finish. Then it runs day and night without Claude.</p>
-    ${stack(80, 1080, [['done', NAVY, '#fff']])}`],
+    ${clock(250, 260, 580, +(process.env.HAND ?? 30))}
+    <div class="ab" style="left:540px;top:930px;translate:-50% 0;white-space:nowrap;background:${NAVY};color:#fff;border-radius:999px;padding:14px 48px 20px;${DISP};font-size:60px;-webkit-text-stroke:0">about 1 hour</div>
+    <p style="top:1080px;width:920px;font-size:48px;font-weight:600">Plan on about an hour, start to finish. Then it runs day and night without Claude.</p>`],
   // 7 stuck?
   ['', `<h1 style="top:84px;font-size:86px">Get stuck?</h1>
     ${fold(80, 280, 920, 'the help', tick([['Troubleshooting steps', 'Claude reads the error, looks up what changed and fixes it'], ['A guide with photos', '35 of my screenshots, every trap in a warning box'], ['A help email just for customers', 'if all else fails']]), PALE)}`],
