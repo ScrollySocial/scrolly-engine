@@ -68,14 +68,26 @@ const DECIDE = [
   ['bromello + Little', MS, BRC, LIT], ['bromello + Covered By Your Grace', MS, BRC, COV],
   ['Baby Aletha + Little', MS, BAC, LIT], ['Baby Aletha + Covered By Your Grace', MS, BAC, COV],
 ];
-const LIST = { seventies: SEVENTIES, picks: PICKS, decide: DECIDE }[process.env.SET] || SETS;
+// SET=notes: she likes Little's readability and Covered By Your Grace's handwritten feel (2026-12-18), so: mixed-case
+// handwriting fonts that stay readable. SET=para: Quicksand against three other rounded/soft paragraph fonts.
+const NOTES = [
+  ['Little (now)', MS, CHO, LIT], ['Covered By Your Grace (now)', MS, CHO, COV],
+  ['Playpen Sans', MS, CHO, ['Playpen Sans', 500, 0.85]], ['Caveat', MS, CHO, ['Caveat', 600, 1.05]],
+  ['Gloria Hallelujah', MS, CHO, ['Gloria Hallelujah', 400, 0.8]], ['Mynerve', MS, CHO, ['Mynerve', 400, 0.95]],
+  ['Kalam', MS, CHO, ['Kalam', 400, 0.9]], ['Shantell Sans', MS, CHO, ['Shantell Sans', 500, 0.82]],
+];
+const PARA = [
+  ['Quicksand (now)', MS, CHO, COV, null, ['Quicksand', 600, 700]], ['Nunito', MS, CHO, COV, null, ['Nunito', 600, 800]],
+  ['Varela Round', MS, CHO, COV, null, ['Varela Round', 400, 400]], ['Outfit', MS, CHO, COV, null, ['Outfit', 400, 600]],
+];
+const LIST = { seventies: SEVENTIES, picks: PICKS, decide: DECIDE, notes: NOTES, para: PARA }[process.env.SET] || SETS;
 const css = (f, px) => `font-family:'${f[0]}';font-weight:${f[1]};font-size:${Math.round(px * f[2])}px;${f[3] || ''}`;
 const arrow = (w, rot = 0, color = DENIM) => `<svg style="flex:none;rotate:${rot}deg" width="${w}" height="${w * 0.6}" viewBox="0 0 100 60"><path d="M4 44 C 30 54, 62 46, 88 18" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"/><path d="M70 16 L90 15 L86 34" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-function carousel([, B, C, Hd, CAPF]) {
+function carousel([, B, C, Hd, CAPF, P = ['Quicksand', 600, 700]]) {
   const bold = (text, px, extra = '') => `<div class="t fit" style="${css(B, px)};line-height:1.06;${extra}">${B[4](text)}</div>`;
   const cur = (text, px, color = DENIM, extra = '') => `<div class="t fit" style="${css(C, px)};line-height:1.05;color:${color};${extra}">${text}</div>`;
-  const body = (text, px = 46, extra = '') => `<div class="t" style="font-family:Quicksand;font-weight:600;font-size:${px}px;line-height:1.36;${extra}">${text}</div>`;
+  const body = (text, px = 46, extra = '') => `<div class="t" style="font-family:'${P[0]}';font-weight:${P[1]};font-size:${px}px;line-height:1.36;${extra}">${text}</div>`;
   const hand = (text, px, color = DENIM, rot = -10, extra = '') => `<div class="t fit hand" style="display:flex;align-items:center;gap:20px;${css(Hd, px)};line-height:1.12;color:${color};${extra}"><span style="white-space:nowrap">${text}</span>${rot === null ? '' : arrow(140, rot, color)}</div>`;
   const s = (bg, inner, ink = NAVY) => `<div class="s" style="background:${bg};color:${ink}"><div class="col">${inner}</div></div>`;
   return [
@@ -91,7 +103,7 @@ function carousel([, B, C, Hd, CAPF]) {
       <div style="margin-top:auto">${hand('swipe, I’ll show you', 68, DENIM, -8)}</div>`),
     // 3 checklist
     s(PALE, `${bold('What you’ll set up', 104)}
-      <div>${[['Your own reply bot', 'answers comments with a DM, day and night'], ['An inbox', 'every comment and DM in one place'], ['Email signups', 'each keyword adds people to your list'], ['A $6 server', 'that keeps it all running']].map(([t, sub]) => `<div style="display:flex;gap:28px;align-items:flex-start;padding:22px 0;border-bottom:3px solid rgba(27,51,90,.12)"><span style="flex:none;width:60px;height:60px;margin-top:4px;border-radius:50%;background:${WHITE};color:${NAVY};display:flex;align-items:center;justify-content:center;font:800 36px/1 Quicksand">✓</span><div>${body(`<b style="font-weight:700">${t}</b>`, 50)}${body(sub, 40, 'opacity:.8')}</div></div>`).join('')}</div>
+      <div>${[['Your own reply bot', 'answers comments with a DM, day and night'], ['An inbox', 'every comment and DM in one place'], ['Email signups', 'each keyword adds people to your list'], ['A $6 server', 'that keeps it all running']].map(([t, sub]) => `<div style="display:flex;gap:28px;align-items:flex-start;padding:22px 0;border-bottom:3px solid rgba(27,51,90,.12)"><span style="flex:none;width:60px;height:60px;margin-top:4px;border-radius:50%;background:${WHITE};color:${NAVY};display:flex;align-items:center;justify-content:center;font:800 36px/1 Quicksand">✓</span><div>${body(`<b style="font-weight:${P[2]}">${t}</b>`, 50)}${body(sub, 40, 'opacity:.8')}</div></div>`).join('')}</div>
       <div style="margin-top:auto">${hand('no code to write', 72, DENIM, -6)}</div>`),
     // 4 real screen
     s(WHITE, `${bold('Every comment<br>and DM, one place', 100)}
@@ -110,7 +122,7 @@ function carousel([, B, C, Hd, CAPF]) {
   ];
 }
 
-const google = ['Quicksand:wght@500;600;700', 'Modak', 'Sniglet:wght@800', 'Allura', 'Dancing+Script:wght@600', 'Gaegu:wght@700', 'Delicious+Handrawn', 'Covered+By+Your+Grace'];
+const google = ['Quicksand:wght@500;600;700', 'Modak', 'Sniglet:wght@800', 'Allura', 'Dancing+Script:wght@600', 'Gaegu:wght@700', 'Delicious+Handrawn', 'Covered+By+Your+Grace', 'Playpen+Sans:wght@500', 'Caveat:wght@600', 'Gloria+Hallelujah', 'Mynerve', 'Kalam', 'Shantell+Sans:wght@500', 'Nunito:wght@600;800', 'Varela+Round', 'Outfit:wght@400;600'];
 const local = readdirSync(FONTS).filter((f) => /\.(otf|ttf)$/i.test(f)).map((f) => `@font-face{font-family:'${f.replace(/\.(otf|ttf)$/i, '')}';src:url('${fileUrl(path.join(FONTS, f))}')}`).join('');
 const tmp = path.join(OUT, '.render.html');
 writeFileSync(tmp, `<!doctype html><meta charset="utf8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?${google.map((f) => 'family=' + f).join('&')}&display=block">
