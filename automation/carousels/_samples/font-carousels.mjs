@@ -11,7 +11,7 @@ import { mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileUrl, launch, HERE } from '../lib/common.mjs';
 
 const NAVY = '#1b335a', DENIM = '#3f93f2', POWDER = '#a6cffc', PALE = '#d9ebff', WHITE = '#ffffff';
-const OUT = path.join(HERE, '_samples', process.env.SET === 'seventies' ? 'font-carousels-seventies' : process.env.SET === 'picks' ? 'font-carousels-picks' : 'font-carousels'), FONTS = path.join(HERE, 'fonts');
+const OUT = path.join(HERE, '_samples', process.env.SET ? 'font-carousels-' + process.env.SET : 'font-carousels'), FONTS = path.join(HERE, 'fonts');
 const SHOT = (f) => fileUrl(path.join(HERE, 'posts', '2026-12-17-what-you-get-chat-manager', 'shots', f));
 mkdirSync(OUT, { recursive: true });
 
@@ -61,7 +61,14 @@ const PICKS = [
   ['Breathing + bromello', MS, ['Breathing Personal Use Only', 400, 1.15], BRO],
   ['Shorelines + Baby Aletha + Lathusca', MS, ['Shorelines Script Bold', 400, 1.15], ALE, LAT],
 ];
-const LIST = process.env.SET === 'seventies' ? SEVENTIES : process.env.SET === 'picks' ? PICKS : SETS;
+// SET=decide: her shortlist 2026-12-18. Cursive = Chocolate, bromello or Baby Aletha; notes = Little or Covered By Your Grace.
+const CHO = ['Chocolate otf', 400, 1], BRC = ['bromello-Regular', 400, 0.95], BAC = ['Baby Aletha', 400, 1.05];
+const DECIDE = [
+  ['Chocolate + Little', MS, CHO, LIT], ['Chocolate + Covered By Your Grace', MS, CHO, COV],
+  ['bromello + Little', MS, BRC, LIT], ['bromello + Covered By Your Grace', MS, BRC, COV],
+  ['Baby Aletha + Little', MS, BAC, LIT], ['Baby Aletha + Covered By Your Grace', MS, BAC, COV],
+];
+const LIST = { seventies: SEVENTIES, picks: PICKS, decide: DECIDE }[process.env.SET] || SETS;
 const css = (f, px) => `font-family:'${f[0]}';font-weight:${f[1]};font-size:${Math.round(px * f[2])}px;${f[3] || ''}`;
 const arrow = (w, rot = 0, color = DENIM) => `<svg style="flex:none;rotate:${rot}deg" width="${w}" height="${w * 0.6}" viewBox="0 0 100 60"><path d="M4 44 C 30 54, 62 46, 88 18" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"/><path d="M70 16 L90 15 L86 34" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
