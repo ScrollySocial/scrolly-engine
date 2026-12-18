@@ -59,12 +59,13 @@ const slides = [
   : ['', `<h1 style="top:84px;font-size:112px;line-height:1">What you<br>actually get<br>with my ManyChat<br>alternative</h1>
     ${stack(80, 760, [['the instructions', PALE, NAVY], ['the setup', POWDER, NAVY], ['the guide', DENIM, '#fff'], ['the help', NAVY, '#fff']])}
     <div class="ab hand" style="left:600px;top:660px;font-size:64px;color:${DENIM};rotate:-4deg">all in one download</div>`],
-  // 2 second hook
-  ['', `<div class="ab" style="right:80px;top:96px;text-align:right">
-      <div style="${DISP};font-size:320px;line-height:1">$49</div>
-      <div style="${DISP};font-size:70px;line-height:1.1">for instructions that<br>let Claude build<br>your OWN chatbot.</div></div>
-    ${fold(80, 900, 920, 'Chat Manager 1.2.0', `<div style="font-weight:600;font-size:46px;line-height:1.3">Here’s what that means, step by step.</div>`, NAVY, '#fff')}
-    <div class="ab hand" style="left:84px;top:1290px;font-size:60px;color:${DENIM};rotate:-2deg">$75 from January 1</div>`],
+  // 2 second hook: her words (2026-12-17)
+  ['', `<div class="ab" style="right:80px;top:90px;text-align:right">
+      <div style="${DISP};font-size:84px;line-height:1.05">Replace ManyChat<br>forever for</div>
+      <div style="${DISP};font-size:330px;line-height:.95">$6</div>
+      <div style="${DISP};font-size:84px;line-height:1.05">a month!</div></div>
+    <div class="ab" style="left:80px;top:860px;width:920px;background:${NAVY};color:#fff;border-radius:34px;padding:40px 48px;font-weight:600;font-size:50px;line-height:1.28;box-shadow:0 22px 44px rgba(27,51,90,.2)">I built my own Comment to DM Software using AI and you can too... here’s how</div>
+    <div class="ab" style="left:80px;top:1250px;background:${NAVY};border-radius:999px;padding:16px 44px 20px;rotate:-2deg;box-shadow:0 12px 26px rgba(27,51,90,.2)"><span class="hand" style="font-size:62px;color:#6cc0ff">Price goes up January 1st</span></div>`],
   // 3 it's instructions for Claude
   ['', `<h1 style="top:84px;font-size:80px">It’s a set of instructions<br>for Claude.</h1>
     <p style="top:330px;width:920px">You open the download in Claude and say one sentence. Claude follows the steps to build a comment-to-DM chatbot that’s yours.</p>
@@ -99,7 +100,7 @@ const slides = [
   // 10 updates + clients
   ['', `<h1 style="top:84px;font-size:86px">New versions<br>are included.</h1>
     <p style="top:300px;width:920px">Say “update my Chat Manager” and Claude keeps your settings and your list.</p>
-    ${fold(80, 560, 920, 'this week, 1.2.0', `<div style="font-weight:500;font-size:44px;line-height:1.3">Klaviyo, ActiveCampaign, Brevo, GetResponse and systeme.io now connect directly.</div>`, NAVY, '#fff')}
+    ${fold(80, 560, 920, 'new this week', `<div style="font-weight:500;font-size:44px;line-height:1.3">Klaviyo, ActiveCampaign, Brevo, GetResponse and systeme.io now connect directly.</div>`, NAVY, '#fff')}
     <p style="top:1050px;width:920px;font-weight:700">Manage clients? Set it up for each of their Instagram accounts too.</p>`],
   // 11 cost: first year, ManyChat monthly prices (manychat.com/pricing, read 2026-12-17)
   ['', `<h1 style="top:84px;font-size:86px">Your first year:</h1>
