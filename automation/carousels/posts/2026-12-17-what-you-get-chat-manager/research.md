@@ -27,6 +27,6 @@ Screens are the demo shop (made-up data), said in the caption.
 | Server installs (Docker, n8n, inbox, Caddy) done by Claude | chat-manager-kit-plan.md section 3 step 3 | read |
 
 ## Video slides (2026-12-17)
-- Slide 7 background: Pexels clip 11961226 (SUV stuck on a dirt hill), sent by Mercedes; Pexels license, free commercial use, no credit needed. Copy in OneDrive Scrolly Media/videos/stock-pexels/suv-stuck-hill.mp4. Also saved there: buggy-mud.mp4 (10005905), stuck-vertical.mp4 (10339461), unused.
-- slide-06.mp4: 37 clock frames (art.mjs 6 with HAND 0..30, eased) at 18 fps + 3 s hold, ffmpeg libx264 crf 18.
+- Slide 7 background: Pexels clip 11961226 (SUV stuck on a dirt hill), sent by Mercedes; Pexels license, free commercial use, no credit needed. Copy in OneDrive Scrolly Media/videos/stock-pexels/suv-stuck-hill.mp4. Also saved there: buggy-mud.mp4 (10005905), watch-check.mp4 (10339461), used on slide 6.
+- slide-06.mp4: Pexels clip 10339461 (smartwatch check, sent by Mercedes; saved as videos/stock-pexels/watch-check.mp4), 3.5 s to 9.5 s, cropped to 3:4, overlay = art.mjs 6 with OVERLAY=1. (The drawn clock version was replaced at her request.)
 - slide-07.mp4: clip cropped to 3:4, 1080x1440, overlay = art.mjs 7 with OVERLAY=1 (transparent PNG), no audio.

@@ -89,11 +89,13 @@ const slides = [
     <div class="ab hand" style="left:84px;top:500px;font-size:60px;color:${DENIM};rotate:-2deg">your part:</div>
     ${[['1', 'Sign in'], ['2', 'Paste a few keys'], ['3', 'Click approve']].map(([n, t], i) => `<div class="ab" style="left:${80 + i * 60}px;top:${600 + i * 190}px;display:flex;align-items:center;gap:34px;background:${i === 2 ? NAVY : '#fff'};color:${i === 2 ? '#fff' : NAVY};border-radius:999px;padding:20px 56px 20px 22px;box-shadow:0 14px 30px rgba(27,51,90,.16)"><span style="${DISP};width:110px;height:110px;border-radius:50%;background:${i === 2 ? DENIM : PALE};color:${i === 2 ? '#fff' : NAVY};display:flex;align-items:center;justify-content:center;font-size:66px">${n}</span><span style="font-weight:700;font-size:56px">${t}</span></div>`).join('')}
     <div class="ab hand" style="left:84px;top:1230px;font-size:58px;color:${DENIM};rotate:-2deg">no code to write</div>`],
-  // 6 about an hour: a clock with the hour from 12 to 1 shaded (HAND env = hour-hand angle, for a video version)
-  ['', `<h1 style="top:84px;font-size:86px">How long it takes:</h1>
-    ${clock(250, 260, 580, +(process.env.HAND ?? 30))}
-    <div class="ab" style="left:540px;top:930px;translate:-50% 0;white-space:nowrap;background:${NAVY};color:#fff;border-radius:999px;padding:14px 48px 20px;${DISP};font-size:60px;-webkit-text-stroke:0">about 1 hour</div>
-    <p style="top:1080px;width:920px;font-size:48px;font-weight:600">Plan on about an hour, start to finish. Then it runs day and night without Claude.</p>`],
+  // 6 about an hour: Pexels clip of someone checking a smartwatch (shots/watch.jpg still; OVERLAY=1 for the video)
+  ['photo', `${process.env.OVERLAY ? '' : `<img class="ab" src="${S('watch.jpg')}" style="left:0;top:0;width:1080px;height:1440px;object-fit:cover">`}
+    <div class="ab" style="left:0;top:0;width:1080px;height:330px;background:linear-gradient(rgba(27,51,90,.75),rgba(27,51,90,0))"></div>
+    <h1 style="top:70px;font-size:110px;color:#fff;-webkit-text-stroke:0;text-shadow:0 4px 18px rgba(0,0,0,.3)">How long it takes:</h1>
+    <div class="ab" style="left:60px;top:1010px;width:960px;background:#fff;border-radius:34px;padding:40px 48px;box-shadow:0 24px 50px rgba(0,0,0,.3)">
+      <div style="${DISP};font-size:96px;line-height:1;color:${NAVY}">about 1 hour</div>
+      <div style="font-weight:600;font-size:44px;line-height:1.28;margin-top:22px">Start to finish. Then it runs day and night without Claude.</div></div>`],
   // 7 stuck? Background = still from a Pexels clip (STUCK=suv|buggy); OVERLAY=1 leaves it out for the video version
   ['photo', `${process.env.OVERLAY ? '' : `<img class="ab" src="${S('stuck-' + (process.env.STUCK || 'suv') + '.jpg')}" style="left:0;top:0;width:1080px;height:1440px;object-fit:cover">`}
     <div class="ab" style="left:0;top:0;width:1080px;height:330px;background:linear-gradient(rgba(27,51,90,.75),rgba(27,51,90,0))"></div>
