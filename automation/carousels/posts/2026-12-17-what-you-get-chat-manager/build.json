@@ -1,18 +1,20 @@
 {
-  "builtAt": "2026-12-18T01:25:13.622Z",
+  "builtAt": "2026-12-18T01:47:22.680Z",
   "exportDir": "C:\\Users\\merce\\OneDrive\\Scrolly Media\\exports\\carousels\\2026-12-17-what-you-get-chat-manager",
   "mediaUsed": [
-    "2116f689c4",
-    "e678956a59",
-    "c3fe39b5cc",
-    "9bacbe9a9e",
-    "6cd3e84489",
-    "ac6ceb1363",
-    "01c8d2e08f",
-    "b7794ad951",
-    "6e07f57226",
-    "fcdeee6392",
-    "2c732a7200"
+    "bf608468cd",
+    "16f25da37d",
+    "c83a0aa41b",
+    "8484b1bc9f",
+    "f4a4fa23ed",
+    "c9e2d4967d",
+    "7bf567d210",
+    "c7b3a61557",
+    "15869536ac",
+    "04bf6203e0",
+    "2f82e3fd8f",
+    "e5d7e1a60a",
+    "9190526ede"
   ],
   "fit": [
     {
@@ -87,6 +89,20 @@
     },
     {
       "i": 10,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 11,
+      "size": 0,
+      "min": 0,
+      "ok": true,
+      "lines": 0
+    },
+    {
+      "i": 12,
       "size": 0,
       "min": 0,
       "ok": true,

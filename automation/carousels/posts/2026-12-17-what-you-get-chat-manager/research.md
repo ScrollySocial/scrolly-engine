@@ -16,3 +16,12 @@
 | Can't do TikTok or WhatsApp DMs; TikTok replies are copy and paste | kit plan + 12-16 post caption (approved) | read |
 
 Screens are the demo shop (made-up data), said in the caption.
+
+## Added 2026-12-17 (round 2: instructions-for-Claude framing + cost slide)
+| Claim | Source | How verified |
+| --- | --- | --- |
+| ManyChat monthly: Essential $17 (250 active contacts), Pro $39 (2,500), Business $99 (7,500), Advanced $199 (25,000); yearly billing $14/$29/$69/$139 | manychat.com/pricing, Monthly toggle | read in the built-in browser 2026-12-17 (WebFetch gets 403) |
+| First year: Chat Manager $49 + 12 × $6 = $121, then $72 a year; ManyChat = monthly price × 12 ($204/$468/$1,188/$2,388) | arithmetic from the rows above | Claude plan left out and said on the slide |
+| Claude drives in the desktop app's side window (or Claude in Chrome) | skills/chat-manager-setup/SKILL.md description + README "Start here" | read |
+| Troubleshooting steps; customer help email as last resort | SKILL.md "When something unexpected happens" (customers@theambitiondepartment.com, step 9) | read; address not shown on the slide |
+| Server installs (Docker, n8n, inbox, Caddy) done by Claude | chat-manager-kit-plan.md section 3 step 3 | read |

@@ -8,28 +8,102 @@
     "problem": "A 'build your own ManyChat' tool sounds vague: they can't tell what's in the download, how hard setup is, or what it costs after",
     "outcome": "They know exactly what comes in the download, what setup asks of them, what they pay each month after, and what it can't do",
     "topic": "What you actually get with my ManyChat alternative (Chat Manager)",
-    "mainPoint": "$49 one time gets the software, Claude-led setup, a screenshot guide, free updates and client use; after that it's $6 a month plus a Claude plan",
-    "structure": "two hooks, then one folder per thing you get (software, email list, inbox, setup, guide, updates, clients), then the honest after-costs and limits",
+    "mainPoint": "It is a set of instructions that lets Claude build your own comment-to-DM chatbot: server, accounts and installs with Claude driving, about an hour, help if stuck; first year $121 vs $204 to $2,388 on ManyChat",
+    "structure": "photo cover, price hook, what the instructions are, what you set up, Claude drives, time, help, what it does, inbox, updates, first-year cost vs ManyChat, limits, CTA",
     "ending": "Comment CHATTY for the guide",
     "slide2Check": "Giant $49 + 'one time. Here's everything inside.' works alone as a cover for the same promise, from the price angle",
-    "look": "Fresh for this post: warm off-white paper, powder-blue/denim/navy file folders (one folder per thing you get), real demo-shop screens from capture.mjs. No skies/envelopes (12-16), no soap bars or calendars (12-17), no faces. Art in art.mjs. Differs from 2026-12-16-replaced-manychat (features + cost vs ManyChat) and 2026-12-08-pinned-chat-manager (why she built it): this is the buyer's view of the download, setup, updates, licence and after-costs."
+    "look": "v2 (her notes 2026-12-17): cover = her photo IMG_2166 (Nov 4 session) with navy fade; Fredoka headlines and big numbers; livelier sky folders on a light-sky grid with sparse faint checkmarks. Render: THEME=b BG=checks LIVELY=1 PHOTO=IMG_2166 POS=\"50% 20%\" node art.mjs"
   },
   "media": {},
   "slides": [
-    { "layout": "image", "media": "2116f689c4", "text": "What you actually get with my ManyChat alternative", "design": "cover, folder stack" },
-    { "layout": "image", "media": "e678956a59", "text": "$49 one time. Here's everything inside, and what it costs you after you buy it. $75 from January 1.", "design": "giant $49" },
-    { "layout": "image", "media": "c3fe39b5cc", "text": "Comment a word, get the DM. The same software I run my account on. Instagram DMs, plus public replies on YouTube. 6 ready-made starts.", "design": "real keyword templates" },
-    { "layout": "image", "media": "9bacbe9a9e", "text": "Every keyword can ask for an email. It goes straight into your email tool: MailerLite, Kit, Mailchimp, beehiiv, Flodesk, Klaviyo, ActiveCampaign, Brevo, GetResponse, systeme.io. No email tool yet? Your list stays on your own server.", "design": "tool pills + Email list card" },
-    { "layout": "image", "media": "6cd3e84489", "text": "One inbox for every comment. Instagram comments and DMs, YouTube and TikTok comments. You answer them from here.", "design": "real inbox" },
-    { "layout": "image", "media": "ac6ceb1363", "text": "Claude sets it up with you. Your part: sign in, paste a few keys, click approve. Plan on about an hour.", "design": "chat bubbles" },
-    { "layout": "image", "media": "01c8d2e08f", "text": "Rather click through it yourself? The guide has 10 steps, 35 of my screenshots, and every trap in a warning box.", "design": "real trap box text" },
-    { "layout": "image", "media": "b7794ad951", "text": "New versions are included. They show up in My Account. Say \"update my Chat Manager\" and Claude keeps your settings and your list.", "design": "1.2.0 folder" },
-    { "layout": "image", "media": "6e07f57226", "text": "Use it for your clients too. One copy per Instagram account.", "design": "client folders" },
-    { "layout": "image", "media": "fcdeee6392", "text": "What you pay after: $6 a month for your own server and a paid Claude plan. What it can't do: DMs on TikTok or WhatsApp.", "design": "navy, honest limits" },
-    { "layout": "image", "media": "2c732a7200", "text": "Comment CHATTY. I'll send you my full guide to replacing ManyChat: what it does, what it costs and the setup traps.", "design": "CTA" }
+    {
+      "layout": "image",
+      "media": "bf608468cd",
+      "text": "What you actually get with my ManyChat alternative",
+      "design": "cover, her photo IMG_2166"
+    },
+    {
+      "layout": "image",
+      "media": "16f25da37d",
+      "text": "$49 for instructions that let Claude build your OWN chatbot. Here is what that means, step by step. $75 from January 1.",
+      "design": "giant $49"
+    },
+    {
+      "layout": "image",
+      "media": "c83a0aa41b",
+      "text": "It is a set of instructions for Claude. You open the download in Claude and say one sentence. Claude follows the steps to build a comment-to-DM chatbot that is yours.",
+      "design": "chat bubbles"
+    },
+    {
+      "layout": "image",
+      "media": "8484b1bc9f",
+      "text": "What you will set up, with Claude's help: a small server so it runs 24/7 ($6 a month on DigitalOcean), a few accounts, some programs Claude installs on your server.",
+      "design": "checklist"
+    },
+    {
+      "layout": "image",
+      "media": "f4a4fa23ed",
+      "text": "Claude can drive. In the Claude desktop app's side window, Claude clicks through the Meta, Google and DigitalOcean pages. Your part: sign in, paste a few keys, click approve.",
+      "design": "numbered steps"
+    },
+    {
+      "layout": "image",
+      "media": "c9e2d4967d",
+      "text": "How long it takes: about an hour, start to finish. Then it runs day and night without Claude.",
+      "design": "big 1 hr"
+    },
+    {
+      "layout": "image",
+      "media": "7bf567d210",
+      "text": "Get stuck? Troubleshooting steps, a guide with photos, and a help email just for customers.",
+      "design": "checklist"
+    },
+    {
+      "layout": "image",
+      "media": "c7b3a61557",
+      "text": "Then someone comments a word on your post. Your chatbot sends the DM and can ask for their email. It goes straight into your email tool.",
+      "design": "tool pills"
+    },
+    {
+      "layout": "image",
+      "media": "15869536ac",
+      "text": "One inbox for every comment. Instagram comments and DMs, YouTube and TikTok comments.",
+      "design": "real inbox"
+    },
+    {
+      "layout": "image",
+      "media": "04bf6203e0",
+      "text": "New versions are included. Manage clients? Set it up for each of their Instagram accounts too.",
+      "design": "1.2.0 folder"
+    },
+    {
+      "layout": "image",
+      "media": "2f82e3fd8f",
+      "text": "Your first year: Chat Manager $121. ManyChat Essential $204, Pro $468, Business $1,188, Advanced $2,388.",
+      "design": "cost chart"
+    },
+    {
+      "layout": "image",
+      "media": "e5d7e1a60a",
+      "text": "What it cannot do: DMs on TikTok or WhatsApp. And you need a paid Claude plan for the setup and changes.",
+      "design": "navy, honest limits"
+    },
+    {
+      "layout": "image",
+      "media": "9190526ede",
+      "text": "Comment CHATTY. I will send you my full guide to replacing ManyChat.",
+      "design": "CTA"
+    }
   ],
-  "cta": { "type": "comment", "keyword": "CHATTY" },
+  "cta": {
+    "type": "comment",
+    "keyword": "CHATTY"
+  },
   "tigerNod": null,
-  "caption": "Comment CHATTY and I'll send you my full guide to replacing ManyChat. Chat Manager is $49 one time until December 31, then $75.\n\nYou don't need to be techy. You open the download in Claude, say \"set up my Chat Manager\", and it walks you through each step.\n\nIt runs on your own server, so the $6 a month stays the same however many people comment your keyword.\n\nThe screens here are from my demo shop, so the names and numbers are made up.\n\nIf your business runs on TikTok DMs or WhatsApp, ManyChat is still the better fit.",
-  "hashtags": ["#manychat", "#instagramautomation", "#smallbusinesstips"]
+  "caption": "Comment CHATTY and I'll send you my full guide to replacing ManyChat. Chat Manager is $49 one time until December 31, then $75.\n\nIt's a set of instructions for Claude. You open it in Claude, say \"set up my Chat Manager\", and Claude builds your own comment-to-DM chatbot with you.\n\nThe first-year costs on slide 11 use ManyChat's monthly prices from their pricing page in December 2026. Paying yearly brings Pro down to $29 a month. Chat Manager's $121 is the $49 plus 12 months of the $6 server, and it stays the same however many people comment your keyword.\n\nThe inbox screen is my demo shop, so the names are made up.\n\nIf your business runs on TikTok DMs or WhatsApp, ManyChat is still the better fit.",
+  "hashtags": [
+    "#manychat",
+    "#instagramautomation",
+    "#smallbusinesstips"
+  ]
 }
