@@ -25,3 +25,8 @@ Screens are the demo shop (made-up data), said in the caption.
 | Claude drives in the desktop app's side window (or Claude in Chrome) | skills/chat-manager-setup/SKILL.md description + README "Start here" | read |
 | Troubleshooting steps; customer help email as last resort | SKILL.md "When something unexpected happens" (customers@theambitiondepartment.com, step 9) | read; address not shown on the slide |
 | Server installs (Docker, n8n, inbox, Caddy) done by Claude | chat-manager-kit-plan.md section 3 step 3 | read |
+
+## Video slides (2026-12-17)
+- Slide 7 background: Pexels clip 11961226 (SUV stuck on a dirt hill), sent by Mercedes; Pexels license, free commercial use, no credit needed. Copy in OneDrive Scrolly Media/videos/stock-pexels/suv-stuck-hill.mp4. Also saved there: buggy-mud.mp4 (10005905), stuck-vertical.mp4 (10339461), unused.
+- slide-06.mp4: 37 clock frames (art.mjs 6 with HAND 0..30, eased) at 18 fps + 3 s hold, ffmpeg libx264 crf 18.
+- slide-07.mp4: clip cropped to 3:4, 1080x1440, overlay = art.mjs 7 with OVERLAY=1 (transparent PNG), no audio.

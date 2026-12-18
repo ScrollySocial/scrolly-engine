@@ -32,6 +32,7 @@ const DISP = THEME === 'b' ? 'font-family:Fredoka,sans-serif;font-weight:700;let
 const css = `*{margin:0;padding:0;box-sizing:border-box}
 .s{position:relative;isolation:isolate;width:1080px;height:1440px;overflow:hidden;font-family:Jost,sans-serif;color:${NAVY};background:${PAPER};text-align:left}
 .s.n{background:${NAVY};color:#fff}
+${process.env.OVERLAY ? 'html,body,.s{background:transparent!important}' : ''}
 .ab{position:absolute}
 h1{position:absolute;left:80px;line-height:1.04;font-size:92px;${H1}}
 .s.n h1{-webkit-text-stroke:0;text-shadow:none}
@@ -93,9 +94,11 @@ const slides = [
     ${clock(250, 260, 580, +(process.env.HAND ?? 30))}
     <div class="ab" style="left:540px;top:930px;translate:-50% 0;white-space:nowrap;background:${NAVY};color:#fff;border-radius:999px;padding:14px 48px 20px;${DISP};font-size:60px;-webkit-text-stroke:0">about 1 hour</div>
     <p style="top:1080px;width:920px;font-size:48px;font-weight:600">Plan on about an hour, start to finish. Then it runs day and night without Claude.</p>`],
-  // 7 stuck?
-  ['', `<h1 style="top:84px;font-size:86px">Get stuck?</h1>
-    ${fold(80, 280, 920, 'the help', tick([['Troubleshooting steps', 'Claude reads the error, looks up what changed and fixes it'], ['A guide with photos', '35 of my screenshots, every trap in a warning box'], ['A help email just for customers', 'if all else fails']]), PALE)}`],
+  // 7 stuck? Background = still from a Pexels clip (STUCK=suv|buggy); OVERLAY=1 leaves it out for the video version
+  ['photo', `${process.env.OVERLAY ? '' : `<img class="ab" src="${S('stuck-' + (process.env.STUCK || 'suv') + '.jpg')}" style="left:0;top:0;width:1080px;height:1440px;object-fit:cover">`}
+    <div class="ab" style="left:0;top:0;width:1080px;height:330px;background:linear-gradient(rgba(27,51,90,.75),rgba(27,51,90,0))"></div>
+    <h1 style="top:70px;font-size:120px;color:#fff;-webkit-text-stroke:0;text-shadow:0 4px 18px rgba(0,0,0,.3)">Get stuck?</h1>
+    <div class="ab" style="left:60px;top:700px;width:960px;background:#fff;border-radius:34px;padding:6px 44px;box-shadow:0 24px 50px rgba(0,0,0,.3)">${tick([['Troubleshooting steps', 'Claude reads the error, looks up what changed and fixes it'], ['A guide with photos', '35 of my screenshots, every trap in a warning box'], ['A help email just for customers', 'if all else fails']])}</div>`],
   // 8 what your chatbot does
   ['', `<h1 style="top:84px;font-size:80px">Then someone comments<br>a word on your post…</h1>
     <p style="top:330px;width:920px">Your chatbot sends the DM and can ask for their email. It goes straight into your email tool:</p>
@@ -133,7 +136,7 @@ const b = await launch(); const p = await b.newPage();
 await p.setViewport({ width: 1080, height: 1440 });
 await p.goto(fileUrl(tmp), { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
 const els = await p.$$('.s');
-for (let i = 0; i < els.length; i++) if (!only || only.includes(i + 1)) await els[i].screenshot({ path: path.join(OUT, `slide-${i + 1}.png`) });
+for (let i = 0; i < els.length; i++) if (!only || only.includes(i + 1)) await els[i].screenshot({ path: path.join(OUT, `slide-${i + 1}.png`), omitBackground: !!process.env.OVERLAY });
 console.log('overflow:', await p.evaluate(() => [...document.querySelectorAll('.s')].flatMap((s, i) => { const r = s.getBoundingClientRect(); return [...s.querySelectorAll('h1,p,.hand,.fold,.ab')].filter((e) => e.getBoundingClientRect().right > r.right - 30 || e.getBoundingClientRect().bottom > r.bottom - 20).map((e) => `${i + 1}: ${e.textContent.trim().slice(0, 30)}`); })));
 console.log(OUT);
 await b.close();

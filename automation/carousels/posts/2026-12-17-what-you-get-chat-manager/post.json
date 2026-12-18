@@ -24,7 +24,7 @@
     },
     {
       "layout": "image",
-      "media": "16f25da37d",
+      "media": "10962faf46",
       "text": "Replace ManyChat forever for $6 a month! I built my own Comment to DM Software using AI and you can too... here is how. Price goes up January 1st.",
       "design": "giant $6, her words"
     },
@@ -36,27 +36,29 @@
     },
     {
       "layout": "image",
-      "media": "8484b1bc9f",
+      "media": "c1c842b578",
       "text": "What you will set up, with Claude's help: a small server so it runs 24/7 ($6 a month on DigitalOcean), a few accounts, some programs Claude installs on your server.",
       "design": "checklist"
     },
     {
       "layout": "image",
-      "media": "f4a4fa23ed",
+      "media": "e8a277262f",
       "text": "Claude can drive. In the Claude desktop app's side window, Claude clicks through the Meta, Google and DigitalOcean pages. Your part: sign in, paste a few keys, click approve.",
       "design": "numbered steps"
     },
     {
       "layout": "image",
-      "media": "c9e2d4967d",
+      "media": "992ca60e75",
       "text": "How long it takes: about an hour, start to finish. Then it runs day and night without Claude.",
-      "design": "clock, about 1 hour"
+      "design": "clock video (hand sweeps 12 to 1, 5s)",
+      "video": "slide-06.mp4"
     },
     {
       "layout": "image",
-      "media": "7bf567d210",
+      "media": "747e827c3e",
       "text": "Get stuck? Troubleshooting steps, a guide with photos, and a help email just for customers.",
-      "design": "checklist"
+      "design": "video: Pexels SUV stuck on a dirt hill (videos/stock-pexels/suv-stuck-hill.mp4) + help card",
+      "video": "slide-07.mp4"
     },
     {
       "layout": "image",
@@ -72,19 +74,19 @@
     },
     {
       "layout": "image",
-      "media": "04bf6203e0",
+      "media": "c35e0ba048",
       "text": "New versions are included. Manage clients? Set it up for each of their Instagram accounts too.",
       "design": "new this week folder"
     },
     {
       "layout": "image",
-      "media": "2f82e3fd8f",
+      "media": "4f328c0ebd",
       "text": "Your first year: Chat Manager $121. ManyChat Essential $204, Pro $468, Business $1,188, Advanced $2,388.",
       "design": "cost chart"
     },
     {
       "layout": "image",
-      "media": "e5d7e1a60a",
+      "media": "6ddc5ab31a",
       "text": "What it cannot do: DMs on TikTok or WhatsApp. And you need a paid Claude plan for the setup and changes.",
       "design": "navy, honest limits"
     },
@@ -105,5 +107,6 @@
     "#manychat",
     "#instagramautomation",
     "#smallbusinesstips"
-  ]
+  ],
+  "videoNote": "Slides 6 and 7 post as the MP4s in the export folder (slide-06.mp4, slide-07.mp4); the PNGs are their stills. Clock frames: HAND env in art.mjs; stuck overlay: OVERLAY=1 STUCK=suv. Encode commands in research.md. build.mjs wipes the export folder: masters live in Scrolly Media/videos/carousel-slides/2026-12-17-what-you-get-chat-manager; copy them back after a rebuild."
 }
