@@ -11,7 +11,7 @@ import { mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileUrl, launch, HERE } from '../lib/common.mjs';
 
 const NAVY = '#1b335a', DENIM = '#3f93f2', POWDER = '#a6cffc', PALE = '#d9ebff', WHITE = '#ffffff';
-const OUT = path.join(HERE, '_samples', 'font-carousels'), FONTS = path.join(HERE, 'fonts');
+const OUT = path.join(HERE, '_samples', process.env.SET === 'seventies' ? 'font-carousels-seventies' : 'font-carousels'), FONTS = path.join(HERE, 'fonts');
 const SHOT = (f) => fileUrl(path.join(HERE, 'posts', '2026-12-17-what-you-get-chat-manager', 'shots', f));
 mkdirSync(OUT, { recursive: true });
 
@@ -35,6 +35,21 @@ const SETS = [
   ['Sniglet + Baby Aletha', ['Sniglet', 800, 0.9, '', plain], ['Baby Aletha', 400, 1.05], ['Covered By Your Grace', 400, 1, 'word-spacing:.12em']],
   ['Modak + Dancing Script', ['Modak', 400, 0.95, 'letter-spacing:.01em', plain], ['Dancing Script', 600, 1], ['Gaegu', 700, 1, 'letter-spacing:-.03em;word-spacing:.05em']],
 ];
+// SET=seventies: she "100% loves" Magic Seventies (2026-12-18), so it's fixed as the headline and every other
+// download gets a turn as the cursive or the notes (Little works as notes: handwritten caps).
+const COV = ['Covered By Your Grace', 400, 1, 'word-spacing:.12em'], DEL = ['Delicious Handrawn', 400, 1.05, 'word-spacing:.32em;letter-spacing:.01em'];
+const GAE = ['Gaegu', 700, 1, 'letter-spacing:-.03em;word-spacing:.05em'], LIT = ['Little', 400, 1.0, 'letter-spacing:.02em'], ALE = ['Baby Aletha', 400, 1.3, 'word-spacing:.1em'];
+const SEVENTIES = [
+  ['Chocolate + Covered By Your Grace', MS, ['Chocolate otf', 400, 1], COV],
+  ['bromello + Little', MS, ['bromello-Regular', 400, 0.95], LIT],
+  ['Baby Aletha + Delicious Handrawn', MS, ['Baby Aletha', 400, 1.05], DEL],
+  ['Christmas + Gaegu', MS, ['Christmas', 400, 0.95], GAE],
+  ['Breathing + Covered By Your Grace', MS, ['Breathing Personal Use Only', 400, 0.9], COV],
+  ['Farmhouse + Little', MS, ['Farmhouse', 400, 0.9], LIT],
+  ['Shorelines Script + Delicious Handrawn', MS, ['Shorelines Script Bold', 400, 0.9], DEL],
+  ['Chocolate + Baby Aletha', MS, ['Chocolate otf', 400, 1], ALE],
+];
+const LIST = process.env.SET === 'seventies' ? SEVENTIES : SETS;
 const css = (f, px) => `font-family:'${f[0]}';font-weight:${f[1]};font-size:${Math.round(px * f[2])}px;${f[3] || ''}`;
 const arrow = (w, rot = 0, color = DENIM) => `<svg style="flex:none;rotate:${rot}deg" width="${w}" height="${w * 0.6}" viewBox="0 0 100 60"><path d="M4 44 C 30 54, 62 46, 88 18" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"/><path d="M70 16 L90 15 L86 34" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -81,7 +96,7 @@ const local = readdirSync(FONTS).filter((f) => /\.(otf|ttf)$/i.test(f)).map((f) 
 const tmp = path.join(OUT, '.render.html');
 writeFileSync(tmp, `<!doctype html><meta charset="utf8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?${google.map((f) => 'family=' + f).join('&')}&display=block">
 <style>${local}*{margin:0;padding:0;box-sizing:border-box}.s{position:relative;width:1080px;height:1440px;overflow:hidden}
-.col{position:absolute;inset:96px 80px 86px;display:flex;flex-direction:column;gap:44px}.t{width:fit-content;max-width:100%}</style>${SETS.map((x) => carousel(x).join('')).join('')}`);
+.col{position:absolute;inset:96px 80px 86px;display:flex;flex-direction:column;gap:44px}.t{width:fit-content;max-width:100%}</style>${LIST.map((x) => carousel(x).join('')).join('')}`);
 
 const br = await launch(); const p = await br.newPage();
 await p.setViewport({ width: 1080, height: 1440 });
@@ -111,7 +126,7 @@ const sheet = path.join(OUT, '.sheet.html');
 writeFileSync(sheet, `<!doctype html><meta charset="utf8"><style>*{margin:0;box-sizing:border-box}body{background:#eef3f9;font-family:Arial,sans-serif;color:${NAVY};padding:24px}
 .r{background:#fff;border-radius:22px;padding:18px 20px;margin-bottom:22px}.l{display:flex;align-items:center;gap:14px;margin-bottom:14px;font:700 30px Arial}.l small{font:400 20px Arial;color:#4a5f7f}
 .n{width:56px;height:56px;border-radius:50%;background:${NAVY};color:#fff;display:flex;align-items:center;justify-content:center}.row{display:flex;gap:12px}.row img{width:300px;border-radius:10px;border:1px solid #dde6f0}</style>
-${SETS.map(([name, b, c, h], i) => `<div class="r"><div class="l"><span class="n">${i + 1}</span>${name}<small>bold ${b[0]} · cursive ${c[0].replace(/ otf|-Regular/, '')} · text Quicksand · notes ${h[0]}</small></div><div class="row">${[1, 2, 3, 4, 5, 6].map((m) => `<img src="${img(i + 1, m)}">`).join('')}</div></div>`).join('')}`);
+${LIST.map(([name, b, c, h], i) => `<div class="r"><div class="l"><span class="n">${i + 1}</span>${name}<small>bold ${b[0]} · cursive ${c[0].replace(/ otf|-Regular/, '')} · text Quicksand · notes ${h[0]}</small></div><div class="row">${[1, 2, 3, 4, 5, 6].map((m) => `<img src="${img(i + 1, m)}">`).join('')}</div></div>`).join('')}`);
 await p.setViewport({ width: 1950, height: 800 }); await p.goto(fileUrl(sheet), { waitUntil: 'load' });
 await p.screenshot({ path: path.join(OUT, 'sheet.jpg'), fullPage: true, type: 'jpeg', quality: 86 });
 await br.close();
