@@ -10,7 +10,7 @@ import { fileUrl, launch, HERE } from '../lib/common.mjs';
 import { sw } from '../lib/carousel-fonts.mjs';
 
 const NAVY = '#1b335a', DENIM = '#3f93f2', POWDER = '#a6cffc', PALE = '#d9ebff', WHITE = '#ffffff';
-const OUT = path.join(HERE, '_samples', 'font-covers'), FONTS = path.join(HERE, 'fonts');
+const OUT = path.join(HERE, '_samples', process.env.ROUND === '2' ? 'font-covers-2' : 'font-covers'), FONTS = path.join(HERE, 'fonts');
 const SHOT = (f) => fileUrl(path.join(HERE, 'posts', '2026-12-17-what-you-get-chat-manager', 'shots', f));
 mkdirSync(OUT, { recursive: true });
 
@@ -63,6 +63,30 @@ const COVERS = [
     `)}<div>${NOTE('price goes up January first', 66, NAVY)}</div>`, stars(DENIM))],
 ];
 
+// ROUND=2 (Mercedes 2026-12-18): 1-3 not loved, 5 had too many curls for a non-title line and mixed two messages,
+// and "ManyChat alternative" didn't read as one title: rows too far apart. So: tight lockups where the rows nest like
+// the font's poster (.lk lines may touch each other), swashes only on the main title (3-4 letters), cover = what it is,
+// slide 2 = the price, in plain letters.
+const LK = (t, px, extra = '') => `<div class="fit ms lk" style="font-size:${px}px;line-height:.8;${extra}">${sw(t)}</div>`;
+const lockup = (color, alt = 'ms') => `<div style="display:flex;flex-direction:column;align-items:center">
+    ${LK('{M.curl}anyCha{t.end}', 250)}
+    ${alt === 'ms' ? LK('{A.tail}l{t.loop}ernative', 220, 'color:' + color + ';margin-top:-18px;padding-bottom:40px') : `<div class="fit lk" style="font-family:'Chocolate otf';font-size:220px;line-height:.8;color:${color};margin-top:-46px">alternative</div>`}</div>`;
+const COVERS2 = [
+  ['Lockup, pale', slide(PALE, NAVY, `${mid(`${MS('What you actually', 104)}${MS('get with my', 104, 'margin-bottom:40px')}${lockup(DENIM)}<div style="margin-top:70px">${NOTE('all in one download', 76, NAVY)}</div>`)}`)],
+  ['Lockup, navy', slide(NAVY, WHITE, `${mid(`${MS('What you actually', 104)}${MS('get with my', 104, 'margin-bottom:40px')}${lockup(POWDER)}<div style="margin-top:70px">${NOTE('all in one download', 76, POWDER)}</div>`)}`)],
+  ['Lockup, white + Chocolate', slide(WHITE, NAVY, `${mid(`${MS('What you actually', 104)}${MS('get with my', 104, 'margin-bottom:40px')}${lockup(DENIM, 'ch')}<div style="margin-top:70px">${NOTE('all in one download', 76, DENIM)}</div>`)}`)],
+  ['Slide 2: price first', slide(WHITE, NAVY, `${mid(`
+    ${Q('Tired of ManyChat’s price going up every time you grow?', 48, 'max-width:820px;margin:0 auto 50px')}
+    ${MS('Replace it for', 120)}
+    ${MS('$6', 420, 'color:' + DENIM + ';line-height:1;margin-top:56px')}
+    ${MS('a month', 170, 'line-height:.9;margin-top:-80px')}`)}<div>${NOTE('swipe, I’ll show you', 68, DENIM)}</div>`)],
+  ['Slide 2: price lockup', slide(PALE, NAVY, `${mid(`
+    ${MS('Replace ManyChat for', 104, 'margin-bottom:10px')}
+    ${MS('$6', 420, 'color:' + DENIM + ';line-height:1;margin-top:56px')}
+    <div class="fit lk" style="font-family:'Chocolate otf';font-size:180px;line-height:.9;color:${NAVY};margin-top:-50px">a month</div>
+    ${Q('instead of paying more every time you grow', 48, 'margin-top:50px;max-width:760px')}`)}<div>${NOTE('swipe, I’ll show you', 68, DENIM)}</div>`)],
+];
+if (process.env.ROUND === '2') COVERS.splice(0, COVERS.length, ...COVERS2);
 const local = readdirSync(FONTS).filter((f) => /\.(otf|ttf)$/i.test(f)).map((f) => `@font-face{font-family:'${f.replace(/\.(otf|ttf)$/i, '')}';src:url('${fileUrl(path.join(FONTS, f))}')}`).join('');
 const tmp = path.join(OUT, '.render.html');
 writeFileSync(tmp, `<!doctype html><meta charset="utf8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Covered+By+Your+Grace&display=block">
@@ -83,7 +107,7 @@ console.log(JSON.stringify(await p.evaluate(() => {
       const fam = getComputedStyle(e).fontFamily.split(',')[0].replace(/"/g, '').trim();
       if (e.tagName !== 'IMG' && !loaded.has(fam)) out.push(`cover ${k + 1}: font ${fam}`);
       if (r.right > R.right - 20 || r.left < R.left + 20 || r.bottom > R.bottom - 20) out.push(`cover ${k + 1}: off-slide ${e.textContent.slice(0, 16)}`);
-      els.slice(i + 1).forEach(([o, q]) => { if (!e.contains(o) && !o.contains(e) && r.left < q.right && q.left < r.right && r.top < q.bottom - 12 && q.top < r.bottom - 12) out.push(`cover ${k + 1}: overlap ${e.textContent.slice(0, 12)} / ${o.textContent.slice(0, 12)}`); });
+      els.slice(i + 1).forEach(([o, q]) => { if (!e.contains(o) && !o.contains(e) && !(e.classList.contains('lk') && o.classList.contains('lk')) && r.left < q.right && q.left < r.right && r.top < q.bottom - 12 && q.top < r.bottom - 12) out.push(`cover ${k + 1}: overlap ${e.textContent.slice(0, 12)} / ${o.textContent.slice(0, 12)}`); });
     });
   });
   return out;
@@ -91,10 +115,10 @@ console.log(JSON.stringify(await p.evaluate(() => {
 const els = await p.$$('.s');
 for (let k = 0; k < els.length; k++) await els[k].screenshot({ path: path.join(OUT, `cover-${k + 1}.png`) });
 const sheet = path.join(OUT, '.sheet.html');
-writeFileSync(sheet, `<!doctype html><meta charset="utf8"><style>*{margin:0;box-sizing:border-box}body{background:#eef3f9;font-family:Arial,sans-serif;color:${NAVY};padding:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:1700px}
+writeFileSync(sheet, `<!doctype html><meta charset="utf8"><style>*{margin:0;box-sizing:border-box}body{background:#eef3f9;font-family:Arial,sans-serif;color:${NAVY};padding:24px;display:grid;grid-template-columns:repeat(${COVERS.length > 4 && COVERS.length !== 5 ? 3 : COVERS.length},1fr);gap:24px;width:${COVERS.length === 5 ? 2600 : 1700}px}
 .c{background:#fff;border-radius:20px;padding:16px}.l{display:flex;align-items:center;gap:12px;font:700 26px Arial;margin-bottom:12px}.n{width:46px;height:46px;border-radius:50%;background:${NAVY};color:#fff;display:flex;align-items:center;justify-content:center}img{width:100%;border-radius:10px;display:block}</style>
 ${COVERS.map(([name], i) => `<div class="c"><div class="l"><span class="n">${i + 1}</span>${name}</div><img src="${fileUrl(path.join(OUT, `cover-${i + 1}.png`))}"></div>`).join('')}`);
-await p.setViewport({ width: 1700, height: 900 }); await p.goto(fileUrl(sheet), { waitUntil: 'load' });
+await p.setViewport({ width: COVERS.length === 5 ? 2600 : 1700, height: 900 }); await p.goto(fileUrl(sheet), { waitUntil: 'load' });
 await p.screenshot({ path: path.join(OUT, 'sheet.jpg'), fullPage: true, type: 'jpeg', quality: 86 });
 await br.close();
 console.log(OUT);
