@@ -121,7 +121,8 @@ const COMPARE = [
   ['Your data', 'On your own server', 'On ManyChat’s servers', 'On LinkDM’s servers', 'On CreatorFlow’s servers', 'On Inro’s servers'],
 ];
 
-// For social media managers (Mercedes 2026-12-17: a section for people running it for several clients).
+// For social media managers (Mercedes 2026-12-17: a section for people running it for several clients). LIVE 2026-12-17
+// with the email tools FAQ and the older unpublished setup wording (backup website/backups/pages/1767-2026-12-18T01-29-02Z.html).
 // Facts: kit README "Who can use it" + licence (2026-10-29), one Instagram account per copy, .secrets per folder,
 // affiliate program (vault products/chat-manager/affiliate-program.md: 30% of every sale, buyers only).
 const CLIENTS = [
@@ -155,7 +156,7 @@ const LIMITS = [
   ['Instagram’s 24-hour rule', 'Follow-ups and reminders only reach people who messaged you in the last 24 hours. Each comment gets one private reply.'],
   ['Professional accounts only', 'Instagram needs a Creator or Business account. Personal accounts can’t be automated.'],
   ['YouTube replies in public', 'YouTube has no DMs, so keyword comments get a public reply with the link.'],
-  ['TikTok and Facebook', 'TikTok comments come into your inbox to answer by hand. Facebook Pages need Meta’s manual review (days, and not guaranteed), so they aren’t part of the setup included.'],
+  ['TikTok and Facebook', 'TikTok comments come into your inbox to answer by hand (copy/paste). Facebook Pages need Meta’s manual review (days, and not guaranteed), so they aren’t part of the setup included.'],
   ['Other comments', 'Keyword replies are automatic. Other comments wait in your inbox for you to answer. Want Claude to answer them on its own? It’s your software, so ask Claude to add it.'],
   ['You own the upkeep', 'It runs on your own hosting. Updates are one sentence to Claude, and there are no setup calls.'],
   ['Claude is separate', 'You need your own Claude plan to set it up and change it. Claude is made by Anthropic and sold separately.'],
