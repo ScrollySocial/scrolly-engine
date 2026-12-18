@@ -1,0 +1,145 @@
+[   0.00-   2.44] If you wanted to comment to DM automation,
+[   2.94-   7.06] but don't want to keep paying all those fees to many chat,
+[   7.34-   9.86] maybe your customer list has gotten too big
+[   9.86-  10.90] and it's unsustainable,
+[  11.58-  13.42] or maybe you don't even want to start
+[  13.42-  15.14] because you feel like the pricing
+[  15.14-  18.36] or the free tier just isn't giving you what you want.
+[  18.86-  20.50] This is for you.
+[  21.14-  23.56] I built my own chat manager using Claude.
+[  23.58-  28.28] It only costs me $6 a month to run on my own private server.
+[  28.80-  32.28] And it doesn't matter how big my contact list gets,
+[  32.52-  34.68] that $6 is not going to change at all
+[  34.68-  36.18] because of my list size.
+[  37.14-  38.72] So here's the chat manager working.
+[  39.20-  41.48] Someone comments a keyword under my post
+[  41.48-  43.32] and then a few seconds later,
+[  43.54-  45.90] a DM will arrive with the freebie.
+[  46.66-  48.28] They can sign up with their email
+[  48.72-  50.62] and they land on my list.
+[  51.34-  55.16] Every comment from Instagram, from YouTube and TikTok
+[  55.16-  57.20] all land in one inbox.
+[  57.20-  60.02] So I can answer everything in one place.
+[  60.54-  63.18] If you want to include a automation
+[  63.18-  66.70] that asks the customer to say ready or yes,
+[  67.02-  70.42] or respond to you before you give them the keyword automation,
+[  70.80-  72.36] you can definitely do that too.
+[  72.86-  74.68] I know probably a lot of people get nervous
+[  74.68-  77.42] when they hear words like server or automation
+[  78.04-  81.50] and they think, I'm not techy, can I really set it up?
+[  81.82-  83.92] Yes, you don't have to write any code
+[  83.92-  86.08] and you don't have to type any commands.
+[  86.56-  90.14] All you have to do is open up your folder
+[  90.14-  92.16] of the download that we provide
+[  92.76-  96.10] and type into Cloud Code, set up my chat manager.
+[  96.50-  99.58] Cloud is then going to start its questionnaire
+[  99.58- 102.48] and it will ask you questions about your brand colors,
+[ 102.94- 104.28] where your email should go
+[ 104.28- 107.94] and then it will click through the setup pages with you.
+[ 108.48- 111.12] So your part is going to be signing in,
+[ 111.12- 115.64] pasting a couple of secret keys and then clicking approve.
+[ 116.16- 117.56] You definitely can do this.
+[ 117.96- 121.90] It takes about an hour and it only has to be done one time.
+[ 122.56- 124.76] Also, there is a test setup
+[ 124.76- 126.70] so nothing goes out to your followers
+[ 126.70- 128.96] while you are testing and setting this up.
+[ 129.42- 132.10] Test mode will stay on until you are comfortable
+[ 132.10- 133.54] and have tried everything.
+[ 134.14- 136.96] So what it costs, the chat manager itself
+[ 137.56- 140.08] is a one-time digital download.
+[ 140.08- 142.78] The ongoing cost is for a server.
+[ 143.38- 146.56] Right now, I have found a server through DigitalOcean.
+[ 146.58- 151.22] It's $6 a month and I personally run two business accounts
+[ 151.78- 153.70] with one $6 server.
+[ 154.34- 156.22] So it is perfectly able to handle
+[ 156.22- 158.06] my personal volume at that level.
+[ 158.68- 160.52] So if you're thinking, I'm not techy
+[ 160.52- 162.72] and I don't even know what a server is,
+[ 163.08- 164.60] you don't need to worry about that.
+[ 165.02- 168.52] All it means is it is hosting your chat manager.
+[ 168.96- 171.84] It's a tiny computer that always stays online.
+[ 172.54- 174.40] And so that way your keywords always work
+[ 174.40- 176.64] because if you didn't have a server,
+[ 176.96- 178.96] anytime you restarted your computer
+[ 178.96- 182.68] or if it crashed or got lost, somebody stole it,
+[ 182.76- 184.98] then your chatbot manager would stop working
+[ 184.98- 186.46] and we don't want that to happen.
+[ 186.68- 189.98] We want it to run 24 seven, $6 a month
+[ 189.98- 192.08] is not much money to make that happen.
+[ 192.44- 194.06] And like I said, it stays the same
+[ 194.06- 197.10] whether it's 50 people or 50,000 people.
+[ 197.55- 201.26] You do need a paid cloud plan, but only to set it up
+[ 201.26- 204.26] and only if you wanted to make changes down the line.
+[ 204.44- 206.80] Day-to-day, it runs on its own
+[ 206.80- 209.68] and it doesn't have any ongoing cloud costs.
+[ 210.46- 211.72] Can you use it for your clients?
+[ 212.14- 213.66] Yes, you absolutely can.
+[ 214.00- 216.94] One purchase will cover every client that you manage.
+[ 217.74- 220.78] So you would make a fresh copy for every client.
+[ 221.14- 223.16] Every client would get their own keyword,
+[ 223.16- 226.94] their own inbox, their own email list and password
+[ 227.40- 229.42] in their own colors and their own name.
+[ 229.96- 230.64] So nothing mixes.
+[ 231.44- 233.46] Also, every client would need their own hosting.
+[ 234.14- 236.32] So you could include that either in your fee
+[ 236.32- 239.06] or you could charge it to their card directly.
+[ 239.50- 242.56] I just ask that you don't resell this
+[ 242.56- 245.76] or that you don't just give the documents
+[ 245.76- 247.30] to the client to set up themselves.
+[ 247.86- 250.54] If you want to do that, send them an affiliate code.
+[ 251.04- 254.08] This is licensed for one user.
+[ 254.42- 257.40] So if you, as the user, are a social media manager
+[ 257.40- 260.08] and you manage multiple clients, that's great.
+[ 260.66- 262.62] Help as many people as you can,
+[ 263.34- 265.36] but this is licensed to one user.
+[ 265.94- 267.68] If a client or friend wants their own,
+[ 268.04- 269.58] again, send them your affiliate link
+[ 269.58- 271.10] and get a 30% commission.
+[ 272.00- 274.96] As a customer, you can join our affiliate program.
+[ 275.60- 277.04] Is this allowed with meta?
+[ 277.40- 278.10] Yes, it is.
+[ 278.20- 279.62] As part of the setup process,
+[ 279.62- 283.76] you are going through a meta's official Instagram API setup.
+[ 284.46- 288.38] So it is an official app that only works with your account.
+[ 288.80- 291.14] So you need Instagram professional account,
+[ 291.44- 294.68] creator business, and you can switch for free
+[ 294.68- 296.16] if you didn't already have that.
+[ 296.28- 298.30] It works on both Mac and Windows.
+[ 298.76- 300.72] It works if you don't have a website.
+[ 301.28- 303.36] If you don't yet have an email tool,
+[ 303.48- 305.22] it works with that as well.
+[ 305.36- 308.24] You just would save your emails in a list.
+[ 308.24- 310.98] If you want to set this up to work with YouTube,
+[ 310.98- 312.16] it can do that.
+[ 312.18- 314.06] That is an option available to you,
+[ 314.06- 316.04] which is something ManyChat cannot do.
+[ 316.22- 317.92] That would be a second software.
+[ 318.46- 320.28] Now with TikTok, what it does,
+[ 320.36- 324.34] it is able to pull in your TikTok comments.
+[ 325.32- 330.00] So it cannot auto-reply the same way it can on Instagram.
+[ 330.60- 333.02] That is the same as ManyChat currently.
+[ 333.60- 336.14] That being said, if you wanted to manage it,
+[ 336.14- 340.34] you could just copy paste between the browser
+[ 340.34- 343.22] of your chat manager and your TikTok browser.
+[ 343.68- 347.86] So it still might help you to manage your comments
+[ 347.86- 351.44] with TikTok, but it's not going to auto-respond.
+[ 351.98- 354.66] This is a digital download that you set up yourself.
+[ 354.92- 356.42] And when I say you set it up yourself,
+[ 356.42- 359.14] it means that Claude sets this up for you,
+[ 359.14- 361.48] but you do need to create accounts.
+[ 361.84- 364.34] You have to copy and paste a few secret keys
+[ 364.34- 365.80] into files on your computer.
+[ 366.42- 367.50] There aren't set up calls
+[ 367.50- 369.88] and there isn't really technical support,
+[ 370.08- 372.58] but if you do run into errors or issues,
+[ 372.58- 375.70] we do have a customer specific email address
+[ 375.70- 377.56] where you can let us know
+[ 377.56- 379.52] if you run into any true problems.
+[ 380.36- 383.48] Also, we did include a troubleshooting guide
+[ 384.08- 386.80] that is a part of the Claude checks steps.
+[ 387.10- 388.12] So Claude knows what to do
+[ 388.12- 391.06] if there is some kind of an unexpected error.
+[ 391.42- 394.10] So if you're ready to stop paying more
+[ 394.10- 395.84] just because your business grew,
+[ 396.48- 398.02] go ahead and grab the chat manager
+[ 398.02- 400.78] and own your actual contact list.
