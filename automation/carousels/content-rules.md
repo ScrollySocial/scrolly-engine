@@ -59,7 +59,7 @@ Working draft from Mercedes. Expect several rounds of revision. Change this file
 ## 7b. Visual rules (Mercedes's inspiration review, 2026-10-06)
 - One short sentence or point per slide; almost never two. Let visuals carry information wherever possible (a mockup, a step card, a screenshot, a photo with an overlay) so very few words do a lot of work.
 - Fun, colorful and engaging, without clutter. Never add: slide counts, the handle, eyebrow/kicker text, decorative underscores or `|`, "whiskers"/scribble marks, extra sticker labels.
-- Vary the layout inside a post (slide 2 may switch to a new layout) while staying cohesive: same palette and fonts throughout.
+- Vary the layout inside a post (slide 2 may switch to a new layout) while staying cohesive: same palette and fonts throughout. Fonts (2026-12-18): Magic Seventies headlines with swash letters, Chocolate cursive accent, Quicksand text, Covered By Your Grace in capitals for notes; load them with `lib/carousel-fonts.mjs` (vault brand/writing-and-content-rules.md → Carousels).
 - No AI-looking generated illustrations. No checkered backgrounds. No celebrity or pop-culture reaction images (rights); use Mercedes's own photos.
 - Text-heavy slides only as an occasional test.
 

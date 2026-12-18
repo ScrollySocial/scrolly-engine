@@ -27,6 +27,35 @@
       "google": "Instrument Serif:ital@0;1"
     }
   },
+  "_carouselFontsNote": "Carousel type set Mercedes picked 2026-12-18 after many rounds (samples in _samples/font-*). Carousels only: the website (frozen look) and Reel covers keep 'fonts' above. Loaded by lib/carousel-fonts.mjs (fontCss, sw for Magic Seventies swash letters). Covers: big centered stacked Magic Seventies with swashes, like the font's own poster (_samples/font-covers.mjs). Magic Seventies and Chocolate are personal-use demos (fonts/LICENSES.md): buy the licences before posting with them.",
+  "carouselFonts": {
+    "roles": {
+      "headline": {
+        "family": "Magic Seventies",
+        "weight": 400,
+        "file": "fonts/Magic Seventies.ttf",
+        "css": "line-height:1.02"
+      },
+      "cursive": {
+        "family": "Chocolate otf",
+        "weight": 400,
+        "file": "fonts/Chocolate otf.otf",
+        "css": "line-height:1.05"
+      },
+      "text": {
+        "family": "Quicksand",
+        "weight": 600,
+        "google": "Quicksand:wght@500;600;700",
+        "css": "line-height:1.36"
+      },
+      "notes": {
+        "family": "Covered By Your Grace",
+        "weight": 400,
+        "google": "Covered By Your Grace",
+        "css": "text-transform:uppercase;letter-spacing:.02em;word-spacing:-.02em;line-height:1.15"
+      }
+    }
+  },
   "tigerNod": {
     "_note": "Small, tasteful, CTA slide or caption only, at most once per post. Rotate.",
     "options": [
