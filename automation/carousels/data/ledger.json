@@ -254,6 +254,50 @@
       "plannerId": "dc050c8cacd5",
       "notionUrl": null,
       "status": "approved"
+    },
+    {
+      "id": "2026-12-17-what-you-get-chat-manager",
+      "date": "2026-12-18",
+      "style": "D",
+      "format": null,
+      "palette": "offwhite",
+      "reader": "Small business owners and social media managers thinking about leaving ManyChat, who want to know what they'd actually be buying",
+      "problem": "A 'build your own ManyChat' tool sounds vague: they can't tell what's in the download, how hard setup is, or what it costs after",
+      "outcome": "They know exactly what comes in the download, what setup asks of them, what they pay each month after, and what it can't do",
+      "topic": "What you actually get with my ManyChat alternative (Chat Manager)",
+      "mainPoint": "It is a set of instructions that lets Claude build your own comment-to-DM chatbot: server, accounts and installs with Claude driving, about an hour, help if stuck; first year $121 vs $204 to $2,388 on ManyChat",
+      "structure": "photo cover, price hook, what the instructions are, what you set up, Claude drives, time (video), what it does, help (video), inbox, first-year savings vs ManyChat, limits, CTA",
+      "ending": "Comment CHATTY for the guide",
+      "hook": "What you actually get with my ManyChat alternative",
+      "slide2": "Replace ManyChat forever for $6 a month! I built my own Comment to DM Software using AI and you can too... here is how.",
+      "slides": 12,
+      "cta": {
+        "type": "comment",
+        "keyword": "CHATTY"
+      },
+      "tigerNod": null,
+      "hashtags": [
+        "#manychat",
+        "#instagramautomation",
+        "#smallbusinesstips"
+      ],
+      "media": [
+        "a7402e12cc",
+        "68c22df672",
+        "5faad5da92",
+        "0b5862c349",
+        "e627021fb8",
+        "b55a6978c5",
+        "f35ad83c78",
+        "134389fe1c",
+        "2b43d9aaa1",
+        "fc927f1df2",
+        "6f0d1ecbb2",
+        "aff69f1a46"
+      ],
+      "plannerId": "0f4dfa20203d",
+      "notionUrl": null,
+      "status": "approved"
     }
   ]
 }

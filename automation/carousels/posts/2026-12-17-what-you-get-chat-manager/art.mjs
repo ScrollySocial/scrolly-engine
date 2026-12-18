@@ -98,7 +98,7 @@ const GROUNDS = {
 const MIX = {
   1: GROUNDS.foil(1),
   2: puff(-120, 1290, 1.05) + puff(640, 1320, .85),
-  6: [[820, 1300, 300, POWDER], [760, 1290, 70, DENIM, false], [1000, 1300, 56, '#c4defd'], [690, 1390, 40, '#c4defd']].map(([x, y, d, c, f]) => dot(x, y, d, c, f !== false)).join(''),
+  6: [[820, 1300, 300, POWDER], [1000, 1300, 56, '#c4defd'], [690, 1390, 40, '#c4defd']].map(([x, y, d, c, f]) => dot(x, y, d, c, f !== false)).join(''),
   8: GROUNDS.graph(),
   10: foil(930, 60, 120, 2, 12) + foil(1000, 240, 60, 3, -8) + foil(910, 1250, 110, 7, 6),
   11: [[60, 60, 140, 1, -10], [890, 50, 110, 2, 12], [920, 1300, 120, 1, 8], [80, 1310, 80, 13, 0]].map(([x, y, w, n, r]) => foil(x, y, w, n, r)).join(''),
@@ -157,7 +157,7 @@ const slides = [
     <div class="ab card" style="left:60px;top:620px;width:960px;height:720px;overflow:hidden;padding:24px"><img src="${S('inbox.png')}" style="display:block;width:100%;border-radius:18px"></div>`, WHITE],
   // 10 what you save in year one (ManyChat monthly prices, manychat.com/pricing read 2026-12-17; Chat Manager $49 + $6 x 12 = $121)
   [`<h1 style="top:100px">What you could save in your first year:</h1>
-    <div class="ab" style="left:80px;top:360px;width:920px">${[['ManyChat Essential', '250 people a month, $204 a year', '$83'], ['ManyChat Pro', '2,500 people a month, $468 a year', '$347'], ['ManyChat Business', '7,500 people a month, $1,188 a year', '$1,067'], ['ManyChat Advanced', '25,000 people a month, $2,388 a year', '$2,267']].map(([n, sub, v]) => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;border-radius:28px;padding:22px 40px;margin-bottom:18px"><span style="font-weight:700;font-size:42px;line-height:1.2">vs ${n}<br><span style="font-weight:500;font-size:30px;white-space:nowrap;opacity:.82">${sub}</span></span><span style="white-space:nowrap"><span class="ms" style="position:relative;font-size:84px;line-height:1">${v}${v === '$2,267' && !process.env.GROUND ? loop(-70, -44, 320, 150, -3).replace('class="ab" style="', 'class="x" style="position:absolute;') : ''}</span></span></div>`).join('')}</div>
+    <div class="ab" style="left:80px;top:360px;width:920px">${[['ManyChat Essential', '250 people a month, $204 a year', '$83'], ['ManyChat Pro', '2,500 people a month, $468 a year', '$347'], ['ManyChat Business', '7,500 people a month, $1,188 a year', '$1,067'], ['ManyChat Advanced', '25,000 people a month, $2,388 a year', '$2,267']].map(([n, sub, v]) => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;border-radius:28px;padding:22px 40px;margin-bottom:18px"><span style="font-weight:700;font-size:42px;line-height:1.2">vs ${n}<br><span style="font-weight:500;font-size:30px;white-space:nowrap;opacity:.82">${sub}</span></span><span style="white-space:nowrap"><span class="ms" style="position:relative;font-size:84px;line-height:1">${v}${v === '$2,267' && !process.env.GROUND ? loop(-34, -38, 340, 165, -2).replace('class="ab" style="', 'class="x" style="position:absolute;') : ''}</span></span></div>`).join('')}</div>
     <p style="top:1100px;font-size:36px;line-height:1.32">Chat Manager’s first year: $49 once + $6 a month for the server = $121, with no cap on people. ManyChat: their monthly prices × 12.</p>
     <div class="ab note" style="left:84px;top:1290px;font-size:50px;white-space:nowrap;color:${DENIM}">plus the Claude plan you already pay for</div>`, PALE],
   // 11 can't do

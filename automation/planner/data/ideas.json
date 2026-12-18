@@ -1,6 +1,43 @@
 {
  "ideas": [
   {
+   "id": "0f4dfa20203d",
+   "title": "What you actually get with my ManyChat alternative (carousel)",
+   "format": "Carousel",
+   "hook": "What you actually get with my ManyChat alternative",
+   "cta": "Comment CHATTY for the guide to replacing ManyChat",
+   "keyword": "CHATTY",
+   "notes": "Carousel style: D (custom art.mjs, 2026-12-18 carousel fonts, per-slide backgrounds). Slides 6 and 8 are VIDEO: post slide-06.mp4 and slide-08.mp4 from the export folder in place of their PNGs. BEFORE POSTING: buy the Magic Seventies and Chocolate font licences (personal-use demos, see automation/carousels/fonts/LICENSES.md).",
+   "product": "Chat Manager",
+   "series": "",
+   "link": "C:\\Users\\merce\\OneDrive\\Scrolly Media\\exports\\carousels\\2026-12-17-what-you-get-chat-manager",
+   "filmingNotes": "",
+   "editNotes": "",
+   "reelFolder": "",
+   "mediaUrl": "",
+   "order": null,
+   "carouselId": "2026-12-17-what-you-get-chat-manager",
+   "mediaUsed": "a7402e12cc, 68c22df672, 5faad5da92, 0b5862c349, e627021fb8, b55a6978c5, f35ad83c78, 134389fe1c, 2b43d9aaa1, fc927f1df2, 6f0d1ecbb2, aff69f1a46",
+   "notionId": "",
+   "fromNotion": null,
+   "archived": false,
+   "createdAt": "2026-12-18T19:32:38.663Z",
+   "updatedAt": "2026-12-18T19:32:38.663Z",
+   "lanes": {
+    "instagram": {
+     "stage": "Ready",
+     "date": "",
+     "caption": "Comment CHATTY and I'll send you my full guide to replacing ManyChat. Chat Manager is $49 one time, and the price goes up January 1st.\n\nIt's a set of instructions for Claude. You open it in Claude, say \"set up my Chat Manager\", and Claude builds your own comment-to-DM chatbot with you.\n\nThe savings on slide 10 use ManyChat's monthly prices from their pricing page in December 2026. Paying yearly brings Pro down to $29 a month. Chat Manager's $121 is the $49 plus 12 months of the $6 server, and it stays the same however many people comment your keyword.\n\nThe inbox screen is my demo shop, so the names are made up.\n\nIf your business runs on TikTok DMs or WhatsApp, ManyChat is still the better fit.\n\n#manychat #instagramautomation #smallbusinesstips",
+     "title": "",
+     "bufferId": "",
+     "page": ""
+    },
+    "tiktok": null,
+    "youtube": null,
+    "pinterest": null
+   }
+  },
+  {
    "id": "6c1be944dfd4",
    "title": "Claude replaced FAIRE",
    "format": "Carousel",
