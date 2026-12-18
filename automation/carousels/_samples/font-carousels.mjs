@@ -11,7 +11,7 @@ import { mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileUrl, launch, HERE } from '../lib/common.mjs';
 
 const NAVY = '#1b335a', DENIM = '#3f93f2', POWDER = '#a6cffc', PALE = '#d9ebff', WHITE = '#ffffff';
-const OUT = path.join(HERE, '_samples', process.env.SET === 'seventies' ? 'font-carousels-seventies' : 'font-carousels'), FONTS = path.join(HERE, 'fonts');
+const OUT = path.join(HERE, '_samples', process.env.SET === 'seventies' ? 'font-carousels-seventies' : process.env.SET === 'picks' ? 'font-carousels-picks' : 'font-carousels'), FONTS = path.join(HERE, 'fonts');
 const SHOT = (f) => fileUrl(path.join(HERE, 'posts', '2026-12-17-what-you-get-chat-manager', 'shots', f));
 mkdirSync(OUT, { recursive: true });
 
@@ -49,11 +49,23 @@ const SEVENTIES = [
   ['Shorelines Script + Delicious Handrawn', MS, ['Shorelines Script Bold', 400, 0.9], DEL],
   ['Chocolate + Baby Aletha', MS, ['Chocolate otf', 400, 1], ALE],
 ];
-const LIST = process.env.SET === 'seventies' ? SEVENTIES : SETS;
+// SET=picks: from her downloads she marked 1 Awesome Lathusca, 2 Baby Aletha, 3 Breathing, 10 Shorelines, 11 bromello
+// (2026-12-18). Magic Seventies stays the headline. Lathusca (light caps, demo has no ? or $) gets the comment word.
+// Breathing and Shorelines are sized up so they stay readable on a phone. The Shorelines demo has no capitals.
+const LAT = ['Awesome Lathusca', 400, 1.05, 'letter-spacing:.02em'], BRO = ['bromello-Regular', 400, 1.05, 'word-spacing:.08em'];
+const PICKS = [
+  ['Breathing + Baby Aletha + Lathusca', MS, ['Breathing Personal Use Only', 400, 1.15], ALE, LAT],
+  ['Shorelines + bromello + Lathusca', MS, ['Shorelines Script Bold', 400, 1.15], BRO, LAT],
+  ['bromello + Baby Aletha', MS, ['bromello-Regular', 400, 1], ALE],
+  ['Baby Aletha + bromello', MS, ['Baby Aletha', 400, 1.15], BRO],
+  ['Breathing + bromello', MS, ['Breathing Personal Use Only', 400, 1.15], BRO],
+  ['Shorelines + Baby Aletha + Lathusca', MS, ['Shorelines Script Bold', 400, 1.15], ALE, LAT],
+];
+const LIST = process.env.SET === 'seventies' ? SEVENTIES : process.env.SET === 'picks' ? PICKS : SETS;
 const css = (f, px) => `font-family:'${f[0]}';font-weight:${f[1]};font-size:${Math.round(px * f[2])}px;${f[3] || ''}`;
 const arrow = (w, rot = 0, color = DENIM) => `<svg style="flex:none;rotate:${rot}deg" width="${w}" height="${w * 0.6}" viewBox="0 0 100 60"><path d="M4 44 C 30 54, 62 46, 88 18" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"/><path d="M70 16 L90 15 L86 34" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-function carousel([, B, C, Hd]) {
+function carousel([, B, C, Hd, CAPF]) {
   const bold = (text, px, extra = '') => `<div class="t fit" style="${css(B, px)};line-height:1.06;${extra}">${B[4](text)}</div>`;
   const cur = (text, px, color = DENIM, extra = '') => `<div class="t fit" style="${css(C, px)};line-height:1.05;color:${color};${extra}">${text}</div>`;
   const body = (text, px = 46, extra = '') => `<div class="t" style="font-family:Quicksand;font-weight:600;font-size:${px}px;line-height:1.36;${extra}">${text}</div>`;
@@ -61,7 +73,7 @@ function carousel([, B, C, Hd]) {
   const s = (bg, inner, ink = NAVY) => `<div class="s" style="background:${bg};color:${ink}"><div class="col">${inner}</div></div>`;
   return [
     // 1 cover
-    s(PALE, `${bold('What you actually<br>get with my', 118)}${cur('ManyChat alternative', 150, DENIM, 'margin-top:-18px')}
+    s(PALE, `${bold('What you actually<br>get with my', 118)}${cur('ManyChat<br>&nbsp;&nbsp;alternative', 160, DENIM, 'margin-top:-18px')}
       <div style="margin-top:auto;display:flex;align-items:flex-end;gap:34px">
         <img src="${SHOT('watch.jpg')}" style="width:470px;height:560px;object-fit:cover;border-radius:28px;box-shadow:0 22px 44px rgba(27,51,90,.22);rotate:-3deg">
         <div style="padding-bottom:40px">${hand('all in one<br>download', 74, NAVY, null)}${arrow(150, 150, NAVY)}</div></div>`),
@@ -85,7 +97,7 @@ function carousel([, B, C, Hd]) {
       <div style="margin-top:auto">${hand('need those DMs?<br>stay on ManyChat', 78, POWDER, null)}</div>`, '#fff'),
     // 6 CTA
     s(PALE, `${cur('want the full guide?', 130, DENIM)}
-      ${bold('Comment<br>CHATTY', 170, 'margin-top:10px')}
+      ${CAPF ? `${bold('Comment', 170, 'margin-top:10px')}<div class="t fit" style="${css(CAPF, 190)};line-height:1;margin-top:-20px">CHATTY</div>` : bold('Comment<br>CHATTY', 170, 'margin-top:10px')}
       ${body('I’ll DM you my guide to replacing ManyChat: what it does, what it costs and the setup traps.', 48, 'max-width:860px')}
       <div style="margin-top:auto">${hand('price goes up January 1st', 70, NAVY, null)}</div>`),
   ];
@@ -126,7 +138,7 @@ const sheet = path.join(OUT, '.sheet.html');
 writeFileSync(sheet, `<!doctype html><meta charset="utf8"><style>*{margin:0;box-sizing:border-box}body{background:#eef3f9;font-family:Arial,sans-serif;color:${NAVY};padding:24px}
 .r{background:#fff;border-radius:22px;padding:18px 20px;margin-bottom:22px}.l{display:flex;align-items:center;gap:14px;margin-bottom:14px;font:700 30px Arial}.l small{font:400 20px Arial;color:#4a5f7f}
 .n{width:56px;height:56px;border-radius:50%;background:${NAVY};color:#fff;display:flex;align-items:center;justify-content:center}.row{display:flex;gap:12px}.row img{width:300px;border-radius:10px;border:1px solid #dde6f0}</style>
-${LIST.map(([name, b, c, h], i) => `<div class="r"><div class="l"><span class="n">${i + 1}</span>${name}<small>bold ${b[0]} · cursive ${c[0].replace(/ otf|-Regular/, '')} · text Quicksand · notes ${h[0]}</small></div><div class="row">${[1, 2, 3, 4, 5, 6].map((m) => `<img src="${img(i + 1, m)}">`).join('')}</div></div>`).join('')}`);
+${LIST.map(([name, b, c, h, cp], i) => `<div class="r"><div class="l"><span class="n">${i + 1}</span>${name}<small>bold ${b[0]} · cursive ${c[0].replace(/ otf|-Regular/, '')} · text Quicksand · notes ${h[0].replace(/-Regular/, '')}${cp ? ` · comment word ${cp[0]}` : ''}</small></div><div class="row">${[1, 2, 3, 4, 5, 6].map((m) => `<img src="${img(i + 1, m)}">`).join('')}</div></div>`).join('')}`);
 await p.setViewport({ width: 1950, height: 800 }); await p.goto(fileUrl(sheet), { waitUntil: 'load' });
 await p.screenshot({ path: path.join(OUT, 'sheet.jpg'), fullPage: true, type: 'jpeg', quality: 86 });
 await br.close();
