@@ -10,11 +10,13 @@ import { mkdirSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileUrl, launch, HERE } from '../lib/common.mjs';
 
 const NAVY = '#1b335a', DENIM = '#3f93f2', PALE = '#d9ebff';
-const OUT = path.join(HERE, '_samples', process.env.MODE === 'cursive' ? 'font-picks-cursive' : process.env.MODE === 'retro' ? 'font-picks-retro' : 'font-picks');
+const OUT = path.join(HERE, '_samples', process.env.MODE === 'cursive' ? 'font-picks-cursive' : process.env.MODE === 'retro' ? 'font-picks-retro' : process.env.MODE === 'seventies' ? 'font-picks-seventies' : 'font-picks');
 const FONTS = path.join(HERE, 'fonts');
 mkdirSync(OUT, { recursive: true });
 const local = (needle) => existsSync(FONTS) && readdirSync(FONTS).find((f) => f.toLowerCase().includes(needle) && /\.(otf|ttf|woff2?)$/i.test(f));
 const LATHUSCA = local('lathusca'), RUMBA = local('rumba');
+// every font file in fonts/ is also available by its file name (e.g. 'Magic Seventies', 'Chocolate otf')
+const LOCAL = existsSync(FONTS) ? readdirSync(FONTS).filter((f) => /\.(otf|ttf)$/i.test(f)).map((f) => [f.replace(/\.(otf|ttf)$/i, ''), f]) : [];
 const face = (fam, file) => file ? `@font-face{font-family:'${fam}';src:url('${fileUrl(path.join(FONTS, file))}')}` : '';
 
 const BOLD = [['Modak', 400, 104], ['Sniglet', 800, 104], ...(LATHUSCA ? [['Awesome Lathusca', 400, 110]] : [])];
@@ -35,7 +37,12 @@ const slide = ([bf, bw, bs, bx = ''], [hf, hw, hs, hx = ''], cur = CURSIVE[0]) =
 // MODE=cursive: no Rumba file yet (2026-12-18), so pick a free stand-in: Lathusca headline, Delicious Handrawn note, 6 scripts.
 const MODE = process.env.MODE || 'grid';
 const SCRIPTS = ['Allura', 'Great Vibes', 'Parisienne', 'Alex Brush', 'Dancing Script', 'Sacramento'];
-const TILES = MODE === 'retro'
+// MODE=seventies: she found Magic Seventies (2026-12-18). Its headline with the cursive fonts from her downloads.
+const SEVENTIES = ['Magic Seventies', 400, 118];
+const SEV_CURSIVE = [['Chocolate otf', 'Chocolate'], ['bromello-Regular', 'bromello'], ['Baby Aletha', 'Baby Aletha'], ['Christmas', 'Christmas'], ['Allura', 'Allura (free)'], ['Dancing Script', 'Dancing Script (free)']];
+const TILES = MODE === 'seventies'
+  ? SEV_CURSIVE.map(([c, label]) => [SEVENTIES, HAND[2], c, `Magic Seventies + ${label}`])
+  : MODE === 'retro'
   ? RETRO.map((b) => [b, HAND[2], 'Allura', b[0]])
   : MODE === 'cursive'
   ? SCRIPTS.map((c) => [BOLD.at(-1), HAND[1], c, `${c}`])
@@ -43,7 +50,7 @@ const TILES = MODE === 'retro'
 const google = ['Grandiflora+One', 'Fraunces:opsz,wght,SOFT,WONK@9..144,800,100,1', 'Shrikhand', 'Cherry+Swash:wght@700', 'Yeseva+One', 'Gloock', 'Modak', 'Sniglet:wght@800', 'Allura', 'Great+Vibes', 'Parisienne', 'Alex+Brush', 'Dancing+Script:wght@600', 'Sacramento', 'Quicksand:wght@500;600', 'Gaegu:wght@700', 'Delicious+Handrawn', 'Covered+By+Your+Grace'];
 const tmp = path.join(OUT, '.render.html');
 writeFileSync(tmp, `<!doctype html><meta charset="utf8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?${google.map((f) => 'family=' + f).join('&')}&display=block">
-<style>${face('Awesome Lathusca', LATHUSCA)}${face('Rumba', RUMBA)}*{margin:0;padding:0;box-sizing:border-box}
+<style>${LOCAL.map(([fam, file]) => face(fam, file)).join('')}${face('Awesome Lathusca', LATHUSCA)}${face('Rumba', RUMBA)}*{margin:0;padding:0;box-sizing:border-box}
 .s{position:relative;width:1080px;height:1440px;overflow:hidden;background:${PALE};color:${NAVY}}.col{position:absolute;inset:100px 80px 90px;display:flex;flex-direction:column;gap:50px}
 .t{width:fit-content;max-width:100%}</style>${TILES.map(([b, h, c]) => slide(b, h, c)).join('')}`);
 
@@ -73,7 +80,7 @@ writeFileSync(sheet, `<!doctype html><meta charset="utf8"><style>*{margin:0;box-
 .top{padding:26px 30px 0;font:16px Arial;color:#4a5f7f}.top b{font-size:30px;color:${NAVY};display:block;margin-bottom:6px}
 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:24px 30px 30px}.c{background:#fff;border-radius:20px;padding:16px}.c img{display:block;width:100%;border-radius:10px}
 .l{display:flex;align-items:center;gap:12px;margin-bottom:12px;font:700 24px Arial}.n{flex:none;width:50px;height:50px;border-radius:50%;background:${NAVY};color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}</style>
-<div class="top">${MODE === 'retro' ? `<b>Free fonts with the Magic Seventies feel</b>Cursive: Allura · Paragraph: Quicksand · Notes: Covered By Your Grace` : MODE === 'cursive' ? `<b>Free stand-ins for Rumba</b>Headline: ${BOLD.at(-1)[0]} · Paragraph: Quicksand · Notes: Delicious Handrawn` : `<b>Your picks: bold × handwriting</b>Paragraph: Quicksand · Cursive: ${CURSIVE[1]}${LATHUSCA ? '' : ' · Awesome Lathusca: waiting for the font file'}`}</div>
+<div class="top">${MODE === 'seventies' ? `<b>Magic Seventies headline + cursive options</b>Paragraph: Quicksand · Notes: Covered By Your Grace (handwriting still open)` : MODE === 'retro' ? `<b>Free fonts with the Magic Seventies feel</b>Cursive: Allura · Paragraph: Quicksand · Notes: Covered By Your Grace` : MODE === 'cursive' ? `<b>Free stand-ins for Rumba</b>Headline: ${BOLD.at(-1)[0]} · Paragraph: Quicksand · Notes: Delicious Handrawn` : `<b>Your picks: bold × handwriting</b>Paragraph: Quicksand · Cursive: ${CURSIVE[1]}${LATHUSCA ? '' : ' · Awesome Lathusca: waiting for the font file'}`}</div>
 <div class="g">${TILES.map(([, , , label]) => { n++; return `<div class="c"><div class="l"><span class="n">${n}</span>${label}</div><img src="${fileUrl(path.join(OUT, `pick-${n}.png`))}"></div>`; }).join('')}</div>`);
 await p.setViewport({ width: 1800, height: 800 }); await p.goto(fileUrl(sheet), { waitUntil: 'load' });
 await p.screenshot({ path: path.join(OUT, 'sheet.jpg'), fullPage: true, type: 'jpeg', quality: 88 });

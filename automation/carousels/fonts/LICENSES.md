@@ -8,3 +8,4 @@ Added 2026-12-18 from Downloads, all free DEMO versions, PERSONAL USE ONLY per t
 - Shorelines Script Bold.otf (no readme; assume personal use)
 - Chocolate otf.otf + Popsicle.otf ("Popsicle Chocolate", Fadlilah Studio): creativefabrica.com/product/popsicle-chocolate
 - Milky Matcha.otf (Yumnatype; personal-use readme PDF)
+- Magic Seventies.ttf (HansCo Studio; zip had no readme, so most likely the free demo: buy the Etsy/commercial licence before posting)
