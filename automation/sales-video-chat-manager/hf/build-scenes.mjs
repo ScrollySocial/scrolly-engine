@@ -181,7 +181,7 @@ const cardInOut = (sel, dur) => `
     tl.fromTo("${sel}", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0);
     tl.to("${sel}", { x: 60, opacity: 0, duration: 0.4, ease: "power2.in" }, ${dur - 0.45});`;
 scene('cost', 15.0, `    #k { ${CARD} }
-    #k .lab { font: 500 24px "Jost", "Outfit", sans-serif; color: #4a4e66; }
+    #k .lab { font: 500 28px "Jost", "Outfit", sans-serif; color: #4a4e66; }
     #k .big { font-size: 150px; line-height: .95; } #k .big small { font-size: 48px; }`,
 `    <div class="card" id="k"><div class="lab">Your server</div><div class="big serif">$6<small>/month</small></div>
       <div class="row" id="k1"><span class="dot"></span>DigitalOcean</div>
@@ -190,7 +190,7 @@ scene('cost', 15.0, `    #k { ${CARD} }
 `${cardInOut('#k', 15.0)}${rowIn('#k1', 2.3)}${rowIn('#k2', 5.8)}${rowIn('#k3', 8.7)}`);
 
 scene('same', 10.8, `    #s { ${CARD} }
-    #s .big { font-size: 110px; line-height: 1; } #s .lab { font: 500 26px "Jost", "Outfit", sans-serif; color: #4a4e66; }
+    #s .big { font-size: 110px; line-height: 1; } #s .lab { font: 500 28px "Jost", "Outfit", sans-serif; color: #4a4e66; }
     #s .row b { margin-left: auto; font-weight: 700; }`,
 `    <div class="card" id="s"><div class="big serif">24/7</div><div class="lab">always on, same price</div>
       <div class="row" id="s1"><span class="dot"></span>50 people<b>$6</b></div>
@@ -199,7 +199,7 @@ scene('same', 10.8, `    #s { ${CARD} }
 
 scene('affiliate', 9.4, `    #a { ${CARD} }
     #a .big { font-size: 160px; line-height: .95; } #a .lab { font: 500 30px/1.3 "Jost", "Outfit", sans-serif; }
-    #a .pill { margin-top: 22px; display: inline-block; background: #c4defd; border-radius: 999px; padding: 10px 22px; font: 600 24px "Jost", "Outfit", sans-serif; opacity: 0; }`,
+    #a .pill { margin-top: 22px; display: inline-block; background: #c4defd; border-radius: 999px; padding: 10px 22px; font: 600 28px "Jost", "Outfit", sans-serif; opacity: 0; }`,
 `    <div class="card" id="a"><div class="big serif">30%</div><div class="lab">commission when a client or friend buys with your affiliate link</div>
       <div class="pill" id="a1">Every customer can join</div></div>`,
 `${cardInOut('#a', 9.4)}
@@ -209,8 +209,8 @@ scene('affiliate', 9.4, `    #a { ${CARD} }
 scene('green2', 41.0, `
     #g2-win { left: 70px; top: 60px; width: 1180px; }
     #g2-kw { width: ${G.w}px; left: ${G.x}px; top: 0; }
-    #g2-in { width: ${G.w}px; left: ${G.x}px; top: -700px; opacity: 0; }
-    #g2-r { left: 13px; top: 345px; width: 1150px; height: 140px; }
+    #g2-in { width: ${G.w}px; left: ${G.x}px; top: -455px; opacity: 0; }
+    #g2-r { left: 13px; top: 585px; width: 1150px; height: 150px; }
     #g2-list { left: 110px; top: 330px; width: 660px; }
     #g2-list h3 { font: 400 46px "Instrument Serif", serif; }`,
 `    <div class="mist" id="g2-bg"></div>
@@ -226,13 +226,14 @@ ${meVideo('g2', 'assets/g2.webm', 41.0)}`,
 `${greenInOut('g2', 41.0)}
     tl.fromTo("#g2-list", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.6);
     tl.to("#g2-list", { opacity: 0, duration: 0.35 }, 40.2);${rowIn('#g2-1', 4.2)}${rowIn('#g2-2', 13.4)}${rowIn('#g2-3', 20.9)}${rowIn('#g2-4', 23.4)}${rowIn('#g2-5', 25.9)}${rowIn('#g2-6', 32.8)}
-    tl.to("#g2-in", { opacity: 1, duration: 0.4 }, 32.8);${ringAt('#g2-r', 33.3, 39.5)}`);
+    tl.to("#g2-in", { opacity: 1, duration: 0.4 }, 32.8);
+    tl.to("#g2-list", { y: -215, duration: 0.6, ease: "power3.inOut" }, 32.3);${ringAt('#g2-r', 33.3, 39.5)}`);
 
 // ---------- 6. call to action (6:31.2 - end) ----------
 scene('cta', 10.1, `    #c { left: 1380px; top: 280px; width: 490px; }
     #c .big { font-size: 58px; line-height: 1.05; }
     #c .btn { margin-top: 28px; display: inline-block; background: #4da3ff; color: #0a1930; border-radius: 999px; padding: 18px 34px; font: 600 30px "Jost", "Outfit", sans-serif; opacity: 0; }
-    #c .lab { margin-top: 20px; font: 500 26px "Jost", "Outfit", sans-serif; color: #4a4e66; opacity: 0; }`,
+    #c .lab { margin-top: 20px; font: 500 28px "Jost", "Outfit", sans-serif; color: #4a4e66; opacity: 0; }`,
 `    <div class="card" id="c"><div class="big serif">Stop paying more just because you grew.</div>
       <div class="btn" id="c1">Grab the Chat Manager</div>
       <div class="lab" id="c2">Own your contact list.</div></div>`,
