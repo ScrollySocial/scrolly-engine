@@ -19,6 +19,7 @@ const S = (f) => fileUrl(path.join(HERE, 'shots', f));
 const OV = !!process.env.OVERLAY;
 const NAVY = '#1b335a', DENIM = '#3f93f2', POWDER = '#a6cffc', PALE = '#d9ebff', WHITE = '#ffffff';
 
+const GROUND_CSS_NOW = ({ angled: '.card{rotate:-1.6deg}.pill{rotate:2deg}.pill:nth-child(2n){rotate:-2deg}' })[process.env.GROUND] || '';
 const css = `*{margin:0;padding:0;box-sizing:border-box}
 .s{position:relative;isolation:isolate;width:1080px;height:1440px;overflow:hidden;font-family:Quicksand,sans-serif;font-weight:600;color:${NAVY};background:${WHITE}}
 ${OV ? 'html,body,.s{background:transparent!important}' : ''}
@@ -33,7 +34,8 @@ p{position:absolute;left:80px;width:920px;font-size:46px;line-height:1.36}
 .b{display:inline-block;font-weight:600;font-size:44px;line-height:1.3;padding:28px 40px 32px;border-radius:44px;max-width:800px}
 .me{background:${NAVY};color:#fff;border-bottom-right-radius:12px}
 .cl{background:#fff;border-bottom-left-radius:12px;box-shadow:0 12px 26px rgba(27,51,90,.12)}
-.lk{width:fit-content;margin:0 auto}`;
+.lk{width:fit-content;margin:0 auto}
+${GROUND_CSS_NOW}`;
 
 // checklist rows: navy tick, bold Quicksand line, lighter sub line
 const tick = (items) => items.map(([t, sub], i) => `<div style="display:flex;gap:28px;align-items:flex-start;padding:30px 0;${i < items.length - 1 ? 'border-bottom:3px solid rgba(27,51,90,.1)' : ''}"><span style="flex:none;width:60px;height:60px;border-radius:50%;background:${NAVY};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:36px">✓</span><span style="font-weight:700;font-size:50px;line-height:1.2">${t}${sub ? `<br><span style="font-weight:500;font-size:40px;line-height:1.3;opacity:.82">${sub}</span>` : ''}</span></div>`).join('');
@@ -51,12 +53,44 @@ const blob = (x, y, w, c, r = 0) => `<div class="ab" style="left:${x}px;top:${y}
 const cloud = (x, y, k) => `<div class="ab" style="left:${x}px;top:${y}px;width:${360 * k}px;height:${140 * k}px;background:radial-gradient(circle at 30% 60%,#fff ${60 * k}px,transparent ${62 * k}px),radial-gradient(circle at 55% 40%,#fff ${78 * k}px,transparent ${80 * k}px),radial-gradient(circle at 78% 62%,#fff ${56 * k}px,transparent ${58 * k}px);filter:blur(1px);opacity:.9"></div>`;
 // 70s wave band along the bottom edge (matches Magic Seventies), clear of text (text ends by y 1340)
 const waves = (flip) => `<svg class="ab" style="left:0;${flip ? 'top:-20px;transform:scaleY(-1)' : 'bottom:-20px'}" width="1080" height="150" viewBox="0 0 1080 150">${[[0, POWDER], [34, DENIM], [68, '#fff'], [102, NAVY]].map(([d, c]) => `<path d="M0 ${40 + d} C 180 ${0 + d}, 360 ${80 + d}, 540 ${40 + d} S 900 ${0 + d}, 1080 ${40 + d} L1080 200 L0 200 Z" fill="${c}"/>`).join('')}</svg>`;
+const FOIL = (n) => fileUrl(path.join(cfg('media').photosDir, '..', 'stock', 'paper', `foil-star-${n}.png`));
+const foil = (x, y, w, n, r = 0) => `<img class="ab" src="${FOIL(n)}" style="left:${x}px;top:${y}px;width:${w}px;rotate:${r}deg;filter:drop-shadow(0 6px 8px rgba(27,51,90,.25))">`;
+// hand-drawn doodles (DENIM strokes), placed per slide to point at, underline or circle something
+const svg = (x, y, w, h, vb, d, r = 0, sw = 7) => `<svg class="ab" style="left:${x}px;top:${y}px;rotate:${r}deg;overflow:visible" width="${w}" height="${h}" viewBox="${vb}"><path d="${d}" fill="none" stroke="${DENIM}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const sparkle = (x, y, s, r = 0) => svg(x, y, s, s, '0 0 40 40', 'M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2 Z', r, 3.2);
+const squig = (x, y, w, r = 0) => svg(x, y, w, w * .16, '0 0 200 32', 'M4 18 C 20 2, 36 2, 52 16 S 84 30, 100 16 S 132 2, 148 16 S 180 30, 196 14', r, 6);
+const loop = (x, y, w, h, r = 0) => svg(x, y, w, h, '0 0 200 100', 'M150 8 C 60 -6, 4 20, 8 52 C 12 88, 120 100, 176 74 C 210 56, 192 14, 120 10', r, 4);
+const curvy = (x, y, w, r = 0) => svg(x, y, w, w * .6, '0 0 100 60', 'M4 8 C 10 40, 50 58, 88 44 M74 34 L90 44 L76 56', r, 5);
+const DOODLES = {
+  1: () => sparkle(790, 300, 120, 10) + sparkle(910, 450, 64) + sparkle(150, 360, 90, -8) + squig(360, 935, 380),
+  3: () => curvy(820, 1090, 200, 200) + sparkle(130, 1160, 110, 8) + sparkle(260, 1290, 56) + sparkle(900, 1250, 80, -6),
+  9: () => loop(740, 790, 320, 170, -4) + sparkle(820, 1000, 70) + sparkle(960, 1330, 80, 10),
+};
+const doodles = (i) => (DOODLES[i] || (() => sparkle(930, 80, 64) + sparkle(990, 170, 34) + squig(780, 1360, 240, -4)))();
+// puffy clouds: overlapping circles on a flat base, soft blue underside
+const puff = (x, y, k) => `<div class="ab" style="left:${x}px;top:${y}px;width:${420 * k}px;height:${190 * k}px;filter:drop-shadow(0 ${10 * k}px ${12 * k}px rgba(63,147,242,.22))">${[[0, 90, 420, 100, '50px'], [60, 30, 150, 150, '50%'], [160, 0, 190, 190, '50%'], [290, 50, 120, 120, '50%']].map(([l, t, w, h, br]) => `<div class="ab" style="left:${l * k}px;top:${t * k}px;width:${w * k}px;height:${h * k}px;background:#fff;border-radius:${br}"></div>`).join('')}</div>`;
+// groovy 70s wave band: three tonal waves, soft colours
+const groovy = (top) => `<svg class="ab" style="left:0;${top ? 'top:-30px;transform:scaleY(-1)' : 'bottom:-30px'}" width="1080" height="170" viewBox="0 0 1080 230" preserveAspectRatio="none">${[[0, '#c4defd'], [50, POWDER], [100, '#7fb6f6']].map(([d, c]) => `<path d="M0 ${70 + d} C 120 ${20 + d}, 240 ${20 + d}, 360 ${70 + d} S 600 ${120 + d}, 720 ${70 + d} S 960 ${20 + d}, 1080 ${70 + d} L1080 260 L0 260 Z" fill="${c}"/>`).join('')}</svg>`;
+// oversized tonal arches in a corner (her ChatGPT "retro arch corners" reference)
+const arch = (x, y, R, rot) => `<svg class="ab" style="left:${x}px;top:${y}px;rotate:${rot}deg" width="${R * 2}" height="${R * 2}" viewBox="0 0 ${R * 2} ${R * 2}">${[0, 1, 2, 3].map((k) => `<circle cx="${R}" cy="${R}" r="${R - 30 - k * 95}" fill="none" stroke="${k % 2 ? '#c4defd' : '#cde4fe'}" stroke-width="60"/>`).join('')}</svg>`;
+const dot = (x, y, d, c, fill = true) => `<div class="ab" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;${fill ? 'background:' + c : 'border:5px solid ' + c}"></div>`;
+// foil stars per slide, in the empty spots (x, y, width, star number, tilt)
+const FOILS = {
+  1: [[110, 360, 170, 1, -10], [800, 330, 130, 2, 12], [890, 560, 70, 4, 0]],
+  3: [[110, 1150, 170, 1, -8], [760, 1220, 140, 2, 14], [930, 1120, 70, 12, 0], [480, 1290, 60, 4, 10]],
+  9: [[985, 20, 90, 12, 0], [930, 1330, 130, 1, 12], [820, 970, 80, 2, -10]],
+};
 const GROUNDS = {
   plain: () => '',
-  waves: () => waves(false),
-  stars: (i) => [[900, 40, 110, -12], [36, 1320, 84, 10], [930, 1300, 96, -8]].map(([x, y, sz, r], k) => star(x + (i % 2) * 10, y, sz, DENIM, r + i * 9, k === 1 ? POWDER : '#fff')).join(''),
-  blobs: (i) => blob(i % 2 ? 700 : -220, i % 2 ? 1180 : -200, 560, '#c4defd', i * 30) + blob(i % 2 ? -200 : 800, i % 2 ? -180 : 1230, 400, '#cfe5ff', i * 20),
-  sky: (i) => `<div class="ab" style="inset:0;background:linear-gradient(#eaf4ff 0%,${PALE} 55%,${POWDER} 100%)"></div>` + cloud(i % 2 ? 700 : -40, 1340, 1.1) + cloud(i % 2 ? -60 : 760, 1370, .8),
+  foil: (i) => (FOILS[i] || [[960, -30, 150, 2, 14], [-40, 1330, 140, 1, -12], [990, 1320, 90, 13, 0]]).map(([x, y, w, n, r]) => foil(x, y, w, n, r)).join(''),
+  doodles: (i) => doodles(i),
+  clouds: (i) => `<div class="ab" style="inset:0;background:linear-gradient(#eaf4ff,${PALE} 50%,#c4defd)"></div>` + (i % 2 ? puff(760, 40, .7) + puff(-120, 1300, 1) + puff(720, 1320, .8) : puff(-90, 30, .6) + puff(680, 1290, 1.1) + puff(40, 1350, .6)),
+  waves: () => groovy(false),
+  arches: (i) => i % 2 ? arch(560, 880, 560, 0) : arch(520, -560, 560, 0),
+  circles: (i) => (i % 2 ? [[860, 1180, 220, POWDER], [790, 1110, 90, DENIM, false], [980, 1080, 70, '#c4defd'], [-60, -60, 200, '#c4defd'], [120, 40, 50, POWDER]] : [[880, -70, 260, '#c4defd'], [820, 150, 80, DENIM, false], [1000, 200, 60, POWDER], [-80, 1260, 240, POWDER], [150, 1340, 70, '#c4defd']]).map(([x, y, d, c, f]) => dot(x, y, d, c, f !== false)).join(''),
+  graph: () => `<div class="ab" style="inset:0;background-color:#e6f1ff;background-image:linear-gradient(#c8dffb 2px,transparent 2px),linear-gradient(90deg,#c8dffb 2px,transparent 2px),linear-gradient(#d8e8fd 1px,transparent 1px),linear-gradient(90deg,#d8e8fd 1px,transparent 1px);background-size:180px 180px,180px 180px,36px 36px,36px 36px"></div>`,
+  notebook: () => `<div class="ab" style="inset:0;background-color:#fbfdff;background-image:repeating-linear-gradient(transparent 0 58px,#c4defd 58px 61px)"></div><div class="ab" style="left:54px;top:0;width:4px;height:1440px;background:${POWDER}"></div><div class="ab" style="left:64px;top:0;width:2px;height:1440px;background:${POWDER}"></div>`,
+  angled: (i) => `<div class="ab" style="left:-200px;top:${i % 2 ? 980 : -120}px;width:1500px;height:420px;background:#c4defd;rotate:${i % 2 ? -8 : -6}deg"></div><div class="ab" style="left:-200px;top:${i % 2 ? 1300 : 300}px;width:1500px;height:40px;background:${POWDER};rotate:${i % 2 ? -8 : -6}deg"></div>`,
 };
 const ground = GROUNDS[process.env.GROUND || 'plain'];
 // the cover/CTA title lockup: rows nest tightly, one colour (Mercedes: two colours colliding is "visually disruptive")
