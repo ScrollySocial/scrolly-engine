@@ -93,7 +93,7 @@ const slides = [
   ['photo', `${process.env.OVERLAY ? '' : `<img class="ab" src="${S('watch.jpg')}" style="left:0;top:0;width:1080px;height:1440px;object-fit:cover">`}
     <div class="ab" style="left:0;top:0;width:1080px;height:330px;background:linear-gradient(rgba(27,51,90,.75),rgba(27,51,90,0))"></div>
     <h1 style="top:70px;font-size:110px;color:#fff;-webkit-text-stroke:0;text-shadow:0 4px 18px rgba(0,0,0,.3)">How long it takes:</h1>
-    <div class="ab" style="left:60px;top:1010px;width:960px;background:#fff;border-radius:34px;padding:40px 48px;box-shadow:0 24px 50px rgba(0,0,0,.3)">
+    <div class="ab" style="left:60px;top:930px;width:960px;background:#fff;border-radius:34px;padding:40px 48px;box-shadow:0 24px 50px rgba(0,0,0,.3)">
       <div style="${DISP};font-size:96px;line-height:1;color:${NAVY}">about 1 hour</div>
       <div style="font-weight:600;font-size:44px;line-height:1.28;margin-top:22px">Start to finish. Then it runs day and night without Claude.</div></div>`],
   // 7 stuck? Background = still from a Pexels clip (STUCK=suv|buggy); OVERLAY=1 leaves it out for the video version
