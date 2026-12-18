@@ -58,9 +58,12 @@ Copy `config/profile.example.json` to `config/profile.json` and fill it in from 
    (for example `hooks.theirsite.com`; they'll add one DNS "A record"): `node setup/cm.mjs set host=hooks.theirsite.com ownDomain=true`.
 4. **Email list** (where freebie signups go):
    - *Keep the list here, no email tool (default):* the dashboard's Email list tab with a CSV download.
-   - *MailerLite, Kit, Mailchimp, beehiiv or Flodesk:* a direct connection (key later).
-   - *Something else:* a webhook URL for Zapier, Make, n8n or any tool that takes one.
-   Save it: `node setup/cm.mjs set EMAIL_LIST=builtin` (or mailerlite, kit, mailchimp, beehiiv, flodesk, webhook).
+   - *MailerLite, Kit, Mailchimp, beehiiv, Flodesk, Klaviyo, ActiveCampaign, Brevo, GetResponse or systeme.io:* a
+     direct connection (key later).
+   - *Something else:* the n8n already on their server passes signups on (no Zapier or Make bill; see "Other email
+     tools" in step 6), or a webhook URL for Zapier, Make or any tool that takes one.
+   Save it: `node setup/cm.mjs set EMAIL_LIST=builtin` (or mailerlite, kit, mailchimp, beehiiv, flodesk, klaviyo,
+   activecampaign, brevo, getresponse, systeme, webhook).
 5. **Which platforms?** Instagram comments (always); Instagram DMs and Story replies (recommended: needed for "reply
    READY", reminders and the welcome message); YouTube comments; TikTok comments (copy and paste replies; needs a
    free Apify account). Save: `node setup/cm.mjs set DMS_ENABLED=true YOUTUBE=true TIKTOK=false COMMENTS_DRY_RUN=true`.
@@ -211,10 +214,53 @@ TikTok" button.
 | Mailchimp | `MAILCHIMP_API_KEY` | Profile → Extras → API keys (ends in -us21 or similar) |
 | beehiiv | `BEEHIIV_API_KEY` | Settings → Workspace settings → API |
 | Flodesk | `FLODESK_API_KEY` | Account settings → Integrations → API keys |
-| Webhook | `LIST_WEBHOOK_URL` | Zapier: "Webhooks by Zapier" → Catch Hook; Make: "Custom webhook"; n8n: Webhook node (production URL) |
+| Klaviyo | `KLAVIYO_API_KEY` | Settings → Account → API keys → Create Private API Key → custom: Lists, Profiles, Subscriptions all Full |
+| ActiveCampaign | `ACTIVECAMPAIGN_URL` + `ACTIVECAMPAIGN_API_KEY` | Settings → Developer (both are on that page) |
+| Brevo | `BREVO_API_KEY` | SMTP & API → API keys → Generate (shown once) |
+| GetResponse | `GETRESPONSE_API_KEY` | Tools → Integrations and API → API (unused keys expire after 90 days) |
+| systeme.io | `SYSTEME_API_KEY` | Settings → Public API keys |
+| Webhook | `LIST_WEBHOOK_URL` | Zapier: "Webhooks by Zapier" → Catch Hook; Make: "Custom webhook"; their own n8n: see below |
 
 Menus move; if a path above doesn't match, find "API" in the tool's settings and tell the buyer what you found.
 `node setup/keys.mjs <KEY>`. Then in the dashboard's Email list tab, **Send a test signup** to their own email.
+
+Things to tell the buyer for the newer tools:
+- **Klaviyo and GetResponse follow the list's own opt-in setting.** If the list is double opt-in, the person gets a
+  "confirm your email" message first and only joins after clicking it. The freebie still shows on the signup page
+  right away. Say so, and offer single opt-in if they'd rather (Klaviyo: the list's settings; GetResponse: the list's
+  "Permission" settings for API).
+- **Klaviyo**: signing up through Chat Manager gives email marketing consent and clears an earlier unsubscribe for
+  that email (that's how Klaviyo's subscribe call works). The "Added to list" flow is what sends their welcome email.
+- **ActiveCampaign**: someone who unsubscribed from the list can't be added back through the API; their signup waits
+  on the Email list with ActiveCampaign's reason. Automations start from "Subscribes to list".
+- **systeme.io**: the keyword's tag is what starts their automation rule or workflow ("Tag added").
+- Answers to questions go in a field (Brevo makes the name capitals: "sews" → SEWS; GetResponse makes it lowercase
+  with _), or a profile property in Klaviyo.
+
+### Other email tools: through the n8n on their server
+
+For a tool with no direct connection (AWeber, Constant Contact, Mailjet, Moosend, Omnisend, Drip, HubSpot and so on),
+the n8n already running on their server can pass each signup on, instead of a Zapier or Make plan. Chat Manager
+sends every signup as JSON: `email`, `keyword`, `freebie`, `platform`, `consent`, `signedUpAt`, `answers`
+(`[{q, a, field}]`), `test`.
+1. Open the editor: `node setup/cm.mjs editor` (an SSH tunnel; the editor is never public), show
+   http://localhost:5678 in the browser pane.
+2. New workflow: a **Webhook** node, POST, path = a long random string (make one with
+   `node -e "console.log(require('crypto').randomBytes(16).toString('hex'))"`): `/webhook/*` is public, so the
+   random path is what keeps strangers from posting fake signups. Respond: immediately.
+3. Then the tool's own n8n node if n8n has one (search the node panel for the tool's name; check the node's docs
+   for "create or update contact"), or an **HTTP Request** node following the tool's API docs (add or update the
+   contact, put it on the list or tag; skip it when `test` is true if they don't want test signups there).
+4. **The buyer pastes the key into an n8n credential themselves** in the browser pane (n8n stores it encrypted). Never
+   type it into a node or the workflow. If the tool only offers sign-in (OAuth: AWeber, Constant Contact), it needs a
+   developer app at that tool with n8n's OAuth callback URL, which goes through the tunnel; this hasn't been tested
+   yet, so say it may not work, and offer Zapier or Make (or the CSV) instead.
+5. Save, **Publish** (activate) the workflow, then: `node setup/keys.mjs LIST_WEBHOOK_URL` with
+   `http://n8n:5678/webhook/<the random path>` (plain http is fine: it never leaves the server),
+   `node setup/cm.mjs set EMAIL_LIST=webhook`, `node setup/cm.mjs push-env`.
+6. **Send a test signup** from the Email list tab and check the contact arrived in their tool.
+7. Tell them: this workflow is theirs; if their tool changes its API, ask Claude "fix my email list workflow".
+   Updates to Chat Manager never touch it.
 
 ## 7. Switch it on
 

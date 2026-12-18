@@ -118,7 +118,8 @@ function cleanKeyword(k) {
   // with 2 to 6 button answers. Answers are saved with the person; an answer can send its own freebie link.
   const questions = (Array.isArray(k.questions) ? k.questions : []).slice(0, 3).map((q) => ({
     text: str(q?.text),
-    // The short name in their email tool: a field (MailerLite, beehiiv, Flodesk) or the start of a tag (Kit, Mailchimp).
+    // The short name in their email tool: a field or property (MailerLite, beehiiv, Flodesk, Klaviyo, ActiveCampaign,
+    // Brevo, GetResponse, systeme.io) or the start of a tag (Kit, Mailchimp).
     field: fieldName(q?.field || q?.text),
     answers: (Array.isArray(q?.answers) ? q.answers : []).slice(0, 6).map((a) => ({ label: str(a?.label).slice(0, 20), url: str(a?.url) })).filter((a) => a.label || a.url),
   })).filter((q) => q.text || q.answers.length);

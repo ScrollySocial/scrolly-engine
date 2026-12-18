@@ -24,7 +24,7 @@ const S = readServer().settings || {};
 // What's switched on comes from the server settings the skill saved, so the policy matches the setup.
 const on = { instagram: true, dms: S.DMS_ENABLED === 'true', youtube: !!S.YOUTUBE, tiktok: !!S.TIKTOK, ...(L.platforms || {}) };
 // Email tool name as people know it, from the server settings the skill saved.
-const TOOL = { mailerlite: 'MailerLite', kit: 'Kit', mailchimp: 'Mailchimp', beehiiv: 'beehiiv', flodesk: 'Flodesk' }[readServer().settings?.EMAIL_LIST] || '';
+const TOOL = { mailerlite: 'MailerLite', kit: 'Kit', mailchimp: 'Mailchimp', beehiiv: 'beehiiv', flodesk: 'Flodesk', klaviyo: 'Klaviyo', activecampaign: 'ActiveCampaign', brevo: 'Brevo', getresponse: 'GetResponse', systeme: 'systeme.io' }[readServer().settings?.EMAIL_LIST] || '';
 const date = L.effectiveDate || new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 const places = ['Instagram', on.youtube && 'YouTube', on.tiktok && 'TikTok'].filter(Boolean);
 const list = (a) => (a.length < 3 ? a.join(' and ') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);

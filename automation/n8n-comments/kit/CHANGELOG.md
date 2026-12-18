@@ -1,5 +1,12 @@
 # Chat Manager changes
 
+## 1.2.0 (December 2026)
+- Five more email tools connect directly: Klaviyo, ActiveCampaign, Brevo, GetResponse and systeme.io. Each keyword
+  picks its list (or tag in systeme.io), "+ New list" works, answers to questions go in a field (a profile property
+  in Klaviyo), and the Connections check, "Try again now" and "Send a test signup" work as for the others.
+- Any other email tool can go through the n8n already on your server, so no Zapier or Make plan is needed: Claude
+  builds a small workflow for your tool during setup. The webhook setting now accepts that server-only address.
+
 ## 1.1.0 (December 2026)
 - Instagram setup for new Meta apps: Meta no longer offers "Instagram login" to new apps, so the guide and setup now use
   Facebook login for business (a Facebook Page linked to your Instagram, a business portfolio, and a token that never

@@ -630,7 +630,8 @@ async function showKeyword(body, name) {
   const followGateDefault = () => `Almost there! Follow @${HANDLE()} first, then reply ${k.ask.word || 'READY'} again and I'll send it straight over 💛`;
   k.signup ||= {};
   // The email list (lists.mjs on the server). Some tools need one target per keyword: a MailerLite
-  // group, Kit tag, Mailchimp audience, beehiiv publication or Flodesk segment.
+  // group, Kit tag, Mailchimp audience, beehiiv publication, Flodesk segment, systeme.io tag, or a
+  // Klaviyo / ActiveCampaign / Brevo / GetResponse list.
   const L = ME.list || { id: 'builtin', name: 'Built-in list', needsTarget: false };
   const targets = L.needsTarget ? await api('/api/lists/targets').catch((e) => ({ connected: false, targets: [], error: e.message })) : { connected: true, targets: [] };
   k.list = { id: k.list?.id || k.mailerliteGroup || '', name: k.list?.name || k.mailerliteGroupName || '' };
@@ -856,7 +857,7 @@ async function showKeyword(body, name) {
   // What the connected email tool does with an answer (lists.mjs): a field, or a "name: answer" tag.
   const fieldHint = (name, answer) => {
     const tool = ME.list?.id || 'builtin';
-    if (['mailerlite', 'beehiiv', 'flodesk'].includes(tool)) return `Short, like "${name}". ${ME.list.name} gets a field with this name, with their answer in it (made for you the first time).`;
+    if (['mailerlite', 'beehiiv', 'flodesk', 'klaviyo', 'activecampaign', 'brevo', 'getresponse', 'systeme'].includes(tool)) return `Short, like "${name}". ${ME.list.name} gets a field with this name, with their answer in it (made for you the first time).`;
     if (['kit', 'mailchimp'].includes(tool)) return `Short, like "${name}". ${ME.list.name} gets a tag like "${name}: ${answer}" (made for you the first time).`;
     if (tool === 'webhook') return `Short, like "${name}". Sent with each signup to your webhook.`;
     return `Short, like "${name}". Used when you connect an email tool later; your Email list and CSV show the answers already.`;

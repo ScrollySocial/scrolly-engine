@@ -252,10 +252,16 @@
     <tr><td>Mailchimp</td><td>Profile → Extras → API keys</td><td>audience (plus a tag with the keyword)</td></tr>
     <tr><td>beehiiv</td><td>Settings → Workspace settings → API</td><td>publication</td></tr>
     <tr><td>Flodesk</td><td>Account settings → Integrations → API keys</td><td>segment</td></tr>
-    <tr><td>Anything else</td><td>A webhook URL: Zapier "Catch Hook", Make "Custom webhook", an n8n Webhook node</td><td>(every signup)</td></tr>
+    <tr><td>Klaviyo</td><td>Settings → Account → API keys → Create Private API Key (Lists, Profiles and Subscriptions: Full)</td><td>list</td></tr>
+    <tr><td>ActiveCampaign</td><td>Settings → Developer (the URL and the key)</td><td>list</td></tr>
+    <tr><td>Brevo</td><td>SMTP &amp; API → API keys → Generate a new API key</td><td>list</td></tr>
+    <tr><td>GetResponse</td><td>Tools → Integrations and API → API</td><td>list</td></tr>
+    <tr><td>systeme.io</td><td>Settings → Public API keys</td><td>tag</td></tr>
+    <tr><td>Anything else</td><td>Claude sets up a small workflow on the n8n already on your server (no Zapier bill), or you use a webhook URL: Zapier "Catch Hook", Make "Custom webhook"</td><td>(every signup)</td></tr>
   </tbody>
 </table></div>
 <p>Menus move around; if yours looks different, look for "API" in the tool's settings. After connecting, use <strong>Send a test signup</strong> in the Email list tab.</p>
+<p>Klaviyo and GetResponse follow your list's own opt-in setting: if it's double opt-in, people get a "confirm your email" message before they join. They still see the freebie right away.</p>
 
 <h2 id="test">8. Switch it on and test</h2>
 <ol class="steps">

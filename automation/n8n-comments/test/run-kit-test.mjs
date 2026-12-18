@@ -27,6 +27,9 @@ let log = [];
 let failNext = 0;
 // failFields: the next "make a field" request fails (answers then can't go in; the signup still must).
 let failFields = 0;
+// grExists: GetResponse says the email is already on the list (409), as for someone signing up twice.
+let grExists = false;
+const empty = (res, code) => (res.writeHead(code), res.end());
 const json = (res, code, body) => (res.writeHead(code, { 'Content-Type': 'application/json' }), res.end(JSON.stringify(body)));
 const mock = http.createServer((req, res) => {
   let raw = '';
@@ -71,6 +74,47 @@ const mock = http.createServer((req, res) => {
     if (p === '/fd/v1/custom-fields/all') return json(res, 200, [{ key: 'company', label: 'Company' }]);
     if (p === '/fd/v1/custom-fields' && req.method === 'POST') return json(res, 201, { key: String(body.label).toLowerCase(), label: body.label });
     if (p === '/fd/v1/subscribers') return json(res, 200, { id: 'fd1', email: body.email });
+    // Klaviyo (two pages of lists, cursor in links.next)
+    if (p === '/kl/api/lists' && req.method === 'GET') return url.searchParams.get('page[cursor]') === 'c2'
+      ? json(res, 200, { data: [{ type: 'list', id: 'KL2', attributes: { name: 'Second' } }], links: { next: null } })
+      : json(res, 200, { data: [{ type: 'list', id: 'KL1', attributes: { name: 'Freebie' } }], links: { next: `${M}/kl/api/lists?page%5Bcursor%5D=c2&page%5Bsize%5D=10` } });
+    if (p === '/kl/api/lists' && req.method === 'POST') return json(res, 201, { data: { type: 'list', id: 'KL9', attributes: { name: body.data?.attributes?.name } } });
+    if (p === '/kl/api/profile-subscription-bulk-create-jobs') return empty(res, 202);
+    if (p === '/kl/api/profile-import') return json(res, 201, { data: { type: 'profile', id: 'P1' } });
+    // ActiveCampaign
+    if (p === '/ac/api/3/lists' && req.method === 'GET') return json(res, 200, { lists: [{ id: '3', name: 'Freebie' }], meta: { total: '1' } });
+    if (p === '/ac/api/3/lists' && req.method === 'POST') return json(res, 201, { list: { id: '4', name: body.list?.name } });
+    if (p === '/ac/api/3/contact/sync') return json(res, 201, { contact: { id: '10', email: body.contact?.email } });
+    if (p === '/ac/api/3/contactLists') return json(res, 201, { contactList: { contact: '10', list: '3', status: 1 } });
+    if (p === '/ac/api/3/fields' && req.method === 'GET') return json(res, 200, { fields: [{ id: '2', title: 'Company' }], meta: { total: '1' } });
+    if (p === '/ac/api/3/fields' && req.method === 'POST') return json(res, 201, { field: { id: '12', title: body.field?.title } });
+    if (p === '/ac/api/3/fieldRels') return json(res, 201, { fieldRel: { field: 12, relid: 0, id: '19' } });
+    // Brevo
+    if (p === '/br/contacts/lists' && req.method === 'GET') return json(res, 200, { count: 1, lists: [{ id: 7, name: 'Freebie', folderId: 1 }] });
+    if (p === '/br/contacts/folders') return json(res, 200, { count: 1, folders: [{ id: 1, name: 'Your first folder' }] });
+    if (p === '/br/contacts/lists' && req.method === 'POST') return json(res, 201, { id: 8 });
+    if (p === '/br/contacts/attributes' && req.method === 'GET') return json(res, 200, { attributes: [{ category: 'normal', name: 'FIRSTNAME', type: 'text' }] });
+    if (/^\/br\/contacts\/attributes\/normal\/[A-Z0-9_]+$/.test(p)) return json(res, 201, {});
+    if (p === '/br/contacts') return json(res, 201, { id: 21 });
+    // GetResponse
+    if (p === '/gr/campaigns' && req.method === 'GET') return json(res, 200, [{ campaignId: 'p86zQ', name: 'freebie' }]);
+    if (p === '/gr/campaigns' && req.method === 'POST') return json(res, 201, { campaignId: 'q1', name: body.name });
+    if (p === '/gr/custom-fields' && req.method === 'GET') return json(res, 200, []);
+    if (p === '/gr/custom-fields' && req.method === 'POST') return json(res, 201, { customFieldId: 'cf9', name: body.name, type: 'text' });
+    if (p === '/gr/contacts' && req.method === 'POST') return grExists ? json(res, 409, { httpStatus: 409, code: 1008, message: 'Contact already added' }) : empty(res, 202);
+    if (p === '/gr/contacts' && req.method === 'GET') return json(res, 200, [{ contactId: 'c1' }]);
+    if (p === '/gr/contacts/c1') return json(res, 200, { contactId: 'c1' });
+    // systeme.io (two pages of tags, startingAfter = last id)
+    if (p === '/sy/tags' && req.method === 'GET') return url.searchParams.get('startingAfter') === '5'
+      ? json(res, 200, { items: [{ id: 6, name: 'Other' }], hasMore: false })
+      : json(res, 200, { items: [{ id: 5, name: 'Freebie' }], hasMore: true });
+    if (p === '/sy/tags' && req.method === 'POST') return json(res, 201, { id: 9, name: body.name });
+    if (p === '/sy/contacts' && req.method === 'GET') return json(res, 200, { items: [], hasMore: false });
+    if (p === '/sy/contacts' && req.method === 'POST') return json(res, 201, { id: 77, email: body.email, tags: [] });
+    if (p === '/sy/contacts/77/tags') return empty(res, 204);
+    if (p === '/sy/contact_fields' && req.method === 'GET') return json(res, 200, { items: [{ slug: 'phone_number', fieldName: 'Phone' }], hasMore: false });
+    if (p === '/sy/contact_fields' && req.method === 'POST') return json(res, 201, { slug: body.slug, fieldName: body.fieldName });
+    if (p === '/sy/contacts/77' && req.method === 'PATCH') return json(res, 200, { id: 77 });
     // Webhook
     if (p === '/hook') return json(res, 200, { ok: true });
     json(res, 404, { message: `no stand-in for ${req.method} ${p}` });
@@ -177,13 +221,30 @@ const tools = [
   { id: 'flodesk', env: { EMAIL_LIST: 'flodesk', FLODESK_API_KEY: 'fd-key', FLODESK_BASE: `${M}/fd` }, target: 'seg1', created: 'seg2',
     sent: (l) => l.some((x) => x.path === '/fd/v1/subscribers' && x.body.email === 'cy@example.com' && x.body.segment_ids?.[0] === 'seg1' && x.headers.authorization === `Basic ${Buffer.from('fd-key:').toString('base64')}`),
     answered: (l) => l.some((x) => x.method === 'POST' && x.path === '/fd/v1/custom-fields' && x.body.label === 'sews') && l.some((x) => x.path === '/fd/v1/subscribers' && x.body.custom_fields?.sews === 'Quilts' && x.body.segment_ids?.[0] === 'seg1') },
+  { id: 'klaviyo', env: { EMAIL_LIST: 'klaviyo', KLAVIYO_API_KEY: 'pk_test', KLAVIYO_BASE: `${M}/kl` }, target: 'KL1', created: 'KL9',
+    listed: (t) => t.length === 2 && t[1].id === 'KL2',
+    sent: (l) => l.some((x) => x.path === '/kl/api/profile-subscription-bulk-create-jobs' && x.headers.authorization === 'Klaviyo-API-Key pk_test' && x.headers.revision && x.body.data?.relationships?.list?.data?.id === 'KL1' && x.body.data.attributes.profiles.data[0].attributes.email === 'cy@example.com' && x.body.data.attributes.profiles.data[0].attributes.subscriptions?.email?.marketing?.consent === 'SUBSCRIBED'),
+    answered: (l) => l.some((x) => x.path === '/kl/api/profile-import' && x.body.data?.attributes?.email === 'cy@example.com' && x.body.data.attributes.properties?.sews === 'Quilts') },
+  { id: 'activecampaign', env: { EMAIL_LIST: 'activecampaign', ACTIVECAMPAIGN_URL: `${M}/ac/`, ACTIVECAMPAIGN_API_KEY: 'ac-key' }, target: '3', created: '4',
+    sent: (l) => l.some((x) => x.path === '/ac/api/3/contact/sync' && x.body.contact?.email === 'cy@example.com' && x.headers['api-token'] === 'ac-key') && l.some((x) => x.path === '/ac/api/3/contactLists' && x.body.contactList?.list === '3' && x.body.contactList.contact === '10' && x.body.contactList.status === 1),
+    answered: (l) => l.some((x) => x.method === 'POST' && x.path === '/ac/api/3/fields' && x.body.field?.title === 'sews' && x.body.field.type === 'text') && l.some((x) => x.path === '/ac/api/3/fieldRels' && x.body.fieldRel?.relid === 0) && l.some((x) => x.path === '/ac/api/3/contact/sync' && x.body.contact?.fieldValues?.[0]?.field === '12' && x.body.contact.fieldValues[0].value === 'Quilts') },
+  { id: 'brevo', env: { EMAIL_LIST: 'brevo', BREVO_API_KEY: 'br-key', BREVO_BASE: `${M}/br` }, target: '7', created: '8',
+    sent: (l) => l.some((x) => x.method === 'POST' && x.path === '/br/contacts' && x.body.email === 'cy@example.com' && x.body.listIds?.[0] === 7 && x.body.updateEnabled === true && x.headers['api-key'] === 'br-key'),
+    answered: (l) => l.some((x) => x.path === '/br/contacts/attributes/normal/SEWS' && x.body.type === 'text') && l.some((x) => x.path === '/br/contacts' && x.body.attributes?.SEWS === 'Quilts') },
+  { id: 'getresponse', env: { EMAIL_LIST: 'getresponse', GETRESPONSE_API_KEY: 'gr-key', GETRESPONSE_BASE: `${M}/gr` }, target: 'p86zQ', created: 'q1',
+    sent: (l) => l.some((x) => x.method === 'POST' && x.path === '/gr/contacts' && x.body.email === 'cy@example.com' && x.body.campaign?.campaignId === 'p86zQ' && x.headers['x-auth-token'] === 'api-key gr-key'),
+    answered: (l) => l.some((x) => x.method === 'POST' && x.path === '/gr/custom-fields' && x.body.name === 'sews' && x.body.type === 'text') && l.some((x) => x.path === '/gr/contacts' && x.body.customFieldValues?.[0]?.customFieldId === 'cf9' && x.body.customFieldValues[0].value?.[0] === 'Quilts') },
+  { id: 'systeme', env: { EMAIL_LIST: 'systeme', SYSTEME_API_KEY: 'sy-key', SYSTEME_BASE: `${M}/sy` }, target: '5', created: '9',
+    listed: (t) => t.length === 2 && t[1].id === '6',
+    sent: (l) => l.some((x) => x.method === 'POST' && x.path === '/sy/contacts' && x.body.email === 'cy@example.com' && x.headers['x-api-key'] === 'sy-key') && l.some((x) => x.path === '/sy/contacts/77/tags' && x.body.tagId === 5),
+    answered: (l) => l.some((x) => x.method === 'POST' && x.path === '/sy/contact_fields' && x.body.slug === 'sews') && l.some((x) => x.method === 'PATCH' && x.path === '/sy/contacts/77' && x.headers['content-type'] === 'application/merge-patch+json' && x.body.fields?.[0]?.slug === 'sews' && x.body.fields[0].value === 'Quilts') },
 ];
 for (const t of tools) {
   await startInbox(t.env, [kw({ id: t.target, name: 'x' })]);
   log = [];
   info = await api('/lists');
   const targets = await api('/lists/targets');
-  check(`${t.id}: connected and lists its ${info.label}s`, info.id === t.id && info.connected && targets.connected && targets.targets?.[0]?.id === t.target, JSON.stringify({ info, targets }));
+  check(`${t.id}: connected and lists its ${info.label}s`, info.id === t.id && info.connected && targets.connected && targets.targets?.[0]?.id === t.target && (!t.listed || t.listed(targets.targets)), JSON.stringify({ info, targets }));
   if (t.created) {
     const made = await api('/lists/targets', { method: 'POST', body: { name: 'Freebie: NEW' } });
     check(`${t.id}: "+ New ${info.label}" makes one`, made.id === t.created && made.name === 'Freebie: NEW', JSON.stringify(made));
@@ -199,11 +260,19 @@ for (const t of tools) {
   log = [];
   r = await signUp('cy@example.com', 'Quilts');
   subs = await api('/subscribers');
-  check(`${t.id}: their answer reaches the tool (${['kit', 'mailchimp'].includes(t.id) ? 'tag "sews: Quilts"' : 'field "sews"'})`, r.status === 200 && t.answered(log) && subs.subscribers[0]?.status === 'sent' && !subs.subscribers[0]?.answersError, JSON.stringify({ log: log.map((x) => [x.method, x.path, x.body]), sub: subs.subscribers[0] }));
+  check(`${t.id}: their answer reaches the tool (${['kit', 'mailchimp'].includes(t.id) ? 'tag "sews: Quilts"' : t.id === 'klaviyo' ? 'property "sews"' : 'field "sews"'})`, r.status === 200 && t.answered(log) && subs.subscribers[0]?.status === 'sent' && !subs.subscribers[0]?.answersError, JSON.stringify({ log: log.map((x) => [x.method, x.path, x.body]), sub: subs.subscribers[0] }));
 }
+// GetResponse: someone already on the list (409) still counts as signed up, and their answer goes on their contact.
+await startInbox(tools.find((t) => t.id === 'getresponse').env, [kwQ({ id: 'p86zQ', name: 'x' })]);
+log = [];
+grExists = true;
+r = await signUp('gus@example.com', 'Bags');
+grExists = false;
+subs = await api('/subscribers');
+check('GetResponse: already on the list counts as sent, answer put on the existing contact', r.status === 200 && subs.subscribers[0]?.status === 'sent' && !subs.subscribers[0]?.answersError && log.some((x) => x.path === '/gr/contacts/c1' && x.body.customFieldValues?.[0]?.value?.[0] === 'Bags'), JSON.stringify({ log: log.map((x) => [x.method, x.path, x.body]), sub: subs.subscribers[0] }));
 // Saving an email keyword without a target is refused when the tool needs one.
 const noTarget = await api('/keywords', { method: 'PUT', body: { keywords: [kw({})] } });
-check('A keyword can\'t go live without its list picked (Flodesk segment)', noTarget.status === 400 && noTarget.error.includes('segment'), JSON.stringify(noTarget));
+check('A keyword can\'t go live without its list picked', noTarget.status === 400 && noTarget.error.includes('pick the'), JSON.stringify(noTarget));
 // The tool won't make the field: the email still goes in (with its group), the answer stays here, health says so.
 await startInbox({ EMAIL_LIST: 'mailerlite', MAILERLITE_API_KEY: 'ml-key', MAILERLITE_BASE: `${M}/ml` }, [kwQ({ id: '111', name: 'x' })]);
 log = [];
@@ -246,6 +315,11 @@ const sig = `sha256=${createHmac('sha256', 'hook-secret').update(hook?.raw || ''
 check('Webhook: signup posted with email, keyword, freebie, consent, date, signature', hook?.body.email === 'fay@example.com' && hook.body.keyword === 'FREE' && hook.body.freebie === 'Free guide' && hook.body.consent.includes('Bloom') && hook.body.signedUpAt && hook.headers['x-signature'] === sig, JSON.stringify(hook));
 const tested = await api('/lists/test', { method: 'POST', body: { email: 'me@example.com' } });
 check('"Send a test signup" posts a test and isn\'t kept in the list', tested.ok && log.filter((x) => x.path === '/hook').at(-1)?.body.test === true && (await api('/subscribers')).subscribers.length === 1);
+
+for (const [u, ok] of [['http://n8n:5678/webhook/signup', true], ['http://example.com/hook', false]]) {
+  await startInbox({ EMAIL_LIST: 'webhook', LIST_WEBHOOK_URL: u }, [kw({})]);
+  check(`Webhook to ${u}: ${ok ? 'allowed (the n8n on this server)' : 'refused (plain http off the server)'}`, (await api('/lists')).connected === ok);
+}
 
 child.kill();
 mock.close();

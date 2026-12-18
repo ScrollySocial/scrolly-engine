@@ -25,7 +25,13 @@ const FIELDS = {
   MAILCHIMP_API_KEY: ['Mailchimp API key', 'Mailchimp → Profile → Extras → API keys → Create a key (it ends in -us21 or similar).'],
   BEEHIIV_API_KEY: ['beehiiv API key', 'beehiiv → Settings → Workspace settings → API → Create new API key.'],
   FLODESK_API_KEY: ['Flodesk API key', 'Flodesk → Account settings → Integrations → API keys → Create API key.'],
-  LIST_WEBHOOK_URL: ['Webhook URL', 'Zapier "Catch Hook", Make "Custom webhook", an n8n Webhook node, or your tool\'s webhook address. Starts with https://', 'text'],
+  KLAVIYO_API_KEY: ['Klaviyo private API key', 'Klaviyo → Settings → Account → API keys → Create Private API Key → Custom key: Lists Full, Profiles Full, Subscriptions Full (starts with pk_).'],
+  ACTIVECAMPAIGN_URL: ['ActiveCampaign API URL', 'ActiveCampaign → Settings → Developer → URL (like https://yourname.api-us1.com).', 'text'],
+  ACTIVECAMPAIGN_API_KEY: ['ActiveCampaign API key', 'Same page: Settings → Developer → Key.'],
+  BREVO_API_KEY: ['Brevo API key', 'Brevo → your name (top right) → SMTP & API → API keys → Generate a new API key. It shows once, so copy it straight away.'],
+  GETRESPONSE_API_KEY: ['GetResponse API key', 'GetResponse → Tools → Integrations and API → API → Generate API key. Unused keys expire after 90 days.'],
+  SYSTEME_API_KEY: ['systeme.io API key', 'systeme.io → your profile picture → Settings → Public API keys → Create.'],
+  LIST_WEBHOOK_URL: ['Webhook URL', 'Zapier "Catch Hook", Make "Custom webhook", an n8n Webhook node, or your tool\'s webhook address. Starts with https:// (or http://n8n:5678/webhook/… for the n8n on your own server).', 'text'],
   ANTHROPIC_API_KEY: ['Claude API key (optional)', 'console.anthropic.com → API keys. Only for fully automatic drafts; set a spending limit there first.'],
 };
 // Values the kit made that the buyer pastes somewhere else; shown on this computer only.
