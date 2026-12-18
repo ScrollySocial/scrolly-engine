@@ -1,0 +1,904 @@
+<template>
+  <style>
+    @font-face { font-family: "Jost"; src: url("assets/fonts/jost.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cg { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; opacity: 0; visibility: hidden; overflow: visible; }
+    .cg span { display: inline-block; background: #fff; color: #0a1930; font: 600 46px/1.2 "Jost", "Outfit", sans-serif; padding: 14px 30px;
+      border-radius: 18px; box-shadow: 0 6px 24px rgba(10, 25, 48, .18); white-space: nowrap; }
+    .cg b { position: relative; z-index: 0; isolation: isolate; font-weight: 700; }
+    .cg b::before { content: ""; position: absolute; z-index: -1; left: -8px; right: -8px; top: 39%; height: 42%;
+      background: rgba(77, 163, 255, .5); border-radius: 10px 16px 12px 18px / 14px 10px 16px 12px; transform: rotate(-1.2deg); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+      <div class="cg" id="cg0"><span>If you wanted to</span></div>
+      <div class="cg" id="cg1"><span>comment to <b>DM</b> automation,</span></div>
+      <div class="cg" id="cg2"><span>but don't want to</span></div>
+      <div class="cg" id="cg3"><span>keep paying all those</span></div>
+      <div class="cg" id="cg4"><span>fees to <b>ManyChat</b>,</span></div>
+      <div class="cg" id="cg5"><span>maybe your customer <b>list</b></span></div>
+      <div class="cg" id="cg6"><span>has gotten too big</span></div>
+      <div class="cg" id="cg7"><span>and it's unsustainable,</span></div>
+      <div class="cg" id="cg8"><span>or maybe you don't</span></div>
+      <div class="cg" id="cg9"><span>even want to start</span></div>
+      <div class="cg" id="cg10"><span>because you feel</span></div>
+      <div class="cg" id="cg11"><span>like the pricing</span></div>
+      <div class="cg" id="cg12"><span>or the <b>free</b> tier</span></div>
+      <div class="cg" id="cg13"><span>just isn't giving you</span></div>
+      <div class="cg" id="cg14"><span>what you want.</span></div>
+      <div class="cg" id="cg15"><span>This is for you.</span></div>
+      <div class="cg" id="cg16"><span>I built my <b>own</b></span></div>
+      <div class="cg" id="cg17"><span>chat manager using <b>Claude</b>.</span></div>
+      <div class="cg" id="cg18"><span>It only costs me <b>$6</b></span></div>
+      <div class="cg" id="cg19"><span>a month to run on</span></div>
+      <div class="cg" id="cg20"><span>my own private <b>server</b>.</span></div>
+      <div class="cg" id="cg21"><span>And it doesn't matter how</span></div>
+      <div class="cg" id="cg22"><span>big my contact <b>list</b> gets,</span></div>
+      <div class="cg" id="cg23"><span>that <b>$6</b> is not going</span></div>
+      <div class="cg" id="cg24"><span>to change at all</span></div>
+      <div class="cg" id="cg25"><span>because of my <b>list</b> size.</span></div>
+      <div class="cg" id="cg26"><span>So here's the</span></div>
+      <div class="cg" id="cg27"><span>chat manager working.</span></div>
+      <div class="cg" id="cg28"><span>Someone comments a <b>keyword</b></span></div>
+      <div class="cg" id="cg29"><span>under my post</span></div>
+      <div class="cg" id="cg30"><span>and then a</span></div>
+      <div class="cg" id="cg31"><span>few seconds later,</span></div>
+      <div class="cg" id="cg32"><span>a <b>DM</b> will arrive</span></div>
+      <div class="cg" id="cg33"><span>with the freebie.</span></div>
+      <div class="cg" id="cg34"><span>They can sign up</span></div>
+      <div class="cg" id="cg35"><span>with their <b>email</b></span></div>
+      <div class="cg" id="cg36"><span>and they land</span></div>
+      <div class="cg" id="cg37"><span>on my <b>list</b>.</span></div>
+      <div class="cg" id="cg38"><span>Every comment from Instagram,</span></div>
+      <div class="cg" id="cg39"><span>from <b>YouTube</b> and TikTok</span></div>
+      <div class="cg" id="cg40"><span>all land in one <b>inbox</b>.</span></div>
+      <div class="cg" id="cg41"><span>So I can answer</span></div>
+      <div class="cg" id="cg42"><span>everything in one place.</span></div>
+      <div class="cg" id="cg43"><span>If you want to</span></div>
+      <div class="cg" id="cg44"><span>include an automation</span></div>
+      <div class="cg" id="cg45"><span>that asks the customer to</span></div>
+      <div class="cg" id="cg46"><span>say <b>ready</b> or yes,</span></div>
+      <div class="cg" id="cg47"><span>or respond to you</span></div>
+      <div class="cg" id="cg48"><span>before you give them</span></div>
+      <div class="cg" id="cg49"><span>the <b>keyword</b> automation,</span></div>
+      <div class="cg" id="cg50"><span>you can definitely</span></div>
+      <div class="cg" id="cg51"><span>do that too.</span></div>
+      <div class="cg" id="cg52"><span>I know probably a lot</span></div>
+      <div class="cg" id="cg53"><span>of people get nervous</span></div>
+      <div class="cg" id="cg54"><span>when they hear words</span></div>
+      <div class="cg" id="cg55"><span>like <b>server</b> or automation</span></div>
+      <div class="cg" id="cg56"><span>and they think,</span></div>
+      <div class="cg" id="cg57"><span>I'm not techy,</span></div>
+      <div class="cg" id="cg58"><span>can I really</span></div>
+      <div class="cg" id="cg59"><span>set it up?</span></div>
+      <div class="cg" id="cg60"><span>Yes, you don't have</span></div>
+      <div class="cg" id="cg61"><span>to write any <b>code</b></span></div>
+      <div class="cg" id="cg62"><span>and you don't have</span></div>
+      <div class="cg" id="cg63"><span>to type any <b>commands</b>.</span></div>
+      <div class="cg" id="cg64"><span>All you have to do</span></div>
+      <div class="cg" id="cg65"><span>is open up your folder</span></div>
+      <div class="cg" id="cg66"><span>of the download</span></div>
+      <div class="cg" id="cg67"><span>that we provide</span></div>
+      <div class="cg" id="cg68"><span>and type into <b>Claude</b> Code,</span></div>
+      <div class="cg" id="cg69"><span>set up my chat manager.</span></div>
+      <div class="cg" id="cg70"><span><b>Claude</b> is then going</span></div>
+      <div class="cg" id="cg71"><span>to start its questionnaire</span></div>
+      <div class="cg" id="cg72"><span>and it will ask you</span></div>
+      <div class="cg" id="cg73"><span>questions about your brand colors,</span></div>
+      <div class="cg" id="cg74"><span>where your <b>email</b> should go</span></div>
+      <div class="cg" id="cg75"><span>and then it will</span></div>
+      <div class="cg" id="cg76"><span>click through the setup</span></div>
+      <div class="cg" id="cg77"><span>pages with you.</span></div>
+      <div class="cg" id="cg78"><span>So your part is going</span></div>
+      <div class="cg" id="cg79"><span>to be signing in,</span></div>
+      <div class="cg" id="cg80"><span>pasting a couple of secret</span></div>
+      <div class="cg" id="cg81"><span>keys and then clicking <b>approve</b>.</span></div>
+      <div class="cg" id="cg82"><span>You definitely can do this.</span></div>
+      <div class="cg" id="cg83"><span>It takes about an <b>hour</b></span></div>
+      <div class="cg" id="cg84"><span>and it only has to</span></div>
+      <div class="cg" id="cg85"><span>be done one time.</span></div>
+      <div class="cg" id="cg86"><span>Also, there is</span></div>
+      <div class="cg" id="cg87"><span>a <b>test</b> setup</span></div>
+      <div class="cg" id="cg88"><span>so nothing goes out</span></div>
+      <div class="cg" id="cg89"><span>to your followers</span></div>
+      <div class="cg" id="cg90"><span>while you are testing</span></div>
+      <div class="cg" id="cg91"><span>and setting this up.</span></div>
+      <div class="cg" id="cg92"><span>Test mode will stay on</span></div>
+      <div class="cg" id="cg93"><span>until you are comfortable</span></div>
+      <div class="cg" id="cg94"><span>and have tried everything.</span></div>
+      <div class="cg" id="cg95"><span>So what it costs,</span></div>
+      <div class="cg" id="cg96"><span>the chat manager itself</span></div>
+      <div class="cg" id="cg97"><span>is a one</span></div>
+      <div class="cg" id="cg98"><span>-time digital download.</span></div>
+      <div class="cg" id="cg99"><span>The ongoing cost is</span></div>
+      <div class="cg" id="cg100"><span>for a <b>server</b>.</span></div>
+      <div class="cg" id="cg101"><span>Right now, I have found</span></div>
+      <div class="cg" id="cg102"><span>a <b>server</b> through DigitalOcean.</span></div>
+      <div class="cg" id="cg103"><span>It's <b>$6</b> a month</span></div>
+      <div class="cg" id="cg104"><span>and I personally run</span></div>
+      <div class="cg" id="cg105"><span>two business accounts</span></div>
+      <div class="cg" id="cg106"><span>with one <b>$6</b> server.</span></div>
+      <div class="cg" id="cg107"><span>So it is perfectly</span></div>
+      <div class="cg" id="cg108"><span>able to handle</span></div>
+      <div class="cg" id="cg109"><span>my personal volume</span></div>
+      <div class="cg" id="cg110"><span>at that level.</span></div>
+      <div class="cg" id="cg111"><span>So if you're thinking,</span></div>
+      <div class="cg" id="cg112"><span>I'm not techy</span></div>
+      <div class="cg" id="cg113"><span>and I don't even know</span></div>
+      <div class="cg" id="cg114"><span>what a <b>server</b> is,</span></div>
+      <div class="cg" id="cg115"><span>you don't need to</span></div>
+      <div class="cg" id="cg116"><span>worry about that.</span></div>
+      <div class="cg" id="cg117"><span>All it means is it</span></div>
+      <div class="cg" id="cg118"><span>is hosting your chat manager.</span></div>
+      <div class="cg" id="cg119"><span>It's a tiny computer</span></div>
+      <div class="cg" id="cg120"><span>that always stays online.</span></div>
+      <div class="cg" id="cg121"><span>And so that way</span></div>
+      <div class="cg" id="cg122"><span>your keywords always work</span></div>
+      <div class="cg" id="cg123"><span>because if you didn't</span></div>
+      <div class="cg" id="cg124"><span>have a <b>server</b>,</span></div>
+      <div class="cg" id="cg125"><span>anytime you restarted</span></div>
+      <div class="cg" id="cg126"><span>your computer</span></div>
+      <div class="cg" id="cg127"><span>or if it crashed</span></div>
+      <div class="cg" id="cg128"><span>or got lost,</span></div>
+      <div class="cg" id="cg129"><span>somebody stole it,</span></div>
+      <div class="cg" id="cg130"><span>then your chatbot manager</span></div>
+      <div class="cg" id="cg131"><span>would stop working</span></div>
+      <div class="cg" id="cg132"><span>and we don't want</span></div>
+      <div class="cg" id="cg133"><span>that to happen.</span></div>
+      <div class="cg" id="cg134"><span>We want it</span></div>
+      <div class="cg" id="cg135"><span>to run <b>24/7</b>,</span></div>
+      <div class="cg" id="cg136"><span><b>$6</b> a month</span></div>
+      <div class="cg" id="cg137"><span>is not much money</span></div>
+      <div class="cg" id="cg138"><span>to make that happen.</span></div>
+      <div class="cg" id="cg139"><span>And like I said,</span></div>
+      <div class="cg" id="cg140"><span>it stays the same</span></div>
+      <div class="cg" id="cg141"><span>whether it's 50 people</span></div>
+      <div class="cg" id="cg142"><span>or <b>50,000</b> people.</span></div>
+      <div class="cg" id="cg143"><span>You do need a paid</span></div>
+      <div class="cg" id="cg144"><span><b>Claude</b> plan, but only</span></div>
+      <div class="cg" id="cg145"><span>to set it up</span></div>
+      <div class="cg" id="cg146"><span>and only if you</span></div>
+      <div class="cg" id="cg147"><span>wanted to make changes</span></div>
+      <div class="cg" id="cg148"><span>down the line.</span></div>
+      <div class="cg" id="cg149"><span>Day -to -day, it</span></div>
+      <div class="cg" id="cg150"><span>runs on its <b>own</b></span></div>
+      <div class="cg" id="cg151"><span>and it doesn't have</span></div>
+      <div class="cg" id="cg152"><span>any ongoing <b>Claude</b> costs.</span></div>
+      <div class="cg" id="cg153"><span>Can you use it</span></div>
+      <div class="cg" id="cg154"><span>for your <b>clients</b>?</span></div>
+      <div class="cg" id="cg155"><span>Yes, you absolutely can.</span></div>
+      <div class="cg" id="cg156"><span>One purchase will cover every</span></div>
+      <div class="cg" id="cg157"><span><b>client</b> that you manage.</span></div>
+      <div class="cg" id="cg158"><span>So you would make a</span></div>
+      <div class="cg" id="cg159"><span>fresh copy for every <b>client</b>.</span></div>
+      <div class="cg" id="cg160"><span>Every <b>client</b> would get</span></div>
+      <div class="cg" id="cg161"><span>their own <b>keyword</b>,</span></div>
+      <div class="cg" id="cg162"><span>their own <b>inbox</b>,</span></div>
+      <div class="cg" id="cg163"><span>their own <b>email</b></span></div>
+      <div class="cg" id="cg164"><span><b>list</b> and password</span></div>
+      <div class="cg" id="cg165"><span>in their <b>own</b> colors</span></div>
+      <div class="cg" id="cg166"><span>and their <b>own</b> name.</span></div>
+      <div class="cg" id="cg167"><span>So nothing mixes.</span></div>
+      <div class="cg" id="cg168"><span>Also, every <b>client</b> would</span></div>
+      <div class="cg" id="cg169"><span>need their <b>own</b> hosting.</span></div>
+      <div class="cg" id="cg170"><span>So you could include that</span></div>
+      <div class="cg" id="cg171"><span>either in your fee</span></div>
+      <div class="cg" id="cg172"><span>or you could charge it</span></div>
+      <div class="cg" id="cg173"><span>to their card directly.</span></div>
+      <div class="cg" id="cg174"><span>I just ask that</span></div>
+      <div class="cg" id="cg175"><span>you don't resell this</span></div>
+      <div class="cg" id="cg176"><span>or that you don't</span></div>
+      <div class="cg" id="cg177"><span>just give the documents</span></div>
+      <div class="cg" id="cg178"><span>to the <b>client</b> to</span></div>
+      <div class="cg" id="cg179"><span>set up themselves.</span></div>
+      <div class="cg" id="cg180"><span>If you want to</span></div>
+      <div class="cg" id="cg181"><span>do that, send them</span></div>
+      <div class="cg" id="cg182"><span>an affiliate <b>code</b>.</span></div>
+      <div class="cg" id="cg183"><span>This is licensed</span></div>
+      <div class="cg" id="cg184"><span>for one user.</span></div>
+      <div class="cg" id="cg185"><span>So if you, as</span></div>
+      <div class="cg" id="cg186"><span>the user, are a</span></div>
+      <div class="cg" id="cg187"><span>social media manager</span></div>
+      <div class="cg" id="cg188"><span>and you manage multiple <b>clients</b>,</span></div>
+      <div class="cg" id="cg189"><span>that's great.</span></div>
+      <div class="cg" id="cg190"><span>Help as many people</span></div>
+      <div class="cg" id="cg191"><span>as you can,</span></div>
+      <div class="cg" id="cg192"><span>but this is licensed</span></div>
+      <div class="cg" id="cg193"><span>to one user.</span></div>
+      <div class="cg" id="cg194"><span>If a <b>client</b> or</span></div>
+      <div class="cg" id="cg195"><span>friend wants their <b>own</b>,</span></div>
+      <div class="cg" id="cg196"><span>again, send them</span></div>
+      <div class="cg" id="cg197"><span>your <b>affiliate</b> link</span></div>
+      <div class="cg" id="cg198"><span>and get a</span></div>
+      <div class="cg" id="cg199"><span>30 % commission.</span></div>
+      <div class="cg" id="cg200"><span>As a customer, you can</span></div>
+      <div class="cg" id="cg201"><span>join our <b>affiliate</b> program.</span></div>
+      <div class="cg" id="cg202"><span>Is this allowed with <b>Meta</b>?</span></div>
+      <div class="cg" id="cg203"><span>Yes, it is.</span></div>
+      <div class="cg" id="cg204"><span>As part of</span></div>
+      <div class="cg" id="cg205"><span>the setup process,</span></div>
+      <div class="cg" id="cg206"><span>you are going through <b>Meta's</b></span></div>
+      <div class="cg" id="cg207"><span><b>official</b> Instagram API setup.</span></div>
+      <div class="cg" id="cg208"><span>So it is an</span></div>
+      <div class="cg" id="cg209"><span><b>official</b> app that only</span></div>
+      <div class="cg" id="cg210"><span>works with your account.</span></div>
+      <div class="cg" id="cg211"><span>So you need</span></div>
+      <div class="cg" id="cg212"><span>Instagram professional account,</span></div>
+      <div class="cg" id="cg213"><span>creator business,</span></div>
+      <div class="cg" id="cg214"><span>and you can</span></div>
+      <div class="cg" id="cg215"><span>switch for <b>free</b></span></div>
+      <div class="cg" id="cg216"><span>if you didn't</span></div>
+      <div class="cg" id="cg217"><span>already have that.</span></div>
+      <div class="cg" id="cg218"><span>It works on both</span></div>
+      <div class="cg" id="cg219"><span><b>Mac</b> and Windows.</span></div>
+      <div class="cg" id="cg220"><span>It works if you</span></div>
+      <div class="cg" id="cg221"><span>don't have a website.</span></div>
+      <div class="cg" id="cg222"><span>If you don't yet</span></div>
+      <div class="cg" id="cg223"><span>have an <b>email</b> tool,</span></div>
+      <div class="cg" id="cg224"><span>it works with</span></div>
+      <div class="cg" id="cg225"><span>that as well.</span></div>
+      <div class="cg" id="cg226"><span>You just would save your</span></div>
+      <div class="cg" id="cg227"><span>emails in a <b>list</b>.</span></div>
+      <div class="cg" id="cg228"><span>If you want to</span></div>
+      <div class="cg" id="cg229"><span>set this up to</span></div>
+      <div class="cg" id="cg230"><span>work with <b>YouTube</b>,</span></div>
+      <div class="cg" id="cg231"><span>it can do that.</span></div>
+      <div class="cg" id="cg232"><span>That is an option</span></div>
+      <div class="cg" id="cg233"><span>available to you,</span></div>
+      <div class="cg" id="cg234"><span>which is something</span></div>
+      <div class="cg" id="cg235"><span><b>ManyChat</b> cannot do.</span></div>
+      <div class="cg" id="cg236"><span>That would be</span></div>
+      <div class="cg" id="cg237"><span>a second software.</span></div>
+      <div class="cg" id="cg238"><span>Now with <b>TikTok</b>,</span></div>
+      <div class="cg" id="cg239"><span>what it does,</span></div>
+      <div class="cg" id="cg240"><span>it is able to pull</span></div>
+      <div class="cg" id="cg241"><span>in your <b>TikTok</b> comments.</span></div>
+      <div class="cg" id="cg242"><span>So it cannot auto</span></div>
+      <div class="cg" id="cg243"><span>-reply the same way</span></div>
+      <div class="cg" id="cg244"><span>it can on Instagram.</span></div>
+      <div class="cg" id="cg245"><span>That is the same</span></div>
+      <div class="cg" id="cg246"><span>as <b>ManyChat</b> currently.</span></div>
+      <div class="cg" id="cg247"><span>That being said, if you</span></div>
+      <div class="cg" id="cg248"><span>wanted to manage it,</span></div>
+      <div class="cg" id="cg249"><span>you could just copy</span></div>
+      <div class="cg" id="cg250"><span>paste between the browser</span></div>
+      <div class="cg" id="cg251"><span>of your chat manager</span></div>
+      <div class="cg" id="cg252"><span>and your <b>TikTok</b> browser.</span></div>
+      <div class="cg" id="cg253"><span>So it still might help</span></div>
+      <div class="cg" id="cg254"><span>you to manage your comments</span></div>
+      <div class="cg" id="cg255"><span>with <b>TikTok</b>,</span></div>
+      <div class="cg" id="cg256"><span>but it's not going</span></div>
+      <div class="cg" id="cg257"><span>to auto -respond.</span></div>
+      <div class="cg" id="cg258"><span>This is a digital download</span></div>
+      <div class="cg" id="cg259"><span>that you set up yourself.</span></div>
+      <div class="cg" id="cg260"><span>And when I say you</span></div>
+      <div class="cg" id="cg261"><span>set it up yourself,</span></div>
+      <div class="cg" id="cg262"><span>it means that <b>Claude</b> sets</span></div>
+      <div class="cg" id="cg263"><span>this up for you,</span></div>
+      <div class="cg" id="cg264"><span>but you do need</span></div>
+      <div class="cg" id="cg265"><span>to create accounts.</span></div>
+      <div class="cg" id="cg266"><span>You have to copy and</span></div>
+      <div class="cg" id="cg267"><span>paste a few secret <b>keys</b></span></div>
+      <div class="cg" id="cg268"><span>into files on your computer.</span></div>
+      <div class="cg" id="cg269"><span>There aren't set up calls</span></div>
+      <div class="cg" id="cg270"><span>and there isn't</span></div>
+      <div class="cg" id="cg271"><span>really technical support,</span></div>
+      <div class="cg" id="cg272"><span>but if you do run</span></div>
+      <div class="cg" id="cg273"><span>into errors or issues,</span></div>
+      <div class="cg" id="cg274"><span>we do have a</span></div>
+      <div class="cg" id="cg275"><span>customer specific <b>email</b> address</span></div>
+      <div class="cg" id="cg276"><span>where you can</span></div>
+      <div class="cg" id="cg277"><span>let us know</span></div>
+      <div class="cg" id="cg278"><span>if you run into</span></div>
+      <div class="cg" id="cg279"><span>any true problems.</span></div>
+      <div class="cg" id="cg280"><span>Also, we did include</span></div>
+      <div class="cg" id="cg281"><span>a troubleshooting guide</span></div>
+      <div class="cg" id="cg282"><span>that is a part of</span></div>
+      <div class="cg" id="cg283"><span>the <b>Claude</b> checks steps.</span></div>
+      <div class="cg" id="cg284"><span>So <b>Claude</b> knows</span></div>
+      <div class="cg" id="cg285"><span>what to do</span></div>
+      <div class="cg" id="cg286"><span>if there is some kind</span></div>
+      <div class="cg" id="cg287"><span>of an unexpected error.</span></div>
+      <div class="cg" id="cg288"><span>So if you're <b>ready</b></span></div>
+      <div class="cg" id="cg289"><span>to stop paying more</span></div>
+      <div class="cg" id="cg290"><span>just because your business grew,</span></div>
+      <div class="cg" id="cg291"><span>go ahead and grab</span></div>
+      <div class="cg" id="cg292"><span>the chat manager</span></div>
+      <div class="cg" id="cg293"><span>and <b>own</b> your</span></div>
+      <div class="cg" id="cg294"><span>actual contact <b>list</b>.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#cg0", { opacity: 1, visibility: "visible" }, 0.15);
+    tl.set("#cg0", { opacity: 0, visibility: "hidden" }, 0.98);
+    tl.set("#cg1", { opacity: 1, visibility: "visible" }, 0.93);
+    tl.set("#cg1", { opacity: 0, visibility: "hidden" }, 2.79);
+    tl.set("#cg2", { opacity: 1, visibility: "visible" }, 2.89);
+    tl.set("#cg2", { opacity: 0, visibility: "hidden" }, 4.06);
+    tl.set("#cg3", { opacity: 1, visibility: "visible" }, 4.01);
+    tl.set("#cg3", { opacity: 0, visibility: "hidden" }, 5.42);
+    tl.set("#cg4", { opacity: 1, visibility: "visible" }, 5.37);
+    tl.set("#cg4", { opacity: 0, visibility: "hidden" }, 7.28);
+    tl.set("#cg5", { opacity: 1, visibility: "visible" }, 7.29);
+    tl.set("#cg5", { opacity: 0, visibility: "hidden" }, 8.40);
+    tl.set("#cg6", { opacity: 1, visibility: "visible" }, 8.35);
+    tl.set("#cg6", { opacity: 0, visibility: "hidden" }, 9.86);
+    tl.set("#cg7", { opacity: 1, visibility: "visible" }, 9.81);
+    tl.set("#cg7", { opacity: 0, visibility: "hidden" }, 11.25);
+    tl.set("#cg8", { opacity: 1, visibility: "visible" }, 11.53);
+    tl.set("#cg8", { opacity: 0, visibility: "hidden" }, 12.58);
+    tl.set("#cg9", { opacity: 1, visibility: "visible" }, 12.53);
+    tl.set("#cg9", { opacity: 0, visibility: "hidden" }, 13.42);
+    tl.set("#cg10", { opacity: 1, visibility: "visible" }, 13.37);
+    tl.set("#cg10", { opacity: 0, visibility: "hidden" }, 14.40);
+    tl.set("#cg11", { opacity: 1, visibility: "visible" }, 14.35);
+    tl.set("#cg11", { opacity: 0, visibility: "hidden" }, 15.14);
+    tl.set("#cg12", { opacity: 1, visibility: "visible" }, 15.09);
+    tl.set("#cg12", { opacity: 0, visibility: "hidden" }, 16.46);
+    tl.set("#cg13", { opacity: 1, visibility: "visible" }, 16.41);
+    tl.set("#cg13", { opacity: 0, visibility: "hidden" }, 17.78);
+    tl.set("#cg14", { opacity: 1, visibility: "visible" }, 17.73);
+    tl.set("#cg14", { opacity: 0, visibility: "hidden" }, 18.71);
+    tl.set("#cg15", { opacity: 1, visibility: "visible" }, 18.81);
+    tl.set("#cg15", { opacity: 0, visibility: "hidden" }, 20.85);
+    tl.set("#cg16", { opacity: 1, visibility: "visible" }, 21.09);
+    tl.set("#cg16", { opacity: 0, visibility: "hidden" }, 22.02);
+    tl.set("#cg17", { opacity: 1, visibility: "visible" }, 21.97);
+    tl.set("#cg17", { opacity: 0, visibility: "hidden" }, 23.56);
+    tl.set("#cg18", { opacity: 1, visibility: "visible" }, 23.53);
+    tl.set("#cg18", { opacity: 0, visibility: "hidden" }, 25.40);
+    tl.set("#cg19", { opacity: 1, visibility: "visible" }, 25.35);
+    tl.set("#cg19", { opacity: 0, visibility: "hidden" }, 26.72);
+    tl.set("#cg20", { opacity: 1, visibility: "visible" }, 26.67);
+    tl.set("#cg20", { opacity: 0, visibility: "hidden" }, 28.63);
+    tl.set("#cg21", { opacity: 1, visibility: "visible" }, 28.75);
+    tl.set("#cg21", { opacity: 0, visibility: "hidden" }, 30.48);
+    tl.set("#cg22", { opacity: 1, visibility: "visible" }, 30.43);
+    tl.set("#cg22", { opacity: 0, visibility: "hidden" }, 32.46);
+    tl.set("#cg23", { opacity: 1, visibility: "visible" }, 32.47);
+    tl.set("#cg23", { opacity: 0, visibility: "hidden" }, 33.90);
+    tl.set("#cg24", { opacity: 1, visibility: "visible" }, 33.85);
+    tl.set("#cg24", { opacity: 0, visibility: "hidden" }, 34.68);
+    tl.set("#cg25", { opacity: 1, visibility: "visible" }, 34.63);
+    tl.set("#cg25", { opacity: 0, visibility: "hidden" }, 36.53);
+    tl.set("#cg26", { opacity: 1, visibility: "visible" }, 37.09);
+    tl.set("#cg26", { opacity: 0, visibility: "hidden" }, 37.72);
+    tl.set("#cg27", { opacity: 1, visibility: "visible" }, 37.67);
+    tl.set("#cg27", { opacity: 0, visibility: "hidden" }, 39.07);
+    tl.set("#cg28", { opacity: 1, visibility: "visible" }, 39.15);
+    tl.set("#cg28", { opacity: 0, visibility: "hidden" }, 40.46);
+    tl.set("#cg29", { opacity: 1, visibility: "visible" }, 40.41);
+    tl.set("#cg29", { opacity: 0, visibility: "hidden" }, 41.48);
+    tl.set("#cg30", { opacity: 1, visibility: "visible" }, 41.43);
+    tl.set("#cg30", { opacity: 0, visibility: "hidden" }, 42.50);
+    tl.set("#cg31", { opacity: 1, visibility: "visible" }, 42.45);
+    tl.set("#cg31", { opacity: 0, visibility: "hidden" }, 43.48);
+    tl.set("#cg32", { opacity: 1, visibility: "visible" }, 43.49);
+    tl.set("#cg32", { opacity: 0, visibility: "hidden" }, 44.84);
+    tl.set("#cg33", { opacity: 1, visibility: "visible" }, 44.79);
+    tl.set("#cg33", { opacity: 0, visibility: "hidden" }, 46.25);
+    tl.set("#cg34", { opacity: 1, visibility: "visible" }, 46.61);
+    tl.set("#cg34", { opacity: 0, visibility: "hidden" }, 47.50);
+    tl.set("#cg35", { opacity: 1, visibility: "visible" }, 47.45);
+    tl.set("#cg35", { opacity: 0, visibility: "hidden" }, 48.63);
+    tl.set("#cg36", { opacity: 1, visibility: "visible" }, 48.67);
+    tl.set("#cg36", { opacity: 0, visibility: "hidden" }, 49.60);
+    tl.set("#cg37", { opacity: 1, visibility: "visible" }, 49.55);
+    tl.set("#cg37", { opacity: 0, visibility: "hidden" }, 50.97);
+    tl.set("#cg38", { opacity: 1, visibility: "visible" }, 51.29);
+    tl.set("#cg38", { opacity: 0, visibility: "hidden" }, 53.20);
+    tl.set("#cg39", { opacity: 1, visibility: "visible" }, 53.21);
+    tl.set("#cg39", { opacity: 0, visibility: "hidden" }, 55.16);
+    tl.set("#cg40", { opacity: 1, visibility: "visible" }, 55.11);
+    tl.set("#cg40", { opacity: 0, visibility: "hidden" }, 57.20);
+    tl.set("#cg41", { opacity: 1, visibility: "visible" }, 57.15);
+    tl.set("#cg41", { opacity: 0, visibility: "hidden" }, 58.48);
+    tl.set("#cg42", { opacity: 1, visibility: "visible" }, 58.43);
+    tl.set("#cg42", { opacity: 0, visibility: "hidden" }, 60.37);
+    tl.set("#cg43", { opacity: 1, visibility: "visible" }, 60.49);
+    tl.set("#cg43", { opacity: 0, visibility: "hidden" }, 61.40);
+    tl.set("#cg44", { opacity: 1, visibility: "visible" }, 61.35);
+    tl.set("#cg44", { opacity: 0, visibility: "hidden" }, 63.18);
+    tl.set("#cg45", { opacity: 1, visibility: "visible" }, 63.13);
+    tl.set("#cg45", { opacity: 0, visibility: "hidden" }, 64.90);
+    tl.set("#cg46", { opacity: 1, visibility: "visible" }, 64.85);
+    tl.set("#cg46", { opacity: 0, visibility: "hidden" }, 66.96);
+    tl.set("#cg47", { opacity: 1, visibility: "visible" }, 66.97);
+    tl.set("#cg47", { opacity: 0, visibility: "hidden" }, 68.30);
+    tl.set("#cg48", { opacity: 1, visibility: "visible" }, 68.25);
+    tl.set("#cg48", { opacity: 0, visibility: "hidden" }, 69.42);
+    tl.set("#cg49", { opacity: 1, visibility: "visible" }, 69.37);
+    tl.set("#cg49", { opacity: 0, visibility: "hidden" }, 70.74);
+    tl.set("#cg50", { opacity: 1, visibility: "visible" }, 70.75);
+    tl.set("#cg50", { opacity: 0, visibility: "hidden" }, 71.60);
+    tl.set("#cg51", { opacity: 1, visibility: "visible" }, 71.55);
+    tl.set("#cg51", { opacity: 0, visibility: "hidden" }, 72.71);
+    tl.set("#cg52", { opacity: 1, visibility: "visible" }, 72.81);
+    tl.set("#cg52", { opacity: 0, visibility: "hidden" }, 73.82);
+    tl.set("#cg53", { opacity: 1, visibility: "visible" }, 73.77);
+    tl.set("#cg53", { opacity: 0, visibility: "hidden" }, 74.68);
+    tl.set("#cg54", { opacity: 1, visibility: "visible" }, 74.63);
+    tl.set("#cg54", { opacity: 0, visibility: "hidden" }, 75.44);
+    tl.set("#cg55", { opacity: 1, visibility: "visible" }, 75.39);
+    tl.set("#cg55", { opacity: 0, visibility: "hidden" }, 77.77);
+    tl.set("#cg56", { opacity: 1, visibility: "visible" }, 77.99);
+    tl.set("#cg56", { opacity: 0, visibility: "hidden" }, 78.74);
+    tl.set("#cg57", { opacity: 1, visibility: "visible" }, 78.75);
+    tl.set("#cg57", { opacity: 0, visibility: "hidden" }, 79.91);
+    tl.set("#cg58", { opacity: 1, visibility: "visible" }, 79.95);
+    tl.set("#cg58", { opacity: 0, visibility: "hidden" }, 80.82);
+    tl.set("#cg59", { opacity: 1, visibility: "visible" }, 80.77);
+    tl.set("#cg59", { opacity: 0, visibility: "hidden" }, 81.76);
+    tl.set("#cg60", { opacity: 1, visibility: "visible" }, 81.77);
+    tl.set("#cg60", { opacity: 0, visibility: "hidden" }, 82.98);
+    tl.set("#cg61", { opacity: 1, visibility: "visible" }, 82.93);
+    tl.set("#cg61", { opacity: 0, visibility: "hidden" }, 83.92);
+    tl.set("#cg62", { opacity: 1, visibility: "visible" }, 83.87);
+    tl.set("#cg62", { opacity: 0, visibility: "hidden" }, 84.86);
+    tl.set("#cg63", { opacity: 1, visibility: "visible" }, 84.81);
+    tl.set("#cg63", { opacity: 0, visibility: "hidden" }, 86.43);
+    tl.set("#cg64", { opacity: 1, visibility: "visible" }, 86.51);
+    tl.set("#cg64", { opacity: 0, visibility: "hidden" }, 87.54);
+    tl.set("#cg65", { opacity: 1, visibility: "visible" }, 87.49);
+    tl.set("#cg65", { opacity: 0, visibility: "hidden" }, 90.14);
+    tl.set("#cg66", { opacity: 1, visibility: "visible" }, 90.09);
+    tl.set("#cg66", { opacity: 0, visibility: "hidden" }, 91.32);
+    tl.set("#cg67", { opacity: 1, visibility: "visible" }, 91.27);
+    tl.set("#cg67", { opacity: 0, visibility: "hidden" }, 92.51);
+    tl.set("#cg68", { opacity: 1, visibility: "visible" }, 92.71);
+    tl.set("#cg68", { opacity: 0, visibility: "hidden" }, 94.96);
+    tl.set("#cg69", { opacity: 1, visibility: "visible" }, 94.97);
+    tl.set("#cg69", { opacity: 0, visibility: "hidden" }, 96.44);
+    tl.set("#cg70", { opacity: 1, visibility: "visible" }, 96.45);
+    tl.set("#cg70", { opacity: 0, visibility: "hidden" }, 97.16);
+    tl.set("#cg71", { opacity: 1, visibility: "visible" }, 97.11);
+    tl.set("#cg71", { opacity: 0, visibility: "hidden" }, 99.58);
+    tl.set("#cg72", { opacity: 1, visibility: "visible" }, 99.53);
+    tl.set("#cg72", { opacity: 0, visibility: "hidden" }, 100.76);
+    tl.set("#cg73", { opacity: 1, visibility: "visible" }, 100.71);
+    tl.set("#cg73", { opacity: 0, visibility: "hidden" }, 102.83);
+    tl.set("#cg74", { opacity: 1, visibility: "visible" }, 102.89);
+    tl.set("#cg74", { opacity: 0, visibility: "hidden" }, 104.28);
+    tl.set("#cg75", { opacity: 1, visibility: "visible" }, 104.23);
+    tl.set("#cg75", { opacity: 0, visibility: "hidden" }, 105.44);
+    tl.set("#cg76", { opacity: 1, visibility: "visible" }, 105.39);
+    tl.set("#cg76", { opacity: 0, visibility: "hidden" }, 106.42);
+    tl.set("#cg77", { opacity: 1, visibility: "visible" }, 106.37);
+    tl.set("#cg77", { opacity: 0, visibility: "hidden" }, 108.29);
+    tl.set("#cg78", { opacity: 1, visibility: "visible" }, 108.43);
+    tl.set("#cg78", { opacity: 0, visibility: "hidden" }, 109.78);
+    tl.set("#cg79", { opacity: 1, visibility: "visible" }, 109.73);
+    tl.set("#cg79", { opacity: 0, visibility: "hidden" }, 111.12);
+    tl.set("#cg80", { opacity: 1, visibility: "visible" }, 111.07);
+    tl.set("#cg80", { opacity: 0, visibility: "hidden" }, 113.36);
+    tl.set("#cg81", { opacity: 1, visibility: "visible" }, 113.31);
+    tl.set("#cg81", { opacity: 0, visibility: "hidden" }, 115.99);
+    tl.set("#cg82", { opacity: 1, visibility: "visible" }, 116.11);
+    tl.set("#cg82", { opacity: 0, visibility: "hidden" }, 117.90);
+    tl.set("#cg83", { opacity: 1, visibility: "visible" }, 117.91);
+    tl.set("#cg83", { opacity: 0, visibility: "hidden" }, 119.44);
+    tl.set("#cg84", { opacity: 1, visibility: "visible" }, 119.39);
+    tl.set("#cg84", { opacity: 0, visibility: "hidden" }, 120.70);
+    tl.set("#cg85", { opacity: 1, visibility: "visible" }, 120.65);
+    tl.set("#cg85", { opacity: 0, visibility: "hidden" }, 122.25);
+    tl.set("#cg86", { opacity: 1, visibility: "visible" }, 122.51);
+    tl.set("#cg86", { opacity: 0, visibility: "hidden" }, 123.54);
+    tl.set("#cg87", { opacity: 1, visibility: "visible" }, 123.49);
+    tl.set("#cg87", { opacity: 0, visibility: "hidden" }, 124.76);
+    tl.set("#cg88", { opacity: 1, visibility: "visible" }, 124.71);
+    tl.set("#cg88", { opacity: 0, visibility: "hidden" }, 126.00);
+    tl.set("#cg89", { opacity: 1, visibility: "visible" }, 125.95);
+    tl.set("#cg89", { opacity: 0, visibility: "hidden" }, 126.70);
+    tl.set("#cg90", { opacity: 1, visibility: "visible" }, 126.65);
+    tl.set("#cg90", { opacity: 0, visibility: "hidden" }, 127.82);
+    tl.set("#cg91", { opacity: 1, visibility: "visible" }, 127.77);
+    tl.set("#cg91", { opacity: 0, visibility: "hidden" }, 129.31);
+    tl.set("#cg92", { opacity: 1, visibility: "visible" }, 129.37);
+    tl.set("#cg92", { opacity: 0, visibility: "hidden" }, 130.76);
+    tl.set("#cg93", { opacity: 1, visibility: "visible" }, 130.71);
+    tl.set("#cg93", { opacity: 0, visibility: "hidden" }, 132.10);
+    tl.set("#cg94", { opacity: 1, visibility: "visible" }, 132.05);
+    tl.set("#cg94", { opacity: 0, visibility: "hidden" }, 133.89);
+    tl.set("#cg95", { opacity: 1, visibility: "visible" }, 134.09);
+    tl.set("#cg95", { opacity: 0, visibility: "hidden" }, 135.48);
+    tl.set("#cg96", { opacity: 1, visibility: "visible" }, 135.49);
+    tl.set("#cg96", { opacity: 0, visibility: "hidden" }, 137.31);
+    tl.set("#cg97", { opacity: 1, visibility: "visible" }, 137.51);
+    tl.set("#cg97", { opacity: 0, visibility: "hidden" }, 138.42);
+    tl.set("#cg98", { opacity: 1, visibility: "visible" }, 138.37);
+    tl.set("#cg98", { opacity: 0, visibility: "hidden" }, 140.08);
+    tl.set("#cg99", { opacity: 1, visibility: "visible" }, 140.03);
+    tl.set("#cg99", { opacity: 0, visibility: "hidden" }, 141.88);
+    tl.set("#cg100", { opacity: 1, visibility: "visible" }, 141.83);
+    tl.set("#cg100", { opacity: 0, visibility: "hidden" }, 143.13);
+    tl.set("#cg101", { opacity: 1, visibility: "visible" }, 143.33);
+    tl.set("#cg101", { opacity: 0, visibility: "hidden" }, 144.56);
+    tl.set("#cg102", { opacity: 1, visibility: "visible" }, 144.51);
+    tl.set("#cg102", { opacity: 0, visibility: "hidden" }, 146.56);
+    tl.set("#cg103", { opacity: 1, visibility: "visible" }, 146.53);
+    tl.set("#cg103", { opacity: 0, visibility: "hidden" }, 148.34);
+    tl.set("#cg104", { opacity: 1, visibility: "visible" }, 148.29);
+    tl.set("#cg104", { opacity: 0, visibility: "hidden" }, 150.04);
+    tl.set("#cg105", { opacity: 1, visibility: "visible" }, 149.99);
+    tl.set("#cg105", { opacity: 0, visibility: "hidden" }, 151.57);
+    tl.set("#cg106", { opacity: 1, visibility: "visible" }, 151.73);
+    tl.set("#cg106", { opacity: 0, visibility: "hidden" }, 154.05);
+    tl.set("#cg107", { opacity: 1, visibility: "visible" }, 154.29);
+    tl.set("#cg107", { opacity: 0, visibility: "hidden" }, 155.34);
+    tl.set("#cg108", { opacity: 1, visibility: "visible" }, 155.29);
+    tl.set("#cg108", { opacity: 0, visibility: "hidden" }, 156.22);
+    tl.set("#cg109", { opacity: 1, visibility: "visible" }, 156.17);
+    tl.set("#cg109", { opacity: 0, visibility: "hidden" }, 157.20);
+    tl.set("#cg110", { opacity: 1, visibility: "visible" }, 157.15);
+    tl.set("#cg110", { opacity: 0, visibility: "hidden" }, 158.41);
+    tl.set("#cg111", { opacity: 1, visibility: "visible" }, 158.63);
+    tl.set("#cg111", { opacity: 0, visibility: "hidden" }, 159.26);
+    tl.set("#cg112", { opacity: 1, visibility: "visible" }, 159.23);
+    tl.set("#cg112", { opacity: 0, visibility: "hidden" }, 160.52);
+    tl.set("#cg113", { opacity: 1, visibility: "visible" }, 160.47);
+    tl.set("#cg113", { opacity: 0, visibility: "hidden" }, 161.60);
+    tl.set("#cg114", { opacity: 1, visibility: "visible" }, 161.55);
+    tl.set("#cg114", { opacity: 0, visibility: "hidden" }, 163.02);
+    tl.set("#cg115", { opacity: 1, visibility: "visible" }, 163.03);
+    tl.set("#cg115", { opacity: 0, visibility: "hidden" }, 163.82);
+    tl.set("#cg116", { opacity: 1, visibility: "visible" }, 163.77);
+    tl.set("#cg116", { opacity: 0, visibility: "hidden" }, 164.95);
+    tl.set("#cg117", { opacity: 1, visibility: "visible" }, 164.97);
+    tl.set("#cg117", { opacity: 0, visibility: "hidden" }, 166.26);
+    tl.set("#cg118", { opacity: 1, visibility: "visible" }, 166.21);
+    tl.set("#cg118", { opacity: 0, visibility: "hidden" }, 168.87);
+    tl.set("#cg119", { opacity: 1, visibility: "visible" }, 168.91);
+    tl.set("#cg119", { opacity: 0, visibility: "hidden" }, 170.06);
+    tl.set("#cg120", { opacity: 1, visibility: "visible" }, 170.01);
+    tl.set("#cg120", { opacity: 0, visibility: "hidden" }, 172.19);
+    tl.set("#cg121", { opacity: 1, visibility: "visible" }, 172.49);
+    tl.set("#cg121", { opacity: 0, visibility: "hidden" }, 173.04);
+    tl.set("#cg122", { opacity: 1, visibility: "visible" }, 172.99);
+    tl.set("#cg122", { opacity: 0, visibility: "hidden" }, 174.40);
+    tl.set("#cg123", { opacity: 1, visibility: "visible" }, 174.35);
+    tl.set("#cg123", { opacity: 0, visibility: "hidden" }, 175.54);
+    tl.set("#cg124", { opacity: 1, visibility: "visible" }, 175.49);
+    tl.set("#cg124", { opacity: 0, visibility: "hidden" }, 176.90);
+    tl.set("#cg125", { opacity: 1, visibility: "visible" }, 176.91);
+    tl.set("#cg125", { opacity: 0, visibility: "hidden" }, 178.44);
+    tl.set("#cg126", { opacity: 1, visibility: "visible" }, 178.39);
+    tl.set("#cg126", { opacity: 0, visibility: "hidden" }, 178.96);
+    tl.set("#cg127", { opacity: 1, visibility: "visible" }, 178.91);
+    tl.set("#cg127", { opacity: 0, visibility: "hidden" }, 180.00);
+    tl.set("#cg128", { opacity: 1, visibility: "visible" }, 179.95);
+    tl.set("#cg128", { opacity: 0, visibility: "hidden" }, 181.31);
+    tl.set("#cg129", { opacity: 1, visibility: "visible" }, 181.41);
+    tl.set("#cg129", { opacity: 0, visibility: "hidden" }, 182.70);
+    tl.set("#cg130", { opacity: 1, visibility: "visible" }, 182.71);
+    tl.set("#cg130", { opacity: 0, visibility: "hidden" }, 183.92);
+    tl.set("#cg131", { opacity: 1, visibility: "visible" }, 183.87);
+    tl.set("#cg131", { opacity: 0, visibility: "hidden" }, 184.98);
+    tl.set("#cg132", { opacity: 1, visibility: "visible" }, 184.93);
+    tl.set("#cg132", { opacity: 0, visibility: "hidden" }, 185.82);
+    tl.set("#cg133", { opacity: 1, visibility: "visible" }, 185.77);
+    tl.set("#cg133", { opacity: 0, visibility: "hidden" }, 186.62);
+    tl.set("#cg134", { opacity: 1, visibility: "visible" }, 186.63);
+    tl.set("#cg134", { opacity: 0, visibility: "hidden" }, 187.04);
+    tl.set("#cg135", { opacity: 1, visibility: "visible" }, 186.99);
+    tl.set("#cg135", { opacity: 0, visibility: "hidden" }, 188.80);
+    tl.set("#cg136", { opacity: 1, visibility: "visible" }, 188.81);
+    tl.set("#cg136", { opacity: 0, visibility: "hidden" }, 189.98);
+    tl.set("#cg137", { opacity: 1, visibility: "visible" }, 189.93);
+    tl.set("#cg137", { opacity: 0, visibility: "hidden" }, 191.08);
+    tl.set("#cg138", { opacity: 1, visibility: "visible" }, 191.03);
+    tl.set("#cg138", { opacity: 0, visibility: "hidden" }, 192.38);
+    tl.set("#cg139", { opacity: 1, visibility: "visible" }, 192.39);
+    tl.set("#cg139", { opacity: 0, visibility: "hidden" }, 193.08);
+    tl.set("#cg140", { opacity: 1, visibility: "visible" }, 193.09);
+    tl.set("#cg140", { opacity: 0, visibility: "hidden" }, 194.06);
+    tl.set("#cg141", { opacity: 1, visibility: "visible" }, 194.01);
+    tl.set("#cg141", { opacity: 0, visibility: "hidden" }, 195.40);
+    tl.set("#cg142", { opacity: 1, visibility: "visible" }, 195.35);
+    tl.set("#cg142", { opacity: 0, visibility: "hidden" }, 197.45);
+    tl.set("#cg143", { opacity: 1, visibility: "visible" }, 197.50);
+    tl.set("#cg143", { opacity: 0, visibility: "hidden" }, 198.96);
+    tl.set("#cg144", { opacity: 1, visibility: "visible" }, 198.91);
+    tl.set("#cg144", { opacity: 0, visibility: "hidden" }, 200.50);
+    tl.set("#cg145", { opacity: 1, visibility: "visible" }, 200.45);
+    tl.set("#cg145", { opacity: 0, visibility: "hidden" }, 201.26);
+    tl.set("#cg146", { opacity: 1, visibility: "visible" }, 201.21);
+    tl.set("#cg146", { opacity: 0, visibility: "hidden" }, 202.34);
+    tl.set("#cg147", { opacity: 1, visibility: "visible" }, 202.29);
+    tl.set("#cg147", { opacity: 0, visibility: "hidden" }, 203.34);
+    tl.set("#cg148", { opacity: 1, visibility: "visible" }, 203.29);
+    tl.set("#cg148", { opacity: 0, visibility: "hidden" }, 204.38);
+    tl.set("#cg149", { opacity: 1, visibility: "visible" }, 204.39);
+    tl.set("#cg149", { opacity: 0, visibility: "hidden" }, 205.58);
+    tl.set("#cg150", { opacity: 1, visibility: "visible" }, 205.53);
+    tl.set("#cg150", { opacity: 0, visibility: "hidden" }, 206.80);
+    tl.set("#cg151", { opacity: 1, visibility: "visible" }, 206.75);
+    tl.set("#cg151", { opacity: 0, visibility: "hidden" }, 207.80);
+    tl.set("#cg152", { opacity: 1, visibility: "visible" }, 207.75);
+    tl.set("#cg152", { opacity: 0, visibility: "hidden" }, 210.03);
+    tl.set("#cg153", { opacity: 1, visibility: "visible" }, 210.41);
+    tl.set("#cg153", { opacity: 0, visibility: "hidden" }, 210.98);
+    tl.set("#cg154", { opacity: 1, visibility: "visible" }, 210.93);
+    tl.set("#cg154", { opacity: 0, visibility: "hidden" }, 212.07);
+    tl.set("#cg155", { opacity: 1, visibility: "visible" }, 212.09);
+    tl.set("#cg155", { opacity: 0, visibility: "hidden" }, 213.94);
+    tl.set("#cg156", { opacity: 1, visibility: "visible" }, 213.95);
+    tl.set("#cg156", { opacity: 0, visibility: "hidden" }, 215.76);
+    tl.set("#cg157", { opacity: 1, visibility: "visible" }, 215.71);
+    tl.set("#cg157", { opacity: 0, visibility: "hidden" }, 217.29);
+    tl.set("#cg158", { opacity: 1, visibility: "visible" }, 217.69);
+    tl.set("#cg158", { opacity: 0, visibility: "hidden" }, 218.78);
+    tl.set("#cg159", { opacity: 1, visibility: "visible" }, 218.73);
+    tl.set("#cg159", { opacity: 0, visibility: "hidden" }, 221.08);
+    tl.set("#cg160", { opacity: 1, visibility: "visible" }, 221.09);
+    tl.set("#cg160", { opacity: 0, visibility: "hidden" }, 222.22);
+    tl.set("#cg161", { opacity: 1, visibility: "visible" }, 222.17);
+    tl.set("#cg161", { opacity: 0, visibility: "hidden" }, 223.16);
+    tl.set("#cg162", { opacity: 1, visibility: "visible" }, 223.11);
+    tl.set("#cg162", { opacity: 0, visibility: "hidden" }, 224.63);
+    tl.set("#cg163", { opacity: 1, visibility: "visible" }, 224.95);
+    tl.set("#cg163", { opacity: 0, visibility: "hidden" }, 225.62);
+    tl.set("#cg164", { opacity: 1, visibility: "visible" }, 225.57);
+    tl.set("#cg164", { opacity: 0, visibility: "hidden" }, 227.29);
+    tl.set("#cg165", { opacity: 1, visibility: "visible" }, 227.35);
+    tl.set("#cg165", { opacity: 0, visibility: "hidden" }, 228.32);
+    tl.set("#cg166", { opacity: 1, visibility: "visible" }, 228.27);
+    tl.set("#cg166", { opacity: 0, visibility: "hidden" }, 229.77);
+    tl.set("#cg167", { opacity: 1, visibility: "visible" }, 229.91);
+    tl.set("#cg167", { opacity: 0, visibility: "hidden" }, 230.99);
+    tl.set("#cg168", { opacity: 1, visibility: "visible" }, 231.39);
+    tl.set("#cg168", { opacity: 0, visibility: "hidden" }, 232.34);
+    tl.set("#cg169", { opacity: 1, visibility: "visible" }, 232.29);
+    tl.set("#cg169", { opacity: 0, visibility: "hidden" }, 233.81);
+    tl.set("#cg170", { opacity: 1, visibility: "visible" }, 234.09);
+    tl.set("#cg170", { opacity: 0, visibility: "hidden" }, 235.22);
+    tl.set("#cg171", { opacity: 1, visibility: "visible" }, 235.17);
+    tl.set("#cg171", { opacity: 0, visibility: "hidden" }, 236.32);
+    tl.set("#cg172", { opacity: 1, visibility: "visible" }, 236.27);
+    tl.set("#cg172", { opacity: 0, visibility: "hidden" }, 237.72);
+    tl.set("#cg173", { opacity: 1, visibility: "visible" }, 237.67);
+    tl.set("#cg173", { opacity: 0, visibility: "hidden" }, 239.41);
+    tl.set("#cg174", { opacity: 1, visibility: "visible" }, 239.45);
+    tl.set("#cg174", { opacity: 0, visibility: "hidden" }, 240.80);
+    tl.set("#cg175", { opacity: 1, visibility: "visible" }, 240.75);
+    tl.set("#cg175", { opacity: 0, visibility: "hidden" }, 242.56);
+    tl.set("#cg176", { opacity: 1, visibility: "visible" }, 242.51);
+    tl.set("#cg176", { opacity: 0, visibility: "hidden" }, 244.50);
+    tl.set("#cg177", { opacity: 1, visibility: "visible" }, 244.45);
+    tl.set("#cg177", { opacity: 0, visibility: "hidden" }, 245.76);
+    tl.set("#cg178", { opacity: 1, visibility: "visible" }, 245.71);
+    tl.set("#cg178", { opacity: 0, visibility: "hidden" }, 246.52);
+    tl.set("#cg179", { opacity: 1, visibility: "visible" }, 246.47);
+    tl.set("#cg179", { opacity: 0, visibility: "hidden" }, 247.65);
+    tl.set("#cg180", { opacity: 1, visibility: "visible" }, 247.81);
+    tl.set("#cg180", { opacity: 0, visibility: "hidden" }, 248.32);
+    tl.set("#cg181", { opacity: 1, visibility: "visible" }, 248.27);
+    tl.set("#cg181", { opacity: 0, visibility: "hidden" }, 249.46);
+    tl.set("#cg182", { opacity: 1, visibility: "visible" }, 249.41);
+    tl.set("#cg182", { opacity: 0, visibility: "hidden" }, 250.89);
+    tl.set("#cg183", { opacity: 1, visibility: "visible" }, 250.99);
+    tl.set("#cg183", { opacity: 0, visibility: "hidden" }, 252.46);
+    tl.set("#cg184", { opacity: 1, visibility: "visible" }, 252.41);
+    tl.set("#cg184", { opacity: 0, visibility: "hidden" }, 254.36);
+    tl.set("#cg185", { opacity: 1, visibility: "visible" }, 254.37);
+    tl.set("#cg185", { opacity: 0, visibility: "hidden" }, 255.44);
+    tl.set("#cg186", { opacity: 1, visibility: "visible" }, 255.39);
+    tl.set("#cg186", { opacity: 0, visibility: "hidden" }, 256.32);
+    tl.set("#cg187", { opacity: 1, visibility: "visible" }, 256.27);
+    tl.set("#cg187", { opacity: 0, visibility: "hidden" }, 257.40);
+    tl.set("#cg188", { opacity: 1, visibility: "visible" }, 257.35);
+    tl.set("#cg188", { opacity: 0, visibility: "hidden" }, 259.31);
+    tl.set("#cg189", { opacity: 1, visibility: "visible" }, 259.53);
+    tl.set("#cg189", { opacity: 0, visibility: "hidden" }, 260.43);
+    tl.set("#cg190", { opacity: 1, visibility: "visible" }, 260.61);
+    tl.set("#cg190", { opacity: 0, visibility: "hidden" }, 261.46);
+    tl.set("#cg191", { opacity: 1, visibility: "visible" }, 261.41);
+    tl.set("#cg191", { opacity: 0, visibility: "hidden" }, 262.97);
+    tl.set("#cg192", { opacity: 1, visibility: "visible" }, 263.29);
+    tl.set("#cg192", { opacity: 0, visibility: "hidden" }, 264.36);
+    tl.set("#cg193", { opacity: 1, visibility: "visible" }, 264.31);
+    tl.set("#cg193", { opacity: 0, visibility: "hidden" }, 265.71);
+    tl.set("#cg194", { opacity: 1, visibility: "visible" }, 265.89);
+    tl.set("#cg194", { opacity: 0, visibility: "hidden" }, 266.44);
+    tl.set("#cg195", { opacity: 1, visibility: "visible" }, 266.39);
+    tl.set("#cg195", { opacity: 0, visibility: "hidden" }, 267.98);
+    tl.set("#cg196", { opacity: 1, visibility: "visible" }, 267.99);
+    tl.set("#cg196", { opacity: 0, visibility: "hidden" }, 268.60);
+    tl.set("#cg197", { opacity: 1, visibility: "visible" }, 268.55);
+    tl.set("#cg197", { opacity: 0, visibility: "hidden" }, 269.58);
+    tl.set("#cg198", { opacity: 1, visibility: "visible" }, 269.53);
+    tl.set("#cg198", { opacity: 0, visibility: "hidden" }, 270.14);
+    tl.set("#cg199", { opacity: 1, visibility: "visible" }, 270.09);
+    tl.set("#cg199", { opacity: 0, visibility: "hidden" }, 271.45);
+    tl.set("#cg200", { opacity: 1, visibility: "visible" }, 271.95);
+    tl.set("#cg200", { opacity: 0, visibility: "hidden" }, 273.44);
+    tl.set("#cg201", { opacity: 1, visibility: "visible" }, 273.39);
+    tl.set("#cg201", { opacity: 0, visibility: "hidden" }, 275.31);
+    tl.set("#cg202", { opacity: 1, visibility: "visible" }, 275.55);
+    tl.set("#cg202", { opacity: 0, visibility: "hidden" }, 277.34);
+    tl.set("#cg203", { opacity: 1, visibility: "visible" }, 277.35);
+    tl.set("#cg203", { opacity: 0, visibility: "hidden" }, 278.14);
+    tl.set("#cg204", { opacity: 1, visibility: "visible" }, 278.15);
+    tl.set("#cg204", { opacity: 0, visibility: "hidden" }, 278.86);
+    tl.set("#cg205", { opacity: 1, visibility: "visible" }, 278.81);
+    tl.set("#cg205", { opacity: 0, visibility: "hidden" }, 279.62);
+    tl.set("#cg206", { opacity: 1, visibility: "visible" }, 279.57);
+    tl.set("#cg206", { opacity: 0, visibility: "hidden" }, 282.10);
+    tl.set("#cg207", { opacity: 1, visibility: "visible" }, 282.05);
+    tl.set("#cg207", { opacity: 0, visibility: "hidden" }, 284.11);
+    tl.set("#cg208", { opacity: 1, visibility: "visible" }, 284.41);
+    tl.set("#cg208", { opacity: 0, visibility: "hidden" }, 285.36);
+    tl.set("#cg209", { opacity: 1, visibility: "visible" }, 285.31);
+    tl.set("#cg209", { opacity: 0, visibility: "hidden" }, 286.98);
+    tl.set("#cg210", { opacity: 1, visibility: "visible" }, 286.93);
+    tl.set("#cg210", { opacity: 0, visibility: "hidden" }, 288.73);
+    tl.set("#cg211", { opacity: 1, visibility: "visible" }, 288.75);
+    tl.set("#cg211", { opacity: 0, visibility: "hidden" }, 289.36);
+    tl.set("#cg212", { opacity: 1, visibility: "visible" }, 289.31);
+    tl.set("#cg212", { opacity: 0, visibility: "hidden" }, 291.38);
+    tl.set("#cg213", { opacity: 1, visibility: "visible" }, 291.39);
+    tl.set("#cg213", { opacity: 0, visibility: "hidden" }, 292.65);
+    tl.set("#cg214", { opacity: 1, visibility: "visible" }, 292.99);
+    tl.set("#cg214", { opacity: 0, visibility: "hidden" }, 293.84);
+    tl.set("#cg215", { opacity: 1, visibility: "visible" }, 293.79);
+    tl.set("#cg215", { opacity: 0, visibility: "hidden" }, 294.68);
+    tl.set("#cg216", { opacity: 1, visibility: "visible" }, 294.63);
+    tl.set("#cg216", { opacity: 0, visibility: "hidden" }, 295.42);
+    tl.set("#cg217", { opacity: 1, visibility: "visible" }, 295.37);
+    tl.set("#cg217", { opacity: 0, visibility: "hidden" }, 296.22);
+    tl.set("#cg218", { opacity: 1, visibility: "visible" }, 296.23);
+    tl.set("#cg218", { opacity: 0, visibility: "hidden" }, 297.14);
+    tl.set("#cg219", { opacity: 1, visibility: "visible" }, 297.09);
+    tl.set("#cg219", { opacity: 0, visibility: "hidden" }, 298.65);
+    tl.set("#cg220", { opacity: 1, visibility: "visible" }, 298.71);
+    tl.set("#cg220", { opacity: 0, visibility: "hidden" }, 299.64);
+    tl.set("#cg221", { opacity: 1, visibility: "visible" }, 299.59);
+    tl.set("#cg221", { opacity: 0, visibility: "hidden" }, 301.07);
+    tl.set("#cg222", { opacity: 1, visibility: "visible" }, 301.23);
+    tl.set("#cg222", { opacity: 0, visibility: "hidden" }, 302.24);
+    tl.set("#cg223", { opacity: 1, visibility: "visible" }, 302.19);
+    tl.set("#cg223", { opacity: 0, visibility: "hidden" }, 303.42);
+    tl.set("#cg224", { opacity: 1, visibility: "visible" }, 303.43);
+    tl.set("#cg224", { opacity: 0, visibility: "hidden" }, 304.56);
+    tl.set("#cg225", { opacity: 1, visibility: "visible" }, 304.51);
+    tl.set("#cg225", { opacity: 0, visibility: "hidden" }, 305.30);
+    tl.set("#cg226", { opacity: 1, visibility: "visible" }, 305.31);
+    tl.set("#cg226", { opacity: 0, visibility: "hidden" }, 306.54);
+    tl.set("#cg227", { opacity: 1, visibility: "visible" }, 306.49);
+    tl.set("#cg227", { opacity: 0, visibility: "hidden" }, 308.24);
+    tl.set("#cg228", { opacity: 1, visibility: "visible" }, 308.19);
+    tl.set("#cg228", { opacity: 0, visibility: "hidden" }, 309.50);
+    tl.set("#cg229", { opacity: 1, visibility: "visible" }, 309.45);
+    tl.set("#cg229", { opacity: 0, visibility: "hidden" }, 310.22);
+    tl.set("#cg230", { opacity: 1, visibility: "visible" }, 310.17);
+    tl.set("#cg230", { opacity: 0, visibility: "hidden" }, 310.98);
+    tl.set("#cg231", { opacity: 1, visibility: "visible" }, 310.93);
+    tl.set("#cg231", { opacity: 0, visibility: "hidden" }, 312.16);
+    tl.set("#cg232", { opacity: 1, visibility: "visible" }, 312.13);
+    tl.set("#cg232", { opacity: 0, visibility: "hidden" }, 313.14);
+    tl.set("#cg233", { opacity: 1, visibility: "visible" }, 313.09);
+    tl.set("#cg233", { opacity: 0, visibility: "hidden" }, 314.06);
+    tl.set("#cg234", { opacity: 1, visibility: "visible" }, 314.01);
+    tl.set("#cg234", { opacity: 0, visibility: "hidden" }, 314.68);
+    tl.set("#cg235", { opacity: 1, visibility: "visible" }, 314.63);
+    tl.set("#cg235", { opacity: 0, visibility: "hidden" }, 316.16);
+    tl.set("#cg236", { opacity: 1, visibility: "visible" }, 316.17);
+    tl.set("#cg236", { opacity: 0, visibility: "hidden" }, 316.70);
+    tl.set("#cg237", { opacity: 1, visibility: "visible" }, 316.65);
+    tl.set("#cg237", { opacity: 0, visibility: "hidden" }, 318.27);
+    tl.set("#cg238", { opacity: 1, visibility: "visible" }, 318.41);
+    tl.set("#cg238", { opacity: 0, visibility: "hidden" }, 319.64);
+    tl.set("#cg239", { opacity: 1, visibility: "visible" }, 319.65);
+    tl.set("#cg239", { opacity: 0, visibility: "hidden" }, 320.30);
+    tl.set("#cg240", { opacity: 1, visibility: "visible" }, 320.31);
+    tl.set("#cg240", { opacity: 0, visibility: "hidden" }, 322.24);
+    tl.set("#cg241", { opacity: 1, visibility: "visible" }, 322.19);
+    tl.set("#cg241", { opacity: 0, visibility: "hidden" }, 324.69);
+    tl.set("#cg242", { opacity: 1, visibility: "visible" }, 325.27);
+    tl.set("#cg242", { opacity: 0, visibility: "hidden" }, 326.88);
+    tl.set("#cg243", { opacity: 1, visibility: "visible" }, 326.83);
+    tl.set("#cg243", { opacity: 0, visibility: "hidden" }, 328.56);
+    tl.set("#cg244", { opacity: 1, visibility: "visible" }, 328.51);
+    tl.set("#cg244", { opacity: 0, visibility: "hidden" }, 330.35);
+    tl.set("#cg245", { opacity: 1, visibility: "visible" }, 330.55);
+    tl.set("#cg245", { opacity: 0, visibility: "hidden" }, 331.42);
+    tl.set("#cg246", { opacity: 1, visibility: "visible" }, 331.37);
+    tl.set("#cg246", { opacity: 0, visibility: "hidden" }, 333.37);
+    tl.set("#cg247", { opacity: 1, visibility: "visible" }, 333.55);
+    tl.set("#cg247", { opacity: 0, visibility: "hidden" }, 335.00);
+    tl.set("#cg248", { opacity: 1, visibility: "visible" }, 334.95);
+    tl.set("#cg248", { opacity: 0, visibility: "hidden" }, 336.14);
+    tl.set("#cg249", { opacity: 1, visibility: "visible" }, 336.09);
+    tl.set("#cg249", { opacity: 0, visibility: "hidden" }, 337.46);
+    tl.set("#cg250", { opacity: 1, visibility: "visible" }, 337.41);
+    tl.set("#cg250", { opacity: 0, visibility: "hidden" }, 340.34);
+    tl.set("#cg251", { opacity: 1, visibility: "visible" }, 340.29);
+    tl.set("#cg251", { opacity: 0, visibility: "hidden" }, 341.66);
+    tl.set("#cg252", { opacity: 1, visibility: "visible" }, 341.61);
+    tl.set("#cg252", { opacity: 0, visibility: "hidden" }, 343.57);
+    tl.set("#cg253", { opacity: 1, visibility: "visible" }, 343.63);
+    tl.set("#cg253", { opacity: 0, visibility: "hidden" }, 345.46);
+    tl.set("#cg254", { opacity: 1, visibility: "visible" }, 345.41);
+    tl.set("#cg254", { opacity: 0, visibility: "hidden" }, 347.86);
+    tl.set("#cg255", { opacity: 1, visibility: "visible" }, 347.81);
+    tl.set("#cg255", { opacity: 0, visibility: "hidden" }, 349.05);
+    tl.set("#cg256", { opacity: 1, visibility: "visible" }, 349.17);
+    tl.set("#cg256", { opacity: 0, visibility: "hidden" }, 350.44);
+    tl.set("#cg257", { opacity: 1, visibility: "visible" }, 350.39);
+    tl.set("#cg257", { opacity: 0, visibility: "hidden" }, 351.79);
+    tl.set("#cg258", { opacity: 1, visibility: "visible" }, 351.93);
+    tl.set("#cg258", { opacity: 0, visibility: "hidden" }, 353.18);
+    tl.set("#cg259", { opacity: 1, visibility: "visible" }, 353.13);
+    tl.set("#cg259", { opacity: 0, visibility: "hidden" }, 354.86);
+    tl.set("#cg260", { opacity: 1, visibility: "visible" }, 354.87);
+    tl.set("#cg260", { opacity: 0, visibility: "hidden" }, 355.50);
+    tl.set("#cg261", { opacity: 1, visibility: "visible" }, 355.45);
+    tl.set("#cg261", { opacity: 0, visibility: "hidden" }, 356.42);
+    tl.set("#cg262", { opacity: 1, visibility: "visible" }, 356.37);
+    tl.set("#cg262", { opacity: 0, visibility: "hidden" }, 358.16);
+    tl.set("#cg263", { opacity: 1, visibility: "visible" }, 358.11);
+    tl.set("#cg263", { opacity: 0, visibility: "hidden" }, 359.14);
+    tl.set("#cg264", { opacity: 1, visibility: "visible" }, 359.09);
+    tl.set("#cg264", { opacity: 0, visibility: "hidden" }, 360.20);
+    tl.set("#cg265", { opacity: 1, visibility: "visible" }, 360.15);
+    tl.set("#cg265", { opacity: 0, visibility: "hidden" }, 361.78);
+    tl.set("#cg266", { opacity: 1, visibility: "visible" }, 361.79);
+    tl.set("#cg266", { opacity: 0, visibility: "hidden" }, 362.70);
+    tl.set("#cg267", { opacity: 1, visibility: "visible" }, 362.65);
+    tl.set("#cg267", { opacity: 0, visibility: "hidden" }, 364.34);
+    tl.set("#cg268", { opacity: 1, visibility: "visible" }, 364.29);
+    tl.set("#cg268", { opacity: 0, visibility: "hidden" }, 366.15);
+    tl.set("#cg269", { opacity: 1, visibility: "visible" }, 366.37);
+    tl.set("#cg269", { opacity: 0, visibility: "hidden" }, 367.50);
+    tl.set("#cg270", { opacity: 1, visibility: "visible" }, 367.45);
+    tl.set("#cg270", { opacity: 0, visibility: "hidden" }, 368.48);
+    tl.set("#cg271", { opacity: 1, visibility: "visible" }, 368.43);
+    tl.set("#cg271", { opacity: 0, visibility: "hidden" }, 370.02);
+    tl.set("#cg272", { opacity: 1, visibility: "visible" }, 370.03);
+    tl.set("#cg272", { opacity: 0, visibility: "hidden" }, 371.22);
+    tl.set("#cg273", { opacity: 1, visibility: "visible" }, 371.17);
+    tl.set("#cg273", { opacity: 0, visibility: "hidden" }, 372.58);
+    tl.set("#cg274", { opacity: 1, visibility: "visible" }, 372.53);
+    tl.set("#cg274", { opacity: 0, visibility: "hidden" }, 373.60);
+    tl.set("#cg275", { opacity: 1, visibility: "visible" }, 373.55);
+    tl.set("#cg275", { opacity: 0, visibility: "hidden" }, 375.70);
+    tl.set("#cg276", { opacity: 1, visibility: "visible" }, 375.65);
+    tl.set("#cg276", { opacity: 0, visibility: "hidden" }, 377.06);
+    tl.set("#cg277", { opacity: 1, visibility: "visible" }, 377.01);
+    tl.set("#cg277", { opacity: 0, visibility: "hidden" }, 377.56);
+    tl.set("#cg278", { opacity: 1, visibility: "visible" }, 377.51);
+    tl.set("#cg278", { opacity: 0, visibility: "hidden" }, 378.32);
+    tl.set("#cg279", { opacity: 1, visibility: "visible" }, 378.27);
+    tl.set("#cg279", { opacity: 0, visibility: "hidden" }, 379.87);
+    tl.set("#cg280", { opacity: 1, visibility: "visible" }, 380.31);
+    tl.set("#cg280", { opacity: 0, visibility: "hidden" }, 381.72);
+    tl.set("#cg281", { opacity: 1, visibility: "visible" }, 381.67);
+    tl.set("#cg281", { opacity: 0, visibility: "hidden" }, 383.83);
+    tl.set("#cg282", { opacity: 1, visibility: "visible" }, 384.03);
+    tl.set("#cg282", { opacity: 0, visibility: "hidden" }, 385.42);
+    tl.set("#cg283", { opacity: 1, visibility: "visible" }, 385.37);
+    tl.set("#cg283", { opacity: 0, visibility: "hidden" }, 387.04);
+    tl.set("#cg284", { opacity: 1, visibility: "visible" }, 387.05);
+    tl.set("#cg284", { opacity: 0, visibility: "hidden" }, 387.56);
+    tl.set("#cg285", { opacity: 1, visibility: "visible" }, 387.51);
+    tl.set("#cg285", { opacity: 0, visibility: "hidden" }, 388.12);
+    tl.set("#cg286", { opacity: 1, visibility: "visible" }, 388.07);
+    tl.set("#cg286", { opacity: 0, visibility: "hidden" }, 389.36);
+    tl.set("#cg287", { opacity: 1, visibility: "visible" }, 389.31);
+    tl.set("#cg287", { opacity: 0, visibility: "hidden" }, 391.36);
+    tl.set("#cg288", { opacity: 1, visibility: "visible" }, 391.37);
+    tl.set("#cg288", { opacity: 0, visibility: "hidden" }, 392.46);
+    tl.set("#cg289", { opacity: 1, visibility: "visible" }, 392.41);
+    tl.set("#cg289", { opacity: 0, visibility: "hidden" }, 394.10);
+    tl.set("#cg290", { opacity: 1, visibility: "visible" }, 394.05);
+    tl.set("#cg290", { opacity: 0, visibility: "hidden" }, 396.19);
+    tl.set("#cg291", { opacity: 1, visibility: "visible" }, 396.43);
+    tl.set("#cg291", { opacity: 0, visibility: "hidden" }, 397.28);
+    tl.set("#cg292", { opacity: 1, visibility: "visible" }, 397.23);
+    tl.set("#cg292", { opacity: 0, visibility: "hidden" }, 398.02);
+    tl.set("#cg293", { opacity: 1, visibility: "visible" }, 397.97);
+    tl.set("#cg293", { opacity: 0, visibility: "hidden" }, 399.50);
+    tl.set("#cg294", { opacity: 1, visibility: "visible" }, 399.45);
+    tl.set("#cg294", { opacity: 0, visibility: "hidden" }, 401.13);
+    tl.set({}, {}, 401.3);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

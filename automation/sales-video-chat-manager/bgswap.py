@@ -4,6 +4,8 @@ Cuts Mercedes out of every frame (rembg u2net_human_seg, local, nothing uploaded
 Writes an H.264 master with the original audio.
 
 Usage: ../carousels/.venv/Scripts/python.exe -I bgswap.py <input.mp4> <output.mp4> [--start S] [--dur D] [--threads N]
+An output ending in .webm writes her cutout instead: see-through VP9 (alpha), not shifted, no sound
+(for the green-screen moments, where she stands in front of the dashboard).
 """
 import sys, os, subprocess, time
 import numpy as np
@@ -43,7 +45,12 @@ bg = np.asarray(ImageOps.fit(Image.open(BG).convert("RGB"), (W, H)).filter(Image
 
 cut = ["-ss", str(start)] + (["-t", dur] if dur else [])
 dec = subprocess.Popen([FF, "-v", "error"] + cut + ["-i", src, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
-enc = subprocess.Popen([FF, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
+ALPHA = out.lower().endswith(".webm")
+if ALPHA:
+    enc = subprocess.Popen([FF, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                            "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "28", "-row-mt", "1",
+                            "-deadline", "good", "-cpu-used", "4", "-g", "30", "-an", out], stdin=subprocess.PIPE)
+else: enc = subprocess.Popen([FF, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
                        + cut + ["-i", src, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "16", "-preset", "medium",
                        "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
@@ -54,6 +61,8 @@ def tidy(m):
 
 def put(rgb, m):
     a = tidy(m)
+    if ALPHA:
+        enc.stdin.write(np.dstack([rgb, (a[..., 0] * 255).astype(np.uint8)]).tobytes()); return
     fg = np.zeros((H, W, 3), np.float32); al = np.zeros((H, W, 1), np.float32)
     fg[:, SHIFT_X:] = rgb[:, :W - SHIFT_X]; al[:, SHIFT_X:] = a[:, :W - SHIFT_X]
     enc.stdin.write((bg + (fg - bg) * al).astype(np.uint8).tobytes())

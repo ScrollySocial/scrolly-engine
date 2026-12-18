@@ -1,0 +1,53 @@
+<template>
+  <style>
+    @font-face { font-family: "Jost"; src: url("assets/fonts/jost.woff2") format("woff2"); font-weight: 100 900; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Jost", "Outfit", sans-serif; color: #0a1930; }
+    .mist { position: absolute; inset: 0; background: #dfe4f0; }
+    .win { position: absolute; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 70px rgba(10,25,48,.28); }
+    .bar { height: 44px; background: #c4defd; display: flex; align-items: center; gap: 10px; padding: 0 18px; }
+    .bar i { width: 14px; height: 14px; border-radius: 50%; background: #fff; display: block; }
+    .bar span { margin-left: 14px; font: 500 18px "Jost", "Outfit", sans-serif; color: #0a1930; opacity: .75; }
+    .view { position: relative; overflow: hidden; background: #dfe4f0; }
+    .view img { position: absolute; display: block; }
+    .ring { position: absolute; border: 5px solid #4da3ff; border-radius: 20px; box-shadow: 0 0 0 6px rgba(77,163,255,.25); opacity: 0; }
+    .card { position: absolute; background: #fff; border-radius: 28px; padding: 34px 38px; box-shadow: 0 24px 60px rgba(10,25,48,.25); }
+    .serif { font-family: "Instrument Serif", serif; font-weight: 400; }
+    .row { display: flex; align-items: center; gap: 16px; font: 500 30px/1.25 "Jost", "Outfit", sans-serif; margin-top: 16px; opacity: 0; }
+    .tick { flex: none; width: 38px; height: 38px; border-radius: 50%; background: #4da3ff; color: #0a1930; font: 700 22px/38px "Jost", "Outfit", sans-serif; text-align: center; }
+    .dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: #4da3ff; }
+    .meWrap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; filter: drop-shadow(0 18px 30px rgba(10,25,48,.25)); }
+    .meWrap video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+    #g1-win { left: 70px; top: 60px; width: 1180px; }
+    #g1-in { width: 2072px; left: -446px; top: 0; }
+    #g1-cv { width: 2072px; left: -446px; top: -300px; opacity: 0; }
+    #g1-r1 { left: 557px; top: 277px; width: 611px; height: 112px; }
+    #g1-r2 { left: 13px; top: 381px; width: 126px; height: 115px; }
+  </style>
+  <div id="root" data-composition-id="green1" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div class="mist" id="g1-bg"></div>
+    <div class="win" id="g1-win"><div class="bar"><i></i><i></i><i></i><span>bloomstudio.duckdns.org/inbox</span></div>
+      <div class="view" id="g1-win-view" style="height:840px"><img id="g1-in" src="assets/inbox.png" alt="" /><img id="g1-cv" src="assets/conversation.png" alt="" /><div class="ring" id="g1-r1"></div><div class="ring" id="g1-r2"></div></div></div>
+    <div class="meWrap" id="g1-me"><video id="g1-cut" class="clip" data-start="0" data-duration="21.3" muted playsinline src="assets/g1.webm"></video></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#g1-bg", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+    tl.fromTo("#g1-me", { x: 116, y: 0, scale: 1 }, { x: 763, y: 162, scale: 0.85, duration: 0.7, ease: "power3.inOut" }, 0.05);
+    tl.fromTo("#g1-win", { x: -120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.25);
+    tl.to("#g1-win", { x: -120, opacity: 0, duration: 0.45, ease: "power2.in" }, 20.55);
+    tl.to("#g1-me", { x: 116, y: 0, scale: 1, duration: 0.6, ease: "power3.inOut" }, 20.650000000000002);
+    tl.to("#g1-bg", { opacity: 0, duration: 0.4, ease: "power2.in" }, 20.85);
+    tl.fromTo("#g1-in", { y: 0 }, { y: -455, duration: 5.5, ease: "power1.inOut" }, 1.0);
+    tl.to("#g1-cv", { opacity: 1, duration: 0.4 }, 9.2);
+
+    tl.fromTo("#g1-r1", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 12);
+    tl.to("#g1-r1", { opacity: 0, duration: 0.3 }, 13.6);
+    tl.fromTo("#g1-r2", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 13.8);
+    tl.to("#g1-r2", { opacity: 0, duration: 0.3 }, 18.5);
+    tl.set({}, {}, 21.3);
+    window.__timelines["green1"] = tl;
+  </script>
+</template>

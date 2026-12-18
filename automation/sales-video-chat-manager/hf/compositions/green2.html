@@ -1,0 +1,65 @@
+<template>
+  <style>
+    @font-face { font-family: "Jost"; src: url("assets/fonts/jost.woff2") format("woff2"); font-weight: 100 900; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Jost", "Outfit", sans-serif; color: #0a1930; }
+    .mist { position: absolute; inset: 0; background: #dfe4f0; }
+    .win { position: absolute; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 70px rgba(10,25,48,.28); }
+    .bar { height: 44px; background: #c4defd; display: flex; align-items: center; gap: 10px; padding: 0 18px; }
+    .bar i { width: 14px; height: 14px; border-radius: 50%; background: #fff; display: block; }
+    .bar span { margin-left: 14px; font: 500 18px "Jost", "Outfit", sans-serif; color: #0a1930; opacity: .75; }
+    .view { position: relative; overflow: hidden; background: #dfe4f0; }
+    .view img { position: absolute; display: block; }
+    .ring { position: absolute; border: 5px solid #4da3ff; border-radius: 20px; box-shadow: 0 0 0 6px rgba(77,163,255,.25); opacity: 0; }
+    .card { position: absolute; background: #fff; border-radius: 28px; padding: 34px 38px; box-shadow: 0 24px 60px rgba(10,25,48,.25); }
+    .serif { font-family: "Instrument Serif", serif; font-weight: 400; }
+    .row { display: flex; align-items: center; gap: 16px; font: 500 30px/1.25 "Jost", "Outfit", sans-serif; margin-top: 16px; opacity: 0; }
+    .tick { flex: none; width: 38px; height: 38px; border-radius: 50%; background: #4da3ff; color: #0a1930; font: 700 22px/38px "Jost", "Outfit", sans-serif; text-align: center; }
+    .dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: #4da3ff; }
+    .meWrap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; filter: drop-shadow(0 18px 30px rgba(10,25,48,.25)); }
+    .meWrap video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+    #g2-win { left: 70px; top: 60px; width: 1180px; }
+    #g2-kw { width: 2072px; left: -446px; top: 0; }
+    #g2-in { width: 2072px; left: -446px; top: -700px; opacity: 0; }
+    #g2-r { left: 13px; top: 345px; width: 1150px; height: 140px; }
+    #g2-list { left: 110px; top: 330px; width: 660px; }
+    #g2-list h3 { font: 400 46px "Instrument Serif", serif; }
+  </style>
+  <div id="root" data-composition-id="green2" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div class="mist" id="g2-bg"></div>
+    <div class="win" id="g2-win"><div class="bar"><i></i><i></i><i></i><span>bloomstudio.duckdns.org/inbox</span></div>
+      <div class="view" id="g2-win-view" style="height:840px"><img id="g2-kw" src="assets/keywords.png" alt="" /><img id="g2-in" src="assets/inbox.png" alt="" /><div class="ring" id="g2-r"></div></div></div>
+    <div class="card" id="g2-list"><h3>Works with</h3>
+      <div class="row" id="g2-1"><span class="tick">✓</span>Meta's official Instagram API</div>
+      <div class="row" id="g2-2"><span class="tick">✓</span>Instagram professional account</div>
+      <div class="row" id="g2-3"><span class="tick">✓</span>Mac and Windows</div>
+      <div class="row" id="g2-4"><span class="tick">✓</span>No website needed</div>
+      <div class="row" id="g2-5"><span class="tick">✓</span>No email tool needed</div>
+      <div class="row" id="g2-6"><span class="tick">✓</span>YouTube comments too</div></div>
+    <div class="meWrap" id="g2-me"><video id="g2-cut" class="clip" data-start="0" data-duration="41" muted playsinline src="assets/g2.webm"></video></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#g2-bg", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+    tl.fromTo("#g2-me", { x: 116, y: 0, scale: 1 }, { x: 763, y: 162, scale: 0.85, duration: 0.7, ease: "power3.inOut" }, 0.05);
+    tl.fromTo("#g2-win", { x: -120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.25);
+    tl.to("#g2-win", { x: -120, opacity: 0, duration: 0.45, ease: "power2.in" }, 40.25);
+    tl.to("#g2-me", { x: 116, y: 0, scale: 1, duration: 0.6, ease: "power3.inOut" }, 40.35);
+    tl.to("#g2-bg", { opacity: 0, duration: 0.4, ease: "power2.in" }, 40.55);
+    tl.fromTo("#g2-list", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.6);
+    tl.to("#g2-list", { opacity: 0, duration: 0.35 }, 40.2);
+    tl.fromTo("#g2-1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 4.2);
+    tl.fromTo("#g2-2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 13.4);
+    tl.fromTo("#g2-3", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 20.9);
+    tl.fromTo("#g2-4", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 23.4);
+    tl.fromTo("#g2-5", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 25.9);
+    tl.fromTo("#g2-6", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 32.8);
+    tl.to("#g2-in", { opacity: 1, duration: 0.4 }, 32.8);
+    tl.fromTo("#g2-r", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 33.3);
+    tl.to("#g2-r", { opacity: 0, duration: 0.3 }, 39.5);
+    tl.set({}, {}, 41);
+    window.__timelines["green2"] = tl;
+  </script>
+</template>

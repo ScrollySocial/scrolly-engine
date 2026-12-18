@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0a1930; }
+      #root { width: 100%; height: 100%; position: relative; }
+      #master { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; z-index: 1; }
+    </style>
+  </head>
+  <body>
+    <!-- Chat Manager sales video. Base = her talking head on the office background (bgswap.py).
+         Inserts per the map she approved 2026-12-18. Captions on top of everything. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="401.3" data-width="1920" data-height="1080">
+      <video id="master" class="clip" data-start="0" data-duration="401.3" data-track-index="0" data-has-audio="true" playsinline src="assets/master-office.mp4"></video>
+
+      <div id="phone" data-composition-id="phone" data-composition-src="compositions/phone.html" data-start="37.1" data-duration="14.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="green1" data-composition-id="green1" data-composition-src="compositions/green1.html" data-start="51.3" data-duration="21.3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="claude" data-composition-id="claude" data-composition-src="compositions/claude.html" data-start="86.5" data-duration="47.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="cost" data-composition-id="cost" data-composition-src="compositions/cost.html" data-start="143.2" data-duration="15.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="same" data-composition-id="same" data-composition-src="compositions/same.html" data-start="186.6" data-duration="10.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="affiliate" data-composition-id="affiliate" data-composition-src="compositions/affiliate.html" data-start="265.8" data-duration="9.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="green2" data-composition-id="green2" data-composition-src="compositions/green2.html" data-start="275.4" data-duration="41.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="391.2" data-duration="10.1" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="401.3" data-track-index="2" data-track-kind="captions" data-width="1920" data-height="1080" style="z-index:10"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
