@@ -10,7 +10,7 @@ import { fileUrl, launch, HERE } from '../lib/common.mjs';
 import { sw } from '../lib/carousel-fonts.mjs';
 
 const NAVY = '#1b335a', DENIM = '#3f93f2', POWDER = '#a6cffc', PALE = '#d9ebff', WHITE = '#ffffff';
-const OUT = path.join(HERE, '_samples', process.env.ROUND === '2' ? 'font-covers-2' : 'font-covers'), FONTS = path.join(HERE, 'fonts');
+const OUT = path.join(HERE, '_samples', process.env.ROUND ? 'font-covers-' + process.env.ROUND : 'font-covers'), FONTS = path.join(HERE, 'fonts');
 const SHOT = (f) => fileUrl(path.join(HERE, 'posts', '2026-12-17-what-you-get-chat-manager', 'shots', f));
 mkdirSync(OUT, { recursive: true });
 
@@ -86,7 +86,30 @@ const COVERS2 = [
     <div class="fit lk" style="font-family:'Chocolate otf';font-size:180px;line-height:.9;color:${NAVY};margin-top:-50px">a month</div>
     ${Q('instead of paying more every time you grow', 48, 'margin-top:50px;max-width:760px')}`)}<div>${NOTE('swipe, I’ll show you', 68, DENIM)}</div>`)],
 ];
+// ROUND=3 (Mercedes 2026-12-18): slides 4/5/6 approved. Two colours colliding in the nested rows is "visually
+// disruptive": both title rows one colour. Try a thick white outline (sticker look). Try Chocolate on "ManyChat"
+// with Magic Seventies on "Alternative".
+const OL = (w) => `-webkit-text-stroke:${w}px #fff;paint-order:stroke fill;`;
+const msRow = (t, px, c, extra = '') => `<div class="fit ms lk" style="font-size:${px}px;line-height:.8;color:${c};${extra}">${sw(t)}</div>`;
+const chRow = (t, px, c, extra = '') => `<div class="fit lk" style="font-family:'Chocolate otf';font-size:${px}px;line-height:.85;color:${c};${extra}">${t}</div>`;
+function title3({ top, c, outline = 0, swap = false }) {
+  const o = outline ? OL(outline) : '';
+  const rows = swap
+    ? chRow('ManyChat', 205, c, o + 'margin-right:70px') + msRow('{A.tail}l{t.loop}ernative', 220, c, o + (outline ? 'margin-top:-20px' : 'margin-top:34px') + ';padding-bottom:40px')
+    : msRow('{M.curl}anyCha{t.end}', 250, c, o) + msRow('{A.tail}l{t.loop}ernative', 220, c, o + 'margin-top:-18px;padding-bottom:40px');
+  return `${MS('What you actually', 104, 'color:' + top + ';' + (outline ? OL(outline * 0.6) : ''))}${MS('get with my', 104, 'color:' + top + ';margin-bottom:40px;' + (outline ? OL(outline * 0.6) : ''))}<div style="display:flex;flex-direction:column;align-items:center">${rows}</div>`;
+}
+const note3 = (c, outline) => `<div style="margin-top:70px">${NOTE('all in one download', 76, c, outline ? OL(10) : '')}</div>`;
+const COVERS3 = [
+  ['One colour, sky', slide(PALE, NAVY, `${mid(title3({ top: NAVY, c: DENIM }) + note3(NAVY))}`)],
+  ['One colour, navy ground', slide(NAVY, WHITE, `${mid(title3({ top: WHITE, c: POWDER }) + note3(POWDER))}`)],
+  ['White outline, navy', slide(PALE, NAVY, `${mid(title3({ top: NAVY, c: NAVY, outline: 20 }) + note3(NAVY, true))}`)],
+  ['White outline, sky', slide(PALE, NAVY, `${mid(title3({ top: NAVY, c: DENIM, outline: 20 }) + note3(NAVY, true))}`)],
+  ['Swapped: Chocolate ManyChat', slide(WHITE, NAVY, `${mid(title3({ top: NAVY, c: NAVY, swap: true }) + note3(DENIM))}`)],
+  ['Swapped + white outline', slide(PALE, NAVY, `${mid(title3({ top: NAVY, c: DENIM, swap: true, outline: 20 }) + note3(NAVY, true))}`)],
+];
 if (process.env.ROUND === '2') COVERS.splice(0, COVERS.length, ...COVERS2);
+if (process.env.ROUND === '3') COVERS.splice(0, COVERS.length, ...COVERS3);
 const local = readdirSync(FONTS).filter((f) => /\.(otf|ttf)$/i.test(f)).map((f) => `@font-face{font-family:'${f.replace(/\.(otf|ttf)$/i, '')}';src:url('${fileUrl(path.join(FONTS, f))}')}`).join('');
 const tmp = path.join(OUT, '.render.html');
 writeFileSync(tmp, `<!doctype html><meta charset="utf8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Covered+By+Your+Grace&display=block">
