@@ -80,7 +80,12 @@ const PARA = [
   ['Quicksand (now)', MS, CHO, COV, null, ['Quicksand', 600, 700]], ['Nunito', MS, CHO, COV, null, ['Nunito', 600, 800]],
   ['Varela Round', MS, CHO, COV, null, ['Varela Round', 400, 400]], ['Outfit', MS, CHO, COV, null, ['Outfit', 400, 600]],
 ];
-const LIST = { seventies: SEVENTIES, picks: PICKS, decide: DECIDE, notes: NOTES, para: PARA }[process.env.SET] || SETS;
+// SET=caps: she asked for Covered By Your Grace in all caps (2026-12-18), next to the other finalists.
+const CAPS = [
+  ['Covered By Your Grace, all caps', MS, CHO, ['Covered By Your Grace', 400, 1.08, 'text-transform:uppercase;letter-spacing:.02em;word-spacing:-.02em']],
+  ['Little', MS, CHO, LIT], ['Covered By Your Grace', MS, CHO, COV], ['Mynerve', MS, CHO, ['Mynerve', 400, 0.95]],
+];
+const LIST = { caps: CAPS, seventies: SEVENTIES, picks: PICKS, decide: DECIDE, notes: NOTES, para: PARA }[process.env.SET] || SETS;
 const css = (f, px) => `font-family:'${f[0]}';font-weight:${f[1]};font-size:${Math.round(px * f[2])}px;${f[3] || ''}`;
 const arrow = (w, rot = 0, color = DENIM) => `<svg style="flex:none;rotate:${rot}deg" width="${w}" height="${w * 0.6}" viewBox="0 0 100 60"><path d="M4 44 C 30 54, 62 46, 88 18" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"/><path d="M70 16 L90 15 L86 34" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
