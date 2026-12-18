@@ -2,18 +2,21 @@
 // Each set = 4 free Google Fonts: a bubbly/bold headline, a paragraph font, a handwriting font for side notes,
 // and an optional fun headline for the odd big word or number. Every set is shown on the same 3 slides
 // (cover, checklist, side-comment slide) on plain light grounds, then all sets go on one numbered sheet.
-// Usage (from automation/carousels):  node _samples/font-sets.mjs [3,5]
-// Output: _samples/font-sets/set-N-slide-M.png, set-N.jpg (3 slides side by side) and sheet.jpg.
+// Round 2 (ROUND=2): she found round 1 too boring (2 and 8 closest; handwriting shortlist Gaegu, Delicious Handrawn,
+// Covered By Your Grace). Louder display headlines, shown with the white sticker outline of her approved Dec 9 collage look.
+// Usage (from automation/carousels):  [ROUND=2] node _samples/font-sets.mjs [3,5]
+// Output: _samples/font-sets[-2]/set-N-slide-M.png, set-N.jpg (3 slides side by side) and sheet.jpg.
 import path from 'node:path';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileUrl, launch, HERE } from '../lib/common.mjs';
 
 const NAVY = '#1b335a', DENIM = '#3f93f2', POWDER = '#a6cffc', PALE = '#d9ebff', WHITE = '#ffffff', OFF = '#f6f9fd';
-const OUT = path.join(HERE, '_samples', 'font-sets');
+const ROUND = Number(process.env.ROUND || 1);
+const OUT = path.join(HERE, '_samples', ROUND === 1 ? 'font-sets' : `font-sets-${ROUND}`);
 mkdirSync(OUT, { recursive: true });
 
 // [name, headline, body, hand, fun]; each font: [family, weight, google spec, extra css]
-export const SETS = [
+const ROUND1 = [
   ['Friendly round', ['Baloo 2', 800, 'Baloo+2:wght@500;800'], ['Nunito Sans', 500, 'Nunito+Sans:wght@400;500;700'], ['Patrick Hand', 400, 'Patrick+Hand'], ['Shrikhand', 400, 'Shrikhand']],
   ['Chunky sticker', ['Lilita One', 400, 'Lilita+One'], ['DM Sans', 500, 'DM+Sans:wght@400;500;700'], ['Gochi Hand', 400, 'Gochi+Hand'], ['Bagel Fat One', 400, 'Bagel+Fat+One']],
   ['Soft serif', ['Fraunces', 800, 'Fraunces:opsz,wght,SOFT@9..144,800,100', "font-variation-settings:'SOFT' 100,'opsz' 144"], ['Outfit', 400, 'Outfit:wght@400;500;700'], ['Kalam', 700, 'Kalam:wght@700'], ['Cherry Bomb One', 400, 'Cherry+Bomb+One']],
@@ -24,22 +27,41 @@ export const SETS = [
   ['Bouncy', ['Sniglet', 800, 'Sniglet:wght@800'], ['Mulish', 500, 'Mulish:wght@400;500;700'], ['Covered By Your Grace', 400, 'Covered+By+Your+Grace'], ['Dela Gothic One', 400, 'Dela+Gothic+One']],
 ];
 
+// round 2: [name, headline, text, handwriting, fun]
+const GAEGU = ['Gaegu', 700, 'Gaegu:wght@700'], DELISH = ['Delicious Handrawn', 400, 'Delicious+Handrawn'], GRACE = ['Covered By Your Grace', 400, 'Covered+By+Your+Grace'];
+const DMS = ['DM Sans', 500, 'DM+Sans:wght@400;500;700'], MUL = ['Mulish', 500, 'Mulish:wght@400;500;700'];
+const ROUND2 = [
+  ['Bagel', ['Bagel Fat One', 400, 'Bagel+Fat+One'], DMS, DELISH, ['Lilita One', 400, 'Lilita+One']],
+  ['Cherry bomb', ['Cherry Bomb One', 400, 'Cherry+Bomb+One'], MUL, GAEGU, ['Dela Gothic One', 400, 'Dela+Gothic+One']],
+  ['Chewy', ['Chewy', 400, 'Chewy'], DMS, GRACE, ['Bagel Fat One', 400, 'Bagel+Fat+One']],
+  ['Gluten', ['Gluten', 900, 'Gluten:wght@900'], MUL, DELISH, ['Titan One', 400, 'Titan+One']],
+  ['Luckiest', ['Luckiest Guy', 400, 'Luckiest+Guy'], DMS, GAEGU, ['Cherry Bomb One', 400, 'Cherry+Bomb+One']],
+  ['Rammetto', ['Rammetto One', 400, 'Rammetto+One'], MUL, GRACE, ['Chewy', 400, 'Chewy']],
+  ['Modak', ['Modak', 400, 'Modak'], DMS, DELISH, ['Luckiest Guy', 400, 'Luckiest+Guy']],
+  ['Coiny', ['Coiny', 400, 'Coiny'], MUL, GAEGU, ['Shrikhand', 400, 'Shrikhand']],
+];
+export const SETS = ROUND === 1 ? ROUND1 : ROUND2;
+// round 2 headlines wear the approved sticker look: thick white outline + soft drop shadow, on soft blue grounds
+const STICK = ROUND === 1 ? '' : '-webkit-text-stroke:18px #fff;paint-order:stroke fill;letter-spacing:.03em;word-spacing:.16em;text-shadow:0 8px 0 rgba(27,51,90,.14);';
+const G1 = ROUND === 1 ? WHITE : PALE, G2 = ROUND === 1 ? OFF : '#e9f3fe';
+const COVER = ROUND === 1 ? 'What you actually get with my ManyChat alternative' : `What you actually get with my <span style="color:${DENIM}">ManyChat alternative</span>`;
+
 const ff = ([fam, w, , extra = '']) => `font-family:'${fam}',sans-serif;font-weight:${w};${extra}`;
 const arrow = (w, rot = 0, color = DENIM) => `<svg style="flex:none;rotate:${rot}deg" width="${w}" height="${w * 0.6}" viewBox="0 0 100 60"><path d="M4 44 C 30 54, 62 46, 88 18" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"/><path d="M70 16 L90 15 L86 34" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 function slides([, H, B, Hd, F]) {
-  const h = ff(H), b = ff(B), hand = ff(Hd), fun = ff(F);
+  const h = ff(H) + STICK, b = ff(B), hand = ff(Hd), fun = ff(F);
   // flowing column layout: blocks stack with gaps, so a bigger font pushes the rest down instead of colliding
   const col = (bg, inner) => `<div class="s" style="background:${bg}"><div class="col">${inner}</div></div>`;
   const note = (text, size, color, arrowRot = -10) => `<div class="t hand" style="display:flex;align-items:center;gap:22px;${hand};font-size:${size}px;line-height:1.12;color:${color}"><span style="white-space:nowrap">${text}</span>${arrow(150, arrowRot, DENIM)}</div>`;
   return [
     // 1 cover: headline + fun word on a sticker + handwritten line
-    col(WHITE, `<div class="t" style="${h};font-size:110px;line-height:1.02">What you actually get with my ManyChat alternative</div>
+    col(G1, `<div class="t" style="${h};font-size:110px;line-height:1.08">${COVER}</div>
       <div><div class="t fit" style="display:inline-block;white-space:nowrap;background:${NAVY};color:#fff;border-radius:44px;padding:34px 56px 40px;${fun};font-size:116px;line-height:1;rotate:-3deg">$6 a month</div></div>
       ${note('all in one download', 76, DENIM)}
       <div class="t" style="margin-top:auto;${b};font-size:42px;line-height:1.3">Swipe for the full list →</div>`),
     // 2 checklist
-    col(OFF, `<div class="t" style="${h};font-size:92px;line-height:1.05">What you’ll set up, with Claude’s help:</div>
+    col(G2, `<div class="t" style="${h};font-size:92px;line-height:1.05">What you’ll set up, with Claude’s help:</div>
       <div>${[
         ['Your own reply bot', 'answers comments with a DM, day and night'],
         ['An inbox dashboard', 'every comment and DM in one place'],
