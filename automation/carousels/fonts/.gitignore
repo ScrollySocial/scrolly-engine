@@ -1,0 +1,5 @@
+# Licensed font files stay out of git (licences are per buyer). Keep the receipt/licence note here instead.
+*.ttf
+*.otf
+*.woff
+*.woff2

@@ -10,7 +10,7 @@ import { mkdirSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileUrl, launch, HERE } from '../lib/common.mjs';
 
 const NAVY = '#1b335a', DENIM = '#3f93f2', PALE = '#d9ebff';
-const OUT = path.join(HERE, '_samples', 'font-picks');
+const OUT = path.join(HERE, '_samples', process.env.MODE === 'cursive' ? 'font-picks-cursive' : 'font-picks');
 const FONTS = path.join(HERE, 'fonts');
 mkdirSync(OUT, { recursive: true });
 const local = (needle) => existsSync(FONTS) && readdirSync(FONTS).find((f) => f.toLowerCase().includes(needle) && /\.(otf|ttf|woff2?)$/i.test(f));
@@ -21,19 +21,25 @@ const BOLD = [['Modak', 400, 104], ['Sniglet', 800, 104], ...(LATHUSCA ? [['Awes
 const CURSIVE = RUMBA ? ['Rumba', 'Rumba'] : ['Allura', 'Allura (stand-in for Rumba)'];
 const HAND = [['Gaegu', 700, 72], ['Delicious Handrawn', 400, 76], ['Covered By Your Grace', 400, 72]];
 
-const slide = ([bf, bw, bs], [hf, hw, hs]) => `<div class="s"><div class="col">
+const slide = ([bf, bw, bs], [hf, hw, hs], cur = CURSIVE[0]) => `<div class="s"><div class="col">
   <div class="t" style="font-family:'${bf}';font-weight:${bw};font-size:${bs}px;line-height:1.05">What you actually get with my</div>
-  <div class="t" style="font-family:'${CURSIVE[0]}';font-size:150px;line-height:1;color:${DENIM};margin-top:-30px">ManyChat alternative</div>
+  <div class="t" style="font-family:'${cur}';font-size:150px;line-height:1;color:${DENIM};margin-top:-30px">ManyChat alternative</div>
   <div class="t" style="font-family:Quicksand;font-weight:600;font-size:48px;line-height:1.34">One download. Claude follows the steps and builds a comment-to-DM bot that’s yours, for $6 a month.</div>
   <div style="margin-top:auto;background:#fff;border-radius:34px;padding:40px 50px;box-shadow:0 18px 40px rgba(27,51,90,.12)">
     <div class="t hand" style="font-family:'${hf}';font-weight:${hw};font-size:${hs}px;line-height:1.15">need those DMs?<br>stay on ManyChat</div></div>
 </div></div>`;
-const google = ['Modak', 'Sniglet:wght@800', 'Allura', 'Quicksand:wght@500;600', 'Gaegu:wght@700', 'Delicious+Handrawn', 'Covered+By+Your+Grace'];
+// MODE=cursive: no Rumba file yet (2026-12-18), so pick a free stand-in: Lathusca headline, Delicious Handrawn note, 6 scripts.
+const MODE = process.env.MODE || 'grid';
+const SCRIPTS = ['Allura', 'Great Vibes', 'Parisienne', 'Alex Brush', 'Dancing Script', 'Sacramento'];
+const TILES = MODE === 'cursive'
+  ? SCRIPTS.map((c) => [BOLD.at(-1), HAND[1], c, `${c}`])
+  : BOLD.flatMap((b) => HAND.map((h) => [b, h, CURSIVE[0], `${b[0]}${b[1] === 800 ? ' ExtraBold' : ''} + ${h[0]}`]));
+const google = ['Modak', 'Sniglet:wght@800', 'Allura', 'Great+Vibes', 'Parisienne', 'Alex+Brush', 'Dancing+Script:wght@600', 'Sacramento', 'Quicksand:wght@500;600', 'Gaegu:wght@700', 'Delicious+Handrawn', 'Covered+By+Your+Grace'];
 const tmp = path.join(OUT, '.render.html');
 writeFileSync(tmp, `<!doctype html><meta charset="utf8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?${google.map((f) => 'family=' + f).join('&')}&display=block">
 <style>${face('Awesome Lathusca', LATHUSCA)}${face('Rumba', RUMBA)}*{margin:0;padding:0;box-sizing:border-box}
 .s{position:relative;width:1080px;height:1440px;overflow:hidden;background:${PALE};color:${NAVY}}.col{position:absolute;inset:100px 80px 90px;display:flex;flex-direction:column;gap:50px}
-.t{width:fit-content;max-width:100%}</style>${BOLD.map((b) => HAND.map((h) => slide(b, h)).join('')).join('')}`);
+.t{width:fit-content;max-width:100%}</style>${TILES.map(([b, h, c]) => slide(b, h, c)).join('')}`);
 
 const br = await launch(); const p = await br.newPage();
 await p.setViewport({ width: 1080, height: 1440 });
@@ -61,8 +67,8 @@ writeFileSync(sheet, `<!doctype html><meta charset="utf8"><style>*{margin:0;box-
 .top{padding:26px 30px 0;font:16px Arial;color:#4a5f7f}.top b{font-size:30px;color:${NAVY};display:block;margin-bottom:6px}
 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:24px 30px 30px}.c{background:#fff;border-radius:20px;padding:16px}.c img{display:block;width:100%;border-radius:10px}
 .l{display:flex;align-items:center;gap:12px;margin-bottom:12px;font:700 24px Arial}.n{flex:none;width:50px;height:50px;border-radius:50%;background:${NAVY};color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}</style>
-<div class="top"><b>Your picks: bold × handwriting</b>Paragraph: Quicksand · Cursive: ${CURSIVE[1]}${LATHUSCA ? '' : ' · Awesome Lathusca: waiting for the font file'}</div>
-<div class="g">${BOLD.map((b) => HAND.map((h) => { n++; return `<div class="c"><div class="l"><span class="n">${n}</span>${b[0]}${b[1] === 800 ? ' ExtraBold' : ''} + ${h[0]}</div><img src="${fileUrl(path.join(OUT, `pick-${n}.png`))}"></div>`; }).join('')).join('')}</div>`);
+<div class="top">${MODE === 'cursive' ? `<b>Free stand-ins for Rumba</b>Headline: ${BOLD.at(-1)[0]} · Paragraph: Quicksand · Notes: Delicious Handrawn` : `<b>Your picks: bold × handwriting</b>Paragraph: Quicksand · Cursive: ${CURSIVE[1]}${LATHUSCA ? '' : ' · Awesome Lathusca: waiting for the font file'}`}</div>
+<div class="g">${TILES.map(([, , , label]) => { n++; return `<div class="c"><div class="l"><span class="n">${n}</span>${label}</div><img src="${fileUrl(path.join(OUT, `pick-${n}.png`))}"></div>`; }).join('')}</div>`);
 await p.setViewport({ width: 1800, height: 800 }); await p.goto(fileUrl(sheet), { waitUntil: 'load' });
 await p.screenshot({ path: path.join(OUT, 'sheet.jpg'), fullPage: true, type: 'jpeg', quality: 88 });
 await br.close();
