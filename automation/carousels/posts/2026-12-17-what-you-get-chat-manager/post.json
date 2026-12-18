@@ -18,77 +18,77 @@
   "slides": [
     {
       "layout": "image",
-      "media": "bf608468cd",
+      "media": "a7402e12cc",
       "text": "What you actually get with my ManyChat alternative",
       "design": "cover, her photo IMG_2166, Magic Seventies lockup"
     },
     {
       "layout": "image",
-      "media": "10962faf46",
-      "text": "Replace ManyChat forever for $6 a month! I built my own Comment to DM Software using AI and you can too... here is how. Price goes up January first.",
-      "design": "giant $6, her words"
+      "media": "68c22df672",
+      "text": "Replace ManyChat forever for $6 a month! I built my own Comment to DM Software using AI and you can too... here is how.",
+      "design": "giant $6, her words, foil stars"
     },
     {
       "layout": "image",
-      "media": "c83a0aa41b",
+      "media": "5faad5da92",
       "text": "It is a set of instructions for Claude. You open the download in Claude and say one sentence. Claude follows the steps to build a comment-to-DM chatbot that is yours.",
-      "design": "chat bubbles"
+      "design": "chat bubbles, puffy clouds"
     },
     {
       "layout": "image",
-      "media": "c1c842b578",
+      "media": "0b5862c349",
       "text": "What you will set up, with Claude's help: a small server so it runs 24/7 ($6 a month on DigitalOcean), a few accounts, some programs Claude installs on your server.",
-      "design": "checklist"
+      "design": "checklist on a tilted card"
     },
     {
       "layout": "image",
-      "media": "e8a277262f",
-      "text": "Claude can drive. In the Claude desktop app's side window, Claude clicks through the Meta, Google and DigitalOcean pages. Your part: sign in, paste a few keys, click approve.",
-      "design": "numbered steps"
+      "media": "e627021fb8",
+      "text": "Claude can drive. In the Claude desktop app side window, Claude clicks through the Meta, Google and DigitalOcean pages. Your part: sign in, paste a few keys, click approve. Simple setup for non-techie people.",
+      "design": "numbered steps, hand-drawn doodles"
     },
     {
       "layout": "image",
-      "media": "68f1bbfa1d",
-      "text": "How long it takes: about 1 hour, start to finish. Then it runs day and night without Claude.",
+      "media": "b55a6978c5",
+      "text": "How long it takes: about 1 hour, with Claude doing most of the driving, so you can work while it runs.",
       "design": "video: Pexels smartwatch clip (videos/stock-pexels/watch-check.mp4, 3.5s to 9.5s) + about 1 hour card",
       "video": "slide-06.mp4"
     },
     {
       "layout": "image",
-      "media": "747e827c3e",
+      "media": "0c7515723a",
       "text": "Then someone comments a word on your post. Your chatbot sends the DM and can ask for their email. It goes straight into your email tool.",
-      "design": "tool pills"
+      "design": "tool pills, circle cluster"
     },
     {
       "layout": "image",
-      "media": "c7b3a61557",
+      "media": "134389fe1c",
       "text": "Get stuck? Troubleshooting steps, a guide with photos, and a help email just for customers.",
       "design": "video: Pexels SUV stuck on a dirt hill (videos/stock-pexels/suv-stuck-hill.mp4) + help card",
       "video": "slide-08.mp4"
     },
     {
       "layout": "image",
-      "media": "15869536ac",
+      "media": "2b43d9aaa1",
       "text": "One inbox for every comment. Instagram comments and DMs, YouTube and TikTok comments.",
-      "design": "real inbox"
+      "design": "real inbox on graph paper"
     },
     {
       "layout": "image",
-      "media": "c35e0ba048",
+      "media": "a1606c44ec",
       "text": "What you could save in your first year: vs ManyChat Essential $83, Pro $347, Business $1,067, Advanced $2,267. Chat Manager first year: $49 once + $6 a month = $121.",
-      "design": "savings rows"
+      "design": "savings rows, $2,267 circled"
     },
     {
       "layout": "image",
-      "media": "4f328c0ebd",
+      "media": "6f0d1ecbb2",
       "text": "What it cannot do: DMs on TikTok or WhatsApp. And you need a paid Claude plan for the setup and changes.",
-      "design": "navy, honest limits"
+      "design": "navy, honest limits, silver foil stars"
     },
     {
       "layout": "image",
-      "media": "6ddc5ab31a",
+      "media": "aff69f1a46",
       "text": "Want the full guide? Comment CHATTY. I will DM you my guide to replacing ManyChat.",
-      "design": "CTA"
+      "design": "CTA, foil stars"
     }
   ],
   "cta": {

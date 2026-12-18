@@ -60,7 +60,7 @@ const svg = (x, y, w, h, vb, d, r = 0, sw = 7) => `<svg class="ab" style="left:$
 const sparkle = (x, y, s, r = 0) => svg(x, y, s, s, '0 0 40 40', 'M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2 Z', r, 3.2);
 const squig = (x, y, w, r = 0) => svg(x, y, w, w * .16, '0 0 200 32', 'M4 18 C 20 2, 36 2, 52 16 S 84 30, 100 16 S 132 2, 148 16 S 180 30, 196 14', r, 6);
 const loop = (x, y, w, h, r = 0) => svg(x, y, w, h, '0 0 200 100', 'M150 8 C 60 -6, 4 20, 8 52 C 12 88, 120 100, 176 74 C 210 56, 192 14, 120 10', r, 4);
-const curvy = (x, y, w, r = 0) => svg(x, y, w, w * .6, '0 0 100 60', 'M4 8 C 10 40, 50 58, 88 44 M74 34 L90 44 L76 56', r, 5);
+const curvy = (x, y, w, r = 0, flip = false) => svg(x, y, w, w * .6, '0 0 100 60', 'M4 8 C 10 40, 50 58, 88 44 M74 34 L90 44 L76 56', r, 5).replace('style="', `style="${flip ? 'transform:scaleX(-1);' : ''}`);
 const DOODLES = {
   1: () => sparkle(790, 300, 120, 10) + sparkle(910, 450, 64) + sparkle(150, 360, 90, -8) + squig(360, 935, 380),
   3: () => curvy(820, 1090, 200, 200) + sparkle(130, 1160, 110, 8) + sparkle(260, 1290, 56) + sparkle(900, 1250, 80, -6),
@@ -92,7 +92,18 @@ const GROUNDS = {
   notebook: () => `<div class="ab" style="inset:0;background-color:#fbfdff;background-image:repeating-linear-gradient(transparent 0 58px,#c4defd 58px 61px)"></div><div class="ab" style="left:54px;top:0;width:4px;height:1440px;background:${POWDER}"></div><div class="ab" style="left:64px;top:0;width:2px;height:1440px;background:${POWDER}"></div>`,
   angled: (i) => `<div class="ab" style="left:-200px;top:${i % 2 ? 980 : -120}px;width:1500px;height:420px;background:#c4defd;rotate:${i % 2 ? -8 : -6}deg"></div><div class="ab" style="left:-200px;top:${i % 2 ? 1300 : 300}px;width:1500px;height:40px;background:${POWDER};rotate:${i % 2 ? -8 : -6}deg"></div>`,
 };
-const ground = GROUNDS[process.env.GROUND || 'plain'];
+// FINAL MIX (Mercedes 2026-12-18): a different background per slide. Foil stars bookend (price + CTA), clouds behind the chat,
+// a tilted card (box angled, ground straight), doodles only where they point at something, circle clusters not on the main
+// slide, graph paper once (very neutral), navy slide gets two silver stars. GROUND=<name> still forces one look on every slide.
+const MIX = {
+  1: GROUNDS.foil(1),
+  2: puff(-120, 1290, 1.05) + puff(640, 1320, .85),
+  6: [[820, 1300, 300, POWDER], [760, 1290, 70, DENIM, false], [1000, 1300, 56, '#c4defd'], [690, 1390, 40, '#c4defd']].map(([x, y, d, c, f]) => dot(x, y, d, c, f !== false)).join(''),
+  8: GROUNDS.graph(),
+  10: foil(930, 60, 120, 2, 12) + foil(1000, 240, 60, 3, -8) + foil(910, 1250, 110, 7, 6),
+  11: [[60, 60, 140, 1, -10], [890, 50, 110, 2, 12], [920, 1300, 120, 1, 8], [80, 1310, 80, 13, 0]].map(([x, y, w, n, r]) => foil(x, y, w, n, r)).join(''),
+};
+const ground = process.env.GROUND ? GROUNDS[process.env.GROUND] : (i) => MIX[i] || '';
 // the cover/CTA title lockup: rows nest tightly, one colour (Mercedes: two colours colliding is "visually disruptive")
 const row = (t, px, c, extra = '') => `<div class="ms lk" style="font-size:${px}px;line-height:.8;color:${c};${extra}">${sw(t)}</div>`;
 
@@ -118,10 +129,10 @@ const slides = [
       <div style="align-self:flex-start" class="b cl">Let’s go. First, a few questions about your accounts.</div></div>`, PALE],
   // 4 what you set up
   [`<h1 style="top:100px">What you’ll set up, with Claude’s help:</h1>
-    <div class="ab card" style="left:80px;top:400px;width:920px;padding:14px 48px">${tick([['A small server, so it runs 24/7', '$6 a month on DigitalOcean'], ['A few accounts', 'a free web address, a Meta app for Instagram, Google if you want YouTube'], ['Some programs', 'Claude installs them on your server for you']])}</div>`, PALE],
+    <div class="ab card" style="left:80px;top:410px;width:920px;padding:14px 48px;rotate:-1.6deg">${process.env.GROUND ? '' : sparkle(850, -50, 100, 8)}${tick([['A small server, so it runs 24/7', '$6 a month on DigitalOcean'], ['A few accounts', 'a free web address, a Meta app for Instagram, Google if you want YouTube'], ['Some programs', 'Claude installs them on your server for you']])}</div>`, PALE],
   // 5 Claude can drive: all three steps the same colour (Mercedes: "why is approve a color?")
-  [`<h1 style="top:100px">Claude can drive.</h1>
-    <p style="top:250px">In the Claude desktop app’s side window, Claude clicks through the Meta, Google and DigitalOcean pages for you.</p>
+  [`<h1 style="top:100px">Claude can drive.</h1>${process.env.GROUND ? '' : squig(80, 208, 380) + sparkle(800, 700, 110, 8) + sparkle(930, 820, 54) + curvy(660, 960, 190, 0, true)}
+    <p style="top:300px">In the Claude desktop app’s side window, Claude clicks through the Meta, Google and DigitalOcean pages for you.</p>
     <div class="ab note" style="left:84px;top:540px;font-size:70px;color:${DENIM}">your part:</div>
     ${['Sign in', 'Paste a few keys', 'Click approve'].map((t, i) => `<div class="ab card" style="left:80px;top:${650 + i * 180}px;display:flex;align-items:center;gap:34px;border-radius:999px;padding:20px 60px 20px 22px"><span class="ms" style="width:112px;height:112px;border-radius:50%;background:${PALE};display:flex;align-items:center;justify-content:center;font-size:76px;line-height:1">${i + 1}</span><span style="font-weight:700;font-size:56px">${t}</span></div>`).join('')}
     <div class="ab note" style="left:84px;top:1230px;font-size:70px;color:${DENIM}">simple setup for non-techie people</div>`, PALE],
@@ -146,7 +157,7 @@ const slides = [
     <div class="ab card" style="left:60px;top:620px;width:960px;height:720px;overflow:hidden;padding:24px"><img src="${S('inbox.png')}" style="display:block;width:100%;border-radius:18px"></div>`, WHITE],
   // 10 what you save in year one (ManyChat monthly prices, manychat.com/pricing read 2026-12-17; Chat Manager $49 + $6 x 12 = $121)
   [`<h1 style="top:100px">What you could save in your first year:</h1>
-    <div class="ab" style="left:80px;top:360px;width:920px">${[['ManyChat Essential', '250 people a month, $204 a year', '$83'], ['ManyChat Pro', '2,500 people a month, $468 a year', '$347'], ['ManyChat Business', '7,500 people a month, $1,188 a year', '$1,067'], ['ManyChat Advanced', '25,000 people a month, $2,388 a year', '$2,267']].map(([n, sub, v]) => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;border-radius:28px;padding:22px 40px;margin-bottom:18px"><span style="font-weight:700;font-size:42px;line-height:1.2">vs ${n}<br><span style="font-weight:500;font-size:30px;white-space:nowrap;opacity:.82">${sub}</span></span><span style="white-space:nowrap"><span class="ms" style="font-size:84px;line-height:1">${v}</span></span></div>`).join('')}</div>
+    <div class="ab" style="left:80px;top:360px;width:920px">${[['ManyChat Essential', '250 people a month, $204 a year', '$83'], ['ManyChat Pro', '2,500 people a month, $468 a year', '$347'], ['ManyChat Business', '7,500 people a month, $1,188 a year', '$1,067'], ['ManyChat Advanced', '25,000 people a month, $2,388 a year', '$2,267']].map(([n, sub, v]) => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;border-radius:28px;padding:22px 40px;margin-bottom:18px"><span style="font-weight:700;font-size:42px;line-height:1.2">vs ${n}<br><span style="font-weight:500;font-size:30px;white-space:nowrap;opacity:.82">${sub}</span></span><span style="white-space:nowrap"><span class="ms" style="position:relative;font-size:84px;line-height:1">${v}${v === '$2,267' && !process.env.GROUND ? loop(-70, -44, 320, 150, -3).replace('class="ab" style="', 'class="x" style="position:absolute;') : ''}</span></span></div>`).join('')}</div>
     <p style="top:1100px;font-size:36px;line-height:1.32">Chat Manager’s first year: $49 once + $6 a month for the server = $121, with no cap on people. ManyChat: their monthly prices × 12.</p>
     <div class="ab note" style="left:84px;top:1290px;font-size:50px;white-space:nowrap;color:${DENIM}">plus the Claude plan you already pay for</div>`, PALE],
   // 11 can't do
@@ -161,7 +172,7 @@ const slides = [
       <p style="position:static;width:auto;max-width:820px;margin:60px auto 0">I’ll DM you my guide to replacing ManyChat: what it does, what it costs and the setup traps.</p></div>
     <div class="ab note" style="left:0;top:1230px;width:1080px;text-align:center;font-size:66px">price goes up January first</div>`, PALE],
 ];
-const html = `<!doctype html><meta charset="utf8">${fontCss()}<style>${css}</style>${slides.map(([h, bg], i) => `<div class="s" style="${bg && bg !== 'photo' ? 'background:' + bg : ''}">${bg === PALE || bg === WHITE ? ground(i) : ''}${h}</div>`).join('')}`;
+const html = `<!doctype html><meta charset="utf8">${fontCss()}<style>${css}</style>${slides.map(([h, bg], i) => `<div class="s" style="${bg && bg !== 'photo' ? 'background:' + bg : ''}">${bg === PALE || bg === WHITE || (bg === NAVY && !process.env.GROUND) ? ground(i) : ''}${h}</div>`).join('')}`;
 const tmp = path.join(HERE, '.render.html');
 writeFileSync(tmp, html); mkdirSync(OUT, { recursive: true });
 const only = process.argv[2]?.split(',').map(Number);
