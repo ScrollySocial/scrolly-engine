@@ -40,6 +40,25 @@ const tick = (items) => items.map(([t, sub], i) => `<div style="display:flex;gap
 // headline + dark fade for the two video slides
 const videoTop = (t) => `<div class="ab fade" style="left:0;top:0;width:1080px;height:360px;background:linear-gradient(rgba(27,51,90,.78),rgba(27,51,90,0))"></div>
     <h1 style="top:80px;color:#fff;font-size:118px;text-shadow:0 4px 18px rgba(0,0,0,.3)">${t}</h1>`;
+// hand-drawn arrow pointing right (swipe)
+const arrow = (c) => `<svg width="170" height="96" viewBox="0 0 100 56" style="flex:none;rotate:-8deg"><path d="M4 38 C 30 52, 62 46, 90 22" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M72 18 L92 20 L86 39" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// GROUND (env): livelier backgrounds for the plain slides (Mercedes 2026-12-18: solid colour "a touch BORING").
+// Decorations sit in the corners behind the text; navy and photo slides keep their own look.
+const starP = 'M20 3 L24 15 L37 16 L27 24 L30 37 L20 30 L10 37 L13 24 L3 16 L16 15 Z';
+const star = (x, y, sz, c, r = 0, fill = 'none') => `<svg class="ab" style="left:${x}px;top:${y}px;rotate:${r}deg" width="${sz}" height="${sz}" viewBox="0 0 40 40"><path d="${starP}" fill="${fill}" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
+const arcs = (x, y, r0, flip = false) => `<svg class="ab" style="left:${x}px;top:${y}px;${flip ? 'transform:scale(-1,-1)' : ''}" width="${r0 * 2}" height="${r0}" viewBox="0 0 ${r0 * 2} ${r0}">${[[0, DENIM], [70, POWDER], [140, '#fff'], [210, '#bfdcfd']].map(([d, c]) => `<path d="M${d} ${r0} A${r0 - d} ${r0 - d} 0 0 1 ${r0 * 2 - d} ${r0}" fill="none" stroke="${c}" stroke-width="70"/>`).join('')}</svg>`;
+const blob = (x, y, w, c, r = 0) => `<div class="ab" style="left:${x}px;top:${y}px;width:${w}px;height:${w * .8}px;background:${c};border-radius:58% 42% 55% 45% / 48% 60% 40% 52%;rotate:${r}deg"></div>`;
+const cloud = (x, y, k) => `<div class="ab" style="left:${x}px;top:${y}px;width:${360 * k}px;height:${140 * k}px;background:radial-gradient(circle at 30% 60%,#fff ${60 * k}px,transparent ${62 * k}px),radial-gradient(circle at 55% 40%,#fff ${78 * k}px,transparent ${80 * k}px),radial-gradient(circle at 78% 62%,#fff ${56 * k}px,transparent ${58 * k}px);filter:blur(1px);opacity:.9"></div>`;
+// 70s wave band along the bottom edge (matches Magic Seventies), clear of text (text ends by y 1340)
+const waves = (flip) => `<svg class="ab" style="left:0;${flip ? 'top:-20px;transform:scaleY(-1)' : 'bottom:-20px'}" width="1080" height="150" viewBox="0 0 1080 150">${[[0, POWDER], [34, DENIM], [68, '#fff'], [102, NAVY]].map(([d, c]) => `<path d="M0 ${40 + d} C 180 ${0 + d}, 360 ${80 + d}, 540 ${40 + d} S 900 ${0 + d}, 1080 ${40 + d} L1080 200 L0 200 Z" fill="${c}"/>`).join('')}</svg>`;
+const GROUNDS = {
+  plain: () => '',
+  waves: () => waves(false),
+  stars: (i) => [[900, 40, 110, -12], [36, 1320, 84, 10], [930, 1300, 96, -8]].map(([x, y, sz, r], k) => star(x + (i % 2) * 10, y, sz, DENIM, r + i * 9, k === 1 ? POWDER : '#fff')).join(''),
+  blobs: (i) => blob(i % 2 ? 700 : -220, i % 2 ? 1180 : -200, 560, '#c4defd', i * 30) + blob(i % 2 ? -200 : 800, i % 2 ? -180 : 1230, 400, '#cfe5ff', i * 20),
+  sky: (i) => `<div class="ab" style="inset:0;background:linear-gradient(#eaf4ff 0%,${PALE} 55%,${POWDER} 100%)"></div>` + cloud(i % 2 ? 700 : -40, 1340, 1.1) + cloud(i % 2 ? -60 : 760, 1370, .8),
+};
+const ground = GROUNDS[process.env.GROUND || 'plain'];
 // the cover/CTA title lockup: rows nest tightly, one colour (Mercedes: two colours colliding is "visually disruptive")
 const row = (t, px, c, extra = '') => `<div class="ms lk" style="font-size:${px}px;line-height:.8;color:${c};${extra}">${sw(t)}</div>`;
 
@@ -55,8 +74,8 @@ const slides = [
       <div class="ms" style="font-size:104px">Replace ManyChat</div><div class="ms" style="font-size:104px">forever for</div>
       <div class="ms" style="font-size:440px;line-height:1;color:${DENIM};margin-top:40px">$6</div>
       <div class="ch" style="font-size:190px;line-height:.9;margin-top:-70px">a month!</div></div>
-    <p style="top:1010px;text-align:center">I built my own Comment to DM Software using AI and you can too... here’s how</p>
-    <div class="ab note" style="left:0;top:1250px;width:1080px;text-align:center;font-size:74px;color:${DENIM}">Price goes up January first</div>`, PALE],
+    <p style="top:1000px;text-align:center">I built my own Comment to DM Software using AI and you can too...</p>
+    <div class="ab" style="left:0;top:1190px;width:1080px;display:flex;justify-content:center;align-items:center;gap:26px"><span class="note" style="font-size:96px;color:${DENIM}">here’s how</span>${arrow(DENIM)}</div>`, PALE],
   // 3 it's instructions for Claude
   [`<h1 style="top:100px">It’s a set of instructions for Claude.</h1>
     <p style="top:360px">You open the download in Claude and say one sentence. Claude follows the steps to build a comment-to-DM chatbot that’s yours.</p>
@@ -65,19 +84,19 @@ const slides = [
       <div style="align-self:flex-start" class="b cl">Let’s go. First, a few questions about your accounts.</div></div>`, PALE],
   // 4 what you set up
   [`<h1 style="top:100px">What you’ll set up, with Claude’s help:</h1>
-    <div class="ab card" style="left:80px;top:400px;width:920px;padding:14px 48px">${tick([['A small server, so it runs 24/7', '$6 a month on DigitalOcean'], ['A few accounts', 'a free web address, a Meta app for Instagram, Google if you want YouTube'], ['Some programs', 'Claude installs them on your server for you']])}</div>`, WHITE],
+    <div class="ab card" style="left:80px;top:400px;width:920px;padding:14px 48px">${tick([['A small server, so it runs 24/7', '$6 a month on DigitalOcean'], ['A few accounts', 'a free web address, a Meta app for Instagram, Google if you want YouTube'], ['Some programs', 'Claude installs them on your server for you']])}</div>`, PALE],
   // 5 Claude can drive: all three steps the same colour (Mercedes: "why is approve a color?")
   [`<h1 style="top:100px">Claude can drive.</h1>
     <p style="top:250px">In the Claude desktop app’s side window, Claude clicks through the Meta, Google and DigitalOcean pages for you.</p>
     <div class="ab note" style="left:84px;top:540px;font-size:70px;color:${DENIM}">your part:</div>
     ${['Sign in', 'Paste a few keys', 'Click approve'].map((t, i) => `<div class="ab card" style="left:80px;top:${650 + i * 180}px;display:flex;align-items:center;gap:34px;border-radius:999px;padding:20px 60px 20px 22px"><span class="ms" style="width:112px;height:112px;border-radius:50%;background:${PALE};display:flex;align-items:center;justify-content:center;font-size:76px;line-height:1">${i + 1}</span><span style="font-weight:700;font-size:56px">${t}</span></div>`).join('')}
-    <div class="ab note" style="left:84px;top:1230px;font-size:70px;color:${DENIM}">no code to write</div>`, PALE],
+    <div class="ab note" style="left:84px;top:1230px;font-size:70px;color:${DENIM}">simple setup for non-techie people</div>`, PALE],
   // 6 about an hour: Pexels smartwatch clip (shots/watch.jpg still; the post uses slide-06.mp4)
   [`${OV ? '' : `<img class="ab" src="${S('watch.jpg')}" style="left:0;top:0;width:1080px;height:1440px;object-fit:cover">`}
     ${videoTop('How long it takes:')}
     <div class="ab card" style="left:60px;top:930px;width:960px;padding:44px 52px;box-shadow:0 24px 50px rgba(0,0,0,.3)">
       <div class="ms" style="font-size:118px;line-height:1">about 1 hour</div>
-      <div style="font-size:44px;line-height:1.32;margin-top:20px">Start to finish. Then it runs day and night without Claude.</div></div>`, 'photo'],
+      <div style="font-size:44px;line-height:1.32;margin-top:20px">with Claude doing most of the driving, so you can work while it runs.</div></div>`, 'photo'],
   // 7 what your chatbot does
   [`<h1 style="top:100px;font-size:96px">Then someone comments a word on your post…</h1>
     <p style="top:430px">Your chatbot sends the DM and can ask for their email. It goes straight into your email tool:</p>
@@ -98,9 +117,9 @@ const slides = [
     <div class="ab note" style="left:84px;top:1290px;font-size:50px;white-space:nowrap;color:${DENIM}">plus the Claude plan you already pay for</div>`, PALE],
   // 11 can't do
   [`<h1 style="top:100px;color:#fff">What it can’t do:</h1>
-    <p style="top:260px;color:#fff">DMs on TikTok or WhatsApp. TikTok comments land in your inbox, but you paste those replies in yourself.</p>
-    <p style="top:580px;color:#fff">And you need a paid Claude plan for the setup and any changes. The daily replies run without Claude.</p>
-    <div class="ab note" style="left:84px;top:1060px;font-size:84px;line-height:1.1;color:${POWDER}">need those DMs?<br>stay on ManyChat</div>`, NAVY],
+    <p style="top:260px;color:#fff;font-weight:500"><b style="font-weight:700">DMs on TikTok or WhatsApp.</b> TikTok comments land in your inbox, but you paste those replies in yourself.</p>
+    <p style="top:580px;color:#fff;font-weight:500">And you need a paid Claude plan for the setup and any changes. The daily replies run without Claude.</p>
+    <div class="ab note" style="left:84px;top:900px;font-size:52px;color:${POWDER}">need those DMs? stay on ManyChat</div>`, NAVY],
   // 12 CTA: the style she approved (Chocolate question + Magic Seventies Comment / CHATTY)
   [`<div class="ab" style="left:80px;top:230px;width:920px;text-align:center">
       <div class="ch" style="font-size:112px;white-space:nowrap;color:${DENIM}">want the full guide?</div>
@@ -108,7 +127,7 @@ const slides = [
       <p style="position:static;width:auto;max-width:820px;margin:60px auto 0">I’ll DM you my guide to replacing ManyChat: what it does, what it costs and the setup traps.</p></div>
     <div class="ab note" style="left:0;top:1230px;width:1080px;text-align:center;font-size:66px">price goes up January first</div>`, PALE],
 ];
-const html = `<!doctype html><meta charset="utf8">${fontCss()}<style>${css}</style>${slides.map(([h, bg]) => `<div class="s" style="${bg && bg !== 'photo' ? 'background:' + bg : ''}">${h}</div>`).join('')}`;
+const html = `<!doctype html><meta charset="utf8">${fontCss()}<style>${css}</style>${slides.map(([h, bg], i) => `<div class="s" style="${bg && bg !== 'photo' ? 'background:' + bg : ''}">${bg === PALE || bg === WHITE ? ground(i) : ''}${h}</div>`).join('')}`;
 const tmp = path.join(HERE, '.render.html');
 writeFileSync(tmp, html); mkdirSync(OUT, { recursive: true });
 const only = process.argv[2]?.split(',').map(Number);
