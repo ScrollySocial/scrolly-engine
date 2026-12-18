@@ -9,7 +9,7 @@
     "outcome": "They know exactly what comes in the download, what setup asks of them, what they pay each month after, and what it can't do",
     "topic": "What you actually get with my ManyChat alternative (Chat Manager)",
     "mainPoint": "It is a set of instructions that lets Claude build your own comment-to-DM chatbot: server, accounts and installs with Claude driving, about an hour, help if stuck; first year $121 vs $204 to $2,388 on ManyChat",
-    "structure": "photo cover, price hook, what the instructions are, what you set up, Claude drives, time, help, what it does, inbox, updates, first-year cost vs ManyChat, limits, CTA",
+    "structure": "photo cover, price hook, what the instructions are, what you set up, Claude drives, time (video), what it does, help (video), inbox, first-year savings vs ManyChat, limits, CTA",
     "ending": "Comment CHATTY for the guide",
     "slide2Check": "Her line (2026-12-17): Replace ManyChat forever for $6 a month + I built my own Comment to DM Software using AI and you can too... works alone as a customer-facing cover",
     "look": "v2 (her notes 2026-12-17): cover = her photo IMG_2166 (Nov 4 session) with navy fade; Fredoka headlines and big numbers; livelier sky folders on a light-sky grid with sparse faint checkmarks. Render: THEME=b BG=checks LIVELY=1 PHOTO=IMG_2166 POS=\"50% 20%\" node art.mjs"
@@ -20,12 +20,12 @@
       "layout": "image",
       "media": "bf608468cd",
       "text": "What you actually get with my ManyChat alternative",
-      "design": "cover, her photo IMG_2166"
+      "design": "cover, her photo IMG_2166, Magic Seventies lockup"
     },
     {
       "layout": "image",
       "media": "10962faf46",
-      "text": "Replace ManyChat forever for $6 a month! I built my own Comment to DM Software using AI and you can too... here is how. Price goes up January 1st.",
+      "text": "Replace ManyChat forever for $6 a month! I built my own Comment to DM Software using AI and you can too... here is how. Price goes up January first.",
       "design": "giant $6, her words"
     },
     {
@@ -50,21 +50,21 @@
       "layout": "image",
       "media": "68f1bbfa1d",
       "text": "How long it takes: about 1 hour, start to finish. Then it runs day and night without Claude.",
-      "design": "video: Pexels clip of someone checking a smartwatch (videos/stock-pexels/watch-check.mp4, 3.5s to 9.5s) + about 1 hour card",
+      "design": "video: Pexels smartwatch clip (videos/stock-pexels/watch-check.mp4, 3.5s to 9.5s) + about 1 hour card",
       "video": "slide-06.mp4"
     },
     {
       "layout": "image",
       "media": "747e827c3e",
-      "text": "Get stuck? Troubleshooting steps, a guide with photos, and a help email just for customers.",
-      "design": "video: Pexels SUV stuck on a dirt hill (videos/stock-pexels/suv-stuck-hill.mp4) + help card",
-      "video": "slide-07.mp4"
+      "text": "Then someone comments a word on your post. Your chatbot sends the DM and can ask for their email. It goes straight into your email tool.",
+      "design": "tool pills"
     },
     {
       "layout": "image",
       "media": "c7b3a61557",
-      "text": "Then someone comments a word on your post. Your chatbot sends the DM and can ask for their email. It goes straight into your email tool.",
-      "design": "tool pills"
+      "text": "Get stuck? Troubleshooting steps, a guide with photos, and a help email just for customers.",
+      "design": "video: Pexels SUV stuck on a dirt hill (videos/stock-pexels/suv-stuck-hill.mp4) + help card",
+      "video": "slide-08.mp4"
     },
     {
       "layout": "image",
@@ -75,25 +75,19 @@
     {
       "layout": "image",
       "media": "c35e0ba048",
-      "text": "New versions are included. Manage clients? Set it up for each of their Instagram accounts too.",
-      "design": "new this week folder"
+      "text": "What you could save in your first year: vs ManyChat Essential $83, Pro $347, Business $1,067, Advanced $2,267. Chat Manager first year: $49 once + $6 a month = $121.",
+      "design": "savings rows"
     },
     {
       "layout": "image",
       "media": "4f328c0ebd",
-      "text": "Your first year: Chat Manager $121. ManyChat Essential $204, Pro $468, Business $1,188, Advanced $2,388.",
-      "design": "cost chart"
-    },
-    {
-      "layout": "image",
-      "media": "6ddc5ab31a",
       "text": "What it cannot do: DMs on TikTok or WhatsApp. And you need a paid Claude plan for the setup and changes.",
       "design": "navy, honest limits"
     },
     {
       "layout": "image",
-      "media": "9190526ede",
-      "text": "Comment CHATTY. I will send you my full guide to replacing ManyChat.",
+      "media": "6ddc5ab31a",
+      "text": "Want the full guide? Comment CHATTY. I will DM you my guide to replacing ManyChat.",
       "design": "CTA"
     }
   ],
@@ -102,11 +96,12 @@
     "keyword": "CHATTY"
   },
   "tigerNod": null,
-  "caption": "Comment CHATTY and I'll send you my full guide to replacing ManyChat. Chat Manager is $49 one time, and the price goes up January 1st.\n\nIt's a set of instructions for Claude. You open it in Claude, say \"set up my Chat Manager\", and Claude builds your own comment-to-DM chatbot with you.\n\nThe first-year costs on slide 11 use ManyChat's monthly prices from their pricing page in December 2026. Paying yearly brings Pro down to $29 a month. Chat Manager's $121 is the $49 plus 12 months of the $6 server, and it stays the same however many people comment your keyword.\n\nThe inbox screen is my demo shop, so the names are made up.\n\nIf your business runs on TikTok DMs or WhatsApp, ManyChat is still the better fit.",
+  "caption": "Comment CHATTY and I'll send you my full guide to replacing ManyChat. Chat Manager is $49 one time, and the price goes up January 1st.\n\nIt's a set of instructions for Claude. You open it in Claude, say \"set up my Chat Manager\", and Claude builds your own comment-to-DM chatbot with you.\n\nThe savings on slide 10 use ManyChat's monthly prices from their pricing page in December 2026. Paying yearly brings Pro down to $29 a month. Chat Manager's $121 is the $49 plus 12 months of the $6 server, and it stays the same however many people comment your keyword.\n\nThe inbox screen is my demo shop, so the names are made up.\n\nIf your business runs on TikTok DMs or WhatsApp, ManyChat is still the better fit.",
   "hashtags": [
     "#manychat",
     "#instagramautomation",
     "#smallbusinesstips"
   ],
-  "videoNote": "Slides 6 and 7 post as the MP4s in the export folder (slide-06.mp4, slide-07.mp4); the PNGs are their stills. Clock frames: HAND env in art.mjs; stuck overlay: OVERLAY=1 STUCK=suv. Encode commands in research.md. build.mjs wipes the export folder: masters live in Scrolly Media/videos/carousel-slides/2026-12-17-what-you-get-chat-manager; copy them back after a rebuild."
+  "videoNote": "Slides 6 and 8 post as the MP4s in the export folder (slide-06.mp4, slide-08.mp4); the PNGs are their stills. Text layers: art.mjs with OVERLAY=1. build.mjs wipes the export folder: masters live in Scrolly Media/videos/carousel-slides/2026-12-17-what-you-get-chat-manager; copy them back after a rebuild.",
+  "fonts": "Carousel fonts 2026-12-18 (Magic Seventies + Chocolate are personal-use demos: buy both licences before posting, fonts/LICENSES.md)"
 }
