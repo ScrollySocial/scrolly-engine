@@ -101,7 +101,9 @@ runcmd:
   - fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile && echo '/swapfile none swap sw 0 0' >> /etc/fstab
   - mkdir -p ${s.remoteDir}
 `;
-  const { droplet } = await doApi('POST', '/droplets', { name: 'chat-manager', region, size: 's-1vcpu-1gb', image: 'ubuntu-24-04-x64', ssh_keys: [key.id], user_data: userData, tags: ['chat-manager'], monitoring: true });
+  // Named after the Instagram handle, so someone running copies for several clients can tell the servers apart.
+  const handle = String(readProfile().handle || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+  const { droplet } = await doApi('POST', '/droplets', { name: handle ? `chat-manager-${handle}` : 'chat-manager', region, size: 's-1vcpu-1gb', image: 'ubuntu-24-04-x64', ssh_keys: [key.id], user_data: userData, tags: ['chat-manager'], monitoring: true });
   saveServer({ dropletId: droplet.id, region });
   say('WAIT', `Server ordered in ${region}; waiting for its address…`);
   for (let i = 0; i < 60; i++) {

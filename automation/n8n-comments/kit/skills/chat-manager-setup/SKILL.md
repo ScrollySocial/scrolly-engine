@@ -53,7 +53,10 @@ Copy `config/profile.example.json` to `config/profile.json` and fill it in from 
      with the Chrome tools; if they're missing, say how to install it from claude.ai/chrome or offer another mode).
    - *I'll do it myself:* Claude opens the matching page of the guide (`guide/index.html`) at each step, with
      screenshots, and checks each step with the helpers. They can switch at any step.
-2. Their first name → `owner`. Their brand or business name → `brand`. Instagram username → `handle`.
+2. **Is this for you or for a client?** (Social media managers set up one copy per client.) For a client, everything
+   below is the client's: their brand, handle, colors, web address, email tool, and their name on the privacy page
+   as the business responsible for the data. `owner` is still the person at the keyboard. Then:
+   their first name → `owner`. The brand or business name → `brand`. Instagram username → `handle`.
 3. **Web address:** *A free address (recommended): yourname.duckdns.org* or *a subdomain of my own website*
    (for example `hooks.theirsite.com`; they'll add one DNS "A record"): `node setup/cm.mjs set host=hooks.theirsite.com ownDomain=true`.
 4. **Email list** (where freebie signups go):
@@ -89,6 +92,11 @@ Show a short plain summary of what you saved (no JSON).
 
 ## 2. The server (DigitalOcean + DuckDNS)
 
+For a client: ask whose DigitalOcean account the server goes on, the social media manager's (they include it in
+their fee) or the client's (the client's card; the client invites them or signs in). Several clients on one account is
+fine: each server is named `chat-manager-<handle>`. If `check-token` shows no room for another server, DigitalOcean
+raises the limit on request (their support form; usually quick).
+
 Done when `node setup/cm.mjs check` shows "HTTPS and dashboard" OK.
 
 1. **DigitalOcean account** (buyer): sign up at digitalocean.com with their card. Guide page: `guide/index.html#digitalocean`.
@@ -109,6 +117,10 @@ Done when `node setup/cm.mjs check` shows "HTTPS and dashboard" OK.
    INBOX_SETUP_CODE`; they type it and choose a password (password manager).
 
 ## 3. Instagram (Meta app)
+
+For a client: every step below is done on the client's side (their Instagram, their Facebook Page, their business
+portfolio). The social media manager needs admin access to those, or the client signs in when you stop and ask. Each
+client gets their own Meta app.
 
 Guide: `guide/index.html#meta`. Done when `node scripts/instagram-setup.mjs` (add `--with-dms` when DMs are on)
 ends with "Everything Meta needs is in place". That script checks every piece below and names what's missing; run it

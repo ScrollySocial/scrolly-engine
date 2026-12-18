@@ -34,6 +34,23 @@ Your keys and your server's key live only in the `.secrets` folder here. Keep a 
 You can set Chat Manager up for your own accounts and for every client you manage: one copy per Instagram account.
 Please don't resell the kit or give it to someone else to set up for themselves.
 
+## Running it for clients
+
+1. **One folder per client.** Unzip the download again into a new folder named after the client (for example
+   `Chat Manager - Bloom Studio`), open that folder in Claude and say "set up my Chat Manager". Tell Claude it's for a
+   client. Never set two clients up in the same folder: each folder's `.secrets` holds that client's keys.
+2. **Hosting:** about $6 a month per client. Put the servers on your own DigitalOcean account (each one is named after
+   the client's Instagram handle) or on the client's.
+3. **Access:** admin access to the client's Instagram, its Facebook Page and their Meta business portfolio, or have
+   the client ready to sign in when Claude asks. About an hour per client.
+4. **Their brand and list:** the signup page, privacy page and dashboard use the client's name and colors, and
+   signups go to the client's email tool with a key they share with you.
+5. **Dashboard:** each client has their own dashboard and password. Keep it, or hand it to the client.
+6. **Updates:** open each client's folder and say "update my Chat Manager".
+7. **Keep each folder** (and a copy of its `.secrets`) as long as you look after that client. Decide up front whose
+   account the hosting is on: a server on the client's own DigitalOcean account keeps running unchanged if you part
+   ways, and you can give them the folder.
+
 ## Earn with Chat Manager
 
 Share it with a friend and earn 30% of every sale. Apply here:

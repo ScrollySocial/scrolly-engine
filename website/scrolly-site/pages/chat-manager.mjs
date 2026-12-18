@@ -121,6 +121,18 @@ const COMPARE = [
   ['Your data', 'On your own server', 'On ManyChat’s servers', 'On LinkDM’s servers', 'On CreatorFlow’s servers', 'On Inro’s servers'],
 ];
 
+// For social media managers (Mercedes 2026-12-17: a section for people running it for several clients).
+// Facts: kit README "Who can use it" + licence (2026-10-29), one Instagram account per copy, .secrets per folder,
+// affiliate program (vault products/chat-manager/affiliate-program.md: 30% of every sale, buyers only).
+const CLIENTS = [
+  ['One copy per client', 'Unzip a fresh copy for each client and tell Claude “set up my Chat Manager” in it. Every client gets their own keywords, inbox, email list and dashboard password, so nothing mixes and no client sees another.'],
+  ['About $6 a month per client', 'Each client runs on their own hosting. Keep it on your DigitalOcean account and include it in your fee, or put it on the client’s card. Your one Claude plan sets up every client.'],
+  ['In each client’s brand', 'Their colors, fonts and name on the signup page, privacy page and dashboard, on their own web address: a free one, or a subdomain of their website.'],
+  ['Into each client’s email list', 'Signups go to the client’s own email tool. They share one key with you, and each keyword picks its list or tag.'],
+  ['About an hour per client', 'You need admin access to the client’s Instagram, its Facebook Page and their Meta business portfolio, or the client signs in when Claude asks.'],
+  ['One licence, every client', 'Buy once and set it up for every client you manage. Not allowed: reselling the kit, or giving it to a client to set up themselves. Client wants their own copy? Send your affiliate link and earn 30%.'],
+];
+
 const FAQS = [
   ['Do I need to code?', 'No. Claude runs every command and clicks through the setup pages with you. You answer a few plain questions.'],
   ['Are there ongoing Claude costs?', 'No. Keyword replies, signups and stats run on your hosting without Claude. Claude is only used when you ask it to set up, update or change something. The one exception: if you choose to have replies drafted automatically, that runs through Claude’s pay-as-you-go API or as a scheduled task on your Claude plan.'],
@@ -132,7 +144,7 @@ const FAQS = [
   ['I don’t have a website.', 'Setup gives you a free web address (yourname.duckdns.org) with a secure https connection and your privacy page on it. Your dashboard is behind your own password.'],
   ['I don’t use an email tool.', 'Freebies still go out: people see theirs right after signing up. The emails are kept on your server, ready to download as a CSV whenever you start an email tool.'],
   ['Can people get it in the DM instead?', 'Yes. Give them two buttons, “Send it here” and “By email”, and they pick. The DM link reaches everyone; the email button grows your list.'],
-  ['Can I run it for my clients?', 'Yes. Set it up for every client you manage, one copy per client. Each copy runs one Instagram account on its own hosting (about $6 a month each), so every client’s inbox, list and data stay separate. Setup takes about an hour per client, with that client’s Meta account. What’s not allowed: reselling the kit, or giving it to someone to set up for themselves.'],
+  ['Can I run it for my clients?', 'Yes. One licence covers every client you manage, one copy per client, each on its own hosting (about $6 a month each). See <a href="#clients">Running it for clients</a>. What’s not allowed: reselling the kit, or giving it to someone to set up for themselves.'],
   ['Which email tools does it work with?', 'MailerLite, Kit, Mailchimp, beehiiv, Flodesk, Klaviyo, ActiveCampaign, Brevo, GetResponse and systeme.io connect directly with one key. Others, like HubSpot or AWeber, go through the n8n already on your server, or Zapier or Make. Running a client’s list? They share that one key with you.'],
   ['Is it allowed by Instagram?', 'It uses Meta’s official Instagram API with an app that only works on your own account.'],
   ['Mac or Windows?', 'Both. Setup uses tools that work on Windows and Mac.'],
@@ -299,6 +311,7 @@ const CSS = `
 .s3 .cm-bring div{padding:18px 0;border-top:1px solid var(--s3-line)}
 .s3 .cm-bring b{display:block;font:400 var(--s3-fs-title)/1.15 var(--s3-serif)}
 .s3 .cm-bring span{display:block;margin-top:6px}
+.s3 .cm-clients{text-align:left}
 .s3 .cm-compare{margin-top:clamp(24px,3vw,40px);overflow-x:auto}
 .s3 .cm-compare table{width:100%;min-width:900px;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}
 .s3 .cm-compare th,.s3 .cm-compare td{text-align:left;padding:11px 18px;border-bottom:1px solid var(--s3-line);vertical-align:top}
@@ -379,6 +392,11 @@ export function build() {
 <section class="s3-sec"><div class="s3-wrap cm-mid">
  <h2 class="s3-h2">What you need</h2>
  <ul class="cm-feat cm-need">${steps(BRING)}</ul>
+</div></section>
+<section class="s3-sec" id="clients"><div class="s3-wrap cm-mid">
+ <h2 class="s3-h2">Running it for clients</h2>
+ <p class="s3-lede" style="margin-top:16px">For social media managers: set it up for every client you manage, each one separate.</p>
+ <div class="cm-bring cm-clients">${CLIENTS.map(([b, p]) => `<div><b>${b}</b><span>${p.replace('your affiliate link', '<a href="/affiliates/">your affiliate link</a>')}</span></div>`).join('')}</div>
 </div></section>
 <section class="s3-sec"><div class="s3-wrap cm-mid">
  <h2 class="s3-h2">Chat Manager vs the monthly tools</h2>

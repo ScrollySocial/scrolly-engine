@@ -1,5 +1,10 @@
 # Chat Manager changes
 
+## 1.2.1 (December 2026)
+- Running it for clients: setup asks whether this copy is for you or a client, and a new README section covers one
+  folder per client, hosting, access, updates and hand-over. Each server is now named after the Instagram handle, so
+  several clients on one DigitalOcean account are easy to tell apart.
+
 ## 1.2.0 (December 2026)
 - Five more email tools connect directly: Klaviyo, ActiveCampaign, Brevo, GetResponse and systeme.io. Each keyword
   picks its list (or tag in systeme.io), "+ New list" works, answers to questions go in a field (a profile property
