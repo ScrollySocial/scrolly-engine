@@ -1,13 +1,16 @@
 // The Ambition Department intro Story (2026-12-19): 4 slides for @AmbitionDeptHQ's first 46 followers, then she
 // reposts her Sudsy Day PSA Story as slide 5 (not built here).
-// Copy is hers, word for word (slides 2-4); slide 1 copy she approved. No poll, no DM ask (she said no).
-// Look: brand palette (navy #0a1930, sky #4da3ff, off-white #f7f3ec), hard edges.
-// Fonts (v2, her ask): the Ambition social set from carousels/lib/carousel-fonts.mjs: Magic Seventies headlines with
-// swash letters, Chocolate cursive accent, Quicksand text. NOT the Amatic/Sniglet Diaries title (she dropped it).
+// v3 = her pick from concepts.mjs: B "magazine cover" (navy stripes, giant Ambition, her cut-out), with her fixes:
+//   "The Ambition Department" stays together (never split off "Department"); no "I'm" (slide 1 reads
+//   "Mercedes and this is The Ambition Department"); her cut-out sits flush on the left and bottom edges, where the
+//   source photo cuts her off, so she isn't visibly cut.
+// Rejected for this Story: "Hi, new people", soap bars on slide 1, handwritten captions under photos, tape the
+// colour of the ground, the painted-sky/paperclip/phone look (C), Jost/Instrument boxed labels (v1), the plain
+// cream band layout (v2, "far too boring").
+// Copy on slides 2-4 is hers, word for word. Fonts: Ambition social set (carousels/lib/carousel-fonts.mjs).
 // Magic Seventies + Chocolate are personal-use demos: she buys the licences before posting.
-// Her face: ONLY photo 2 (frames/broll/desk-look-camera.jpg), her pick; never add other frames of her.
-// Slide 4 shows only Ambition-branded tools (never the old orange Scrolly guide covers). It leaves the lower area
-// empty for the link sticker she adds on her phone (Buffer drops link stickers).
+// Her face: ONLY photo 2 (frames/broll/desk-look-camera.jpg) and its cut-out cut/her-desk.png (rembg, gitignored).
+// Slide 4 leaves the lower area empty for the link sticker she adds on her phone (Buffer drops link stickers).
 // Renders slide-N.png (1080x1920) into out/. Usage (from this folder):  node art.mjs [1,3]
 //   If Edge won't start, set CHROME to puppeteer's chrome-headless-shell.exe.
 import path from 'node:path';
@@ -19,42 +22,36 @@ import { fontCss, sw } from '../../carousels/lib/carousel-fonts.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, 'out');
 const PH = 'C:/Users/merce/OneDrive/Scrolly Media/photos';
-const BARS = path.join(HERE, '../2026-12-19-sudsy-psa/cut');
+const CUT = fileUrl(path.join(HERE, 'cut/her-desk.png'));
 const NAVY = '#0a1930', SKY = '#4da3ff', CREAM = '#f7f3ec';
 
-const css = `
-*{margin:0;padding:0;box-sizing:border-box}
-.s{position:relative;width:1080px;height:1920px;overflow:hidden;background:${CREAM};color:${NAVY};font-family:Quicksand,sans-serif;font-weight:600}
+const css = `*{margin:0;padding:0;box-sizing:border-box}
+.s{position:relative;width:1080px;height:1920px;overflow:hidden;color:${CREAM};font-family:Quicksand,sans-serif;font-weight:700;
+  background:repeating-linear-gradient(90deg,${NAVY} 0 72px,#1d335a 72px 144px)}
 .ab{position:absolute}
-.c{position:absolute;left:60px;width:960px;text-align:center}
-.h{position:absolute;left:80px;width:920px;font-weight:700;line-height:1.2}
-.p{position:absolute;left:80px;width:920px;font-weight:600;line-height:1.32}
-.phone{position:absolute;border:16px solid ${NAVY};border-radius:70px;overflow:hidden;background:#fff;box-shadow:16px 18px 0 ${SKY}}
-.phone img{display:block;width:100%}
-.bar{position:absolute;filter:drop-shadow(0 18px 22px rgba(10,25,48,.25))}`;
-
-const bar = (f, x, y, h, rot = 0) => `<img class="bar" src="${fileUrl(BARS + '/bar-' + f + '.png')}" style="left:${x}px;top:${y}px;height:${h}px;rotate:${rot}deg">`;
+.c{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+.t{position:absolute;left:80px;width:920px;line-height:1.28}
+.phone{position:absolute;border:16px solid ${CREAM};border-radius:70px;overflow:hidden;background:#fff;box-shadow:16px 18px 0 ${SKY}}
+.phone img{display:block;width:100%}`;
 
 const SLIDES = [
-  // 1 hello: poster-style headline on a cream band (hard edge), her photo 2 below with her face clear of the text
-  `<div class="ab" style="left:0;top:720px;width:1080px;height:1200px;overflow:hidden;border-top:12px solid ${NAVY}">
-     <img src="${fileUrl(PH + '/frames/broll/desk-look-camera.jpg')}" style="width:1080px;height:1920px;object-fit:cover;margin-top:-420px"></div>
-   <div class="c cf-headline" style="top:150px;font-size:124px;white-space:nowrap">${sw('{H.curl}i, new people')} 👋</div>
-   <div class="c" style="top:390px;font-size:52px">I'm Mercedes and this is</div>
-   <div class="c cf-cursive" style="top:470px;font-size:84px;color:${SKY};white-space:nowrap">The Ambition Department.</div>`,
-  // 2 what this is: her handmade soap + a tool she built (live calculators on The Ambition Department)
-  `<div class="h" style="top:170px;font-size:72px">Here I share the behind the scenes of running a small handmade business.</div>
-   <div class="p" style="top:560px;font-size:56px">The tools I built and what I learned, so they can help you on your journey.</div>
-   <div class="phone" style="left:120px;top:900px;width:440px;height:960px"><img src="${fileUrl(PH + '/screens/site/live-calculators-tad.png')}"></div>
-   ${bar('sunshine-splash', 600, 1080, 340, 8)}${bar('indigo-tide', 690, 1420, 330, -6)}`,
-  // 3 Small Business Diaries, in the Ambition fonts
-  `<div class="ab" style="left:0;top:0;width:1080px;height:1060px;background:${NAVY}"></div>
-   <div class="c cf-cursive" style="top:300px;font-size:130px;color:${CREAM}">Small Business</div>
-   <div class="c cf-headline" style="top:470px;font-size:300px;color:${SKY}">${sw('{D.curl}iarie{s.end}')}</div>
-   <div class="h" style="top:1210px;font-size:80px;text-align:center">Watch my Small Business Diaries to see what's coming next.</div>`,
+  // 1 Mercedes + the full name, giant, stacked above her; she stands flush bottom-left
+  `<div class="c cf-cursive" style="top:50px;font-size:120px">Mercedes</div>
+   <div class="c" style="top:215px;font-size:52px">and this is The</div>
+   <div class="c cf-headline" style="top:270px;font-size:270px;color:${SKY}">${sw('{A.tail}mbitio{n.end}')}</div>
+   <div class="c cf-headline" style="top:545px;font-size:190px;color:${SKY}">${sw('{D.curl}epartmen{t.end}')}</div>
+   <img class="ab" src="${CUT}" style="left:0;bottom:0;height:1160px;filter:drop-shadow(14px 0 30px rgba(0,0,0,.45))">`,
+  // 2 what this is: her copy + a tool she built
+  `<div class="t" style="top:150px;font-size:70px">Here I share the behind the scenes of running a small handmade business.</div>
+   <div class="t" style="top:560px;font-size:56px;font-weight:600">The tools I built and what I learned, so they can help you on your journey.</div>
+   <div class="phone" style="left:290px;top:900px;width:500px;height:960px;rotate:-3deg"><img src="${fileUrl(PH + '/screens/site/live-calculators-tad.png')}"></div>`,
+  // 3 Small Business Diaries
+  `<div class="c cf-cursive" style="top:380px;font-size:140px">Small Business</div>
+   <div class="c cf-headline" style="top:560px;font-size:310px;color:${SKY}">${sw('{D.curl}iarie{s.end}')}</div>
+   <div class="t" style="top:1220px;font-size:78px;text-align:center;line-height:1.2">Watch my Small Business Diaries to see what's coming next.</div>`,
   // 4 shop (link sticker goes in the empty band at 1500-1800)
-  `<div class="h" style="top:170px;font-size:78px;line-height:1.18">And check out if anything I've already made can help you.</div>
-   <div class="phone" style="left:300px;top:560px;width:480px;height:880px;rotate:3deg"><img src="${fileUrl(PH + '/screens/site/live-offer-quiz-tad.png')}"></div>`,
+  `<div class="t" style="top:150px;font-size:76px;line-height:1.18">And check out if anything I've already made can help you.</div>
+   <div class="phone" style="left:300px;top:540px;width:480px;height:900px;rotate:3deg"><img src="${fileUrl(PH + '/screens/site/live-offer-quiz-tad.png')}"></div>`,
 ];
 
 const only = process.argv[2] ? process.argv[2].split(',').map(Number) : SLIDES.map((_, i) => i + 1);
