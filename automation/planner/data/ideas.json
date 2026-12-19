@@ -1,6 +1,43 @@
 {
  "ideas": [
   {
+   "id": "a3fa6a28c07c",
+   "title": "Story: I'm Mercedes and this is The Ambition Department (intro, 4 slides + Sudsy repost)",
+   "format": "Story",
+   "hook": "",
+   "cta": "",
+   "keyword": "",
+   "notes": "Intro Story for @AmbitionDeptHQ (46 followers). Slides: 1 I'm Mercedes and this is The Ambition Department (her photo 2), 2 behind the scenes of a small handmade business + calculators, 3 Small Business Diaries (Episode 1 cover, framed), 4 check out what I've already made (quiz + next move quiz). Slide 5 = repost her Sudsy Day PSA Story. Approved 2026-12-19.\n\nPost from her phone: slide 4 needs a LINK STICKER in the empty bottom area (Buffer drops link stickers). Fonts Magic Seventies + Chocolate are personal-use demos: buy the licences before posting.",
+   "product": "",
+   "series": "",
+   "link": "OneDrive/Scrolly Media/exports/stories/2026-12-19-ambition-intro",
+   "filmingNotes": "",
+   "editNotes": "Builder: automation/ig-stories/2026-12-19-ambition-intro/art.mjs (node art.mjs). PNGs also in its ready-to-post/.",
+   "reelFolder": "",
+   "mediaUrl": "",
+   "order": null,
+   "carouselId": "",
+   "mediaUsed": "",
+   "notionId": "",
+   "fromNotion": null,
+   "archived": false,
+   "createdAt": "2026-12-19T20:08:11.681Z",
+   "updatedAt": "2026-12-19T20:08:41.687Z",
+   "lanes": {
+    "instagram": {
+     "stage": "Ready",
+     "date": "",
+     "caption": "",
+     "title": "",
+     "bufferId": "",
+     "page": ""
+    },
+    "tiktok": null,
+    "youtube": null,
+    "pinterest": null
+   }
+  },
+  {
    "id": "0f4dfa20203d",
    "title": "What you actually get with my ManyChat alternative (carousel)",
    "format": "Carousel",

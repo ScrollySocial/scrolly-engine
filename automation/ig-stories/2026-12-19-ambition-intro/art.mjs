@@ -1,7 +1,7 @@
 // The Ambition Department intro Story (2026-12-19): 4 slides for @AmbitionDeptHQ's first 46 followers, then she
 // reposts her Sudsy Day PSA Story as slide 5 (not built here).
 // v3 = her pick from concepts.mjs: B "magazine cover" (navy stripes, giant Ambition, her cut-out), with her fixes:
-//   "The Ambition Department" stays together (never split off "Department"); no "I'm" (slide 1 reads
+//   "The Ambition Department" stays together (never split off "Department"); "I'm Mercedes" on slide 1 (she asked for it back 2026-12-19; earlier no-"I'm" note was about concept A; slide 1 reads
 //   "Mercedes and this is The Ambition Department"); her cut-out sits flush on the left and bottom edges, where the
 //   source photo cuts her off, so she isn't visibly cut.
 // v4 (her notes): grounds vary per slide (stripes, cream, sky dots, mist), not all navy stripes; fun font on slide 2;
@@ -60,7 +60,7 @@ const css = `*{margin:0;padding:0;box-sizing:border-box}
 
 const SLIDES = [
   // 1 navy stripes (her pick B): Mercedes + the full name, giant, stacked above her; she stands flush bottom-left
-  ['stripes', `<div class="c cf-cursive" style="top:50px;font-size:120px">Mercedes</div>
+  ['stripes', `<div class="c cf-cursive" style="top:50px;font-size:120px">I'm Mercedes</div>
    <div class="c" style="top:205px;font-size:50px">and this is The</div>
    <div class="c cf-headline" style="top:290px;font-size:260px;color:${SKY}">${sw('{A.tail}mbitio{n.end}')}</div>
    <div class="c cf-headline" style="top:560px;font-size:185px;color:${SKY}">${sw('{D.curl}epartmen{t.end}')}</div>
