@@ -5,7 +5,7 @@
 //   "Mercedes and this is The Ambition Department"); her cut-out sits flush on the left and bottom edges, where the
 //   source photo cuts her off, so she isn't visibly cut.
 // v4 (her notes): grounds vary per slide (stripes, cream, sky dots, mist), not all navy stripes; fun font on slide 2;
-// hand-drawn stars and arrows; slides 3 and 4 never phones (4 = browser window, 3 = Reel preview on a TV).
+// hand-drawn stars and arrows; slides 3 and 4 never phones (4 = browser window, 3 = her Episode 1 cover in a plain frame, no TV).
 // Rejected for this Story: "Hi, new people", soap bars on slide 1, handwritten captions under photos, tape the
 // colour of the ground, the painted-sky/paperclip/phone look (C), Jost/Instrument boxed labels (v1), the plain
 // cream band layout (v2, "far too boring").
@@ -31,6 +31,11 @@ const CUTF = (f) => fileUrl(path.join(HERE, 'cut', f));
 // hand-drawn marker star (carousels/lib/hand.mjs), placed clear of all text
 const star = (x, y, w, c, seed, rot = 0, fill = true) => `<div class="ab" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;rotate:${rot}deg">${handStar(c, { seed, sw: 5, fill })}</div>`;
 const arrow = (x, y, c, rot = 0, flip = false) => `<svg class="ab" style="left:${x}px;top:${y}px;rotate:${rot}deg;${flip ? 'scale:-1 1' : ''}" width="230" height="170" viewBox="0 0 220 160"><path d="M14 20 C 70 30, 150 50, 176 132" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/><path d="M140 112 L 178 138 L 200 96" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const arrowRight = (x, y, c, rot = 0) => `<svg class="ab" style="left:${x}px;top:${y}px;rotate:${rot}deg" width="250" height="150" viewBox="0 0 250 150"><path d="M12 110 C 70 20, 160 20, 226 70" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/><path d="M186 44 L 228 72 L 190 106" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// Diaries Episode 1: her own cover image (she sent it 2026-12-19) as a still in a plain hard-edged frame.
+// She rejected the TV (both the clip-art ones and the real vintage photo): no TVs.
+const framed = (x, y, w, rot = 0) => `<div class="ab" style="left:${x}px;top:${y}px;width:${w}px;padding:18px;background:#fff;border:6px solid ${NAVY};box-shadow:18px 20px 0 ${NAVY};rotate:${rot}deg">
+  <img src="${CUTF('ep1-cover.webp')}" style="display:block;width:100%;aspect-ratio:9/16;object-fit:cover"></div>`;
 const GROUND = {
   stripes: `background:repeating-linear-gradient(90deg,${NAVY} 0 72px,#1d335a 72px 144px)`,
   cream: `background:${CREAM};color:${NAVY}`,
@@ -63,12 +68,13 @@ const SLIDES = [
   ['cream', `<div class="t cf-headline" style="top:120px;font-size:104px;line-height:1.02">Here I share the behind the scenes of running a small handmade business.</div>
    <div class="t" style="top:700px;font-size:54px;font-weight:600;width:900px">The tools I built and what I learned, so they can help you on your journey.</div>
    <div class="phone" style="left:420px;top:1010px;width:460px;height:900px;rotate:4deg;border-color:${NAVY}"><img src="${fileUrl(PH + '/screens/site/live-calculators-tad.png')}"></div>
-   ${arrow(130, 1080, NAVY, 10)}${star(110, 1380, 150, SKY, 5, -8)}${star(250, 1640, 90, NAVY, 8, 10, false)}${star(930, 960, 100, SKY, 12, 6)}`],
-  // 3 sky polka dots: Small Business Diaries (Reel preview on a TV still to come: needs her Reel + a real TV photo)
-  ['dots', `<div class="c cf-cursive stk" style="top:300px;font-size:150px">Small Business</div>
-   <div class="c cf-headline stk" style="top:470px;font-size:320px;color:${SKY}">${sw('{D.curl}iarie{s.end}')}</div>
-   ${star(80, 160, 120, NAVY, 6, -12)}${star(880, 210, 100, '#fff', 2, 10, false)}${star(150, 900, 90, '#fff', 13, 4, false)}${star(860, 880, 130, NAVY, 10, -6)}
-   <div class="t" style="top:1240px;font-size:76px;text-align:center;line-height:1.2;background:${CREAM};border:6px solid ${NAVY};border-radius:30px;padding:40px 50px;box-shadow:14px 16px 0 ${NAVY};rotate:-2deg">Watch my Small Business Diaries to see what's coming next.</div>`],
+   ${arrowRight(150, 1120, NAVY, 8)}${star(110, 1380, 150, SKY, 5, -8)}${star(250, 1640, 90, NAVY, 8, 10, false)}${star(930, 960, 100, SKY, 12, 6)}`],
+  // 3 sky polka dots: Small Business Diaries title, her Episode 1 cover framed as a still, her line on a card
+  ['dots', `<div class="c cf-cursive stk" style="top:60px;font-size:120px">Small Business</div>
+   <div class="c cf-headline stk" style="top:190px;font-size:230px;color:${SKY}">${sw('{D.curl}iarie{s.end}')}</div>
+   ${framed(270, 500, 540, -3)}
+   ${star(60, 440, 110, NAVY, 6, -12)}${star(890, 560, 110, '#fff', 2, 10, false)}${star(80, 820, 140, NAVY, 10, -6)}${star(900, 1180, 100, NAVY, 13, 4)}${star(120, 1250, 80, '#fff', 17, 8, false)}
+   <div class="t" style="top:1530px;font-size:66px;text-align:center;line-height:1.2;background:${CREAM};border:6px solid ${NAVY};border-radius:30px;padding:34px 50px;box-shadow:14px 16px 0 ${NAVY};rotate:-2deg">Watch my Small Business Diaries to see what's coming next.</div>`],
   // 4 blue mist: her quiz in a browser window, link sticker goes in the empty band at 1500-1800
   ['mist', `<div class="t cf-headline" style="top:120px;font-size:112px;line-height:1.02">And check out if anything I've already made can help you.</div>
    <div class="win" style="left:70px;top:820px;width:940px;rotate:-2deg"><div class="bar"><i></i><i></i><i></i></div>
