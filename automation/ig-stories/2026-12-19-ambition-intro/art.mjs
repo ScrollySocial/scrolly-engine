@@ -6,6 +6,7 @@
 //   source photo cuts her off, so she isn't visibly cut.
 // v4 (her notes): grounds vary per slide (stripes, cream, sky dots, mist), not all navy stripes; fun font on slide 2;
 // hand-drawn stars and arrows; slides 3 and 4 never phones (4 = browser window, 3 = her Episode 1 cover in a plain frame, no TV).
+// Slide 2 has NO arrow (she disliked both versions). Slide 4 was 'boring' on plain mist: sky stripes + sticker type + two windows.
 // Rejected for this Story: "Hi, new people", soap bars on slide 1, handwritten captions under photos, tape the
 // colour of the ground, the painted-sky/paperclip/phone look (C), Jost/Instrument boxed labels (v1), the plain
 // cream band layout (v2, "far too boring").
@@ -41,6 +42,7 @@ const GROUND = {
   cream: `background:${CREAM};color:${NAVY}`,
   dots: `background-color:${SKY};color:${NAVY};background-image:radial-gradient(color-mix(in srgb,#fff 38%,${SKY}) 13px,transparent 14px);background-size:104px 104px`,
   mist: `background:${MIST};color:${NAVY}`,
+  skystripes: `background:repeating-linear-gradient(90deg,${SKY} 0 72px,#7dbcff 72px 144px);color:${NAVY}`,
 };
 
 const css = `*{margin:0;padding:0;box-sizing:border-box}
@@ -68,18 +70,20 @@ const SLIDES = [
   ['cream', `<div class="t cf-headline" style="top:120px;font-size:104px;line-height:1.02">Here I share the behind the scenes of running a small handmade business.</div>
    <div class="t" style="top:700px;font-size:54px;font-weight:600;width:900px">The tools I built and what I learned, so they can help you on your journey.</div>
    <div class="phone" style="left:420px;top:1010px;width:460px;height:900px;rotate:4deg;border-color:${NAVY}"><img src="${fileUrl(PH + '/screens/site/live-calculators-tad.png')}"></div>
-   ${arrowRight(150, 1120, NAVY, 8)}${star(110, 1380, 150, SKY, 5, -8)}${star(250, 1640, 90, NAVY, 8, 10, false)}${star(930, 960, 100, SKY, 12, 6)}`],
+   ${star(110, 1380, 150, SKY, 5, -8)}${star(250, 1640, 90, NAVY, 8, 10, false)}${star(930, 960, 100, SKY, 12, 6)}`],
   // 3 sky polka dots: Small Business Diaries title, her Episode 1 cover framed as a still, her line on a card
   ['dots', `<div class="c cf-cursive stk" style="top:60px;font-size:120px">Small Business</div>
-   <div class="c cf-headline stk" style="top:190px;font-size:230px;color:${SKY}">${sw('{D.curl}iarie{s.end}')}</div>
+   <div class="c cf-headline stk" style="top:190px;font-size:230px;color:${NAVY}">${sw('{D.curl}iarie{s.end}')}</div>
    ${framed(270, 500, 540, -3)}
    ${star(60, 440, 110, NAVY, 6, -12)}${star(890, 560, 110, '#fff', 2, 10, false)}${star(80, 820, 140, NAVY, 10, -6)}${star(900, 1180, 100, NAVY, 13, 4)}${star(120, 1250, 80, '#fff', 17, 8, false)}
    <div class="t" style="top:1530px;font-size:66px;text-align:center;line-height:1.2;background:${CREAM};border:6px solid ${NAVY};border-radius:30px;padding:34px 50px;box-shadow:14px 16px 0 ${NAVY};rotate:-2deg">Watch my Small Business Diaries to see what's coming next.</div>`],
-  // 4 blue mist: her quiz in a browser window, link sticker goes in the empty band at 1500-1800
-  ['mist', `<div class="t cf-headline" style="top:120px;font-size:112px;line-height:1.02">And check out if anything I've already made can help you.</div>
-   <div class="win" style="left:70px;top:820px;width:940px;rotate:-2deg"><div class="bar"><i></i><i></i><i></i></div>
-     <div style="height:600px;overflow:hidden"><img src="${CUTF('quiz-desktop.png')}" style="width:1500px;max-width:none;margin:-150px 0 0 -90px"></div></div>
-   ${star(860, 690, 140, SKY, 14, 10)}${star(90, 1520, 100, NAVY, 15, -8, false)}${star(930, 1560, 80, SKY, 16, 6)}`],
+  // 4 sky stripes: sticker headline, two of her live tools in browser windows; link sticker goes at 1560-1820
+  ['skystripes', `<div class="t cf-headline" style="top:110px;font-size:112px;line-height:1.06;letter-spacing:.01em;-webkit-text-stroke:16px #fff;paint-order:stroke fill">And check out if anything I've already made can help you.</div>
+   <div class="win" style="left:130px;top:640px;width:840px;rotate:4deg"><div class="bar"><i></i><i></i><i></i></div>
+     <div style="height:520px;overflow:hidden"><img src="${CUTF('next-move-desktop.png')}" style="width:1300px;max-width:none;margin:-120px 0 0 -170px"></div></div>
+   <div class="win" style="left:60px;top:960px;width:860px;rotate:-3deg"><div class="bar"><i></i><i></i><i></i></div>
+     <div style="height:500px;overflow:hidden"><img src="${CUTF('quiz-desktop.png')}" style="width:1400px;max-width:none;margin:-150px 0 0 -90px"></div></div>
+   ${star(900, 560, 130, NAVY, 14, 10)}${star(60, 1540, 100, '#fff', 15, -8, false)}${star(930, 1520, 90, NAVY, 16, 6)}`],
 ];
 
 const only = process.argv[2] ? process.argv[2].split(',').map(Number) : SLIDES.map((_, i) => i + 1);
