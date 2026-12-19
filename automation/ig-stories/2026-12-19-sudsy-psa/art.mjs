@@ -42,21 +42,23 @@ const css = `
 .bar{position:absolute;filter:drop-shadow(0 18px 22px rgba(120,80,10,.22))}`;
 
 const bar = (f, x, y, h, rot = 0) => `<img class="bar" src="${C('bar-' + f + '.png')}" style="left:${x}px;top:${y}px;height:${h}px;rotate:${rot}deg">`;
-const sun = (x, y, rot = 0, size = 250) => `<img class="sun" src="${SUN}" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px;rotate:${rot}deg">`;
+// one sun per slide, fully on screen; it is the only thing that moves (video.mjs spins it over the sun-less background)
+let SUNS = [];
+const sun = (x, y, size = 250) => { SUNS.push({ x, y, size }); return process.env.NOSUN ? '' : `<img class="sun" src="${SUN}" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px">`; };
 // white wave from y down to the bottom (the site's wavy section edge)
 const wave = (y, fill = '#fff') => `<svg class="wave" style="top:${y}px" width="1080" height="${1920 - y}" viewBox="0 0 1080 ${1920 - y}" preserveAspectRatio="none"><path d="M0 60 C 180 0, 360 0, 540 50 S 900 110, 1080 40 L1080 ${1920 - y} L0 ${1920 - y} Z" fill="${fill}"/></svg>`;
 const arrow = (x, y) => `<svg class="ab" style="left:${x}px;top:${y}px" width="140" height="170" viewBox="0 0 140 170" fill="none" stroke="${SCR}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M70 10 C 58 60, 82 110, 70 150"/><path d="M36 118 L70 156 L104 116"/></svg>`;
 
-const slides = [
+const SLIDES = () => (SUNS = [], [
   // 1 PSA
-  ['', `${sun(780, 230, 12)}
+  ['', `${sun(790, 230, 230)}
    <div class="stk" style="top:430px;font-size:380px">PSA</div>
    <div class="cap" style="top:880px;font-size:70px;white-space:nowrap;left:0;width:1080px">to business owners</div>
    <div class="scr" style="top:990px;font-size:110px">and fellow soap makers.</div>
    ${wave(1290)}
    <img class="bar" src="${C('bar-row.png')}" style="left:60px;top:1380px;width:960px">`],
   // 2 the business account
-  ['wt', `${sun(-60, 230, -10, 230)}
+  ['wt', `${sun(810, 210, 210)}
    <div class="cap" style="top:420px;font-size:94px">I made a<br>business<br>account</div>
    <div class="body" style="top:780px">where I share BTS tips &amp; tricks of running my handmade soap store.</div>
    <div class="scr" style="top:1080px;font-size:88px">If that kind of content interests you, give me a follow over there.</div>
@@ -68,36 +70,40 @@ const slides = [
    <div class="scr" style="top:770px;font-size:100px">info and you can</div>
    <div class="stk" style="top:930px;font-size:170px;line-height:1.02">"copy my<br>homework"</div>
    ${wave(1330)}
-   ${sun(800, 1250, 15, 220)}
+   ${sun(800, 1250, 220)}
    ${bar('indigo-tide', 140, 1450, 330, -9)}${bar('spiced-forest', 430, 1470, 320, 4)}`],
   // 4 want to know how I...
-  ['wt', `${sun(820, 1500, 10, 210)}
-   <div class="scr" style="top:340px;font-size:112px;white-space:nowrap;left:0;width:1080px">Want to know how I...</div>
-   <div class="card" style="top:560px"><span class="n">1</span><span>offer subscriptions and a customized customer account 100% plugin and app FREE</span></div>
-   <div class="card" style="top:950px"><span class="n">2</span><span>offer wholesale to my clients directly on my site</span></div>
-   <div class="card" style="top:1230px"><span class="n">3</span><span>Oh - and how I replaced Manychat with AI.</span></div>
-   ${wave(1560, BUTTER)}${bar('amber-glow', 300, 1600, 280, -7)}${bar('crimson-cinnamon', 560, 1610, 270, 6)}`],
+  ['wt', `${sun(840, 1540, 190)}
+   <div class="scr" style="top:300px;font-size:112px;white-space:nowrap;left:0;width:1080px">Want to know how I...</div>
+   <div class="card" style="top:510px"><span class="n">1</span><span>offer subscriptions and a customized customer account 100% plugin and app FREE</span></div>
+   <div class="card" style="top:910px"><span class="n">2</span><span>offer wholesale to my clients directly on my site</span></div>
+   <div class="card" style="top:1180px"><span class="n">3</span><span>Oh - and how I replaced Manychat with AI.</span></div>
+   <div class="scr" style="top:1400px;font-size:90px">and so much more</div>
+   ${wave(1540, BUTTER)}${bar('amber-glow', 260, 1600, 270, -7)}${bar('crimson-cinnamon', 520, 1610, 260, 6)}`],
   // 5 HERE!
   ['', `<div class="body" style="top:280px">Soapy &amp; healthy content stays here but -</div>
    <div class="cap" style="top:500px;font-size:88px">Business tips you won't want to miss out on -</div>
    <div class="stk" style="top:880px;font-size:270px">HERE!</div>
    ${arrow(470, 1160)}
    <div class="pill" style="top:1340px">@AmbitionDeptHQ</div>
-   ${sun(-50, 1580, -12, 260)}${sun(850, 1600, 14, 240)}`],
-];
+   ${sun(430, 1500, 220)}`],
+]);
 
-const pick = process.argv[2] ? process.argv[2].split(',').map(Number) : slides.map((_, i) => i + 1);
+const pick = process.argv[2] ? process.argv[2].split(',').map(Number) : [1, 2, 3, 4, 5];
 mkdirSync(OUT, { recursive: true });
+const sunPos = {};
 const browser = await launch();
 const page = await browser.newPage();
 await page.setViewport({ width: 1080, height: 1920 });
 for (const n of pick) {
-  const [cls, html] = slides[n - 1];
+  const [cls, html] = SLIDES()[n - 1];
+  sunPos[n] = SUNS[n - 1];
   const f = path.join(OUT, `.slide-${n}.html`);
   writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=block"><style>${css}</style></head><body><div class="s ${cls}">${html}</div></body></html>`);
   await page.goto(fileUrl(f), { waitUntil: 'networkidle0' });
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: path.join(OUT, `slide-${n}.png`) });
+  await page.screenshot({ path: path.join(OUT, process.env.NOSUN ? `bg-${n}.png` : `slide-${n}.png`) });
   console.log('slide', n);
 }
 await browser.close();
+writeFileSync(path.join(OUT, 'sun.json'), JSON.stringify(sunPos, null, 1));
