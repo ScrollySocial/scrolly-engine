@@ -98,7 +98,8 @@ await page.setViewport({ width: 1080, height: 1920 });
 for (const n of pick) {
   const [cls, html] = SLIDES()[n - 1];
   sunPos[n] = SUNS[n - 1];
-  const f = path.join(OUT, `.slide-${n}.html`);
+  mkdirSync(path.join(OUT, 'html'), { recursive: true });
+  const f = path.join(OUT, 'html', `slide-${n}.html`);
   writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=block"><style>${css}</style></head><body><div class="s ${cls}">${html}</div></body></html>`);
   await page.goto(fileUrl(f), { waitUntil: 'networkidle0' });
   await page.evaluate(() => document.fonts.ready);
