@@ -31,13 +31,13 @@ const payoutRows = MONTHS.map((m, i) => `<tr><td>${m}</td><td>${MONTHS[(i + 2) %
 const head = (h1, lede) => `<header class="af-head"><h1 class="af-h1">${h1}</h1><p class="s3-lede">${lede}</p></header>`;
 const wrap = (inner) => `<article class="af s3-sec tight"><div class="s3-read">${inner}</div></article>`;
 
-const signup = wrap(`${head('Earn with Chat Manager', 'Already using Chat Manager? Share it, or anything else in the shop except merch, and earn 30% of each new customer’s first order.')}
+const signup = wrap(`${head('Earn with Chat Manager', 'Already using Chat Manager? Share it, or anything else in the shop except merch, and earn 30% of every order placed within 30 days of a click on your link.')}
 <div class="s3-prose af-body">
 <h2>How it works</h2>
 <table><thead><tr><th>What they buy</th><th>You earn</th></tr></thead>
-<tbody><tr><td>A new customer's first order</td><td>30% of what they pay, before tax</td></tr><tr><td>Physical merch, like shirts</td><td>No commission</td></tr><tr><td>Their later orders</td><td>No commission</td></tr></tbody></table>
+<tbody><tr><td>Chat Manager or anything else in the shop</td><td>30% of what they pay, before tax</td></tr><tr><td>Physical merch, like shirts</td><td>No commission</td></tr></tbody></table>
 <ul>
-<li>The first order counts when it's placed within 60 days of clicking your link. It can be Chat Manager or anything else in the shop except merch.</li>
+<li>Every order counts when it's placed within 30 days of clicking your link, even if they buy more than once.</li>
 <li>Payouts go out by PayPal on the 1st of every month, once you've earned $15. See the dates below.</li>
 <li>The program is open to Chat Manager buyers. Mercedes reviews every application by hand.</li>
 </ul>
@@ -63,11 +63,11 @@ const terms = wrap(`${head('Chat Manager Affiliate Terms', 'Effective November 2
 <p>The program is open to people who have bought Chat Manager. We review every application and may decline any.</p>
 <h2>What you earn</h2>
 <table><thead><tr><th>What they buy</th><th>Commission</th></tr></thead>
-<tbody><tr><td>A new customer's first order</td><td>30% of what they pay, before tax</td></tr><tr><td>Physical merch, like shirts</td><td>None</td></tr><tr><td>Their later orders</td><td>None</td></tr></tbody></table>
-<p>You earn 30% of what a new customer pays (before tax) on their first order from our shop, for Chat Manager or any other product except physical merch. Someone who has ordered from us before isn't a new customer. If a first order mixes merch with other products, you earn on the other products only. We may change the rates with email notice; a change never lowers a commission you have already earned.</p>
+<tbody><tr><td>Chat Manager or anything else in the shop</td><td>30% of what they pay, before tax</td></tr><tr><td>Physical merch, like shirts</td><td>None</td></tr></tbody></table>
+<p>You earn 30% of what the buyer pays (before tax) on every order credited to you, for Chat Manager or any other product except physical merch. If an order mixes merch with other products, you earn on the other products only. We may change the rates with email notice; a change never lowers a commission you have already earned.</p>
 <h2>How a sale is credited to you</h2>
 <ul>
-<li>Someone who hasn't ordered from us before clicks your affiliate link and places their first order within 60 days.</li>
+<li>Someone clicks your affiliate link and places an order within 30 days. Every order they place in those 30 days counts.</li>
 <li>If they click more than one affiliate's link, the last link they clicked gets the sale.</li>
 <li>Buying through your own link earns nothing.</li>
 <li>Tracking uses a browser cookie, so a sale can be missed when the buyer blocks cookies, switches device or clears their browser. We can't add sales by hand.</li>
