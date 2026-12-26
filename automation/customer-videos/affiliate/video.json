@@ -1,0 +1,65 @@
+{
+ "duration": 72.2,
+ "fixes": [
+  [
+   "chat manager",
+   "Chat Manager"
+  ],
+  [
+   "many chat",
+   "ManyChat"
+  ],
+  [
+   "existing",
+   "existing customer"
+  ]
+ ],
+ "highlight": [
+  "affiliate",
+  "30%",
+  "manychat",
+  "30-day",
+  "income",
+  "$50",
+  "$15"
+ ],
+ "cards": [
+  {
+   "id": "program",
+   "start": 8.9,
+   "end": 14.6,
+   "html": "<div class=\"title\">Affiliate program</div><div class=\"pill\">For Chat Manager customers</div>"
+  },
+  {
+   "id": "thirty",
+   "start": 21.9,
+   "end": 26.4,
+   "html": "<div class=\"big\">30%</div><div class=\"lab\">commission on all digital products</div>"
+  },
+  {
+   "id": "price",
+   "start": 33.3,
+   "end": 41.2,
+   "html": "<div class=\"big\">$15</div><div class=\"lab\">about what you earn on each Chat Manager sale at the intro price</div>"
+  },
+  {
+   "id": "cookie",
+   "start": 56.9,
+   "end": 63.4,
+   "html": "<div class=\"title\">What you earn</div><div class=\"lab\"><b>30%</b> on all digital products</div><div class=\"lab\" id=\"ck2\"><b>30 days</b> of orders after someone clicks your link</div>",
+   "late": [
+    [
+     "#ck2",
+     60
+    ]
+   ]
+  },
+  {
+   "id": "signup",
+   "start": 63.6,
+   "end": 72.2,
+   "hold": true,
+   "html": "<div class=\"title\">Ready to share it?</div><div class=\"lab\">Apply with the email you bought Chat Manager with.</div><div class=\"url\">theambitiondepartment.com<br>/affiliates</div>"
+  }
+ ]
+}

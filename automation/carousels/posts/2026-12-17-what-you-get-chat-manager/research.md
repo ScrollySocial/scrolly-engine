@@ -2,7 +2,7 @@
 
 | Claim | Source | How verified |
 | --- | --- | --- |
-| $49 one time, $75 from January 1 | Woo Store API product 1764 (price 4900, regular 7500) + website/scrolly-site/pages/chat-manager.mjs | fetched 2026-12-17 |
+| $49 one time, intro price (no end date decided, 2026-12-26) | Woo Store API product 1764 (price 4900, regular 7500) + website/scrolly-site/pages/chat-manager.mjs | fetched 2026-12-17 |
 | Instagram keyword DMs, public YouTube comment replies, one inbox for IG comments/DMs, YouTube and TikTok comments | kit/CHANGELOG.md 1.0.0, kit/README.md | read 2026-12-17 |
 | 6 keyword starting points | demo dashboard #k/new (shots/templates.png) | captured 2026-12-17 |
 | 10 email tools connect directly; built-in list with CSV | CHANGELOG 1.0.0 (MailerLite, Kit, Mailchimp, beehiiv, Flodesk) + 1.2.0 (Klaviyo, ActiveCampaign, Brevo, GetResponse, systeme.io); dashboard Email list tab | read + captured |

@@ -16,12 +16,12 @@ import { s3shell } from '../lib.mjs';
 export const id = 1767; // WP page, published 2026-10-26 (founding beta)
 export const title = 'Chat Manager, The Ambition Department';
 
-// 2026-12-08 Mercedes: $49 through December (was $50 on 12-07, matched to her pinned carousel), $75 from January 1 (Woo sale price ends 2026-12-31 on its own;
-// the page wording must be switched to $75 on January 1).
+// 2026-12-26 Mercedes: $49 intro price with NO end date shown anywhere until she decides one (the Woo sale price has no end date either).
+// To change it: move-price-date.mjs (live pages + Woo) + PRICE_NOTE/BETA here + pages/guides.mjs + the replace-manychat guide.
 const PRICE = '$49';
-const PRICE_NOTE = 'in December (goes up to $75 on January 1)';
+const PRICE_NOTE = '(intro price)';
 const BUY_URL = '/?add-to-cart=1764'; // WooCommerce product 1764 (private until the page is approved)
-const BETA = 'December price · goes up to $75 on January 1';
+const BETA = 'Intro price';
 const DEMO_URL = 'https://demo.scrollyseo.com/inbox';
 
 // Line icons (48x48, stroke only), drawn like the Product Reels page icons.
@@ -420,7 +420,7 @@ export function build() {
 <section class="cm-end s3-sec" id="buy"><div class="s3-wrap">
  <p class="cm-beta">${BETA}</p>
  <h2 class="s3-h2">Your keywords, your list, your software.</h2>
- <p class="s3-lede">${PRICE} one-time until December 31. It goes up to $75 on January 1. Download it, open it in Claude and say “set up my Chat Manager”.</p>
+ <p class="s3-lede">${PRICE} one-time, at the intro price. Download it, open it in Claude and say “set up my Chat Manager”.</p>
  ${buyBtn()}
 </div></section>`;
   return s3shell(body, CSS);

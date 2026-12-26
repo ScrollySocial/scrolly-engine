@@ -1,0 +1,28 @@
+{
+ "source": "C:/Users/merce/OneDrive/Documents/Sudsy Day/Reels to Post/Affiliate Program Intro/Affiliate Program Intro.mp4",
+ "out": "assets/master.mp4",
+ "keep": [
+  [
+   0,
+   55.32
+  ],
+  [
+   57.2,
+   74.1
+  ]
+ ],
+ "crops": [
+  [
+   260,
+   60,
+   1408,
+   792
+  ],
+  [
+   308,
+   82,
+   1280,
+   720
+  ]
+ ]
+}

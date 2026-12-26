@@ -170,7 +170,7 @@ const slides = [
       <div class="ch" style="font-size:112px;white-space:nowrap;color:${DENIM}">want the full guide?</div>
       ${row('{C.curl}ommen{t.end}', 220, NAVY, 'margin-top:60px')}${row('{C.curl}HATTY', 230, NAVY, 'margin-top:10px')}
       <p style="position:static;width:auto;max-width:820px;margin:60px auto 0">I’ll DM you my guide to replacing ManyChat: what it does, what it costs and the setup traps.</p></div>
-    <div class="ab note" style="left:0;top:1230px;width:1080px;text-align:center;font-size:66px">price goes up January first</div>`, PALE],
+    <div class="ab note" style="left:0;top:1230px;width:1080px;text-align:center;font-size:66px">$49 one time, my intro price</div>`, PALE],
 ];
 const html = `<!doctype html><meta charset="utf8">${fontCss()}<style>${css}</style>${slides.map(([h, bg], i) => `<div class="s" style="${bg && bg !== 'photo' ? 'background:' + bg : ''}">${bg === PALE || bg === WHITE || (bg === NAVY && !process.env.GROUND) ? ground(i) : ''}${h}</div>`).join('')}`;
 const tmp = path.join(HERE, '.render.html');
