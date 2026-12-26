@@ -27,13 +27,13 @@ function page(key, id, title, html) {
 const head = (h1, lede) => `<header class="af-head"><h1 class="af-h1">${h1}</h1><p class="s3-lede">${lede}</p></header>`;
 const wrap = (inner) => `<article class="af s3-sec tight"><div class="s3-read">${inner}</div></article>`;
 
-const signup = wrap(`${head('Earn with Chat Manager', 'Already using Chat Manager? Share it with people who want their comments turned into DMs and earn on every sale.')}
+const signup = wrap(`${head('Earn with Chat Manager', 'Already using Chat Manager? Share it, or anything else in the shop except merch, and earn 30% of each new customer's first order.')}
 <div class="s3-prose af-body">
 <h2>How it works</h2>
-<table><thead><tr><th>Your sales</th><th>You earn per sale</th></tr></thead>
-<tbody><tr><td>Every sale</td><td>30% of what the buyer pays</td></tr></tbody></table>
+<table><thead><tr><th>What they buy</th><th>You earn</th></tr></thead>
+<tbody><tr><td>A new customer's first order</td><td>30% of what they pay, before tax</td></tr><tr><td>Physical merch, like shirts</td><td>No commission</td></tr><tr><td>Their later orders</td><td>No commission</td></tr></tbody></table>
 <ul>
-<li>A sale counts when someone buys within 60 days of clicking your link.</li>
+<li>The first order counts when it's placed within 60 days of clicking your link. It can be Chat Manager or anything else in the shop except merch.</li>
 <li>Each commission is held for 30 days, then paid by PayPal in the monthly payout once you've earned $15.</li>
 <li>The program is open to Chat Manager buyers. Mercedes reviews every application by hand.</li>
 </ul>
@@ -53,12 +53,12 @@ const terms = wrap(`${head('Chat Manager Affiliate Terms', 'Effective November 2
 <h2>Who can join</h2>
 <p>The program is open to people who have bought Chat Manager. We review every application and may decline any.</p>
 <h2>What you earn</h2>
-<table><thead><tr><th>Your sales</th><th>Commission per sale</th></tr></thead>
-<tbody><tr><td>Every sale</td><td>30% of what the buyer pays</td></tr></tbody></table>
-<p>Commissions are 30% of what the buyer pays for each Chat Manager order (before tax). We may change the rates with email notice; a change never lowers a commission you have already earned.</p>
+<table><thead><tr><th>What they buy</th><th>Commission</th></tr></thead>
+<tbody><tr><td>A new customer's first order</td><td>30% of what they pay, before tax</td></tr><tr><td>Physical merch, like shirts</td><td>None</td></tr><tr><td>Their later orders</td><td>None</td></tr></tbody></table>
+<p>You earn 30% of what a new customer pays (before tax) on their first order from our shop, for Chat Manager or any other product except physical merch. Someone who has ordered from us before isn't a new customer. If a first order mixes merch with other products, you earn on the other products only. We may change the rates with email notice; a change never lowers a commission you have already earned.</p>
 <h2>How a sale is credited to you</h2>
 <ul>
-<li>Someone clicks your affiliate link and buys Chat Manager within 60 days.</li>
+<li>Someone who hasn't ordered from us before clicks your affiliate link and places their first order within 60 days.</li>
 <li>If they click more than one affiliate's link, the last link they clicked gets the sale.</li>
 <li>Buying through your own link earns nothing.</li>
 <li>Tracking uses a browser cookie, so a sale can be missed when the buyer blocks cookies, switches device or clears their browser. We can't add sales by hand.</li>

@@ -124,7 +124,7 @@ const COMPARE = [
 // For social media managers (Mercedes 2026-12-17: a section for people running it for several clients). LIVE 2026-12-17
 // with the email tools FAQ and the older unpublished setup wording (backup website/backups/pages/1767-2026-12-18T01-29-02Z.html).
 // Facts: kit README "Who can use it" + licence (2026-10-29), one Instagram account per copy, .secrets per folder,
-// affiliate program (vault products/chat-manager/affiliate-program.md: 30% of every sale, buyers only).
+// affiliate program (vault products/chat-manager/affiliate-program.md: 30% of a new customer's first order, no merch, buyers only).
 const CLIENTS = [
   ['One copy per client', 'Unzip a fresh copy for each client and tell Claude “set up my Chat Manager” in it. Every client gets their own keywords, inbox, email list and dashboard password, so nothing mixes and no client sees another.'],
   ['About $6 a month per client', 'Each client runs on their own hosting. Keep it on your DigitalOcean account and include it in your fee, or put it on the client’s card. Your one Claude plan sets up every client.'],
