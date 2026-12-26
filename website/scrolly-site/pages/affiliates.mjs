@@ -24,6 +24,10 @@ function page(key, id, title, html) {
   return { key, id, title, meta: { _elementor_edit_mode: '' }, html: out };
 }
 
+// Payouts go out on the 1st, two months after the month of the sale (Mercedes, 2026-12-26), so refunds have time to show up.
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const payoutRows = MONTHS.map((m, i) => `<tr><td>${m}</td><td>${MONTHS[(i + 2) % 12]} 1${i >= 10 ? ', the next year' : ''}</td></tr>`).join('');
+
 const head = (h1, lede) => `<header class="af-head"><h1 class="af-h1">${h1}</h1><p class="s3-lede">${lede}</p></header>`;
 const wrap = (inner) => `<article class="af s3-sec tight"><div class="s3-read">${inner}</div></article>`;
 
@@ -34,9 +38,14 @@ const signup = wrap(`${head('Earn with Chat Manager', 'Already using Chat Manage
 <tbody><tr><td>A new customer's first order</td><td>30% of what they pay, before tax</td></tr><tr><td>Physical merch, like shirts</td><td>No commission</td></tr><tr><td>Their later orders</td><td>No commission</td></tr></tbody></table>
 <ul>
 <li>The first order counts when it's placed within 60 days of clicking your link. It can be Chat Manager or anything else in the shop except merch.</li>
-<li>Each commission is held for 30 days, then paid by PayPal in the monthly payout once you've earned $15.</li>
+<li>Payouts go out by PayPal on the 1st of every month, once you've earned $15. See the dates below.</li>
 <li>The program is open to Chat Manager buyers. Mercedes reviews every application by hand.</li>
 </ul>
+<h2>When you get paid</h2>
+<p>Each month's sales are paid on the 1st, two months later. The wait leaves time for refunds.</p>
+<table><thead><tr><th>Sales made in</th><th>Paid on</th></tr></thead>
+<tbody>${payoutRows}</tbody></table>
+<p>If you've earned less than $15, your balance carries over to the next payout.</p>
 <p>Read the <a href="/affiliate-terms/">Affiliate Terms</a> before you apply. Already an affiliate? <a href="/affiliate-account/">Go to your account</a>.</p>
 </div>
 <section class="af-form" aria-labelledby="af-apply"><h2 id="af-apply">Apply</h2><p>Use the email you bought Chat Manager with, so we can match your order.</p>
@@ -66,7 +75,7 @@ const terms = wrap(`${head('Chat Manager Affiliate Terms', 'Effective November 2
 <h2>When you get paid</h2>
 <ul>
 <li>A commission counts once the order is complete.</li>
-<li>Each commission is held for 30 days, then paid in our monthly PayPal payout once your balance reaches $15. A smaller balance carries over to the next month.</li>
+<li>We pay by PayPal on the 1st of every month, once your balance reaches $15. Each month's sales are paid on the 1st, two months later. For example, January sales are paid on March 1. A smaller balance carries over to the next payout.</li>
 <li>We pay to the PayPal email in your affiliate account. Keep it up to date.</li>
 <li>If an order is refunded or disputed, its commission is removed. If it was already paid, we take it off your next payout.</li>
 </ul>
