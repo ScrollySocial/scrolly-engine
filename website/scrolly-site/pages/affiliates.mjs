@@ -42,7 +42,7 @@ const signup = wrap(`${head('Earn with Chat Manager', 'Already using Chat Manage
 <li>The program is open to Chat Manager buyers. Mercedes reviews every application by hand.</li>
 </ul>
 <h2>When you get paid</h2>
-<p>Each month's sales are paid on the 1st, two months later. The wait leaves time for refunds.</p>
+<p>Payouts are monthly, on the 1st. After each month ends, there's a 1-month hold for any refunds or disputes.</p>
 <table><thead><tr><th>Sales made in</th><th>Paid on</th></tr></thead>
 <tbody>${payoutRows}</tbody></table>
 <p>If you've earned less than $15, your balance carries over to the next payout.</p>
@@ -75,7 +75,8 @@ const terms = wrap(`${head('Chat Manager Affiliate Terms', 'Effective November 2
 <h2>When you get paid</h2>
 <ul>
 <li>A commission counts once the order is complete.</li>
-<li>We pay by PayPal on the 1st of every month, once your balance reaches $15. Each month's sales are paid on the 1st, two months later. For example, January sales are paid on March 1. A smaller balance carries over to the next payout.</li>
+<li>Payouts are monthly, by PayPal, on the 1st, once your balance reaches $15. A smaller balance carries over to the next payout.</li>
+<li>After each month ends, there's a 1-month hold for any refunds or disputes. For example, March sales are paid on May 1. The <a href="/affiliates/">affiliate page</a> lists the payout date for every month.</li>
 <li>We pay to the PayPal email in your affiliate account. Keep it up to date.</li>
 <li>If an order is refunded or disputed, its commission is removed. If it was already paid, we take it off your next payout.</li>
 </ul>
