@@ -93,7 +93,12 @@ const terms = wrap(`${head('Chat Manager Affiliate Terms', 'Effective November 2
 </ul>
 <p>We may withhold commissions earned by breaking these rules and close the account.</p>
 <h2>Taxes</h2>
-<p>You are responsible for taxes on your commissions. Before your first payout, US affiliates send us a W-9 and affiliates outside the US send a W-8BEN. You join as an independent partner, not an employee.</p>
+<p>You are responsible for taxes on your commissions. You join as an independent partner, not an employee.</p>
+<ul>
+<li><strong>US affiliates:</strong> once you've earned $1,000 in a calendar year, we'll ask you for a W-9. We'll hold your payouts until we receive it, then pay what you're owed in the next monthly payout.</li>
+<li><strong>Affiliates outside the US:</strong> we need a W-8BEN before your first payout.</li>
+</ul>
+<p>We'll email you a private link to upload your form. Please don't send tax forms by email.</p>
 <h2>Ending</h2>
 <p>You can leave at any time from your affiliate account or by email. We can end the program or your account with email notice. Commissions you earned under these terms are still paid, unless they came from breaking them.</p>
 <h2>Changes</h2>
