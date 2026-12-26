@@ -27,7 +27,7 @@ function page(key, id, title, html) {
 const head = (h1, lede) => `<header class="af-head"><h1 class="af-h1">${h1}</h1><p class="s3-lede">${lede}</p></header>`;
 const wrap = (inner) => `<article class="af s3-sec tight"><div class="s3-read">${inner}</div></article>`;
 
-const signup = wrap(`${head('Earn with Chat Manager', 'Already using Chat Manager? Share it, or anything else in the shop except merch, and earn 30% of each new customer's first order.')}
+const signup = wrap(`${head('Earn with Chat Manager', 'Already using Chat Manager? Share it, or anything else in the shop except merch, and earn 30% of each new customer’s first order.')}
 <div class="s3-prose af-body">
 <h2>How it works</h2>
 <table><thead><tr><th>What they buy</th><th>You earn</th></tr></thead>
