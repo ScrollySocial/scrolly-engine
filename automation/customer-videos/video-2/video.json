@@ -1,0 +1,128 @@
+{
+ "duration": 69.2,
+ "fixes": [
+  [
+   "cloud",
+   "Claude"
+  ],
+  [
+   "chat manager",
+   "Chat Manager"
+  ]
+ ],
+ "highlight": [
+  "claude",
+  "freebie",
+  "messages",
+  "keyword",
+  "email",
+  "approve",
+  "buy",
+  "software",
+  "style",
+  "anything"
+ ],
+ "cards": [
+  {
+   "id": "ask1",
+   "kind": "ask",
+   "start": 14.85,
+   "end": 19,
+   "text": "I want to set up a new lead magnet with a new keyword.",
+   "typed": [
+    15.9,
+    18.5
+   ]
+  },
+  {
+   "id": "steps",
+   "start": 19.3,
+   "end": 29.2,
+   "html": "<div class=\"title\">Claude helps you</div><div class=\"step\" id=\"s1\"><i>✓</i>Make the freebie</div><div class=\"step\" id=\"s2\"><i>✓</i>Write the messages</div><div class=\"step\" id=\"s3\"><i>✓</i>Set up the keyword</div><div class=\"step\" id=\"s4\"><i>✓</i>Connect your email list</div><div class=\"pill\" id=\"s5\">You test it and turn it on</div>",
+   "late": [
+    [
+     "#s1",
+     19.7
+    ],
+    [
+     "#s2",
+     20.7
+    ],
+    [
+     "#s3",
+     22.1
+    ],
+    [
+     "#s4",
+     23.9
+    ],
+    [
+     "#s5",
+     26.3
+    ]
+   ]
+  },
+  {
+   "id": "ask2",
+   "kind": "ask",
+   "start": 33.9,
+   "end": 42.95,
+   "text": "Do I have any important messages in my Chat Manager?",
+   "typed": [
+    34.4,
+    36.9
+   ],
+   "inbox": {
+    "at": 37.5,
+    "rings": [
+     {
+      "top": 202,
+      "h": 172,
+      "at": 38.7
+     },
+     {
+      "top": 378,
+      "h": 172,
+      "at": 39.8
+     }
+    ],
+    "draft": "<b>Draft reply:</b> Yes, we ship to Canada!",
+    "draftTop": 256,
+    "draftAt": 41.7
+   }
+  },
+  {
+   "id": "approve",
+   "start": 43.4,
+   "end": 46.3,
+   "html": "<div class=\"title\">You’re in charge</div><div class=\"lab\">Claude’s draft replies wait for your OK.</div>"
+  },
+  {
+   "id": "yours",
+   "start": 48.6,
+   "end": 53.6,
+   "html": "<div class=\"title\">Make it yours</div><div class=\"step\" id=\"y1\"><i>✓</i>Your colors</div><div class=\"step\" id=\"y2\"><i>✓</i>Your fonts</div><div class=\"step\" id=\"y3\"><i>✓</i>New features</div>",
+   "late": [
+    [
+     "#y1",
+     49
+    ],
+    [
+     "#y2",
+     49.5
+    ],
+    [
+     "#y3",
+     50.4
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "start": 62,
+   "end": 69.2,
+   "hold": true,
+   "html": "<div class=\"title\">What will you ask for first?</div><div class=\"lab\">Open your Chat Manager folder in Claude and tell it what you want.</div>"
+  }
+ ]
+}

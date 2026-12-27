@@ -6,7 +6,7 @@ Plan: source, out, keep, crops [x,y,w,h], laptop [[x,y] x4 in source pixels: top
 """
 import json, os, subprocess, sys, time
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 import onnxruntime as ort
 HERE = os.path.dirname(os.path.abspath(__file__))
 FF = os.path.join(HERE, "..", "hyperframes-test", "bin", "ffmpeg.exe")
@@ -32,25 +32,26 @@ def laptop(crop):
     c = np.mean(pts, 0); inner = [(px + (r if px < c[0] else -r), py + (r if py < c[1] else -r)) for px, py in pts]
     d = ImageDraw.Draw(im); d.polygon(inner, fill=255); d.line(inner + [inner[0]], fill=255, width=int(2 * r))
     for px, py in inner: d.ellipse([px - r, py - r, px + r, py + r], fill=255)
-    return np.asarray(im.resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 255
+    return im.resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.8))
 
 office = Image.open(BG).convert("RGB")
 def background(crop):
     z = plan["crops"][0][2] / crop[2]                       # the office moves in with her on closer pieces
     im = ImageOps.fit(office, (round(W * z), round(H * z)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(6))
     l, t = (im.width - W) // 2, (im.height - H) // 2
-    return np.asarray(im.crop((l, t, l + W, t + H)), np.float32)
+    return im.crop((l, t, l + W, t + H))
 
 def near(lap):   # soft band around the laptop, where a sleeve touches it and the person mask gets shy
-    im = Image.fromarray((lap * 255).astype(np.uint8)).resize((W // 4, H // 4)).filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(4))
-    return np.asarray(im.resize((W, H), Image.BILINEAR), np.float32) / 255
+    im = lap.resize((W // 4, H // 4)).filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(4))
+    return im.resize((W // 2, H // 2), Image.BILINEAR)
 
-def compose(rgb, m, lap, band, bg):
-    up = lambda lo, span: Image.fromarray((np.clip((m - lo) / span, 0, 1) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)
-    a = np.asarray(up(.42, .5).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(2)), np.float32) / 255   # tight: no rim of the old wall
-    b = np.asarray(up(.08, .3).filter(ImageFilter.GaussianBlur(2)), np.float32) / 255 * band
-    a = np.maximum(np.maximum(a, b), lap)[..., None]
-    return (bg + (rgb.astype(np.float32) - bg) * a).clip(0, 255).astype(np.uint8)
+HW, HH = W // 2, H // 2
+def compose(rgb, m, lap, band, bg):   # masks are shaped at half size, then PIL blends at full size (fast, looks the same)
+    up = lambda lo, span: Image.fromarray((np.clip((m - lo) / span, 0, 1) * 255).astype(np.uint8)).resize((HW, HH), Image.BICUBIC)
+    tight = up(.42, .5).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1))          # no rim of the old wall
+    loose = ImageChops.multiply(up(.08, .3).filter(ImageFilter.GaussianBlur(1)), band)                 # sleeves by the laptop
+    a = ImageChops.lighter(ImageChops.lighter(tight, loose).resize((W, H), Image.BILINEAR), lap)
+    return Image.composite(Image.fromarray(rgb), bg, a)
 
 def frames(a, dur, crop):
     x, y, w, h = crop
@@ -63,7 +64,7 @@ if "--still" in sys.argv:
     k = sys.argv.index("--still"); out = sys.argv[k + 2]
     for t in map(float, sys.argv[k + 1].split(",")):
         crop = plan["crops"][0]; rgb = next(frames(t, 0.1, crop))
-        Image.fromarray(compose(rgb, mask_of(rgb), laptop(crop), near(laptop(crop)), background(crop))).save(os.path.join(out, f"swap-{t:g}.png"))
+        compose(rgb, mask_of(rgb), laptop(crop), near(laptop(crop)), background(crop)).save(os.path.join(out, f"swap-{t:g}.png"))
     sys.exit()
 
 os.chdir(os.path.dirname(os.path.abspath(sys.argv[1]))); keep = plan["keep"]; n = len(keep)

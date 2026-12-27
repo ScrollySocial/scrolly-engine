@@ -18,6 +18,8 @@ for (const [from, to] of v.fixes) {
 const groups = []; let g = [];
 words.forEach((w, i) => { g.push(w); const n = words[i + 1], len = g.map((x) => x.t).join(' ').length;
   if (!n || /[.,?!]$/.test(w.t) || n.s - w.e > 0.5 || len + n.t.length > 24 || g.length === 5) { groups.push(g); g = []; } });
+// no caption with one leftover word: borrow from the caption before it
+for (let i = 1; i < groups.length; i++) while (groups[i].length < 2 && groups[i - 1].length > 2 && !/[.,?!]$/.test(groups[i - 1].at(-1).t) && groups[i][0].s - groups[i - 1].at(-1).e < 0.5) groups[i].unshift(groups[i - 1].pop());
 const hl = (t) => (v.highlight.includes(t.toLowerCase().replace(/[.,?!]/g, '')) ? t.replace(/^(.*?)([.,?!]?)$/, '<b>$1</b>$2') : t);
 const FONT = `@font-face { font-family: "Jost"; src: url("assets/fonts/jost.woff2") format("woff2"); font-weight: 400 700; }
     @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif.ttf") format("truetype"); }`;
@@ -50,9 +52,34 @@ const CARD = `#root { position: absolute; inset: 0; font-family: "Jost", sans-se
     .big { font: 400 150px/.95 "Instrument Serif", serif; } .title { font: 400 66px/1 "Instrument Serif", serif; }
     .lab { font: 500 30px/1.3 "Jost", sans-serif; margin-top: 14px; }
     .pill { margin-top: 24px; display: inline-block; background: #c4defd; border-radius: 999px; padding: 10px 22px; font: 600 28px/1.3 "Jost", sans-serif; }
+    .step { display: flex; align-items: center; gap: 16px; font: 500 32px/1.25 "Jost", sans-serif; margin-top: 18px; } .step i { flex: none; width: 38px; height: 38px; border-radius: 50%; background: #4da3ff; color: #0a1930; font: 700 22px/38px "Jost", sans-serif; text-align: center; }
     .url { margin-top: 24px; background: #c4defd; border-radius: 18px; padding: 14px 20px; font: 600 28px/1.3 "Jost", sans-serif; }`;
+// kind "ask": full screen, a request typed into Claude; with "inbox" the demo inbox follows (times = seconds in the video)
+const ASK = `#root { position: absolute; inset: 0; font-family: "Jost", sans-serif; color: #0a1930; background: #dfe4f0; }
+    .win { position: absolute; left: 260px; top: 130px; width: 1400px; height: 740px; background: #fff; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 70px rgba(10,25,48,.28); }
+    .bar { height: 60px; background: #c4defd; display: flex; align-items: center; gap: 12px; padding: 0 24px; }
+    .bar i { width: 17px; height: 17px; border-radius: 50%; background: #fff; display: block; } .bar span { margin-left: 16px; font: 500 26px "Jost", sans-serif; }
+    .hello { position: absolute; left: 0; right: 0; top: 190px; text-align: center; font: 400 84px/1.05 "Instrument Serif", serif; }
+    .prompt { position: absolute; left: 90px; right: 90px; top: 380px; min-height: 210px; border: 3px solid #4da3ff; border-radius: 26px; padding: 34px 40px; font: 500 50px/1.3 "Jost", sans-serif; }
+    .k { opacity: 0; }
+    .shot { position: absolute; left: 0; top: 60px; width: 1400px; height: 680px; overflow: hidden; background: #dfe4f0; } .shot img { position: absolute; width: 2420px; left: -510px; top: -496px; }
+    .ring { position: absolute; left: 24px; width: 1352px; border: 6px solid #4da3ff; border-radius: 22px; }
+    .draft { position: absolute; right: 60px; background: #0a1930; color: #fff; border-radius: 22px; padding: 18px 28px; font: 500 34px/1.3 "Jost", sans-serif; } .draft b { color: #a6cffc; }`;
+const askScene = (c, d) => {
+  const at = (t) => (t - c.start).toFixed(2), chars = [...c.text], step = (c.typed[1] - c.typed[0]) / chars.length;
+  const html = `    <div class="win"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div>
+      <div class="hello">What do you want to do?</div><div class="prompt">${chars.map((ch, i) => `<span class="k" id="${c.id}-k${i}">${ch}</span>`).join('')}</div></div>
+${c.inbox ? `    <div class="win" id="${c.id}-inbox"><div class="bar"><i></i><i></i><i></i><span>Your Chat Manager inbox</span></div><div class="shot"><img src="assets/inbox.png" alt="" />
+      ${c.inbox.rings.map((r, i) => `<div class="ring" id="${c.id}-r${i}" style="top:${r.top}px;height:${r.h}px"></div>`).join('')}<div class="draft" id="${c.id}-draft" style="top:${c.inbox.draftTop}px">${c.inbox.draft}</div></div></div>` : ''}`;
+  const js = chars.map((_, i) => `    tl.set("#${c.id}-k${i}", { opacity: 1 }, ${(c.typed[0] - c.start + i * step).toFixed(3)});`).join('\n')
+    + (c.inbox ? `\n    tl.fromTo("#${c.id}-inbox", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, ${at(c.inbox.at)});
+${c.inbox.rings.map((r, i) => `    tl.fromTo("#${c.id}-r${i}", { opacity: 0 }, { opacity: 1, duration: 0.3 }, ${at(r.at)});`).join('\n')}
+    tl.fromTo("#${c.id}-draft", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, ${at(c.inbox.draftAt)});` : '') + `\n    tl.set({}, {}, ${d});`;
+  return comp(c.id, ASK, html, js);
+};
 for (const c of v.cards) {
   const d = +(c.end - c.start).toFixed(2);
+  if (c.kind === 'ask') { writeFileSync(path.join(dir, `compositions/${c.id}.html`), askScene(c, d)); continue; }
   writeFileSync(path.join(dir, `compositions/${c.id}.html`), comp(c.id, CARD, `    <div class="card" id="${c.id}-card">${c.html}</div>`,
     `    tl.fromTo("#${c.id}-card", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0);
 ${(c.late || []).map(([sel, at]) => `    tl.fromTo("${sel}", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, ${(at - c.start).toFixed(2)});`).join('\n')}
