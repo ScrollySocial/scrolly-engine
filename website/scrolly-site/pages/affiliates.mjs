@@ -14,13 +14,18 @@ const CSS = `
 .s3 .af-form>p{margin-top:12px}
 .s3 .slicewp-field-wrapper{margin-top:18px}
 .s3 .slicewp-field-wrapper input,.s3 .slicewp-field-wrapper textarea,.s3 .slicewp-field-wrapper select{font-size:16px;max-width:100%}
+.s3 .slicewp-field-wrapper:has(#slicewp-website),.s3 .slicewp-field-wrapper:has(#slicewp-promotional-methods){display:none}
 `;
+
+// SliceWP's form can't be edited in its settings: Mercedes doesn't want the website and "How will you promote us?" questions
+// (hidden above; "required" is off in SliceWP), and "Payment Email" has to say PayPal (2026-12-26).
+const SCRIPT = `var l=document.querySelector('label[for="slicewp-payment-email"]');if(l){l.firstChild.nodeValue='PayPal email ';}`;
 
 // Shortcodes must stay on their own lines, so they are put back after s3shell collapses newlines.
 function page(key, id, title, html) {
   const keep = [];
   html = html.replace(/\[slicewp_[a-z_]+\]/g, (sc) => { keep.push(sc); return `@@SC${keep.length - 1}@@`; });
-  const out = s3shell(html, CSS).replace(/@@SC(\d+)@@/g, (_, i) => `\n${keep[Number(i)]}\n`);
+  const out = s3shell(html, CSS, SCRIPT).replace(/@@SC(\d+)@@/g, (_, i) => `\n${keep[Number(i)]}\n`);
   return { key, id, title, meta: { _elementor_edit_mode: '' }, html: out };
 }
 
@@ -48,7 +53,7 @@ const signup = wrap(`${head('Earn with Chat Manager', 'Already using Chat Manage
 <p>If you've earned less than $15, your balance carries over to the next payout.</p>
 <p>Read the <a href="/affiliate-terms/">Affiliate Terms</a> before you apply. Already an affiliate? <a href="/affiliate-account/">Go to your account</a>.</p>
 </div>
-<section class="af-form" aria-labelledby="af-apply"><h2 id="af-apply">Apply</h2><p>Use the email you bought Chat Manager with, so we can match your order.</p>
+<section class="af-form" aria-labelledby="af-apply"><h2 id="af-apply">Apply</h2><p>Use the email you bought Chat Manager with, so we can match your order. We pay by PayPal, so add your PayPal email where it asks. It can be different.</p>
 [slicewp_affiliate_registration]
 </section>`);
 
