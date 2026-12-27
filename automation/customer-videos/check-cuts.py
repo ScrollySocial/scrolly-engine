@@ -1,5 +1,5 @@
 """Run BEFORE any background work (Mercedes 2026-12-26: a cut clipped the word "customer").
-1. Sound: every cut edge must sit in a real pause (quiet for 0.08 s on the kept side, and 0.03 s past the edge).
+1. Sound: every cut edge must sit in a real pause (near room silence at the edge; a dip inside a word is louder, and the clipped "customer" cut must always fail). Also run find-repeats.py: a transcript hides stutters.
 2. Words: makes a sound-only cut, transcribes it, and compares it with the original's words inside the kept ranges.
 3. Writes work/listen.m4a: each join with 4 s either side, for Mercedes to hear.
 Usage: ../carousels/.venv/Scripts/python.exe check-cuts.py <folder with plan.json> [--sound-only]
@@ -14,13 +14,13 @@ a = pcm(["-i", plan["source"], "-vn"]); total = len(a) / SR
 def db(s, e):
     x = a[max(0, int(s * SR)):int(e * SR)]; return -99.0 if not len(x) else 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-6)
 wins = np.array([db(t, t + .03) for t in np.arange(0, total - .03, .03)])
-floor, speech = np.percentile(wins, 8), np.percentile(wins, 75); limit = floor + (speech - floor) * .35
+floor, speech = np.percentile(wins, 8), np.percentile(wins, 75); limit = floor + (speech - floor) * .2
 print(f"room {floor:.0f} dB, speech {speech:.0f} dB, a pause is under {limit:.0f} dB"); bad = 0
 for i, (s, e) in enumerate(keep):
-    for name, t, w in (("starts", s, (s - .03, s + .08)), ("ends", e, (e - .08, e + .03))):
+    for name, t, w in (("starts", s, (s - .012, s + .012)), ("ends", e, (e - .012, e + .012))):
         if t <= .05 or t >= total - .05: continue
         if (name == "ends" and i + 1 < len(keep) and abs(keep[i + 1][0] - e) < .01) or (name == "starts" and i and abs(keep[i - 1][1] - s) < .01): continue
-        lv = max(db(x, x + .03) for x in np.arange(w[0], w[1] - .029, .01)); ok = lv < limit; bad += not ok
+        lv = max(db(x, x + .008) for x in np.arange(w[0], w[1] - .0079, .002)); ok = lv < limit; bad += not ok
         print(f"  piece {i+1} {name} at {t:.2f}s: {lv:.0f} dB  {'pause, ok' if ok else '*** ON A WORD ***'}")
 if "--sound-only" in sys.argv: sys.exit(bad > 0)
 from faster_whisper import WhisperModel
