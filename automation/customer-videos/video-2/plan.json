@@ -1,0 +1,14 @@
+{
+ "source": "C:/Users/merce/OneDrive/Documents/Sudsy Day/Reels to Post/Video 2 for Customers/Video 2 for Customers.mp4",
+ "out": "assets/master.mp4",
+ "keep": [
+  [
+   0,
+   14.98
+  ],
+  [
+   20.12,
+   75.3
+  ]
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "duration": 72.2,
+ "duration": 74.1,
  "fixes": [
   [
    "chat manager",
@@ -10,8 +10,12 @@
    "ManyChat"
   ],
   [
-   "existing",
-   "existing customer"
+   "existing customer",
+   "existing customer,"
+  ],
+  [
+   "that's all it takes",
+   "that's all it takes,"
   ]
  ],
  "highlight": [
@@ -44,20 +48,20 @@
   },
   {
    "id": "cookie",
-   "start": 56.9,
-   "end": 63.4,
+   "start": 58.8,
+   "end": 65.3,
    "html": "<div class=\"title\">What you earn</div><div class=\"lab\"><b>30%</b> on all digital products</div><div class=\"lab\" id=\"ck2\"><b>30 days</b> of orders after someone clicks your link</div>",
    "late": [
     [
      "#ck2",
-     60
+     61.9
     ]
    ]
   },
   {
    "id": "signup",
-   "start": 63.6,
-   "end": 72.2,
+   "start": 65.5,
+   "end": 74.1,
    "hold": true,
    "html": "<div class=\"title\">Ready to share it?</div><div class=\"lab\">Apply with the email you bought Chat Manager with.</div><div class=\"url\">theambitiondepartment.com<br>/affiliates</div>"
   }
