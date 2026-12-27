@@ -52,6 +52,8 @@ def steady(m, prev):   # calm the edges over time, but only where nothing moved 
 
 HW, HH = W // 2, H // 2
 def ycc(im): return np.asarray(im.filter(ImageFilter.GaussianBlur(1.2)).convert("YCbCr"), np.float32)
+from functools import lru_cache
+@lru_cache
 def empty_room(crop):   # the camera never moves: the middle value of ~50 moments, leaving out the ones with her in the way
     a, b = plan["keep"][0][0], plan["keep"][-1][1]; a, b = plan.get("room", [a, b]); x, y, w, h = crop
     raw = subprocess.run([FF, "-v", "error", "-ss", str(a), "-t", str(b - a), "-i", plan["source"], "-an", "-vf",
@@ -68,13 +70,28 @@ def empty_room(crop):   # the camera never moves: the middle value of ~50 moment
     n = (~her).sum(0); C.sort(0); mid = np.maximum((n - 1) // 2, 0)
     room = np.take_along_axis(C, mid[None, :, :, None], 0)[0]; known = n >= 8; room[~known] = 0
     for q, v in dark.items(): room[q] = v; known[q] = True
+    # the wall right behind her shoulders is never seen: carry it on from both sides (the wood rail tilts a little)
+    known0 = known.copy()
+    for r in range(int(HH * .44), HH):
+        gap = np.flatnonzero(~known0[r])
+        if len(gap) < 20: continue
+        x0, x1 = gap[0], gap[-1]; n = min(100, (x1 - x0) // 2)
+        for i in range(n):
+            for at, ref, up in ((x0 + i, x0 - 6, round(i * .06)), (x1 - i, x1 + 6, -round(i * .055))):
+                row = min(max(r + up, 0), HH - 1); step = -1 if ref < x0 else 1
+                while 0 <= ref < HW and not known0[row, ref]: ref += step                             # that row may start further out
+                if known0[r, at] or not 0 <= ref < HW: continue
+                room[r, at] = room[row, ref]; known[r, at] = True
     return room, known
 
+FAINT = 7
 big_, small_ = (lambda b, n: ndi.maximum_filter(b, n, mode="nearest")), (lambda b, n: ndi.minimum_filter(b, n, mode="nearest"))
 def hands(rgb, room, lap):   # whatever differs from the empty room: hands and sleeves, also when blurry. Returns (keep, nothing there)
     plate, known = room; d = np.abs(ycc(Image.fromarray(rgb).reduce(2)) - plate)
     dist = np.maximum(d[..., 0] * .8, 1.8 * np.hypot(d[..., 1], d[..., 2])) * known
     k = big_(small_((dist > 17).astype(np.uint8), 5), 5)                                               # drop thin lines
+    faint = big_(small_(((ndi.uniform_filter(dist, 5) > FAINT) & (plate[..., 0] > 140)).astype(np.uint8), 5), 5); lb, n = ndi.label(faint | k)   # a palm can match the light wall:
+    hit = np.bincount(lb.ravel(), k.ravel()) > 150; hit[0] = False; k = hit[lb].astype(np.uint8)       # keep faint parts that touch a clear part
     k |= np.asarray(lap.reduce(2)) > 127                                                               # sleeves meet the laptop without a gap
     k = small_(big_(k, 11), 11)                                                                        # close small gaps
     lb, n = ndi.label(k == 0); edge = np.unique(np.concatenate([lb[0], lb[-1], lb[:, 0], lb[:, -1]])); k = ~np.isin(lb, edge[edge > 0])   # fill holes
@@ -102,7 +119,7 @@ def frames(a, dur, crop):
 
 if "--still" in sys.argv:
     k = sys.argv.index("--still"); out = sys.argv[k + 2]
-    room = empty_room(plan["crops"][0])
+    room = empty_room(tuple(plan["crops"][0]))
     for t in map(float, sys.argv[k + 1].split(",")):
         crop = plan["crops"][0]; rgb = next(frames(t, 0.1, crop))
         compose(rgb, mask_of(rgb), laptop(crop), near(laptop(crop)), background(crop), room).save(os.path.join(out, f"swap-{t:g}.png"))
@@ -116,7 +133,7 @@ enc = subprocess.Popen([FF, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "
     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", plan["out"]], stdin=subprocess.PIPE)
 t0, total = time.time(), 0
 for i, (a, b) in enumerate(keep):
-    crop = plan["crops"][i % len(plan["crops"])]; lap, bg = laptop(crop), background(crop); band = near(lap); room = empty_room(crop); prev, wait = None, []
+    crop = plan["crops"][i % len(plan["crops"])]; lap, bg = laptop(crop), background(crop); band = near(lap); room = empty_room(tuple(crop)); prev, wait = None, []
     put = lambda f, m: enc.stdin.write(compose(f, m, lap, band, bg, room).tobytes())
     for j, f in enumerate(frames(a, round(b - a, 3), crop)):
         total += 1
