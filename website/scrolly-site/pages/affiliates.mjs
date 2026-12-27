@@ -60,7 +60,7 @@ const account = wrap(`${head('Your affiliate account', 'Your link, visits, sales
 const terms = wrap(`${head('Chat Manager Affiliate Terms', 'Effective November 2, 2026. These terms cover the Chat Manager affiliate program run by The Ambition Department (theambitiondepartment.com). By applying you agree to them.')}
 <div class="s3-prose af-body">
 <h2>Who can join</h2>
-<p>The program is open to people who have bought Chat Manager. We review every application and may decline any.</p>
+<p>The program is open to people who have bought Chat Manager, or who got a free copy from us. We review every application and may decline any.</p>
 <h2>What you earn</h2>
 <table><thead><tr><th>What they buy</th><th>Commission</th></tr></thead>
 <tbody><tr><td>Chat Manager or anything else in the shop</td><td>30% of what they pay, before tax</td></tr><tr><td>Physical merch, like shirts</td><td>None</td></tr></tbody></table>
@@ -82,6 +82,7 @@ const terms = wrap(`${head('Chat Manager Affiliate Terms', 'Effective November 2
 </ul>
 <h2>How to tell people (required by law in the US)</h2>
 <p>When you share your link, say clearly and close to the link that you earn money when someone buys. For example: "I get a commission if you buy through my link." In a video, say it out loud and also put it next to the link in the description. "Affiliate link" on its own isn't clear enough to many people.</p>
+<p>If we gave you Chat Manager free, say that too, including in any review you write. For example: "I got Chat Manager free, and I get a commission if you buy through my link."</p>
 <h2>Not allowed</h2>
 <ul>
 <li>Bidding on "Chat Manager", "The Ambition Department" or similar names in ads.</li>
