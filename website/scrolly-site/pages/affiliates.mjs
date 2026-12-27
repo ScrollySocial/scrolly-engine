@@ -15,11 +15,32 @@ const CSS = `
 .s3 .slicewp-field-wrapper{margin-top:18px}
 .s3 .slicewp-field-wrapper input,.s3 .slicewp-field-wrapper textarea,.s3 .slicewp-field-wrapper select{font-size:16px;max-width:100%}
 .s3 .slicewp-field-wrapper:has(#slicewp-website),.s3 .slicewp-field-wrapper:has(#slicewp-promotional-methods){display:none}
+.s3 .af-us{margin:22px 0 0;padding:0;border:0;min-width:0}
+.s3 .af-us legend{padding:0;margin-bottom:6px}
+.s3 .af-us label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;line-height:1.4;cursor:pointer}
+.s3 .af-us input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--s3-navy)}
+.s3 .af-us p{margin:6px 0 0}
+.s3 .af-form .s3-btn{margin-top:26px}
+.s3 .af-form{padding-bottom:clamp(48px,6vw,80px)}
 `;
 
 // SliceWP's form can't be edited in its settings: Mercedes doesn't want the website and "How will you promote us?" questions
 // (hidden above; "required" is off in SliceWP), and "Payment Email" has to say PayPal (2026-12-26).
-const SCRIPT = `var l=document.querySelector('label[for="slicewp-payment-email"]');if(l){l.firstChild.nodeValue='PayPal email ';}`;
+// The US taxpayer question is ours too: its answer is written into the hidden promotion box, which SliceWP saves, so it shows
+// under "How will you promote us?" on the affiliate's page in SliceWP.
+const SCRIPT = `(function(){
+var d=document,l=d.querySelector('label[for="slicewp-payment-email"]');if(l){l.firstChild.nodeValue='PayPal email ';}
+var a=d.querySelector('input[name="slicewp_action"][value="register_affiliate"]');if(!a){return;}
+var b=a.form.querySelector('button[type="submit"]');if(b){b.textContent='Apply';b.classList.add('s3-btn');}
+var t=a.form.querySelector('#slicewp-promotional-methods');if(!t){return;}
+function el(n,c,x){var e=d.createElement(n);if(c){e.className=c;}if(x){e.textContent=x;}return e;}
+var f=el('fieldset','af-us'),g=el('legend','','Are you a US taxpayer? *'),h=el('p','','This tells us which tax form to ask for later. You don\u2019t need to send anything now.');
+h.id='af-us-note';f.setAttribute('aria-describedby',h.id);f.appendChild(g);
+[['Yes','Yes, I\u2019m a US citizen, US resident or US business'],['No','No']].forEach(function(o){
+var w=el('label'),r=el('input');r.type='radio';r.name='us_taxpayer';r.value=o[0];r.required=true;r.checked=t.value==='US taxpayer: '+o[0];
+r.addEventListener('change',function(){t.value='US taxpayer: '+o[0];});w.appendChild(r);w.appendChild(d.createTextNode(o[1]));f.appendChild(w);});
+f.appendChild(h);var p=t.closest('.slicewp-field-wrapper');p.parentNode.insertBefore(f,p);
+})();`;
 
 // Shortcodes must stay on their own lines, so they are put back after s3shell collapses newlines.
 function page(key, id, title, html) {
@@ -44,7 +65,7 @@ const signup = wrap(`${head('Earn with Chat Manager', 'Already using Chat Manage
 <ul>
 <li>Every order counts when it's placed within 30 days of clicking your link, even if they buy more than once.</li>
 <li>Payouts go out by PayPal on the 1st of every month, once you've earned $15. See the dates below.</li>
-<li>The program is open to Chat Manager buyers. Mercedes reviews every application by hand.</li>
+<li>The program is open to anyone with a Chat Manager order. You get your link as soon as you sign up.</li>
 </ul>
 <h2>When you get paid</h2>
 <p>Payouts are monthly, on the 1st. After each month ends, there's a 1-month hold for any refunds or disputes.</p>
@@ -53,7 +74,7 @@ const signup = wrap(`${head('Earn with Chat Manager', 'Already using Chat Manage
 <p>If you've earned less than $15, your balance carries over to the next payout.</p>
 <p>Read the <a href="/affiliate-terms/">Affiliate Terms</a> before you apply. Already an affiliate? <a href="/affiliate-account/">Go to your account</a>.</p>
 </div>
-<section class="af-form" aria-labelledby="af-apply"><h2 id="af-apply">Apply</h2><p>Use the email you bought Chat Manager with, so we can match your order. We pay by PayPal, so add your PayPal email where it asks. It can be different.</p>
+<section class="af-form" aria-labelledby="af-apply"><h2 id="af-apply">Apply</h2><p>Use the email you bought Chat Manager with, so we can match your order. We pay by PayPal, so add your PayPal email where it asks. It can be different.</p><p>Already have an account with us? <a href="/my-account/">Log in</a> first, then come back here.</p>
 [slicewp_affiliate_registration]
 </section>`);
 
@@ -65,7 +86,7 @@ const account = wrap(`${head('Your affiliate account', 'Your link, visits, sales
 const terms = wrap(`${head('Chat Manager Affiliate Terms', 'Effective November 2, 2026. These terms cover the Chat Manager affiliate program run by The Ambition Department (theambitiondepartment.com). By applying you agree to them.')}
 <div class="s3-prose af-body">
 <h2>Who can join</h2>
-<p>The program is open to people who have bought Chat Manager, or who got a free copy from us. We review every application and may decline any.</p>
+<p>The program is open to people who have bought Chat Manager, or who got a free copy from us. We may decline or close any account.</p>
 <h2>What you earn</h2>
 <table><thead><tr><th>What they buy</th><th>Commission</th></tr></thead>
 <tbody><tr><td>Chat Manager or anything else in the shop</td><td>30% of what they pay, before tax</td></tr><tr><td>Physical merch, like shirts</td><td>None</td></tr></tbody></table>

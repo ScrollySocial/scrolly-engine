@@ -4,7 +4,7 @@
  *
  * Runs before SliceWP's own sign-up handler (priority 50). If the applicant's account or email has no paid
  * Chat Manager order, it shows a message and stops the sign-up, so no account or affiliate is created.
- * Buyers still land as Pending and wait for approval (SliceWP setting).
+ * Buyers are approved automatically since 2026-12-26 (SliceWP setting), so this check is the only gate.
  *
  * Paste into WPCode as a PHP snippet, "Run Everywhere". Decisions: vault products/chat-manager/affiliate-program.md.
  */
