@@ -45,6 +45,10 @@ def near(lap):   # soft band around the laptop, where a sleeve touches it and th
     im = lap.resize((W // 4, H // 4)).filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(4))
     return im.resize((W // 2, H // 2), Image.BILINEAR)
 
+def steady(m, prev):   # calm the edges over time, but only where nothing moved (else a fast hand goes see-through)
+    s = SMOOTH * np.clip((.3 - np.abs(m - prev)) / .2, 0, 1)
+    return (1 - s) * m + s * prev
+
 HW, HH = W // 2, H // 2
 def compose(rgb, m, lap, band, bg):   # masks are shaped at half size, then PIL blends at full size (fast, looks the same)
     up = lambda lo, span: Image.fromarray((np.clip((m - lo) / span, 0, 1) * 255).astype(np.uint8)).resize((HW, HH), Image.BICUBIC)
@@ -80,7 +84,11 @@ for i, (a, b) in enumerate(keep):
     for j, f in enumerate(frames(a, round(b - a, 3), crop)):
         total += 1
         if j % EVERY: wait.append(f); continue
-        m = mask_of(f); m = m if prev is None else (1 - SMOOTH) * m + SMOOTH * prev
+        m = mask_of(f); moving = prev is not None and (np.abs(m - prev) > .35).sum() > 60   # a hand moved: cut out every frame
+        if moving:
+            for g in wait: prev = steady(mask_of(g), prev); put(g, prev)
+            wait = []
+        if prev is not None: m = steady(m, prev)
         for g in wait: put(g, (prev + m) / 2)
         wait = []; put(f, m); prev = m
         if total % 300 < 2: print(f"{total/FPS:.0f}s of video in {time.time()-t0:.0f}s", flush=True)
