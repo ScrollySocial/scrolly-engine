@@ -8,6 +8,7 @@ import json, os, subprocess, sys, time
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 import onnxruntime as ort
+from scipy import ndimage as ndi
 HERE = os.path.dirname(os.path.abspath(__file__))
 FF = os.path.join(HERE, "..", "hyperframes-test", "bin", "ffmpeg.exe")
 BG = os.path.join(HERE, "..", "sales-video-chat-manager", "assets", "office-bg.webp")
@@ -50,25 +51,61 @@ def steady(m, prev):   # calm the edges over time, but only where nothing moved 
     return (1 - s) * m + s * prev
 
 HW, HH = W // 2, H // 2
-def compose(rgb, m, lap, band, bg):   # masks are shaped at half size, then PIL blends at full size (fast, looks the same)
+def ycc(im): return np.asarray(im.filter(ImageFilter.GaussianBlur(1.2)).convert("YCbCr"), np.float32)
+def empty_room(crop):   # the camera never moves: the middle value of ~50 moments, leaving out the ones with her in the way
+    a, b = plan["keep"][0][0], plan["keep"][-1][1]; a, b = plan.get("room", [a, b]); x, y, w, h = crop
+    raw = subprocess.run([FF, "-v", "error", "-ss", str(a), "-t", str(b - a), "-i", plan["source"], "-an", "-vf",
+        f"fps={50 / (b - a)},crop={w}:{h}:{x}:{y},scale={HW}:{HH}:flags=area,{LOOK}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE).stdout
+    F = np.frombuffer(raw, np.uint8).reshape(-1, HH, HW, 3)
+    her = np.stack([np.asarray(Image.fromarray(((mask_of(f) > .15) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9)).resize((HW, HH))) > 60 for f in F])
+    C = np.stack([ycc(Image.fromarray(f)) for f in F]); C[her] = np.inf          # sorted last, so the middle of the rest is easy to pick
+    # beside the laptop her resting elbow is there most of the time: take the dark wall behind it (plan "elbows": [x,y,w,h] boxes)
+    dark = {}
+    for ex, ey, ew, eh in plan.get("elbows", []):
+        q = [int(max(0, v)) for v in ((ey - y) * HH / h, (ey + eh - y) * HH / h, (ex - x) * HW / w, (ex + ew - x) * HW / w)]; q = (slice(q[0], q[1]), slice(q[2], q[3]))
+        box = np.stack([ycc(Image.fromarray(f))[q] for f in F]); o = box[..., 0].argsort(0)[len(F) // 12]
+        dark[q] = np.take_along_axis(box, o[None, :, :, None], 0)[0]
+    n = (~her).sum(0); C.sort(0); mid = np.maximum((n - 1) // 2, 0)
+    room = np.take_along_axis(C, mid[None, :, :, None], 0)[0]; known = n >= 8; room[~known] = 0
+    for q, v in dark.items(): room[q] = v; known[q] = True
+    return room, known
+
+big_, small_ = (lambda b, n: ndi.maximum_filter(b, n, mode="nearest")), (lambda b, n: ndi.minimum_filter(b, n, mode="nearest"))
+def hands(rgb, room, lap):   # whatever differs from the empty room: hands and sleeves, also when blurry. Returns (keep, nothing there)
+    plate, known = room; d = np.abs(ycc(Image.fromarray(rgb).reduce(2)) - plate)
+    dist = np.maximum(d[..., 0] * .8, 1.8 * np.hypot(d[..., 1], d[..., 2])) * known
+    k = big_(small_((dist > 17).astype(np.uint8), 5), 5)                                               # drop thin lines
+    k |= np.asarray(lap.reduce(2)) > 127                                                               # sleeves meet the laptop without a gap
+    k = small_(big_(k, 11), 11)                                                                        # close small gaps
+    lb, n = ndi.label(k == 0); edge = np.unique(np.concatenate([lb[0], lb[-1], lb[:, 0], lb[:, -1]])); k = ~np.isin(lb, edge[edge > 0])   # fill holes
+    lb, n = ndi.label(k); big = np.bincount(lb.ravel()) > 500; big[0] = False
+    nothing = known & (big_((dist > 9).astype(np.uint8), 13) == 0)
+    inner = small_(big[lb].astype(np.uint8), 5)                                                        # no outline of the old wall
+    soft = lambda b, r: np.asarray(Image.fromarray(b.astype(np.uint8) * 255).filter(ImageFilter.GaussianBlur(r)), np.float32) / 255
+    return soft(inner, 1.1), soft(nothing, 1.5)
+
+def compose(rgb, m, lap, band, bg, room):   # masks are shaped at half size, then PIL blends at full size (fast, looks the same)
     up = lambda lo, span: Image.fromarray((np.clip((m - lo) / span, 0, 1) * 255).astype(np.uint8)).resize((HW, HH), Image.BICUBIC)
     tight = up(.42, .5).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1))          # no rim of the old wall
     loose = ImageChops.multiply(up(.08, .3).filter(ImageFilter.GaussianBlur(1)), band)                 # sleeves by the laptop
-    a = ImageChops.lighter(ImageChops.lighter(tight, loose).resize((W, H), Image.BILINEAR), lap)
+    keep, nothing = hands(rgb, room, lap); u = np.asarray(ImageChops.lighter(tight, loose), np.float32) / 255
+    her = Image.fromarray((np.maximum(u * (1 - nothing), keep) * 255).astype(np.uint8))
+    a = ImageChops.lighter(her.resize((W, H), Image.BILINEAR), lap)
     return Image.composite(Image.fromarray(rgb), bg, a)
 
 def frames(a, dur, crop):
     x, y, w, h = crop
     p = subprocess.Popen([FF, "-v", "error", "-ss", str(a), "-t", str(dur), "-i", plan["source"], "-an", "-vf",
-        f"crop={w}:{h}:{x}:{y},scale={W}:{H}:flags=lanczos,{LOOK}", "-r", str(FPS), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        f"crop={w}:{h}:{x}:{y},scale={W}:{H}:flags=lanczos,{LOOK}", "-r", str(FPS), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL if "--still" in sys.argv else None)
     while len(b := p.stdout.read(W * H * 3)) == W * H * 3: yield np.frombuffer(b, np.uint8).reshape(H, W, 3)
     p.wait()
 
 if "--still" in sys.argv:
     k = sys.argv.index("--still"); out = sys.argv[k + 2]
+    room = empty_room(plan["crops"][0])
     for t in map(float, sys.argv[k + 1].split(",")):
         crop = plan["crops"][0]; rgb = next(frames(t, 0.1, crop))
-        compose(rgb, mask_of(rgb), laptop(crop), near(laptop(crop)), background(crop)).save(os.path.join(out, f"swap-{t:g}.png"))
+        compose(rgb, mask_of(rgb), laptop(crop), near(laptop(crop)), background(crop), room).save(os.path.join(out, f"swap-{t:g}.png"))
     sys.exit()
 
 os.chdir(os.path.dirname(os.path.abspath(sys.argv[1]))); keep = plan["keep"]; n = len(keep)
@@ -79,8 +116,8 @@ enc = subprocess.Popen([FF, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "
     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", plan["out"]], stdin=subprocess.PIPE)
 t0, total = time.time(), 0
 for i, (a, b) in enumerate(keep):
-    crop = plan["crops"][i % len(plan["crops"])]; lap, bg = laptop(crop), background(crop); band = near(lap); prev, wait = None, []
-    put = lambda f, m: enc.stdin.write(compose(f, m, lap, band, bg).tobytes())
+    crop = plan["crops"][i % len(plan["crops"])]; lap, bg = laptop(crop), background(crop); band = near(lap); room = empty_room(crop); prev, wait = None, []
+    put = lambda f, m: enc.stdin.write(compose(f, m, lap, band, bg, room).tobytes())
     for j, f in enumerate(frames(a, round(b - a, 3), crop)):
         total += 1
         if j % EVERY: wait.append(f); continue

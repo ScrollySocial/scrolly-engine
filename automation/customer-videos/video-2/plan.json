@@ -41,5 +41,13 @@
    930
   ]
  ],
- "look": "curves=master='0/0.02 0.3/0.37 0.6/0.7 1/1',colorbalance=rs=0.02:bs=-0.01:rm=0.02:gm=-0.01:bm=0:rh=0.01:bh=0.01,vibrance=intensity=0.1,eq=contrast=1.05:saturation=0.94"
+ "look": "curves=master='0/0.02 0.3/0.37 0.6/0.7 1/1',colorbalance=rs=0.02:bs=-0.01:rm=0.02:gm=-0.01:bm=0:rh=0.01:bh=0.01,vibrance=intensity=0.1,eq=contrast=1.05:saturation=0.94",
+ "elbows": [
+  [
+   1424,
+   600,
+   140,
+   165
+  ]
+ ]
 }
