@@ -1,11 +1,13 @@
 // Puts the current Chat Manager kit zip and the customer videos on product 1764 (WooCommerce → My Account → Downloads).
 //   node chat-manager-downloads.mjs         shows what customers have now and what they'd get (changes nothing)
 //   node chat-manager-downloads.mjs --go    uploads and switches the downloads over
+//   ... --go --media 2391,2392     uses files already uploaded, in FILES order (the site answers 502 on a big video, but
+//                                  the file usually arrived: find its id in the media library). Compared byte for byte.
 // Existing download ids never change, so past buyers keep access. Old media stays in the library.
 import fs from 'fs';
 import path from 'path';
 import https from 'https';
-import { randomBytes } from 'crypto';
+import { randomBytes, createHash } from 'crypto';
 import { fileURLToPath } from 'url';
 import { wp, BASE } from './wp-client.mjs';
 
@@ -28,6 +30,8 @@ const upload = (name, type, body) => new Promise((ok, fail) => {
   req.on('timeout', () => req.destroy(new Error('upload timed out'))); req.on('error', fail); req.end(body);
 });
 
+const reuse = process.argv.includes('--media') ? process.argv[process.argv.indexOf('--media') + 1].split(',') : [];
+const hash = (b) => createHash('sha256').update(b).digest('hex');
 const go = process.argv.includes('--go');
 const p = await wp('/wp-json/wc/v3/products/1764');
 if (p.status !== 200) throw new Error(`product 1764: ${p.status}`);
@@ -38,11 +42,12 @@ for (const f of FILES) {
   const old = downloads.find((d) => f.match.test(d.name));
   console.log(`${go ? 'UPLOAD' : 'WOULD'} ${old ? `replace "${old.name}" with` : 'add'} "${f.name}" (${(body.length / 1e6).toFixed(1)} MB)`);
   if (!go) continue;
-  const up = await upload(`${f.slug}-${randomBytes(5).toString('hex')}${path.extname(f.file)}`, f.type, body);
+  const id = reuse[FILES.indexOf(f)];
+  const up = id ? await wp(`/wp-json/wp/v2/media/${id}`) : await upload(`${f.slug}-${randomBytes(5).toString('hex')}${path.extname(f.file)}`, f.type, body);
   if (!up.json.id) throw new Error(`upload failed: ${up.status} ${JSON.stringify(up.json).slice(0, 200)}`);
-  const head = await fetch(up.json.source_url, { method: 'HEAD' });
-  if (Number(head.headers.get('content-length')) !== body.length) throw new Error(`media ${up.json.id}: size on the site doesn't match the file here`);
-  console.log(`      media ${up.json.id}, size checked`);
+  const live = Buffer.from(await (await fetch(up.json.source_url)).arrayBuffer());
+  if (hash(live) !== hash(body)) throw new Error(`media ${up.json.id}: the file on the site (${live.length} bytes) isn't the one here (${body.length})`);
+  console.log(`      media ${up.json.id}, identical to the file here`);
   if (old) Object.assign(old, { name: f.name, file: up.json.source_url });
   else downloads.push({ name: f.name, file: up.json.source_url });
 }

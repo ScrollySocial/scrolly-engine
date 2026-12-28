@@ -1,6 +1,6 @@
 # Chat Manager: WooCommerce product 1764 (live)
 
-Live since 2026-10-26. Current download: "Chat Manager 1.2.1" (media 2333, uploaded 2026-12-17: client-setup instructions; 1.2.0 = media 2330, five more email tools; 1.1.0 was media 2267; download id
+Live since 2026-10-26. Current downloads (2026-12-28): "Chat Manager 1.3.0" (media 2391) and "Video: You can just ask (1 min)" (media 2392, from `automation/customer-videos/video-2`). Earlier zips: 1.2.1 = media 2333 (client-setup instructions); 1.2.0 = media 2330, five more email tools; 1.1.0 was media 2267; download id
 c3d8ad20-d51e-4154-938c-5379c7b680f0 never changes, so past buyers get each new zip). Same pattern as the Reel Engine: a downloadable
 product, no shipping, no setup calls.
 
@@ -19,6 +19,7 @@ product, no shipping, no setup calls.
 ## Updating buyers
 
 1. Bump `kit/VERSION`, add a `kit/CHANGELOG.md` entry, `node kit/build-package.mjs`.
-2. Upload the zip as new WP media (random suffix in the file name) and PUT it on product 1764 keeping the same
-   download **id**; rename the download to "Chat Manager <version>". Existing buyers get it in My Account.
+2. `cd website/scrolly-site && node chat-manager-downloads.mjs` shows the change, `--go` makes it (download **ids** never
+   change, so existing buyers get the new file in My Account). The site answers 502 on the 40 MB video although the file
+   arrives: finish with `--go --media <zip id>,<video id>`, which compares both files byte for byte first.
 3. Buyers unzip it over their folder and say "update my Chat Manager".
