@@ -16,7 +16,8 @@ the network, `ssh`, `tar` and `ssh-keygen`, all built into Windows 10+, macOS an
 
 ## Always
 
-- **Keys never go through chat.** The buyer pastes keys into the key page (`node setup/keys.mjs <NAMES>`, a form on
+- **Keys never go through chat.** Before the first key, explain it: a small page called "Paste your keys" opens in their
+  browser, they paste and click Save; there is no text file to find or edit. The buyer pastes keys into the key page (`node setup/keys.mjs <NAMES>`, a form on
   their own computer) and the helpers read them from `.secrets/keys.json`. Never print, read out or `cat` that
   file, `.secrets/server.env` or a key. If the buyer pastes a key into chat anyway, don't repeat it; tell them to
   revoke it and make a new one later if it was shared anywhere else, and save it through the key page.
@@ -57,8 +58,14 @@ Copy `config/profile.example.json` to `config/profile.json` and fill it in from 
    below is the client's: their brand, handle, colors, web address, email tool, and their name on the privacy page
    as the business responsible for the data. `owner` is still the person at the keyboard. Then:
    their first name → `owner`. The brand or business name → `brand`. Instagram username → `handle`.
-3. **Web address:** *A free address (recommended): yourname.duckdns.org* or *a subdomain of my own website*
-   (for example `hooks.theirsite.com`; they'll add one DNS "A record"): `node setup/cm.mjs set host=hooks.theirsite.com ownDomain=true`.
+3. **"Do you already have your own website, like yoursite.com?"** Say what it's for: Chat Manager needs its own
+   `https://` address, where Instagram and YouTube connect, where they open their dashboard, and where people sign up.
+   - *Yes:* use a small extra address on it, `chat.theirsite.com`. Their website and email don't change. Run
+     `node setup/cm.mjs dns theirsite.com` now: it names the company that manages their DNS (often not the company that
+     hosts the site). Ask if they can sign in there. Then `node setup/cm.mjs set host=chat.theirsite.com ownDomain=true`.
+     The record itself waits until step 2.3, when the server has its number.
+   - *No* (or only a Linktree, a shop on Etsy, a free site without its own domain, or they can't get into their DNS): a
+     free address, `yourname.duckdns.org`, made in step 2.3.
 4. **Email list** (where freebie signups go):
    - *Keep the list here, no email tool (default):* the dashboard's Email list tab with a CSV download.
    - *MailerLite, Kit, Mailchimp, beehiiv, Flodesk, Klaviyo, ActiveCampaign, Brevo, GetResponse or systeme.io:* a
@@ -110,11 +117,16 @@ Done when `node setup/cm.mjs check` shows "HTTPS and dashboard" OK.
 3. **DuckDNS** (skip with their own domain): duckdns.org → they sign in (Google, GitHub or others) → a
    **reCaptcha** page often follows (theirs to click) → type their name in "sub domain" → **add domain**. Never read
    the token out; they copy it from the top of the page. `node setup/keys.mjs DUCKDNS_NAME DUCKDNS_TOKEN` → `node setup/cm.mjs address`.
-   Own domain: tell them the A record (`host` → the server IP from `check`), then `node setup/cm.mjs address` until OK.
+   **Own website:** guide page `guide/index.html#own-website` (where to click at GoDaddy, Namecheap, Squarespace, Wix and
+   Bluehost, plus Cloudflare). `node setup/cm.mjs address` prints the server's number. They add one record: type A, name
+   `chat` (only that word), value = that number. Cloudflare: "DNS only", grey cloud. They change no other line. Run
+   `address` again until OK; it often takes under an hour, up to 48. Meanwhile do the Meta steps before the webhook.
 4. `node setup/pages.mjs` (privacy, terms, home page from the profile) → `node setup/cm.mjs install`
    (5 to 10 minutes: Docker, HTTPS certificate, workflow). Ends with `check`.
 5. Show them https://<host>/privacy and https://<host>/inbox. Dashboard first visit: `node setup/keys.mjs --show
-   INBOX_SETUP_CODE`; they type it and choose a password (password manager).
+   INBOX_SETUP_CODE`; they type it and choose a password (password manager). Say it plainly: the
+   dashboard is a private web page they can open in any browser tab, on their computer or phone, at that same address.
+   Ask them to bookmark it. It keeps running with the tab closed.
 
 ## 3. Instagram (Meta app)
 
@@ -159,7 +171,11 @@ Read the traps aloud at the step where they happen (they are all in the guide in
    pick "Data deletion instructions URL"** (not the callback) → `https://<host>/privacy#delete-your-data`; **App icon
    1024 × 1024 PNG** (their logo on a square; Canva → Custom size 1024 × 1024 → Download PNG; unlike Google, this
    starts no review); **Category: Business and pages**; App domains: their host. Skip "Data Protection Officer".
-   **Save changes** and wait for the green "Changes saved". Then **App secret → Show** (they type their password).
+   **Save changes** and wait for the green "Changes saved".
+   *Their website already has a privacy policy?* They can use it only if it covers comments and DMs, freebie signups and
+   how to ask for deletion (for YouTube also Google's API wording). Read theirs, compare with `config/pages/privacy.html`
+   and write the missing part for them to add. Then set `privacyUrl` (and `termsUrl`) in `config/profile.json`, run
+   `node setup/pages.mjs` and `push-config`, and use those links at Meta and Google. Otherwise use ours. Then **App secret → Show** (they type their password).
 6. **Publish** (left menu): the page links to "Customize use case" with "+ Add" buttons (Human Agent, Instagram
    Public Content Access…). **Don't add any**: extra permissions can send the app to App Review. They click the blue
    **Publish** button. Webhooks only arrive once the app is published.
@@ -201,7 +217,7 @@ Guide: `guide/index.html#google`. Done when `node scripts/youtube-auth.mjs` prin
 4. Google Auth Platform → Get started: app name "<brand> Chat Manager", support email, Audience **External**,
    contact email, agree. **Branding: no logo, ever** (a logo forces Google verification, 4 to 6 weeks); home page
    `https://<host>/`; privacy policy `https://<host>/privacy`; authorized domain: their host (for DuckDNS that's
-   `<name>.duckdns.org`). Save.
+   `<name>.duckdns.org`; for `chat.theirsite.com` it's `theirsite.com`). Save.
 5. **Audience → Publish app → In production.** Left in "Testing", the YouTube sign-in expires every 7 days and replies
    silently stop. **Never "Submit for verification".**
 6. Clients → Create client → **Desktop app**, name "Chat Manager". **Untick "Use this client for an AI-powered agent"**
@@ -280,7 +296,7 @@ sends every signup as JSON: `email`, `keyword`, `freebie`, `platform`, `consent`
 2. `node setup/cm.mjs push-env` (sends every key and setting; test mode stays ON) → `node setup/cm.mjs check`.
 3. **First keyword together** in the dashboard (Keywords → + New keyword): freebie name and link, where it works,
    "Ask first" (recommended with DMs on), Email signup or Link in the DM, list or tag, read the preview, tick
-   "I approve these messages", switch it on.
+   "I approve these messages", switch it on. (Or do it for them as in "Day to day" below.)
 4. **Test in test mode** from a second Instagram account (a friend's, or a spare one; it needs no role on the app):
    comment the keyword on a post. The inbox shows what would have been sent. A question comment lands as
    "Needs reply". **With Ask first on, the test must include the reply:** the second account replies with the

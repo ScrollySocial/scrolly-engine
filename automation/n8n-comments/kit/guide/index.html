@@ -27,6 +27,7 @@
   figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
   figcaption { font-size: 15px; color: var(--muted); margin-top: 6px; }
   ol.steps > li { margin-bottom: 10px; }
+  :target { scroll-margin-top: 16px; }
   table { width: 100%; border-collapse: collapse; font-size: 16px; background: #fff; border-radius: 12px; overflow: hidden; }
   th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .table-wrap { overflow-x: auto; }
@@ -35,26 +36,39 @@
 <body>
 <main>
 <h1>Chat Manager setup guide</h1>
-<p class="lead">Every step to get Chat Manager running on your own server, with screenshots and every trap we hit along the way. Claude follows this guide with you: you do the clicking, Claude checks each step and runs everything else.</p>
+<p class="lead">Every step to get Chat Manager running on your own server, with screenshots. Claude walks you through these steps in the chat, so you don't need to read it all first. Come here when you want to see what a page should look like.</p>
 
 <nav aria-label="Steps"><ol>
   <li><a href="#before">Before you start</a></li>
   <li><a href="#digitalocean">Your server (DigitalOcean)</a></li>
-  <li><a href="#duckdns">Your web address (DuckDNS)</a></li>
+  <li><a href="#address">Your web address</a></li>
+  <li><a href="#dashboard">Open your dashboard</a></li>
   <li><a href="#meta">Instagram (Meta app)</a></li>
   <li><a href="#google">YouTube (Google Cloud)</a></li>
   <li><a href="#tiktok">TikTok (Apify)</a></li>
   <li><a href="#email">Your email list</a></li>
   <li><a href="#test">Switch it on and test</a></li>
   <li><a href="#using">Using it day to day</a></li>
-  <li><a href="#traps">All the traps in one list</a></li>
+  <li><a href="#traps">Something not working?</a></li>
 </ol></nav>
 
 <h2 id="before">1. Before you start</h2>
 <p>Open the Chat Manager folder in Claude Code and say:</p>
 <p class="say"><code>set up my Chat Manager</code></p>
-<p>Claude asks a few questions (your brand, your colors, which platforms, where emails go) and writes your settings. When a step needs a key, Claude opens a small page on your computer where you paste it. Your keys stay in the <code>.secrets</code> folder on your computer and on your own server, so you never paste one into the chat.</p>
-<p>You'll need: a card for DigitalOcean ($6 a month), your Instagram login, a Facebook login for Meta's developer site, a Facebook Page linked to your Instagram (a quiet one is fine), and for YouTube the Google account that owns your channel. Plan on about an hour.</p>
+<p>Claude starts with a few questions: your brand and colors, whether you have a website, which platforms you want, and where your emails go.</p>
+
+<h3 id="keys">How keys work</h3>
+<p>A key (or token) is a very long password that lets two services talk to each other. You'll copy a few of them during setup. Every time, it works the same way:</p>
+<ol class="steps">
+  <li>You copy the key from the website that made it (DigitalOcean, Meta and so on).</li>
+  <li>Claude opens a small page called <strong>Paste your keys</strong> in your browser. It runs on your own computer and isn't on the internet.</li>
+  <li>You paste the key there and click <strong>Save</strong>.</li>
+</ol>
+<p>That's all. There's no text file for you to find, open or edit: the page saves the key for you in the <code>.secrets</code> folder inside your Chat Manager folder, and setup sends it to your own server. <strong>Never paste a key into the Claude chat.</strong></p>
+<figure><img src="img/do-03-key-page.jpg" alt="The Paste your keys page with a DigitalOcean token pasted as dots and a Save button" loading="lazy"><figcaption>This is the page. Your key shows as dots.</figcaption></figure>
+
+<h3>What you'll need</h3>
+<p>A card for DigitalOcean ($6 a month), your Instagram login, your website's domain login if you have a website, a Facebook login for Meta's developer site, a Facebook Page linked to your Instagram (a quiet one is fine), and for YouTube the Google account that owns your channel. Plan on about an hour.</p>
 
 <h2 id="digitalocean">2. Your server (DigitalOcean)</h2>
 <ol class="steps">
@@ -67,13 +81,51 @@
 </ol>
 <figure><img src="img/do-02-full-access.jpg" alt="New token form with Full Access selected and the green Generate Token button" loading="lazy"><figcaption>Full Access, then Generate Token.</figcaption></figure>
 <ol class="steps" start="4">
-  <li>Paste it on the key page Claude opens and click <strong>Save</strong>. Claude checks it, then makes the server for you: the $6 plan (1 GB), in the city closest to you, with a firewall and everything Chat Manager needs.</li>
+  <li>Paste it on the <a href="#keys">Paste your keys page</a> Claude opens and click <strong>Save</strong>. Claude checks it, then makes the server for you: the $6 plan (1 GB), in the city closest to you, with a firewall and everything Chat Manager needs.</li>
 </ol>
-<figure><img src="img/do-03-key-page.jpg" alt="Chat Manager key page on your computer with the DigitalOcean API token pasted as dots and a Save button" loading="lazy"><figcaption>The key page runs on your own computer. Your token shows as dots.</figcaption></figure>
 <div class="trap"><strong>The $4 server is too small.</strong> Chat Manager needs the $6 one (1 GB). Claude picks it for you.</div>
 
-<h2 id="duckdns">3. Your web address (DuckDNS)</h2>
-<p>Meta and Google need a web address that starts with <code>https://</code>. You don't need a website: DuckDNS gives you a free one.</p>
+<h2 id="address">3. Your web address</h2>
+<p><strong>What it's for:</strong> your Chat Manager needs its own address on the internet that starts with <code>https://</code>. It's where:</p>
+<ul>
+  <li>Instagram and YouTube connect to your Chat Manager</li>
+  <li>you open your dashboard</li>
+  <li>people land when they sign up for your freebie</li>
+</ul>
+<p>Claude asks: <strong>"Do you already have your own website, like yoursite.com?"</strong></p>
+<ul>
+  <li><strong>Yes:</strong> use your own domain. Follow <a href="#own-website">I have a website</a>.</li>
+  <li><strong>No</strong> (or only a Linktree, Etsy shop or free site without your own domain): get a free address. Follow <a href="#duckdns">I don't have a website</a>.</li>
+</ul>
+<p>In the rest of this guide, <code>YOUR-ADDRESS</code> means the address you end up with here, for example <code>chat.yoursite.com</code> or <code>yourname.duckdns.org</code>.</p>
+
+<h3 id="own-website">I have a website</h3>
+<p>You'll add a small extra address to your domain, like <code>chat.yoursite.com</code>. Your website and your email stay exactly as they are. You do it by adding one line, called an <strong>A record</strong>, in your domain's <strong>DNS settings</strong>.</p>
+<p><strong>Where are my DNS settings?</strong> Usually at the company where you bought your domain. That can be a different company from the one that hosts your website. Not sure? Tell Claude your website address and it looks up which company it is.</p>
+<ol class="steps">
+  <li>Sign in to that company and open the DNS settings (see the table).</li>
+  <li>Add a new record with these values:
+    <ul>
+      <li><strong>Type:</strong> A</li>
+      <li><strong>Name or Host:</strong> <code>chat</code> (only this word, not the whole address)</li>
+      <li><strong>Value or IP address:</strong> your server's number. Claude gives it to you; it looks like <code>203.0.113.10</code></li>
+      <li><strong>TTL:</strong> leave it as it is</li>
+    </ul></li>
+  <li>Save, and don't change any other line. Tell Claude when it's done, and it checks that the address works. This often takes under an hour, but can take up to 48 hours.</li>
+</ol>
+<div class="table-wrap"><table style="min-width:660px">
+  <tr><th>Company</th><th>Where to click</th><th>"chat" goes in</th><th>The number goes in</th><th>Their guide</th></tr>
+  <tr><td>GoDaddy</td><td>Domain Portfolio → your domain → <strong>DNS</strong> → <strong>Add New Record</strong></td><td>Name</td><td>Value</td><td><a href="https://www.godaddy.com/help/add-a-subdomain-4080">GoDaddy help</a></td></tr>
+  <tr><td>Namecheap</td><td>Domain List → <strong>Manage</strong> → <strong>Advanced DNS</strong> → <strong>Add New Record</strong></td><td>Host</td><td>Value</td><td><a href="https://www.namecheap.com/support/knowledgebase/article.aspx/9776/2237/how-to-create-a-subdomain-for-my-domain/">Namecheap help</a></td></tr>
+  <tr><td>Squarespace</td><td>Domains → your domain → <strong>DNS</strong> → DNS Settings → Custom Records → <strong>Add record</strong></td><td>Name</td><td>IP Address</td><td><a href="https://support.squarespace.com/hc/en-us/articles/215744668-Pointing-a-Squarespace-domain">Squarespace help</a></td></tr>
+  <tr><td>Wix</td><td>Domains → Domain Actions (next to your domain) → <strong>Manage DNS Records</strong> → A (Host) → <strong>Add Record</strong></td><td>Host Name</td><td>Value</td><td><a href="https://support.wix.com/en/article/adding-or-updating-a-records-in-your-wix-account">Wix help</a></td></tr>
+  <tr><td>Bluehost</td><td>Domains → your domain → <strong>DNS</strong> → Manage Advanced DNS Records → <strong>Add record</strong></td><td>Host</td><td>Value or Points to</td><td><a href="https://www.bluehost.com/help/article/dm-guide-to-the-dns-tab-in-the-account-manager">Bluehost help</a></td></tr>
+</table></div>
+<div class="trap"><strong>Using Cloudflare?</strong> Go to DNS → Records → Add record, and set Proxy status to <strong>DNS only</strong> (the grey cloud). With the orange cloud on, setup can't see your server.</div>
+<p>Another company? Look for "DNS", "DNS records" or "Advanced DNS" in your domain's settings, or ask Claude. These menus change now and then.</p>
+
+<h3 id="duckdns">I don't have a website</h3>
+<p>DuckDNS gives you a free address, like <code>yourname.duckdns.org</code>.</p>
 <ol class="steps">
   <li>Go to <a href="https://www.duckdns.org">duckdns.org</a> and sign in (Google, GitHub and others work).</li>
   <li>DuckDNS may show <strong>"please complete the reCaptcha"</strong>: click the orange button and do the check. That one is always yours.</li>
@@ -85,17 +137,24 @@
 <figure><img src="img/duck-02-add-domain.jpg" alt="DuckDNS domains box with a name typed in the sub domain field and a green add domain button" loading="lazy"></figure>
 <figure><img src="img/duck-03-added.jpg" alt="DuckDNS success message: domain added to your account, with the token near the top of the page" loading="lazy"><figcaption>Your token is the long code next to "token" near the top (blurred here). Keep it private.</figcaption></figure>
 <ol class="steps" start="4">
-  <li>On the key page, your name (without .duckdns.org) and the <strong>token</strong>, then <strong>Save</strong>. Claude points the address at your server, installs Chat Manager (5 to 10 minutes) and shows you your dashboard and your privacy page.</li>
+  <li>On the key page, your name (without .duckdns.org) and the <strong>token</strong>, then <strong>Save</strong>. Claude then points the address at your server.</li>
 </ol>
 <figure><img src="img/duck-04-key-page.jpg" alt="Key page with the DuckDNS name filled in and the token pasted as dots" loading="lazy"></figure>
-<p><strong>Have a website?</strong> You can use a subdomain like <code>hooks.yoursite.com</code> instead: add one "A record" at your domain company pointing to the server's address (Claude tells you the numbers).</p>
-<p>On your dashboard's first visit, Claude shows your one-time setup code on your computer, with a Copy button. Paste it on the dashboard, then choose your password and save it in your password manager.</p>
+<h2 id="dashboard">4. Open your dashboard</h2>
+<p>Once your address works, Claude installs Chat Manager on your server (5 to 10 minutes). Then you open your dashboard for the first time. It's where you'll read comments and messages, approve replies and manage your keywords.</p>
+<p><strong>Your dashboard is a private web page, so there's no app to install.</strong> You open it in a browser tab (Chrome, Safari, Edge) on your computer or your phone. Claude doesn't need to be open.</p>
+<ol class="steps">
+  <li>Open <code>https://YOUR-ADDRESS/inbox</code>. That's your own address with <code>/inbox</code> on the end, and Claude gives you the link. <strong>Bookmark it</strong>, because you'll use it every day.</li>
+  <li>Claude opens a page on your computer with your <strong>one-time setup code</strong>. Click <strong>Copy</strong> and paste the code on the dashboard.</li>
+  <li>Choose a password and save it in your password manager. From now on you log in with that password.</li>
+</ol>
+<p><strong>Next time:</strong> open your bookmark, or type your address with <code>/inbox</code> in any browser tab. Each browser keeps you logged in for 30 days. Your Chat Manager keeps running on your server when the tab is closed and your computer is off.</p>
 <figure><img src="img/inbox-01-setup-code.jpg" alt="Copy and paste page on your computer showing the dashboard setup code with a Copy button" loading="lazy"><figcaption>This page closes itself after 2 minutes. Ask Claude to show it again if you need it.</figcaption></figure>
 <figure><img src="img/inbox-02-dashboard.jpg" alt="Chat Manager dashboard Inbox with tabs Keywords, Flows, Email list and Stats, and a note that test mode is on" loading="lazy"><figcaption>Your dashboard. Test mode stays on until you've tried everything.</figcaption></figure>
 
-<h2 id="meta">4. Instagram (Meta app)</h2>
+<h2 id="meta">5. Instagram (Meta app)</h2>
 <p>This is the longest part. You're making a small app that only works with your own Instagram account and your own Facebook Page, so there's no App Review and no business verification.</p>
-<div class="trap"><strong>Meta changed how new apps work in autumn 2026.</strong> Older guides (and older versions of this one) say to pick "API setup with Instagram login". New apps don't get that choice any more: they use <strong>Facebook login for business</strong>, which needs a Facebook Page and a business portfolio. The steps below are the new way. We tested them on our own new app in December 2026: a stranger's DM reply reached the bot, with no App Review. Where we're not sure yet, the step says so.</div>
+<div class="trap"><strong>Seen a tutorial that says "API setup with Instagram login"?</strong> Skip it. Meta changed this in autumn 2026, and new apps use <strong>Facebook login for business</strong> instead. That's why you need a Facebook Page and a business portfolio. We tested the steps below in December 2026, and they needed no App Review.</div>
 
 <h3>Before you start: account, Page and portfolio</h3>
 <ol class="steps">
@@ -126,30 +185,31 @@
 <h3>Webhook, app settings and Publish</h3>
 <p>Most of what follows happens on one page: Use cases → <strong>Engage with customers on Messenger from Meta</strong> → Customize → <strong>Instagram settings</strong>. It holds the webhook box, your Pages and a webhook debugger. If your app doesn't list that use case, add it: Use cases → <strong>Add use case</strong> → Engage with customers on Messenger from Meta (that's how Meta passes Instagram DMs on; it needed no review for us). Meta moves these pages around: if something isn't where we say, tell Claude what you see.</p>
 <ol class="steps">
-  <li>Use cases → <strong>Engage with customers on Messenger from Meta</strong> → Customize → <strong>Instagram settings</strong> → <strong>Webhooks</strong>: Callback URL <code>https://yourname.duckdns.org/webhook/instagram</code>. Verify token: Claude shows it on your computer with a Copy button. Click <strong>Verify and save</strong>, then <strong>Edit Subscriptions</strong>.</li>
+  <li>Use cases → <strong>Engage with customers on Messenger from Meta</strong> → Customize → <strong>Instagram settings</strong> → <strong>Webhooks</strong>: Callback URL <code>https://YOUR-ADDRESS/webhook/instagram</code>. Verify token: Claude shows it on your computer with a Copy button. Click <strong>Verify and save</strong>, then <strong>Edit Subscriptions</strong>.</li>
 </ol>
 <figure><img src="img/meta-04-use-cases.jpg" alt="Meta Use cases page listing Manage messaging and content on Instagram and Engage with customers on Messenger from Meta, each with a Customize button" loading="lazy"><figcaption>Click Customize on the second one, "Engage with customers on Messenger from Meta". No second use case? Use "Add use cases" at the top right.</figcaption></figure>
 <figure><img src="img/meta-05-instagram-settings.jpg" alt="Customize use case page with Instagram settings chosen in the left menu" loading="lazy"><figcaption>Then Instagram settings in the left menu. Scroll down for the Webhooks box.</figcaption></figure>
-<div class="trap"><strong>Only <code>comments</code> subscribed</strong> (and <code>messages</code> if you turned DMs on). Meta pre-ticks several message fields: turn the others off.</div>
+<div id="webhook-fields" class="trap"><strong>Only <code>comments</code> subscribed</strong> (and <code>messages</code> if you turned DMs on). Meta pre-ticks several message fields: turn the others off.</div>
 <figure><img src="img/meta-06-edit-subscriptions.jpg" alt="Edit Instagram Webhook Subscriptions pop-up with only messages and comments ticked" loading="lazy"><figcaption>Only messages and comments ticked, then Save.</figcaption></figure>
 <ol class="steps" start="2">
-  <li>App settings → <strong>Basic</strong>. Fill in all of these:
+  <li id="basic">App settings → <strong>Basic</strong>. Fill in all of these:
     <ul>
       <li>Contact email</li>
-      <li>Privacy policy URL: <code>https://yourname.duckdns.org/privacy</code></li>
-      <li><strong>Terms of Service URL</strong>: <code>https://yourname.duckdns.org/terms</code> (easy to miss)</li>
-      <li>User data deletion: pick <strong>Data deletion instructions URL</strong> (the other choice is the callback) and paste <code>https://yourname.duckdns.org/privacy#delete-your-data</code></li>
+      <li>Privacy policy URL: <code>https://YOUR-ADDRESS/privacy</code>, or your own website's privacy policy (see below)</li>
+      <li><strong>Terms of Service URL</strong>: <code>https://YOUR-ADDRESS/terms</code>, or your own terms page (easy to miss)</li>
+      <li>User data deletion: pick <strong>Data deletion instructions URL</strong> (the other choice is the callback) and paste <code>https://YOUR-ADDRESS/privacy#delete-your-data</code>, or the page on your website that says how to ask for deletion</li>
       <li>App icon: a 1024 × 1024 PNG (your logo on a square; in Canva: Custom size 1024 × 1024, Download, PNG)</li>
       <li>Category: <strong>Business and pages</strong></li>
-      <li>App domains: <code>yourname.duckdns.org</code></li>
+      <li>App domains: <code>YOUR-ADDRESS</code> (add your website's domain too if you used its pages)</li>
     </ul>
     Skip "Data Protection Officer". Click <strong>Save changes</strong> and wait for the green "Changes saved".</li>
   <li>Same page, <strong>App secret → Show</strong> (Meta asks for your password), copy it and paste it on the key page.</li>
 </ol>
-<figure><img src="img/meta-11-basic-settings.jpg" alt="Meta App settings Basic page filled in with privacy, terms, data deletion URL, icon and category" loading="lazy"><figcaption>Our example with our own website's pages; yours point to your DuckDNS address.</figcaption></figure>
+<figure><img src="img/meta-11-basic-settings.jpg" alt="Meta App settings Basic page filled in with privacy, terms, data deletion URL, icon and category" loading="lazy"><figcaption>Our example with our own website's pages; yours use YOUR-ADDRESS or your own website.</figcaption></figure>
+<div class="trap"><strong>Already have a privacy policy on your website?</strong> You can use it, as long as it also covers your comments and DMs, freebie signups and how people ask for their data to be deleted. Most don't yet. Claude can check yours and write the missing part for you to add. The easy choice is the page Claude makes for you at YOUR-ADDRESS, which already covers all of it.</div>
 <div class="trap"><strong>The Meta app icon starts no review.</strong> (Google's logo does: see the YouTube part.)</div>
 <ol class="steps" start="4">
-  <li>Left menu → <strong>Publish</strong>.</li>
+  <li id="publish">Left menu → <strong>Publish</strong>.</li>
 </ol>
 <div class="trap"><strong>Don't add anything on "Customize use case".</strong> The Publish page links to a list with "+ Add" buttons (Human Agent, Instagram Public Content Access, ads_management…). Extra permissions can send your app to App Review. Go back and click the blue <strong>Publish</strong> button.</div>
 <figure><img src="img/meta-12-dont-add-features.jpg" alt="Permissions and features list with Add buttons that you should leave alone" loading="lazy"><figcaption>Leave every "+ Add" here alone.</figcaption></figure>
@@ -162,10 +222,10 @@
   <li><a href="https://business.facebook.com/settings">business.facebook.com/settings</a> → Users → <strong>System users</strong> → <strong>Add</strong>. Name it "Chat Manager", role <strong>Admin</strong> (that's the one we tested; Employee may work but we haven't tried it). A yellow "Account verification required" box may show up here: you can leave it unless Meta blocks the next steps.</li>
   <li><strong>Assign assets</strong>: give it <strong>full control</strong> of three things: your <strong>app</strong>, your <strong>Facebook Page</strong> and your <strong>Instagram account</strong>. Save.</li>
 </ol>
-<div class="trap"><strong>Check that the assets really saved.</strong> Open the system user again: all three should be listed. Ours didn't save the first time, and nothing warned us.</div>
+<div id="assets" class="trap"><strong>Check that the assets really saved.</strong> Open the system user again: all three should be listed. Ours didn't save the first time, and nothing warned us.</div>
 <figure><img src="img/meta-16-assigned-assets.jpg" alt="System user Assigned assets tab listing one Facebook Page, one app and one Instagram account, each with Full access" loading="lazy"><figcaption>What it should look like: a Page, an app and an Instagram account, each with "Full access".</figcaption></figure>
 <ol class="steps" start="3">
-  <li><strong>Generate token</strong>: pick your app, expiry <strong>Never</strong>, and tick these permissions: <code>instagram_basic</code>, <code>instagram_manage_comments</code>, and <code>instagram_manage_messages</code>. Leave <code>instagram_content_publish</code> unticked: it lets an app post to your feed, which Chat Manager never does. (If Claude's check later hits a Meta permission error, it has you make a new token with that one added.) Optional: <code>pages_show_list</code> and <code>pages_manage_metadata</code>, which only let Claude's check look at your Page for you. Copy the token and paste it on the key page.</li>
+  <li id="token"><strong>Generate token</strong>: pick your app, expiry <strong>Never</strong>, and tick these permissions: <code>instagram_basic</code>, <code>instagram_manage_comments</code>, and <code>instagram_manage_messages</code>. Leave <code>instagram_content_publish</code> unticked: it lets an app post to your feed, which Chat Manager never does. (If Claude's check later hits a Meta permission error, it has you make a new token with that one added.) Optional: <code>pages_show_list</code> and <code>pages_manage_metadata</code>, which only let Claude's check look at your Page for you. Copy the token and paste it on the key page.</li>
 </ol>
 <figure><img src="img/meta-15-system-user.jpg" alt="Business settings System users page with one system user selected, Admin access, and the Generate token button" loading="lazy"><figcaption>Generate token sits next to your system user's name.</figcaption></figure>
 <div class="trap"><strong>Meta pre-selects "60 days (Recommended)".</strong> Pick <strong>Never</strong>. A 60-day token quietly stops your bot two months from now.</div>
@@ -174,8 +234,8 @@
 <div class="trap"><strong>Don't tick <code>pages_read_engagement</code></strong> or other Page permissions: it made Meta ask us to accept new terms, and DMs don't need it.</div>
 <div class="trap"><strong>"Almost done… verify your account"</strong> may appear before the token shows. Finish it; if Meta's page errors out, wait a few minutes and generate the token again.</div>
 
-<h3>Connect your Page to the app (the step that makes DMs work)</h3>
-<p>Without this, comments work and Chat Manager can send DMs, but <strong>replies people send back never arrive</strong>, with no error anywhere. Meta connects the Page with "0 fields" unless you click Subscribe.</p>
+<h3 id="connect-page">Connect your Page to the app (this makes READY replies work)</h3>
+<p>When someone comments your keyword, Chat Manager asks them to reply <strong>READY</strong>. Without this step that first DM goes out, but <strong>their READY never reaches you</strong>, so they never get the freebie, and no error shows anywhere. Meta connects the Page with "0 fields" unless you click Subscribe.</p>
 <ol class="steps">
   <li>developers.facebook.com → your app → Use cases → <strong>Engage with customers on Messenger from Meta</strong> → Customize → <strong>Instagram settings</strong>.</li>
   <li>Click <strong>Add or remove Pages</strong>. A pop-up opens (you click this one yourself: browsers only allow pop-ups from your own click). Choose <strong>Opt in to current Pages only</strong>, tick only your Page, Continue.</li>
@@ -195,7 +255,7 @@
 <p>Claude then runs a check that looks at every piece above (token, permissions, Page, both subscriptions) and names anything missing. It also turns on your account's notifications and saves your account ID.</p>
 <div class="trap"><strong>Several Pages?</strong> Only connect and subscribe the Page linked to this Instagram account. Others connected by accident do nothing; remove them under Add or remove Pages if you like.</div>
 
-<h2 id="google">5. YouTube (Google Cloud)</h2>
+<h2 id="google">6. YouTube (Google Cloud)</h2>
 <p>Only if you want YouTube comments in your inbox and YouTube keywords. Nothing here needs billing.</p>
 <div class="trap"><strong>Skip "Get started for free".</strong> That button is the $300 trial, and its step 2 asks for a card. Go straight to <a href="https://console.cloud.google.com">console.cloud.google.com</a> and tick only the plain Terms of Service.</div>
 <figure><img src="img/google-01-terms-only.jpg" alt="Google Cloud welcome box with only the Terms of Service box ticked and Agree and continue" loading="lazy"></figure>
@@ -214,13 +274,13 @@
 <figure><img src="img/google-04-public-data.jpg" alt="Create credentials wizard with the sensitive data popup next to the Public data choice" loading="lazy"></figure>
 <ol class="steps" start="4">
   <li>Google Auth Platform → <strong>Get started</strong>: app name "(your brand) Chat Manager", your support email, Audience <strong>External</strong>, contact email, agree, Create.</li>
-  <li><strong>Branding</strong>: home page <code>https://yourname.duckdns.org/</code>, privacy policy <code>https://yourname.duckdns.org/privacy</code>, authorized domain <code>yourname.duckdns.org</code>. Save.</li>
+  <li><strong>Branding</strong>: home page <code>https://YOUR-ADDRESS/</code>, privacy policy <code>https://YOUR-ADDRESS/privacy</code>, authorized domain <code>YOUR-ADDRESS</code> (with your own website, that's <code>yoursite.com</code>). Save.</li>
 </ol>
-<div class="trap"><strong>Never upload an App logo.</strong> A logo makes Google require verification, which takes 4 to 6 weeks.</div>
+<div id="google-logo" class="trap"><strong>Never upload an App logo.</strong> A logo makes Google require verification, which takes 4 to 6 weeks.</div>
 <figure><img src="img/google-05-branding-no-logo.jpg" alt="Google Branding page with the App logo upload left empty" loading="lazy"><figcaption>Leave "Logo file to upload" empty.</figcaption></figure>
 <figure><img src="img/google-06-app-domain.jpg" alt="App domain fields for home page, privacy policy and authorized domain" loading="lazy"></figure>
 <ol class="steps" start="6">
-  <li><strong>Audience → Publish app → Confirm</strong>, so it says <strong>In production</strong>.</li>
+  <li id="google-publish"><strong>Audience → Publish app → Confirm</strong>, so it says <strong>In production</strong>.</li>
 </ol>
 <div class="trap"><strong>Left in "Testing", the YouTube sign-in expires every 7 days</strong> and replies silently stop. Publish it. Never click "Submit for verification".</div>
 <figure><img src="img/google-07-push-to-production.jpg" alt="Push to production dialog with a Confirm button" loading="lazy"></figure>
@@ -233,16 +293,16 @@
 <ol class="steps" start="8">
   <li>Claude opens a Google sign-in link. Sign in with the account that owns your channel.</li>
 </ol>
-<div class="trap"><strong>"Google hasn't verified this app" is expected.</strong> It's your own app: click <strong>Advanced → Go to (your app name)</strong>, then Allow.</div>
+<div id="google-signin" class="trap"><strong>"Google hasn't verified this app" is expected.</strong> It's your own app: click <strong>Advanced → Go to (your app name)</strong>, then Allow.</div>
 
-<h2 id="tiktok">6. TikTok (Apify)</h2>
+<h2 id="tiktok">7. TikTok (Apify)</h2>
 <p>TikTok doesn't let any tool reply for you, so TikTok comments arrive in your inbox with a suggested reply and a <strong>Copy &amp; open TikTok</strong> button. They're read once a day through Apify.</p>
 <ol class="steps">
   <li>Make a free account at <a href="https://apify.com">apify.com</a> (it includes $5 of credit every month; Chat Manager caps each daily check at $0.10).</li>
   <li>Settings → API &amp; Integrations → copy your <strong>Personal API token</strong> and paste it with your TikTok username on the key page.</li>
 </ol>
 
-<h2 id="email">7. Your email list</h2>
+<h2 id="email">8. Your email list</h2>
 <p>When someone signs up for a freebie, their email is always kept on your server: open <strong>Email list</strong> in your dashboard to see everyone and <strong>Download CSV</strong> to import them anywhere. You can also send each signup straight to your email tool:</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Tool</th><th>Where the key is</th><th>Each keyword picks a</th></tr></thead>
@@ -263,44 +323,48 @@
 <p>Menus move around; if yours looks different, look for "API" in the tool's settings. After connecting, use <strong>Send a test signup</strong> in the Email list tab.</p>
 <p>Klaviyo and GetResponse follow your list's own opt-in setting: if it's double opt-in, people get a "confirm your email" message before they join. They still see the freebie right away.</p>
 
-<h2 id="test">8. Switch it on and test</h2>
+<h2 id="test">9. Switch it on and test</h2>
 <ol class="steps">
   <li>In your dashboard: <strong>Keywords → + New keyword</strong>. Add the freebie's name and link, pick where it works, read the preview, tick <strong>I approve these messages</strong> and switch it on. The checklist at the top shows what's left.</li>
   <li><strong>Test mode is on</strong> at first: nothing is sent. From a second Instagram account (a friend's or a spare one), comment your keyword on one of your posts. Your inbox shows what would have been sent.</li>
-  <li>Tell Claude to switch test mode off, then test once more: the DM arrives for real, and a signup shows up in your Email list.</li>
+  <li>Tell Claude to switch test mode off. Comment the keyword again: this time the DM really arrives.</li>
+  <li><strong>Reply READY to that DM.</strong> This is the most important test. You should get the next message with your freebie or the signup link.</li>
+  <li>Sign up, and check that the freebie opens and your email shows in the <strong>Email list</strong> tab.</li>
 </ol>
+<div class="trap"><strong>Nothing comes back after READY?</strong> Your Page probably isn't subscribed to the app. Go to <a href="#connect-page">Connect your Page to the app</a>, click Subscribe, and try again.</div>
 
-<h2 id="using">9. Using it day to day</h2>
+<h2 id="using">10. Using it day to day</h2>
+<p>Open your dashboard in a browser tab at <code>https://YOUR-ADDRESS/inbox</code>. For anything you'd like Claude to do, open your Chat Manager folder in Claude and ask in your own words.</p>
 <ul>
+  <li><strong>A new freebie:</strong> say <code>I want to set up a new lead magnet with a new keyword</code>. Claude helps you make it and writes the messages. You approve them before it goes live.</li>
+  <li><strong>What needs me today:</strong> say <code>do I have any important messages in my Chat Manager?</code></li>
   <li><strong>Inbox:</strong> every comment and DM worth answering, newest first. Open one, edit the suggested reply, press Send. TikTok: Copy &amp; open TikTok.</li>
   <li><strong>Drafts on your Claude plan:</strong> say <code>draft my comment replies</code> and Claude writes a reply for each waiting comment. You still approve each one.</li>
   <li><strong>Keywords:</strong> one page per keyword with its stats.</li>
   <li><strong>Updates:</strong> download the new version from My Account → Downloads, unzip it over your folder and say <code>update my Chat Manager</code>. Your keywords, inbox, list and keys stay.</li>
+  <li><strong>Video:</strong> "You can just ask" (1 minute) is in My Account → Downloads.</li>
   <li><strong>Check:</strong> <code>check my Chat Manager</code> tests every part and says what needs you.</li>
   <li><strong>Keep a copy of your <code>.secrets</code> folder</strong> somewhere safe: it's the only copy of your keys and your server key.</li>
 </ul>
 
-<h2 id="traps">10. All the traps in one list</h2>
-<ul>
-  <li>Google: never upload an app logo (4 to 6 weeks of verification).</li>
-  <li>Google: skip "Get started for free" (it's the $300 trial and asks for a card).</li>
-  <li>Google: Public data in the credentials wizard; the verification popup there doesn't apply.</li>
-  <li>Google: Publish app → In production, or replies stop every 7 days.</li>
-  <li>Google: untick "Use this client for an AI-powered agent". Never "Submit for verification".</li>
-  <li>Google: "hasn't verified this app" at sign-in is expected: Advanced → Go to.</li>
-  <li>DigitalOcean: pick <strong>Full Access</strong> for the token (it starts on Custom Scopes) and copy it straight away; it's shown once.</li>
-  <li>DuckDNS: a reCaptcha after sign-in is normal; it's yours to click.</li>
-  <li>Meta: "Account confirmation needed" on a first visit is normal.</li>
-  <li>Meta: new apps have no "Instagram login" any more; you need a Facebook Page linked to Instagram and a business portfolio.</li>
-  <li>Meta: only <code>comments</code> (and <code>messages</code>) subscribed.</li>
-  <li>Meta: all five Basic fields, including Terms of Service and "Data deletion instructions URL".</li>
-  <li>Meta: no "+ Add" features before Publish.</li>
-  <li>Meta: check the system user's three assets (app, Page, Instagram) really saved.</li>
-  <li>Meta: the token's expiry defaults to "60 days (Recommended)": pick <strong>Never</strong>.</li>
-  <li>Meta: <strong>click Subscribe on your Page</strong> in Messenger → Instagram settings, or DM replies never arrive (no error anywhere).</li>
-  <li>DigitalOcean: the $6 server, never the $4 one.</li>
-</ul>
-<p class="lead">Stuck? Tell Claude what you see (a screenshot helps). <code>check my Chat Manager</code> points at the part that needs attention.</p>
+<h2 id="traps">11. Something not working?</h2>
+<p>First, say <code>check my Chat Manager</code> to Claude. It tests every part and tells you what needs fixing. If you'd rather look it up yourself, find what you're seeing and click through to the step that fixes it.</p>
+<div class="table-wrap"><table>
+  <tr><th>What you see</th><th>What to do</th></tr>
+  <tr><td>Comments show up but nothing happens after someone replies READY</td><td><a href="#connect-page">Subscribe your Page to the app</a></td></tr>
+  <tr><td>Nothing arrives from Instagram at all</td><td>Check that the app is <a href="#publish">published</a> and only <a href="#webhook-fields">comments and messages</a> are ticked</td></tr>
+  <tr><td>The bot worked, then stopped after about 2 months</td><td>Your Meta token expired: <a href="#token">make a new one set to Never</a></td></tr>
+  <tr><td>Meta says a permission is missing</td><td>Check that all <a href="#assets">three assets really saved</a>, then <a href="#token">the token's permissions</a></td></tr>
+  <tr><td>Meta won't let me publish the app</td><td>Fill in every field in <a href="#basic">App settings → Basic</a>, Terms of Service included</td></tr>
+  <tr><td>YouTube replies stop after 7 days</td><td><a href="#google-publish">Publish the Google app</a>, so it says In production</td></tr>
+  <tr><td>Google asks for verification</td><td>Remove the <a href="#google-logo">app logo</a>, and don't submit for verification</td></tr>
+  <tr><td>"Google hasn't verified this app"</td><td>That's expected: <a href="#google-signin">Advanced → Go to your app</a></td></tr>
+  <tr><td>My address doesn't open</td><td>Check the A record or DuckDNS name in <a href="#address">Your web address</a>. A new record can take up to 48 hours</td></tr>
+  <tr><td>The DigitalOcean token is refused</td><td>Make a new one with <a href="#digitalocean">Full Access</a></td></tr>
+  <tr><td>I can't find my dashboard</td><td>Go to <code>https://YOUR-ADDRESS/inbox</code>: see <a href="#dashboard">Open your dashboard</a></td></tr>
+  <tr><td>I closed the setup code page</td><td>Ask Claude: <code>show me my dashboard setup code</code></td></tr>
+</table></div>
+<p>Still stuck? Tell Claude what you see and share a screenshot, but cover any keys first. If Claude can't fix it, email <a href="mailto:customers@theambitiondepartment.com">customers@theambitiondepartment.com</a>.</p>
 </main>
 </body>
 </html>

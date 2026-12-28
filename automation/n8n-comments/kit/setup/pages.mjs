@@ -63,7 +63,7 @@ const terms = `<h1>Terms</h1>
 
 const home = `<h1>${esc(p.brand)}</h1>
 <p>This site sends the free resources ${name} offers on Instagram${handle}${on.youtube ? ' and YouTube' : ''}. Comment or message the keyword from a post to get yours.</p>
-<p><a href="/privacy">Privacy policy</a> · <a href="/terms">Terms</a> · <a href="mailto:${email}">${email}</a></p>
+<p><a href="${esc(p.privacyUrl || '/privacy')}">Privacy policy</a> · <a href="${esc(p.termsUrl || '/terms')}">Terms</a> · <a href="mailto:${email}">${email}</a></p>
 `;
 
 const dir = join(ROOT, 'config', 'pages');

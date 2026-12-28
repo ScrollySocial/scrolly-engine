@@ -10,8 +10,8 @@ answer.
 2. Say: **set up my Chat Manager**.
 
 Claude asks a few questions, then either clicks through the Meta, Google and DigitalOcean pages with you (in the
-Claude desktop app's side-panel browser, or Claude in Chrome) or opens the step-by-step guide (`guide/index.html`). You sign in, paste keys into a page on your own
-computer and press the approve buttons; Claude does the rest. Plan on about an hour.
+Claude desktop app's side-panel browser, or Claude in Chrome) or opens the step-by-step guide (`guide/index.html`). You sign in, paste keys into a small page Claude
+opens on your own computer and press the approve buttons; Claude does the rest. Plan on about an hour.
 
 ## What you need
 
@@ -20,6 +20,12 @@ computer and press the approve buttons; Claude does the rest. Plan on about an h
 - An Instagram Professional account (Creator or Business), a Facebook Page linked to it (a quiet one is fine; Meta
   passes DMs on through it) and a Facebook login for Meta's developer site.
 - Optional: a Google account with your YouTube channel, a free Apify account for TikTok, your email tool.
+
+## Open your dashboard
+
+Your dashboard is a private web page. Open it in any browser tab, on your computer or phone, at your Chat Manager
+address with `/inbox` on the end (for example `https://chat.yoursite.com/inbox`). Claude gives you the link during setup:
+bookmark it. Log in with the password you chose. It keeps running when the tab is closed.
 
 ## Later
 

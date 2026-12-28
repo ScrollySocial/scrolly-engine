@@ -3,6 +3,7 @@
 //   node setup/cm.mjs check-token          DigitalOcean token works, account can make a server
 //   node setup/cm.mjs create [region]      makes the $6 server (SSH key, Docker, firewall, swap)
 //   node setup/cm.mjs address              points yourname.duckdns.org at the server
+//   node setup/cm.mjs dns yoursite.com     which company manages this website's DNS
 //   node setup/cm.mjs env                  writes .secrets/server.env from .env.example + your keys
 //   node setup/cm.mjs install              uploads the kit, starts it, imports + publishes the workflow
 //   node setup/cm.mjs push-env             sends a changed .env (new key, DMs on, test mode off) and restarts
@@ -116,6 +117,23 @@ runcmd:
     }
   }
   say('FAILED', 'The server took more than 5 minutes to start. Check DigitalOcean → Droplets.');
+}
+
+// Where to add the A record. The website's host and its DNS company are often not the same, so look at the nameservers.
+const DNS_COMPANIES = [[/domaincontrol\.com|godaddy/, 'GoDaddy'], [/registrar-servers\.com|namecheap|web-hosting\.com/, 'Namecheap'], [/squarespace|googledomains\.com/, 'Squarespace'], [/wixdns\.net/, 'Wix'],
+  [/bluehost\.com/, 'Bluehost'], [/cloudflare\.com/, 'Cloudflare (set the record to "DNS only", grey cloud)'], [/dns-parking\.com|hostinger/, 'Hostinger'], [/siteground/, 'SiteGround'], [/ui-dns|1and1/, 'IONOS'],
+  [/dreamhost/, 'DreamHost'], [/hostgator/, 'HostGator'], [/wordpress\.com/, 'WordPress.com'], [/name\.com/, 'Name.com'], [/porkbun/, 'Porkbun']];
+async function dnsCompany() {
+  const { promises: dns } = await import('node:dns');
+  let d = String(args[0] || '').toLowerCase().replace(/^https?:\/\//, '').replace(/[/?#].*$/, '');
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d)) return say('NEEDS YOU', 'Give the website address: node setup/cm.mjs dns yoursite.com');
+  for (; d.includes('.'); d = d.slice(d.indexOf('.') + 1)) {
+    const ns = await dns.resolveNs(d).catch(() => []);
+    if (!ns.length) continue;
+    const who = DNS_COMPANIES.find(([re]) => ns.some((n) => re.test(n.toLowerCase())));
+    return say('OK', who ? `${d}: DNS is managed at ${who[1]}` : `${d}: DNS company not recognised, nameservers are ${ns.join(', ')}. Look those up to find the company`);
+  }
+  say('FAILED', 'No DNS found for that address. Check the spelling, or use a free DuckDNS address');
 }
 
 async function address() {
@@ -346,7 +364,7 @@ function set() {
   say('OK', `Saved ${args.map((a) => a.split('=')[0]).join(', ')}`);
 }
 
-const commands = { set, 'check-token': checkToken, create: () => create(args[0]), address, env: () => (buildEnv(), say('OK', 'Wrote .secrets/server.env')), install, 'push-env': pushEnv, 'push-config': pushConfig, check, update, backup, editor, 'delete-server': deleteServer };
+const commands = { set, 'check-token': checkToken, create: () => create(args[0]), address, dns: dnsCompany, env: () => (buildEnv(), say('OK', 'Wrote .secrets/server.env')), install, 'push-env': pushEnv, 'push-config': pushConfig, check, update, backup, editor, 'delete-server': deleteServer };
 if (!commands[cmd]) {
   console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//   ')).join('\n'));
   process.exit(cmd ? 1 : 0);

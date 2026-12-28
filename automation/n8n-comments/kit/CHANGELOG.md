@@ -1,5 +1,13 @@
 # Chat Manager changes
 
+## 1.3.1 (December 2026)
+- Setup now asks if you have your own website and uses it for your Chat Manager's address (with steps for GoDaddy,
+  Namecheap, Squarespace, Wix, Bluehost and Cloudflare). No website: you get a free address.
+- Claude can look up which company manages your website's DNS.
+- You can use your own website's privacy policy and terms.
+- Clearer guide: how keys work, how to open your dashboard in any browser tab, how to test the READY reply, and a
+  "Something not working?" list that links to each fix.
+
 ## 1.3.0 (December 2026)
 - Just ask: "I want to set up a new lead magnet with a new keyword". Claude helps with the freebie, writes the messages,
   picks the email list and saves the keyword switched off. It goes live after you've read the messages and said yes.
