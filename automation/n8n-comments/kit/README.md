@@ -23,6 +23,12 @@ computer and press the approve buttons; Claude does the rest. Plan on about an h
 
 ## Later
 
+You can just ask, in your own words. For example:
+
+- **I want to set up a new lead magnet with a new keyword**: Claude helps with the freebie, writes the messages and sets
+  up the keyword. You read every message before it's switched on.
+- **Do I have any important messages in my Chat Manager?**: Claude reads what's waiting and drafts replies for your OK.
+- **Change my signup page colors**, or ask for something new.
 - **update my Chat Manager**: after downloading a new version from My Account → Downloads on theambitiondepartment.com.
 - **check my Chat Manager**: tests every part and says what needs you.
 - **draft my comment replies**: Claude writes reply drafts on your plan; you approve them in your dashboard.

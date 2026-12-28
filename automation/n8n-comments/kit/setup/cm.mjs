@@ -305,8 +305,9 @@ async function update() {
   // New code only; config/ on the server (profile, pages, keywords, welcome) stays. New settings
   // in .env.example are added to the server's .env with their defaults; existing values are kept.
   sshOk(`cd ${s.remoteDir} && tar -xzf -`, codeArchive({ withConfig: false }), 'Uploading the new version');
+  // "up -d" alone leaves a running container on the old code when only its files changed, so restart them too.
   const example = readFileSync(join(ROOT, '.env.example'), 'utf8');
-  sshOk(`cd ${s.remoteDir} && cat > .env.example && touch .env && while IFS= read -r line; do case "$line" in [A-Z]*=*) k="\${line%%=*}"; grep -q "^$k=" .env || echo "$line" >> .env;; esac; done < .env.example && docker compose up -d`, example, 'Restarting with the new version');
+  sshOk(`cd ${s.remoteDir} && cat > .env.example && touch .env && while IFS= read -r line; do case "$line" in [A-Z]*=*) k="\${line%%=*}"; grep -q "^$k=" .env || echo "$line" >> .env;; esac; done < .env.example && docker compose up -d && docker compose restart inbox caddy`, example, 'Restarting with the new version');
   publishWorkflow();
   await waitFor('HTTPS', async () => (await fetch(`https://${h}/inbox/health`)).ok, 36);
   say('OK', 'Updated. Your keywords, inbox, email list, settings and keys were kept.');

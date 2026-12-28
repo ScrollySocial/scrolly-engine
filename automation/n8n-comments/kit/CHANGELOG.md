@@ -1,5 +1,14 @@
 # Chat Manager changes
 
+## 1.3.0 (December 2026)
+- Just ask: "I want to set up a new lead magnet with a new keyword". Claude helps with the freebie, writes the messages,
+  picks the email list and saves the keyword switched off. It goes live after you've read the messages and said yes.
+  Your other keywords aren't touched, and a copy of them is kept each time.
+- "Do I have any important messages in my Chat Manager?": Claude reads what's waiting, tells you what matters first and
+  offers to draft replies. You still approve every reply.
+- Clearer steps for changing colors, fonts and features after setup.
+- Fix: "update my Chat Manager" now restarts the dashboard, so the new version shows right away.
+
 ## 1.2.1 (December 2026)
 - Running it for clients: setup asks whether this copy is for you or a client, and a new README section covers one
   folder per client, hosting, access, updates and hand-over. Each server is now named after the Instagram handle, so
