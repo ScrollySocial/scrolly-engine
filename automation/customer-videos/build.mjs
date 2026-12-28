@@ -65,6 +65,13 @@ const ASK = `#root { position: absolute; inset: 0; font-family: "Jost", sans-ser
     .shot { position: absolute; left: 0; top: 60px; width: 1400px; height: 680px; overflow: hidden; background: #dfe4f0; } .shot img { position: absolute; width: 2420px; left: -510px; top: -496px; }
     .ring { position: absolute; left: 24px; width: 1352px; border: 6px solid #4da3ff; border-radius: 22px; }
     .draft { position: absolute; right: 60px; background: #0a1930; color: #fff; border-radius: 22px; padding: 18px 28px; font: 500 34px/1.3 "Jost", sans-serif; } .draft b { color: #a6cffc; }`;
+const FULL = `#root { position: absolute; inset: 0; font-family: "Jost", sans-serif; color: #0a1930; background: #dfe4f0; }
+    .line { position: absolute; left: 160px; right: 160px; top: 340px; text-align: center; font: 400 130px/1.05 "Instrument Serif", serif; }
+    .win { position: absolute; left: 120px; top: 150px; width: 1000px; background: #fff; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 70px rgba(10,25,48,.28); }
+    .bar { height: 60px; background: #c4defd; display: flex; align-items: center; gap: 12px; padding: 0 24px; }
+    .bar i { width: 17px; height: 17px; border-radius: 50%; background: #fff; display: block; } .win img { display: block; width: 1000px; }
+    .side { position: absolute; left: 1190px; top: 190px; width: 610px; } .title { font: 400 84px/1 "Instrument Serif", serif; }
+    .step { display: flex; align-items: center; gap: 20px; font: 500 40px/1.25 "Jost", sans-serif; margin-top: 30px; } .step i { flex: none; width: 50px; height: 50px; border-radius: 50%; background: #4da3ff; font: 700 28px/50px "Jost", sans-serif; text-align: center; }`;
 const askScene = (c, d) => {
   const at = (t) => (t - c.start).toFixed(2), chars = [...c.text], step = (c.typed[1] - c.typed[0]) / chars.length;
   const html = `    <div class="win"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div>
@@ -79,6 +86,11 @@ ${c.inbox.rings.map((r, i) => `    tl.fromTo("#${c.id}-r${i}", { opacity: 0 }, {
 };
 for (const c of v.cards) {
   const d = +(c.end - c.start).toFixed(2);
+  if (c.kind === 'full') { // full screen, any html: a big line, or a window with a real screenshot
+    writeFileSync(path.join(dir, `compositions/${c.id}.html`), comp(c.id, FULL, `    <div class="full" id="${c.id}-full">${c.html}</div>`,
+      `    tl.fromTo("#${c.id}-full", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0);
+${(c.late || []).map(([sel, at]) => `    tl.fromTo("${sel}", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, ${(at - c.start).toFixed(2)});`).join('\n')}
+    tl.set({}, {}, ${d});`)); continue; }
   if (c.kind === 'ask') { writeFileSync(path.join(dir, `compositions/${c.id}.html`), askScene(c, d)); continue; }
   writeFileSync(path.join(dir, `compositions/${c.id}.html`), comp(c.id, CARD, `    <div class="card" id="${c.id}-card">${c.html}</div>`,
     `    tl.fromTo("#${c.id}-card", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0);

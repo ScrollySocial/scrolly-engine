@@ -1,0 +1,24 @@
+<template>
+  <style>
+    @font-face { font-family: "Jost"; src: url("assets/fonts/jost.woff2") format("woff2"); font-weight: 400 700; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; font-family: "Jost", sans-serif; color: #0a1930; background: #dfe4f0; }
+    .line { position: absolute; left: 160px; right: 160px; top: 340px; text-align: center; font: 400 130px/1.05 "Instrument Serif", serif; }
+    .win { position: absolute; left: 120px; top: 150px; width: 1000px; background: #fff; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 70px rgba(10,25,48,.28); }
+    .bar { height: 60px; background: #c4defd; display: flex; align-items: center; gap: 12px; padding: 0 24px; }
+    .bar i { width: 17px; height: 17px; border-radius: 50%; background: #fff; display: block; } .win img { display: block; width: 1000px; }
+    .side { position: absolute; left: 1190px; top: 190px; width: 610px; } .title { font: 400 84px/1 "Instrument Serif", serif; }
+    .step { display: flex; align-items: center; gap: 20px; font: 500 40px/1.25 "Jost", sans-serif; margin-top: 30px; } .step i { flex: none; width: 50px; height: 50px; border-radius: 50%; background: #4da3ff; font: 700 28px/50px "Jost", sans-serif; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="tech" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div class="full" id="tech-full"><div class="line">Claude does the technical work.</div></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tech-full", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0);
+
+    tl.set({}, {}, 2.95);
+    window.__timelines["tech"] = tl;
+  </script>
+</template>

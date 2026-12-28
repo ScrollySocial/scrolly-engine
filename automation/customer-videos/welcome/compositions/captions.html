@@ -1,0 +1,335 @@
+<template>
+  <style>
+    @font-face { font-family: "Jost"; src: url("assets/fonts/jost.woff2") format("woff2"); font-weight: 400 700; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cg { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; opacity: 0; }
+    .cg span { display: inline-block; background: #fff; color: #0a1930; font: 600 46px/1.2 "Jost", sans-serif; padding: 14px 30px; border-radius: 18px; box-shadow: 0 6px 24px rgba(10,25,48,.18); white-space: nowrap; }
+    .cg b { position: relative; z-index: 0; isolation: isolate; font-weight: 700; }
+    .cg b::before { content: ""; position: absolute; z-index: -1; left: -8px; right: -8px; top: 39%; height: 42%; background: rgba(77,163,255,.5); border-radius: 10px 16px 12px 18px / 14px 10px 16px 12px; transform: rotate(-1.2deg); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div class="cg" id="cg0"><span>Hi,</span></div>
+    <div class="cg" id="cg1"><span>I'm Mercedes.</span></div>
+    <div class="cg" id="cg2"><span>Thank you so much for</span></div>
+    <div class="cg" id="cg3"><span>buying the Chat Manager.</span></div>
+    <div class="cg" id="cg4"><span>I've been using this for</span></div>
+    <div class="cg" id="cg5"><span>months now and I</span></div>
+    <div class="cg" id="cg6"><span>personally love it.</span></div>
+    <div class="cg" id="cg7"><span>Here is what you'll need</span></div>
+    <div class="cg" id="cg8"><span>to do next.</span></div>
+    <div class="cg" id="cg9"><span>So in order to go</span></div>
+    <div class="cg" id="cg10"><span>ahead and set up your</span></div>
+    <div class="cg" id="cg11"><span>own personal</span></div>
+    <div class="cg" id="cg12"><span>Chat Manager,</span></div>
+    <div class="cg" id="cg13"><span>you're going to need to</span></div>
+    <div class="cg" id="cg14"><span><b>download</b> the files that</span></div>
+    <div class="cg" id="cg15"><span>you purchased</span></div>
+    <div class="cg" id="cg16"><span>and you're going to want</span></div>
+    <div class="cg" id="cg17"><span>to <b>unzip</b> that folder.</span></div>
+    <div class="cg" id="cg18"><span>You can keep it in</span></div>
+    <div class="cg" id="cg19"><span>your downloads or you can</span></div>
+    <div class="cg" id="cg20"><span>save it in another</span></div>
+    <div class="cg" id="cg21"><span>location on your computer</span></div>
+    <div class="cg" id="cg22"><span>just remember where that</span></div>
+    <div class="cg" id="cg23"><span>location is.</span></div>
+    <div class="cg" id="cg24"><span>Then you're going to want</span></div>
+    <div class="cg" id="cg25"><span>to open <b>Claude</b> and go</span></div>
+    <div class="cg" id="cg26"><span>to the Claude Code tab on</span></div>
+    <div class="cg" id="cg27"><span>your desktop.</span></div>
+    <div class="cg" id="cg28"><span>You do need Claude Code.</span></div>
+    <div class="cg" id="cg29"><span>Once you're in the</span></div>
+    <div class="cg" id="cg30"><span>Claude Code tab,</span></div>
+    <div class="cg" id="cg31"><span>you will start a new</span></div>
+    <div class="cg" id="cg32"><span><b>project</b> and you're going</span></div>
+    <div class="cg" id="cg33"><span>to map it to that</span></div>
+    <div class="cg" id="cg34"><span>unzipped folder.</span></div>
+    <div class="cg" id="cg35"><span>So wherever it is that</span></div>
+    <div class="cg" id="cg36"><span>you saved,</span></div>
+    <div class="cg" id="cg37"><span>it could be in your</span></div>
+    <div class="cg" id="cg38"><span>downloads or it could be</span></div>
+    <div class="cg" id="cg39"><span>in that new location.</span></div>
+    <div class="cg" id="cg40"><span>Then once you have mapped</span></div>
+    <div class="cg" id="cg41"><span>the folder path,</span></div>
+    <div class="cg" id="cg42"><span>you're going to just type</span></div>
+    <div class="cg" id="cg43"><span>into <b>Claude</b>,</span></div>
+    <div class="cg" id="cg44"><span><b>Claude</b>,</span></div>
+    <div class="cg" id="cg45"><span>set up my Chat Manager</span></div>
+    <div class="cg" id="cg46"><span>and that is all it</span></div>
+    <div class="cg" id="cg47"><span>takes to get started.</span></div>
+    <div class="cg" id="cg48"><span><b>Claude</b> is going to do</span></div>
+    <div class="cg" id="cg49"><span>most of the work,</span></div>
+    <div class="cg" id="cg50"><span>but it does require you</span></div>
+    <div class="cg" id="cg51"><span>to do a couple of</span></div>
+    <div class="cg" id="cg52"><span>things in the setup</span></div>
+    <div class="cg" id="cg53"><span>process as a human.</span></div>
+    <div class="cg" id="cg54"><span>So <b>Claude</b> is going to</span></div>
+    <div class="cg" id="cg55"><span>initiate the</span></div>
+    <div class="cg" id="cg56"><span><b>questionnaire</b>.</span></div>
+    <div class="cg" id="cg57"><span>This is just simple</span></div>
+    <div class="cg" id="cg58"><span>questions like are there</span></div>
+    <div class="cg" id="cg59"><span>specific brand <b>colors</b></span></div>
+    <div class="cg" id="cg60"><span>that you want to</span></div>
+    <div class="cg" id="cg61"><span>customize your</span></div>
+    <div class="cg" id="cg62"><span>Chat Manager software</span></div>
+    <div class="cg" id="cg63"><span>with?</span></div>
+    <div class="cg" id="cg64"><span>What <b>platforms</b> do you</span></div>
+    <div class="cg" id="cg65"><span>plan on using?</span></div>
+    <div class="cg" id="cg66"><span>Do you want to connect</span></div>
+    <div class="cg" id="cg67"><span>to everything possible or</span></div>
+    <div class="cg" id="cg68"><span>just the ones that</span></div>
+    <div class="cg" id="cg69"><span>you use?</span></div>
+    <div class="cg" id="cg70"><span>And also what is your</span></div>
+    <div class="cg" id="cg71"><span><b>email</b> service provider?</span></div>
+    <div class="cg" id="cg72"><span>After that,</span></div>
+    <div class="cg" id="cg73"><span><b>Claude</b> is going to walk</span></div>
+    <div class="cg" id="cg74"><span>you through the</span></div>
+    <div class="cg" id="cg75"><span>setup process.</span></div>
+    <div class="cg" id="cg76"><span>This is where it</span></div>
+    <div class="cg" id="cg77"><span>gets technical,</span></div>
+    <div class="cg" id="cg78"><span>but remember <b>Claude</b> is</span></div>
+    <div class="cg" id="cg79"><span>there to do all the</span></div>
+    <div class="cg" id="cg80"><span>technical work for you.</span></div>
+    <div class="cg" id="cg81"><span>We just need for you</span></div>
+    <div class="cg" id="cg82"><span>to set up accounts if</span></div>
+    <div class="cg" id="cg83"><span>they're not already set</span></div>
+    <div class="cg" id="cg84"><span>up and then copy a</span></div>
+    <div class="cg" id="cg85"><span>few <b>secret</b> keys and</span></div>
+    <div class="cg" id="cg86"><span>passwords and also click</span></div>
+    <div class="cg" id="cg87"><span><b>approve</b> on a couple</span></div>
+    <div class="cg" id="cg88"><span>of steps.</span></div>
+    <div class="cg" id="cg89"><span>If you don't know what</span></div>
+    <div class="cg" id="cg90"><span>a <b>secret</b> key is,</span></div>
+    <div class="cg" id="cg91"><span>that just is a technical</span></div>
+    <div class="cg" id="cg92"><span>term for a very long</span></div>
+    <div class="cg" id="cg93"><span><b>password</b> string and like</span></div>
+    <div class="cg" id="cg94"><span>a <b>password</b>,</span></div>
+    <div class="cg" id="cg95"><span>you do not want to</span></div>
+    <div class="cg" id="cg96"><span>type that into your</span></div>
+    <div class="cg" id="cg97"><span>Claude Code chat.</span></div>
+    <div class="cg" id="cg98"><span>So you save it in</span></div>
+    <div class="cg" id="cg99"><span>a specified text file on</span></div>
+    <div class="cg" id="cg100"><span>your computer and <b>Claude</b></span></div>
+    <div class="cg" id="cg101"><span>walks you through that in</span></div>
+    <div class="cg" id="cg102"><span>the setup instructions.</span></div>
+    <div class="cg" id="cg103"><span>There's also a companion</span></div>
+    <div class="cg" id="cg104"><span>setup guide,</span></div>
+    <div class="cg" id="cg105"><span>which has <b>screenshots</b> as</span></div>
+    <div class="cg" id="cg106"><span>a helpful resource.</span></div>
+    <div class="cg" id="cg107"><span>Setup is going to take</span></div>
+    <div class="cg" id="cg108"><span>you just about an <b>hour</b></span></div>
+    <div class="cg" id="cg109"><span>and not all of that</span></div>
+    <div class="cg" id="cg110"><span>is active time,</span></div>
+    <div class="cg" id="cg111"><span>meaning you could work on</span></div>
+    <div class="cg" id="cg112"><span>something else</span></div>
+    <div class="cg" id="cg113"><span>on your computer while</span></div>
+    <div class="cg" id="cg114"><span>this is getting set up.</span></div>
+    <div class="cg" id="cg115"><span>But when <b>Claude</b> does get</span></div>
+    <div class="cg" id="cg116"><span><b>stuck</b> and it needs you</span></div>
+    <div class="cg" id="cg117"><span>for that human in the</span></div>
+    <div class="cg" id="cg118"><span>loop component,</span></div>
+    <div class="cg" id="cg119"><span>it is going to stop.</span></div>
+    <div class="cg" id="cg120"><span>So you do want to</span></div>
+    <div class="cg" id="cg121"><span>keep an eye on it.</span></div>
+    <div class="cg" id="cg122"><span>So really what you need</span></div>
+    <div class="cg" id="cg123"><span>to get started is you</span></div>
+    <div class="cg" id="cg124"><span>need your Instagram and</span></div>
+    <div class="cg" id="cg125"><span>Facebook login handy and</span></div>
+    <div class="cg" id="cg126"><span>you need to have your</span></div>
+    <div class="cg" id="cg127"><span>card <b>ready</b> to go ahead</span></div>
+    <div class="cg" id="cg128"><span>and set up your</span></div>
+    <div class="cg" id="cg129"><span>subscription on</span></div>
+    <div class="cg" id="cg130"><span>the server.</span></div>
+    <div class="cg" id="cg131"><span>That is the $6 a</span></div>
+    <div class="cg" id="cg132"><span>month fee and nothing is</span></div>
+    <div class="cg" id="cg133"><span>going to go live until</span></div>
+    <div class="cg" id="cg134"><span>you are <b>ready</b>.</span></div>
+    <div class="cg" id="cg135"><span>If you get <b>stuck</b> during</span></div>
+    <div class="cg" id="cg136"><span>this process,</span></div>
+    <div class="cg" id="cg137"><span>just tell <b>Claude</b> exactly</span></div>
+    <div class="cg" id="cg138"><span>where you're <b>stuck</b> and</span></div>
+    <div class="cg" id="cg139"><span>what you need help with</span></div>
+    <div class="cg" id="cg140"><span>because it is built in</span></div>
+    <div class="cg" id="cg141"><span>with a troubleshooting</span></div>
+    <div class="cg" id="cg142"><span>guide and references for</span></div>
+    <div class="cg" id="cg143"><span><b>Claude</b> to help.</span></div>
+    <div class="cg" id="cg144"><span>And remember,</span></div>
+    <div class="cg" id="cg145"><span>we also have a very</span></div>
+    <div class="cg" id="cg146"><span>specific customer only</span></div>
+    <div class="cg" id="cg147"><span><b>email</b> where as an option</span></div>
+    <div class="cg" id="cg148"><span>of last resort,</span></div>
+    <div class="cg" id="cg149"><span>you can let us know</span></div>
+    <div class="cg" id="cg150"><span>if something really is</span></div>
+    <div class="cg" id="cg151"><span>not working for you and</span></div>
+    <div class="cg" id="cg152"><span>we can review that</span></div>
+    <div class="cg" id="cg153"><span>for you.</span></div>
+    <div class="cg" id="cg154"><span>I wish you every success</span></div>
+    <div class="cg" id="cg155"><span>in growing your business</span></div>
+    <div class="cg" id="cg156"><span>and enjoy</span></div>
+    <div class="cg" id="cg157"><span>the Chat Manager.</span></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#cg0", { opacity: 1 }, 0.00); tl.set("#cg0", { opacity: 0 }, 0.55);
+    tl.set("#cg1", { opacity: 1 }, 0.55); tl.set("#cg1", { opacity: 0 }, 1.37);
+    tl.set("#cg2", { opacity: 1 }, 1.37); tl.set("#cg2", { opacity: 0 }, 2.31);
+    tl.set("#cg3", { opacity: 1 }, 2.31); tl.set("#cg3", { opacity: 0 }, 3.85);
+    tl.set("#cg4", { opacity: 1 }, 3.85); tl.set("#cg4", { opacity: 0 }, 4.85);
+    tl.set("#cg5", { opacity: 1 }, 4.85); tl.set("#cg5", { opacity: 0 }, 5.85);
+    tl.set("#cg6", { opacity: 1 }, 5.85); tl.set("#cg6", { opacity: 0 }, 7.19);
+    tl.set("#cg7", { opacity: 1 }, 7.19); tl.set("#cg7", { opacity: 0 }, 8.23);
+    tl.set("#cg8", { opacity: 1 }, 8.23); tl.set("#cg8", { opacity: 0 }, 9.50);
+    tl.set("#cg9", { opacity: 1 }, 9.59); tl.set("#cg9", { opacity: 0 }, 10.31);
+    tl.set("#cg10", { opacity: 1 }, 10.31); tl.set("#cg10", { opacity: 0 }, 11.55);
+    tl.set("#cg11", { opacity: 1 }, 11.55); tl.set("#cg11", { opacity: 0 }, 12.45);
+    tl.set("#cg12", { opacity: 1 }, 12.45); tl.set("#cg12", { opacity: 0 }, 13.62);
+    tl.set("#cg13", { opacity: 1 }, 13.67); tl.set("#cg13", { opacity: 0 }, 14.33);
+    tl.set("#cg14", { opacity: 1 }, 14.33); tl.set("#cg14", { opacity: 0 }, 15.35);
+    tl.set("#cg15", { opacity: 1 }, 15.35); tl.set("#cg15", { opacity: 0 }, 16.36);
+    tl.set("#cg16", { opacity: 1 }, 16.43); tl.set("#cg16", { opacity: 0 }, 17.75);
+    tl.set("#cg17", { opacity: 1 }, 17.75); tl.set("#cg17", { opacity: 0 }, 19.63);
+    tl.set("#cg18", { opacity: 1 }, 19.63); tl.set("#cg18", { opacity: 0 }, 20.47);
+    tl.set("#cg19", { opacity: 1 }, 20.47); tl.set("#cg19", { opacity: 0 }, 21.87);
+    tl.set("#cg20", { opacity: 1 }, 21.87); tl.set("#cg20", { opacity: 0 }, 23.01);
+    tl.set("#cg21", { opacity: 1 }, 23.01); tl.set("#cg21", { opacity: 0 }, 24.51);
+    tl.set("#cg22", { opacity: 1 }, 24.51); tl.set("#cg22", { opacity: 0 }, 26.35);
+    tl.set("#cg23", { opacity: 1 }, 26.35); tl.set("#cg23", { opacity: 0 }, 27.60);
+    tl.set("#cg24", { opacity: 1 }, 27.71); tl.set("#cg24", { opacity: 0 }, 28.85);
+    tl.set("#cg25", { opacity: 1 }, 28.85); tl.set("#cg25", { opacity: 0 }, 30.87);
+    tl.set("#cg26", { opacity: 1 }, 30.87); tl.set("#cg26", { opacity: 0 }, 32.87);
+    tl.set("#cg27", { opacity: 1 }, 32.87); tl.set("#cg27", { opacity: 0 }, 33.84);
+    tl.set("#cg28", { opacity: 1 }, 33.85); tl.set("#cg28", { opacity: 0 }, 35.55);
+    tl.set("#cg29", { opacity: 1 }, 35.55); tl.set("#cg29", { opacity: 0 }, 36.41);
+    tl.set("#cg30", { opacity: 1 }, 36.41); tl.set("#cg30", { opacity: 0 }, 37.73);
+    tl.set("#cg31", { opacity: 1 }, 37.73); tl.set("#cg31", { opacity: 0 }, 38.67);
+    tl.set("#cg32", { opacity: 1 }, 38.67); tl.set("#cg32", { opacity: 0 }, 40.43);
+    tl.set("#cg33", { opacity: 1 }, 40.43); tl.set("#cg33", { opacity: 0 }, 41.53);
+    tl.set("#cg34", { opacity: 1 }, 41.53); tl.set("#cg34", { opacity: 0 }, 43.32);
+    tl.set("#cg35", { opacity: 1 }, 43.49); tl.set("#cg35", { opacity: 0 }, 44.49);
+    tl.set("#cg36", { opacity: 1 }, 44.49); tl.set("#cg36", { opacity: 0 }, 45.19);
+    tl.set("#cg37", { opacity: 1 }, 45.19); tl.set("#cg37", { opacity: 0 }, 45.91);
+    tl.set("#cg38", { opacity: 1 }, 45.91); tl.set("#cg38", { opacity: 0 }, 47.01);
+    tl.set("#cg39", { opacity: 1 }, 47.01); tl.set("#cg39", { opacity: 0 }, 48.54);
+    tl.set("#cg40", { opacity: 1 }, 48.57); tl.set("#cg40", { opacity: 0 }, 50.75);
+    tl.set("#cg41", { opacity: 1 }, 50.75); tl.set("#cg41", { opacity: 0 }, 51.83);
+    tl.set("#cg42", { opacity: 1 }, 51.83); tl.set("#cg42", { opacity: 0 }, 52.87);
+    tl.set("#cg43", { opacity: 1 }, 52.87); tl.set("#cg43", { opacity: 0 }, 53.87);
+    tl.set("#cg44", { opacity: 1 }, 53.87); tl.set("#cg44", { opacity: 0 }, 54.19);
+    tl.set("#cg45", { opacity: 1 }, 54.19); tl.set("#cg45", { opacity: 0 }, 55.33);
+    tl.set("#cg46", { opacity: 1 }, 55.33); tl.set("#cg46", { opacity: 0 }, 56.63);
+    tl.set("#cg47", { opacity: 1 }, 56.63); tl.set("#cg47", { opacity: 0 }, 58.15);
+    tl.set("#cg48", { opacity: 1 }, 58.15); tl.set("#cg48", { opacity: 0 }, 59.03);
+    tl.set("#cg49", { opacity: 1 }, 59.03); tl.set("#cg49", { opacity: 0 }, 60.35);
+    tl.set("#cg50", { opacity: 1 }, 60.35); tl.set("#cg50", { opacity: 0 }, 61.53);
+    tl.set("#cg51", { opacity: 1 }, 61.53); tl.set("#cg51", { opacity: 0 }, 62.63);
+    tl.set("#cg52", { opacity: 1 }, 62.63); tl.set("#cg52", { opacity: 0 }, 63.79);
+    tl.set("#cg53", { opacity: 1 }, 63.79); tl.set("#cg53", { opacity: 0 }, 65.60);
+    tl.set("#cg54", { opacity: 1 }, 65.63); tl.set("#cg54", { opacity: 0 }, 66.53);
+    tl.set("#cg55", { opacity: 1 }, 66.53); tl.set("#cg55", { opacity: 0 }, 67.31);
+    tl.set("#cg56", { opacity: 1 }, 67.31); tl.set("#cg56", { opacity: 0 }, 68.26);
+    tl.set("#cg57", { opacity: 1 }, 68.27); tl.set("#cg57", { opacity: 0 }, 69.25);
+    tl.set("#cg58", { opacity: 1 }, 69.25); tl.set("#cg58", { opacity: 0 }, 70.31);
+    tl.set("#cg59", { opacity: 1 }, 70.31); tl.set("#cg59", { opacity: 0 }, 71.53);
+    tl.set("#cg60", { opacity: 1 }, 71.53); tl.set("#cg60", { opacity: 0 }, 72.45);
+    tl.set("#cg61", { opacity: 1 }, 72.45); tl.set("#cg61", { opacity: 0 }, 73.23);
+    tl.set("#cg62", { opacity: 1 }, 73.23); tl.set("#cg62", { opacity: 0 }, 74.65);
+    tl.set("#cg63", { opacity: 1 }, 74.65); tl.set("#cg63", { opacity: 0 }, 75.41);
+    tl.set("#cg64", { opacity: 1 }, 75.41); tl.set("#cg64", { opacity: 0 }, 76.71);
+    tl.set("#cg65", { opacity: 1 }, 76.71); tl.set("#cg65", { opacity: 0 }, 77.65);
+    tl.set("#cg66", { opacity: 1 }, 77.65); tl.set("#cg66", { opacity: 0 }, 78.37);
+    tl.set("#cg67", { opacity: 1 }, 78.37); tl.set("#cg67", { opacity: 0 }, 79.91);
+    tl.set("#cg68", { opacity: 1 }, 79.91); tl.set("#cg68", { opacity: 0 }, 80.69);
+    tl.set("#cg69", { opacity: 1 }, 80.69); tl.set("#cg69", { opacity: 0 }, 81.68);
+    tl.set("#cg70", { opacity: 1 }, 81.87); tl.set("#cg70", { opacity: 0 }, 82.79);
+    tl.set("#cg71", { opacity: 1 }, 82.79); tl.set("#cg71", { opacity: 0 }, 84.37);
+    tl.set("#cg72", { opacity: 1 }, 84.37); tl.set("#cg72", { opacity: 0 }, 85.25);
+    tl.set("#cg73", { opacity: 1 }, 85.25); tl.set("#cg73", { opacity: 0 }, 86.17);
+    tl.set("#cg74", { opacity: 1 }, 86.17); tl.set("#cg74", { opacity: 0 }, 87.09);
+    tl.set("#cg75", { opacity: 1 }, 87.09); tl.set("#cg75", { opacity: 0 }, 88.30);
+    tl.set("#cg76", { opacity: 1 }, 88.49); tl.set("#cg76", { opacity: 0 }, 89.09);
+    tl.set("#cg77", { opacity: 1 }, 89.09); tl.set("#cg77", { opacity: 0 }, 89.97);
+    tl.set("#cg78", { opacity: 1 }, 89.97); tl.set("#cg78", { opacity: 0 }, 91.01);
+    tl.set("#cg79", { opacity: 1 }, 91.01); tl.set("#cg79", { opacity: 0 }, 91.91);
+    tl.set("#cg80", { opacity: 1 }, 91.91); tl.set("#cg80", { opacity: 0 }, 93.51);
+    tl.set("#cg81", { opacity: 1 }, 93.51); tl.set("#cg81", { opacity: 0 }, 94.37);
+    tl.set("#cg82", { opacity: 1 }, 94.37); tl.set("#cg82", { opacity: 0 }, 96.35);
+    tl.set("#cg83", { opacity: 1 }, 96.35); tl.set("#cg83", { opacity: 0 }, 97.17);
+    tl.set("#cg84", { opacity: 1 }, 97.17); tl.set("#cg84", { opacity: 0 }, 98.67);
+    tl.set("#cg85", { opacity: 1 }, 98.67); tl.set("#cg85", { opacity: 0 }, 100.35);
+    tl.set("#cg86", { opacity: 1 }, 100.35); tl.set("#cg86", { opacity: 0 }, 102.41);
+    tl.set("#cg87", { opacity: 1 }, 102.41); tl.set("#cg87", { opacity: 0 }, 103.17);
+    tl.set("#cg88", { opacity: 1 }, 103.17); tl.set("#cg88", { opacity: 0 }, 103.97);
+    tl.set("#cg89", { opacity: 1 }, 103.97); tl.set("#cg89", { opacity: 0 }, 104.59);
+    tl.set("#cg90", { opacity: 1 }, 104.59); tl.set("#cg90", { opacity: 0 }, 105.55);
+    tl.set("#cg91", { opacity: 1 }, 105.55); tl.set("#cg91", { opacity: 0 }, 107.13);
+    tl.set("#cg92", { opacity: 1 }, 107.13); tl.set("#cg92", { opacity: 0 }, 109.03);
+    tl.set("#cg93", { opacity: 1 }, 109.03); tl.set("#cg93", { opacity: 0 }, 111.23);
+    tl.set("#cg94", { opacity: 1 }, 111.23); tl.set("#cg94", { opacity: 0 }, 111.79);
+    tl.set("#cg95", { opacity: 1 }, 111.79); tl.set("#cg95", { opacity: 0 }, 112.71);
+    tl.set("#cg96", { opacity: 1 }, 112.71); tl.set("#cg96", { opacity: 0 }, 113.63);
+    tl.set("#cg97", { opacity: 1 }, 113.63); tl.set("#cg97", { opacity: 0 }, 114.81);
+    tl.set("#cg98", { opacity: 1 }, 114.81); tl.set("#cg98", { opacity: 0 }, 115.99);
+    tl.set("#cg99", { opacity: 1 }, 115.99); tl.set("#cg99", { opacity: 0 }, 118.79);
+    tl.set("#cg100", { opacity: 1 }, 118.79); tl.set("#cg100", { opacity: 0 }, 120.11);
+    tl.set("#cg101", { opacity: 1 }, 120.11); tl.set("#cg101", { opacity: 0 }, 121.31);
+    tl.set("#cg102", { opacity: 1 }, 121.31); tl.set("#cg102", { opacity: 0 }, 122.92);
+    tl.set("#cg103", { opacity: 1 }, 122.99); tl.set("#cg103", { opacity: 0 }, 124.67);
+    tl.set("#cg104", { opacity: 1 }, 124.67); tl.set("#cg104", { opacity: 0 }, 125.71);
+    tl.set("#cg105", { opacity: 1 }, 125.71); tl.set("#cg105", { opacity: 0 }, 127.75);
+    tl.set("#cg106", { opacity: 1 }, 127.75); tl.set("#cg106", { opacity: 0 }, 129.25);
+    tl.set("#cg107", { opacity: 1 }, 129.25); tl.set("#cg107", { opacity: 0 }, 130.35);
+    tl.set("#cg108", { opacity: 1 }, 130.35); tl.set("#cg108", { opacity: 0 }, 131.75);
+    tl.set("#cg109", { opacity: 1 }, 131.75); tl.set("#cg109", { opacity: 0 }, 133.33);
+    tl.set("#cg110", { opacity: 1 }, 133.33); tl.set("#cg110", { opacity: 0 }, 134.89);
+    tl.set("#cg111", { opacity: 1 }, 134.89); tl.set("#cg111", { opacity: 0 }, 136.33);
+    tl.set("#cg112", { opacity: 1 }, 136.33); tl.set("#cg112", { opacity: 0 }, 137.54);
+    tl.set("#cg113", { opacity: 1 }, 137.65); tl.set("#cg113", { opacity: 0 }, 139.07);
+    tl.set("#cg114", { opacity: 1 }, 139.07); tl.set("#cg114", { opacity: 0 }, 140.73);
+    tl.set("#cg115", { opacity: 1 }, 140.73); tl.set("#cg115", { opacity: 0 }, 141.89);
+    tl.set("#cg116", { opacity: 1 }, 141.89); tl.set("#cg116", { opacity: 0 }, 143.17);
+    tl.set("#cg117", { opacity: 1 }, 143.17); tl.set("#cg117", { opacity: 0 }, 144.35);
+    tl.set("#cg118", { opacity: 1 }, 144.35); tl.set("#cg118", { opacity: 0 }, 145.23);
+    tl.set("#cg119", { opacity: 1 }, 145.23); tl.set("#cg119", { opacity: 0 }, 146.91);
+    tl.set("#cg120", { opacity: 1 }, 146.91); tl.set("#cg120", { opacity: 0 }, 147.63);
+    tl.set("#cg121", { opacity: 1 }, 147.63); tl.set("#cg121", { opacity: 0 }, 149.16);
+    tl.set("#cg122", { opacity: 1 }, 149.47); tl.set("#cg122", { opacity: 0 }, 150.47);
+    tl.set("#cg123", { opacity: 1 }, 150.47); tl.set("#cg123", { opacity: 0 }, 151.47);
+    tl.set("#cg124", { opacity: 1 }, 151.47); tl.set("#cg124", { opacity: 0 }, 152.89);
+    tl.set("#cg125", { opacity: 1 }, 152.89); tl.set("#cg125", { opacity: 0 }, 154.95);
+    tl.set("#cg126", { opacity: 1 }, 154.95); tl.set("#cg126", { opacity: 0 }, 156.09);
+    tl.set("#cg127", { opacity: 1 }, 156.09); tl.set("#cg127", { opacity: 0 }, 157.33);
+    tl.set("#cg128", { opacity: 1 }, 157.33); tl.set("#cg128", { opacity: 0 }, 158.37);
+    tl.set("#cg129", { opacity: 1 }, 158.37); tl.set("#cg129", { opacity: 0 }, 159.41);
+    tl.set("#cg130", { opacity: 1 }, 159.41); tl.set("#cg130", { opacity: 0 }, 159.97);
+    tl.set("#cg131", { opacity: 1 }, 159.97); tl.set("#cg131", { opacity: 0 }, 161.61);
+    tl.set("#cg132", { opacity: 1 }, 161.61); tl.set("#cg132", { opacity: 0 }, 163.55);
+    tl.set("#cg133", { opacity: 1 }, 163.55); tl.set("#cg133", { opacity: 0 }, 164.57);
+    tl.set("#cg134", { opacity: 1 }, 164.57); tl.set("#cg134", { opacity: 0 }, 165.41);
+    tl.set("#cg135", { opacity: 1 }, 165.41); tl.set("#cg135", { opacity: 0 }, 166.63);
+    tl.set("#cg136", { opacity: 1 }, 166.63); tl.set("#cg136", { opacity: 0 }, 167.21);
+    tl.set("#cg137", { opacity: 1 }, 167.21); tl.set("#cg137", { opacity: 0 }, 168.85);
+    tl.set("#cg138", { opacity: 1 }, 168.85); tl.set("#cg138", { opacity: 0 }, 169.79);
+    tl.set("#cg139", { opacity: 1 }, 169.79); tl.set("#cg139", { opacity: 0 }, 170.61);
+    tl.set("#cg140", { opacity: 1 }, 170.61); tl.set("#cg140", { opacity: 0 }, 171.95);
+    tl.set("#cg141", { opacity: 1 }, 171.95); tl.set("#cg141", { opacity: 0 }, 172.79);
+    tl.set("#cg142", { opacity: 1 }, 172.79); tl.set("#cg142", { opacity: 0 }, 174.89);
+    tl.set("#cg143", { opacity: 1 }, 174.89); tl.set("#cg143", { opacity: 0 }, 175.83);
+    tl.set("#cg144", { opacity: 1 }, 175.83); tl.set("#cg144", { opacity: 0 }, 176.43);
+    tl.set("#cg145", { opacity: 1 }, 176.43); tl.set("#cg145", { opacity: 0 }, 178.01);
+    tl.set("#cg146", { opacity: 1 }, 178.01); tl.set("#cg146", { opacity: 0 }, 179.79);
+    tl.set("#cg147", { opacity: 1 }, 179.79); tl.set("#cg147", { opacity: 0 }, 182.03);
+    tl.set("#cg148", { opacity: 1 }, 182.03); tl.set("#cg148", { opacity: 0 }, 183.05);
+    tl.set("#cg149", { opacity: 1 }, 183.05); tl.set("#cg149", { opacity: 0 }, 183.87);
+    tl.set("#cg150", { opacity: 1 }, 183.87); tl.set("#cg150", { opacity: 0 }, 185.59);
+    tl.set("#cg151", { opacity: 1 }, 185.59); tl.set("#cg151", { opacity: 0 }, 186.89);
+    tl.set("#cg152", { opacity: 1 }, 186.89); tl.set("#cg152", { opacity: 0 }, 188.21);
+    tl.set("#cg153", { opacity: 1 }, 188.21); tl.set("#cg153", { opacity: 0 }, 188.67);
+    tl.set("#cg154", { opacity: 1 }, 188.67); tl.set("#cg154", { opacity: 0 }, 189.99);
+    tl.set("#cg155", { opacity: 1 }, 189.99); tl.set("#cg155", { opacity: 0 }, 191.11);
+    tl.set("#cg156", { opacity: 1 }, 191.11); tl.set("#cg156", { opacity: 0 }, 191.79);
+    tl.set("#cg157", { opacity: 1 }, 191.79); tl.set("#cg157", { opacity: 0 }, 192.94);
+    tl.set({}, {}, 193);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

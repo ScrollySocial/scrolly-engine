@@ -1,0 +1,268 @@
+{
+ "duration": 193,
+ "fixes": [
+  [
+   "chat manager",
+   "Chat Manager"
+  ],
+  [
+   "claude code",
+   "Claude Code"
+  ],
+  [
+   "just to remember",
+   "just remember"
+  ]
+ ],
+ "highlight": [
+  "download",
+  "unzip",
+  "claude",
+  "project",
+  "questionnaire",
+  "approve",
+  "password",
+  "screenshots",
+  "hour",
+  "ready",
+  "email",
+  "secret",
+  "colors",
+  "platforms",
+  "stuck"
+ ],
+ "cards": [
+  {
+   "id": "hello",
+   "start": 2.2,
+   "end": 7.1,
+   "html": "<div class=\"title\">Welcome!</div><div class=\"lab\">Here’s how to get your Chat Manager set up.</div>",
+   "late": []
+  },
+  {
+   "id": "files",
+   "start": 14.0,
+   "end": 27.3,
+   "html": "<div class=\"title\">First, your files</div><div class=\"step\" id=\"files1\"><i>1</i><span>Download them</span></div><div class=\"step\" id=\"files2\"><i>2</i><span>Unzip the folder</span></div><div class=\"step\" id=\"files3\"><i>3</i><span>Remember where you saved it</span></div>",
+   "late": [
+    [
+     "#files1",
+     14.5
+    ],
+    [
+     "#files2",
+     18.0
+    ],
+    [
+     "#files3",
+     25.2
+    ]
+   ]
+  },
+  {
+   "id": "open",
+   "start": 28.4,
+   "end": 43.0,
+   "html": "<div class=\"title\">Then, open Claude</div><div class=\"step\" id=\"open1\"><i>1</i><span>Go to the Claude Code tab</span></div><div class=\"step\" id=\"open2\"><i>2</i><span>Start a new project</span></div><div class=\"step\" id=\"open3\"><i>3</i><span>Choose your unzipped folder</span></div>",
+   "late": [
+    [
+     "#open1",
+     30.6
+    ],
+    [
+     "#open2",
+     37.9
+    ],
+    [
+     "#open3",
+     40.7
+    ]
+   ]
+  },
+  {
+   "id": "ask",
+   "kind": "ask",
+   "start": 52.4,
+   "end": 58.0,
+   "text": "Claude, set up my Chat Manager",
+   "typed": [
+    53.4,
+    55.3
+   ]
+  },
+  {
+   "id": "asks",
+   "start": 67.7,
+   "end": 84.0,
+   "html": "<div class=\"title\">Claude asks you</div><div class=\"step\" id=\"asks1\"><i>?</i><span>Your brand colors</span></div><div class=\"step\" id=\"asks2\"><i>?</i><span>Which platforms you use</span></div><div class=\"step\" id=\"asks3\"><i>?</i><span>Your email service</span></div>",
+   "late": [
+    [
+     "#asks1",
+     70.8
+    ],
+    [
+     "#asks2",
+     75.7
+    ],
+    [
+     "#asks3",
+     82.5
+    ]
+   ]
+  },
+  {
+   "id": "tech",
+   "kind": "full",
+   "start": 90.45,
+   "end": 93.4,
+   "html": "<div class=\"line\">Claude does the technical work.</div>"
+  },
+  {
+   "id": "part",
+   "start": 93.75,
+   "end": 103.9,
+   "html": "<div class=\"title\">Your part</div><div class=\"step\" id=\"part1\"><i>✓</i><span>Set up any accounts you don’t have</span></div><div class=\"step\" id=\"part2\"><i>✓</i><span>Copy a few keys</span></div><div class=\"step\" id=\"part3\"><i>✓</i><span>Click approve</span></div>",
+   "late": [
+    [
+     "#part1",
+     94.9
+    ],
+    [
+     "#part2",
+     98.2
+    ],
+    [
+     "#part3",
+     102.1
+    ]
+   ]
+  },
+  {
+   "id": "key",
+   "start": 104.4,
+   "end": 114.6,
+   "html": "<div class=\"title\">What’s a key?</div><div class=\"lab\" id=\"k1\">A very long password.</div><div class=\"pill\" id=\"k2\">Never paste it into the chat</div>",
+   "late": [
+    [
+     "#k1",
+     108.0
+    ],
+    [
+     "#k2",
+     112.0
+    ]
+   ]
+  },
+  {
+   "id": "page",
+   "kind": "full",
+   "start": 114.85,
+   "end": 122.6,
+   "html": "<div class=\"win\"><div class=\"bar\"><i></i><i></i><i></i></div><img src=\"assets/keys.png\" alt=\"\" /></div><div class=\"side\"><div class=\"title\">Claude opens this page for you</div><div class=\"step\" id=\"p1\"><i>1</i><span>Paste your key</span></div><div class=\"step\" id=\"p2\"><i>2</i><span>Click Save</span></div><div class=\"step\" id=\"p3\"><i>3</i><span>It saves the file for you</span></div></div>",
+   "late": [
+    [
+     "#p1",
+     115.4
+    ],
+    [
+     "#p2",
+     116.4
+    ],
+    [
+     "#p3",
+     117.6
+    ]
+   ]
+  },
+  {
+   "id": "guide",
+   "start": 123.3,
+   "end": 129.0,
+   "html": "<div class=\"title\">Your setup guide</div><div class=\"lab\">Step by step, with screenshots. It’s in the folder you unzipped.</div>",
+   "late": []
+  },
+  {
+   "id": "hour",
+   "start": 129.9,
+   "end": 148.9,
+   "html": "<div class=\"title\">About an hour</div><div class=\"lab\" id=\"h1\">You can do other things while Claude works.</div><div class=\"pill\" id=\"h2\">Check back: Claude stops when it needs you</div>",
+   "late": [
+    [
+     "#h1",
+     134.9
+    ],
+    [
+     "#h2",
+     145.3
+    ]
+   ]
+  },
+  {
+   "id": "need",
+   "start": 150.0,
+   "end": 162.6,
+   "html": "<div class=\"title\">Have these ready</div><div class=\"step\" id=\"need1\"><i>✓</i><span>Instagram and Facebook logins</span></div><div class=\"step\" id=\"need2\"><i>✓</i><span>A card for the $6 a month server</span></div><div class=\"step\" id=\"need3\"><i>✓</i><span>A paid Claude plan</span></div><div class=\"pill\" id=\"n4\">Your Instagram needs to be Professional, with a Facebook Page linked</div>",
+   "late": [
+    [
+     "#need1",
+     151.7
+    ],
+    [
+     "#need2",
+     155.8
+    ],
+    [
+     "#need3",
+     159.0
+    ],
+    [
+     "#n4",
+     160.3
+    ]
+   ]
+  },
+  {
+   "id": "live",
+   "start": 162.95,
+   "end": 165.6,
+   "html": "<div class=\"title\">You’re in charge</div><div class=\"lab\">Nothing goes live until you’re ready.</div>",
+   "late": []
+  },
+  {
+   "id": "stuck",
+   "start": 166.0,
+   "end": 175.6,
+   "html": "<div class=\"title\">Stuck? Tell Claude</div><div class=\"step\" id=\"stuck1\"><i>✓</i><span>Exactly where you’re stuck</span></div><div class=\"step\" id=\"stuck2\"><i>✓</i><span>What you need help with</span></div>",
+   "late": [
+    [
+     "#stuck1",
+     168.3
+    ],
+    [
+     "#stuck2",
+     169.7
+    ]
+   ]
+  },
+  {
+   "id": "mail",
+   "start": 177.0,
+   "end": 188.5,
+   "html": "<div class=\"title\">Still stuck?</div><div class=\"lab\">As a last resort, email us:</div><div class=\"url\" id=\"m1\">customers@<br>theambitiondepartment.com</div>",
+   "late": [
+    [
+     "#m1",
+     178.5
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "start": 189.2,
+   "end": 193,
+   "html": "<div class=\"title\">Enjoy your Chat Manager!</div>",
+   "late": [],
+   "hold": true
+  }
+ ]
+}

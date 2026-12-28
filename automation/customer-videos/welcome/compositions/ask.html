@@ -1,0 +1,57 @@
+<template>
+  <style>
+    @font-face { font-family: "Jost"; src: url("assets/fonts/jost.woff2") format("woff2"); font-weight: 400 700; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; font-family: "Jost", sans-serif; color: #0a1930; background: #dfe4f0; }
+    .win { position: absolute; left: 260px; top: 130px; width: 1400px; height: 740px; background: #fff; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 70px rgba(10,25,48,.28); }
+    .bar { height: 60px; background: #c4defd; display: flex; align-items: center; gap: 12px; padding: 0 24px; }
+    .bar i { width: 17px; height: 17px; border-radius: 50%; background: #fff; display: block; } .bar span { margin-left: 16px; font: 500 26px "Jost", sans-serif; }
+    .hello { position: absolute; left: 0; right: 0; top: 190px; text-align: center; font: 400 84px/1.05 "Instrument Serif", serif; }
+    .prompt { position: absolute; left: 90px; right: 90px; top: 380px; min-height: 210px; border: 3px solid #4da3ff; border-radius: 26px; padding: 34px 40px; font: 500 50px/1.3 "Jost", sans-serif; }
+    .k { opacity: 0; }
+    .shot { position: absolute; left: 0; top: 60px; width: 1400px; height: 680px; overflow: hidden; background: #dfe4f0; } .shot img { position: absolute; width: 2420px; left: -510px; top: -496px; }
+    .ring { position: absolute; left: 24px; width: 1352px; border: 6px solid #4da3ff; border-radius: 22px; }
+    .draft { position: absolute; right: 60px; background: #0a1930; color: #fff; border-radius: 22px; padding: 18px 28px; font: 500 34px/1.3 "Jost", sans-serif; } .draft b { color: #a6cffc; }
+  </style>
+  <div id="root" data-composition-id="ask" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div>
+      <div class="hello">What do you want to do?</div><div class="prompt"><span class="k" id="ask-k0">C</span><span class="k" id="ask-k1">l</span><span class="k" id="ask-k2">a</span><span class="k" id="ask-k3">u</span><span class="k" id="ask-k4">d</span><span class="k" id="ask-k5">e</span><span class="k" id="ask-k6">,</span><span class="k" id="ask-k7"> </span><span class="k" id="ask-k8">s</span><span class="k" id="ask-k9">e</span><span class="k" id="ask-k10">t</span><span class="k" id="ask-k11"> </span><span class="k" id="ask-k12">u</span><span class="k" id="ask-k13">p</span><span class="k" id="ask-k14"> </span><span class="k" id="ask-k15">m</span><span class="k" id="ask-k16">y</span><span class="k" id="ask-k17"> </span><span class="k" id="ask-k18">C</span><span class="k" id="ask-k19">h</span><span class="k" id="ask-k20">a</span><span class="k" id="ask-k21">t</span><span class="k" id="ask-k22"> </span><span class="k" id="ask-k23">M</span><span class="k" id="ask-k24">a</span><span class="k" id="ask-k25">n</span><span class="k" id="ask-k26">a</span><span class="k" id="ask-k27">g</span><span class="k" id="ask-k28">e</span><span class="k" id="ask-k29">r</span></div></div>
+
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#ask-k0", { opacity: 1 }, 1.000);
+    tl.set("#ask-k1", { opacity: 1 }, 1.063);
+    tl.set("#ask-k2", { opacity: 1 }, 1.127);
+    tl.set("#ask-k3", { opacity: 1 }, 1.190);
+    tl.set("#ask-k4", { opacity: 1 }, 1.253);
+    tl.set("#ask-k5", { opacity: 1 }, 1.317);
+    tl.set("#ask-k6", { opacity: 1 }, 1.380);
+    tl.set("#ask-k7", { opacity: 1 }, 1.443);
+    tl.set("#ask-k8", { opacity: 1 }, 1.507);
+    tl.set("#ask-k9", { opacity: 1 }, 1.570);
+    tl.set("#ask-k10", { opacity: 1 }, 1.633);
+    tl.set("#ask-k11", { opacity: 1 }, 1.697);
+    tl.set("#ask-k12", { opacity: 1 }, 1.760);
+    tl.set("#ask-k13", { opacity: 1 }, 1.823);
+    tl.set("#ask-k14", { opacity: 1 }, 1.887);
+    tl.set("#ask-k15", { opacity: 1 }, 1.950);
+    tl.set("#ask-k16", { opacity: 1 }, 2.013);
+    tl.set("#ask-k17", { opacity: 1 }, 2.077);
+    tl.set("#ask-k18", { opacity: 1 }, 2.140);
+    tl.set("#ask-k19", { opacity: 1 }, 2.203);
+    tl.set("#ask-k20", { opacity: 1 }, 2.267);
+    tl.set("#ask-k21", { opacity: 1 }, 2.330);
+    tl.set("#ask-k22", { opacity: 1 }, 2.393);
+    tl.set("#ask-k23", { opacity: 1 }, 2.457);
+    tl.set("#ask-k24", { opacity: 1 }, 2.520);
+    tl.set("#ask-k25", { opacity: 1 }, 2.583);
+    tl.set("#ask-k26", { opacity: 1 }, 2.647);
+    tl.set("#ask-k27", { opacity: 1 }, 2.710);
+    tl.set("#ask-k28", { opacity: 1 }, 2.773);
+    tl.set("#ask-k29", { opacity: 1 }, 2.837);
+    tl.set({}, {}, 5.6);
+    window.__timelines["ask"] = tl;
+  </script>
+</template>
