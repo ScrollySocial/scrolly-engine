@@ -1,12 +1,22 @@
 // Chat Manager affiliate pages (2026-11-02): sign-up 2090, account 2091, terms 2092. SliceWP free renders the forms
 // and the account dashboard from its shortcodes. Same restrained reading layout as pages/legal.mjs.
 // Copy source: vault products/chat-manager/affiliate-launch-copy.md (decisions in affiliate-program.md).
+import fs from 'fs';
 import { s3shell } from '../lib.mjs';
 
 const CSS = `
 .s3 .af-h1{font-size:var(--s3-fs-h2)!important;line-height:1.02!important;letter-spacing:-.035em!important}
 .s3 .af-head .s3-lede{margin-top:22px}
 .s3 .af-body{margin-top:clamp(40px,5vw,64px)}
+.s3 .af-video{position:relative;margin:clamp(32px,4vw,48px) 0 0;border-radius:18px;overflow:hidden;background:var(--s3-navy)}
+.s3 .af-video video{display:block;width:100%;aspect-ratio:16/9}
+.s3 .af-video .af-play{position:absolute;left:50%;top:74%;margin:-38px 0 0 -38px;width:76px;height:76px;padding:0;border:0;border-radius:50%;background:var(--s3-sky);color:var(--s3-navy);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s}
+.s3 .af-video .af-play:hover{background:var(--s3-navy);color:#fff}
+.s3 .af-video .af-play:focus-visible{outline:3px solid var(--s3-navy);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.s3 .af-video .af-play[hidden]{display:none}
+.s3 .af-video .af-play svg{width:30px;height:30px;margin-left:5px}
+@media(max-width:600px){.s3 .af-video .af-play{width:56px;height:56px;margin:-28px 0 0 -28px}.s3 .af-video .af-play svg{width:22px;height:22px;margin-left:4px}}
+.s3 .af-video+.af-body{margin-top:0}
 .s3 .af-body table{width:100%;border-collapse:collapse;margin:16px 0 8px}
 .s3 .af-body th,.s3 .af-body td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--s3-line)}
 .s3 .af-form{margin-top:clamp(40px,5vw,64px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--s3-line)}
@@ -29,6 +39,12 @@ const CSS = `
 // The US taxpayer question is ours too: its answer is written into the hidden promotion box, which SliceWP saves, so it shows
 // under "How will you promote us?" on the affiliate's page in SliceWP.
 const SCRIPT = `(function(){
+var v=document.getElementById('af-video'),b=document.getElementById('af-play');if(!v||!b){return;}
+v.removeAttribute('controls');b.hidden=false;
+b.addEventListener('click',function(){v.controls=true;v.focus();v.play();});
+v.addEventListener('play',function(){b.hidden=true;v.controls=true;});
+})();
+(function(){
 var d=document,l=d.querySelector('label[for="slicewp-payment-email"]');if(l){l.firstChild.nodeValue='PayPal email ';}
 var a=d.querySelector('input[name="slicewp_action"][value="register_affiliate"]');if(!a){return;}
 var b=a.form.querySelector('button[type="submit"]');if(b){b.textContent='Apply';b.classList.add('s3-btn');}
@@ -57,7 +73,13 @@ const payoutRows = MONTHS.map((m, i) => `<tr><td>${m}</td><td>${MONTHS[(i + 2) %
 const head = (h1, lede) => `<header class="af-head"><h1 class="af-h1">${h1}</h1><p class="s3-lede">${lede}</p></header>`;
 const wrap = (inner) => `<article class="af s3-sec tight"><div class="s3-read">${inner}</div></article>`;
 
+// Mercedes's affiliate video (automation/customer-videos/affiliate, captions are in the picture). It says "$50" and "about $15 a sale":
+// she re-films it when the intro price ends. media-map.json keys below; the smaller web copy is renders/affiliate-program-web.mp4.
+const MEDIA = JSON.parse(fs.readFileSync(new URL('../media-map.json', import.meta.url), 'utf8'));
+const video = `<figure class="af-video"><video id="af-video" src="${MEDIA['affiliate-program.mp4']?.url || '../assets/affiliate-program.mp4'}" poster="${MEDIA['affiliate-video-cover.webp']?.url || '../assets/affiliate-video-cover.webp'}" controls preload="none" playsinline aria-label="How the affiliate program works, 1 minute 14 seconds, with captions"></video><button id="af-play" class="af-play" type="button" aria-label="Play the video" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></button></figure>`;
+
 const signup = wrap(`${head('Earn with Chat Manager', 'Already using Chat Manager? Share it, or anything else in the shop except merch, and earn 30% of every order placed within 30 days of a click on your link.')}
+${video}
 <div class="s3-prose af-body">
 <h2>How it works</h2>
 <table><thead><tr><th>What they buy</th><th>You earn</th></tr></thead>
