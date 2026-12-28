@@ -1,7 +1,7 @@
 // Puts the current Chat Manager kit zip and the customer videos on product 1764 (WooCommerce → My Account → Downloads).
 //   node chat-manager-downloads.mjs         shows what customers have now and what they'd get (changes nothing)
 //   node chat-manager-downloads.mjs --go    uploads and switches the downloads over
-//   ... --go --media 2391,2392     uses files already uploaded, in FILES order (the site answers 502 on a big video, but
+//   ... --go --media ,,2392        uses files already uploaded, in FILES order, blank = upload it (the site answers 502 on a big video, but
 //                                  the file usually arrived: find its id in the media library). Compared byte for byte.
 // Existing download ids never change, so past buyers keep access. Old media stays in the library.
 import fs from 'fs';
@@ -15,7 +15,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const KIT = path.join(ROOT, 'automation/n8n-comments/kit');
 const version = fs.readFileSync(path.join(KIT, 'VERSION'), 'utf8').trim();
 // match: finds the download already on the product, so running this again replaces it instead of adding a second one.
+// Customers see them in this order.
 const FILES = [
+  { match: /^Start here: Welcome/, name: 'Start here: Welcome (3 min video)', file: path.join(ROOT, 'automation/customer-videos/welcome/renders/welcome-preview-1-small.mp4'), slug: 'Chat-Manager-Welcome', type: 'video/mp4' },
   { match: /^Chat Manager \d/, name: `Chat Manager ${version}`, file: path.join(KIT, `dist/chat-manager-${version}.zip`), slug: `Chat-Manager-${version}`, type: 'application/zip' },
   { match: /^Video: You can just ask/, name: 'Video: You can just ask (1 min)', file: path.join(ROOT, 'automation/customer-videos/video-2/renders/video-2-preview-2.mp4'), slug: 'Chat-Manager-You-Can-Just-Ask', type: 'video/mp4' },
 ];
@@ -52,9 +54,11 @@ for (const f of FILES) {
   else downloads.push({ name: f.name, file: up.json.source_url });
 }
 if (go) {
+  const rank = (d) => { const i = FILES.findIndex((f) => f.match.test(d.name)); return i < 0 ? FILES.length : i; };
+  downloads.sort((x, y) => rank(x) - rank(y));
   const put = await wp('/wp-json/wc/v3/products/1764', { method: 'PUT', body: JSON.stringify({ downloads }) });
   const now = put.json.downloads || [];
-  const ok = now.length === downloads.length && downloads.every((d) => now.some((n) => n.file === d.file && n.name === d.name && (!d.id || n.id === d.id)));
+  const ok = now.length === downloads.length && downloads.every((d, i) => now[i].file === d.file && now[i].name === d.name && (!d.id || now[i].id === d.id));
   console.log(`DONE  PUT ${put.status}: ${now.map((d) => d.name).join(' | ')} ${ok ? '(checked)' : 'MISMATCH'}`);
   if (!ok) process.exitCode = 1;
 }
