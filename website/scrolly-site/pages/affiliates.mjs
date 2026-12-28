@@ -61,7 +61,7 @@ f.appendChild(h);var p=t.closest('.slicewp-field-wrapper');p.parentNode.insertBe
 // Shortcodes must stay on their own lines, so they are put back after s3shell collapses newlines.
 function page(key, id, title, html) {
   const keep = [];
-  html = html.replace(/\[slicewp_[a-z_]+\]/g, (sc) => { keep.push(sc); return `@@SC${keep.length - 1}@@`; });
+  html = html.replace(/\[slicewp_[a-z_]+\]|\[contact-form[\s\S]*?\[\/contact-form\]/g, (sc) => { keep.push(sc); return `@@SC${keep.length - 1}@@`; });
   const out = s3shell(html, CSS, SCRIPT).replace(/@@SC(\d+)@@/g, (_, i) => `\n${keep[Number(i)]}\n`);
   return { key, id, title, meta: { _elementor_edit_mode: '' }, html: out };
 }
@@ -94,10 +94,17 @@ ${video}
 <table><thead><tr><th>Sales made in</th><th>Paid on</th></tr></thead>
 <tbody>${payoutRows}</tbody></table>
 <p>If you've earned less than $15, your balance carries over to the next payout.</p>
-<p>Read the <a href="/affiliate-terms/">Affiliate Terms</a> before you apply. Already an affiliate? <a href="/affiliate-account/">Go to your account</a>.</p>
+<p>Read the <a href="/affiliate-terms/">Affiliate Terms</a> before you apply. Already an affiliate? <a href="/affiliate-account/">Go to your account</a>. Questions? <a href="#af-help">Send us a message</a>.</p>
 </div>
 <section class="af-form" aria-labelledby="af-apply"><h2 id="af-apply">Apply</h2><p>Use the email you bought Chat Manager with, so we can match your order. We pay by PayPal, so add your PayPal email where it asks. It can be different.</p><p>Already have an account with us? <a href="/my-account/">Log in</a> first, then come back here.</p>
 [slicewp_affiliate_registration]
+</section>
+<section class="af-form" aria-labelledby="af-help"><h2 id="af-help">Questions or need help?</h2><p>Ask us anything about the affiliate program, your link or a payout. We reply by email.</p>
+[contact-form to="hello@theambitiondepartment.com" subject="Affiliate program question" submit_button_text="Send message"]
+[contact-field label="Name" type="name" required="1" /]
+[contact-field label="Email" type="email" required="1" /]
+[contact-field label="Message" type="textarea" required="1" /]
+[/contact-form]
 </section>`);
 
 const account = wrap(`${head('Your affiliate account', 'Your link, visits, sales and payouts.')}
