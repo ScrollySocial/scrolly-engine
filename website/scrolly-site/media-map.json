@@ -700,5 +700,17 @@
  "guides/claude-dms-draft-reply.webp": {
   "id": 2051,
   "url": "https://theambitiondepartment.com/wp-content/uploads/2026/10/tad-guide-claude-dms-draft-reply.webp"
+ },
+ "affiliate-video-cover.webp": {
+  "id": 2398,
+  "url": "https://theambitiondepartment.com/wp-content/uploads/2026/12/scrolly-affiliate-video-cover.webp",
+  "w": 1440,
+  "h": 810
+ },
+ "affiliate-program.mp4": {
+  "id": 2399,
+  "url": "https://theambitiondepartment.com/wp-content/uploads/2026/12/scrolly-affiliate-program.mp4",
+  "w": 1920,
+  "h": 1080
  }
 }

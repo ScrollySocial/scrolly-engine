@@ -6,7 +6,7 @@ const [file, alt = ''] = process.argv.slice(2);
 const mapFile = './media-map.json';
 const map = JSON.parse(fs.readFileSync(mapFile, 'utf8'));
 const ext = path.extname(file).slice(1).toLowerCase();
-const mime = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml' }[ext];
+const mime = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', mp4: 'video/mp4' }[ext];
 const r = await wp('/wp-json/wp/v2/media', { method: 'POST', headers: { 'Content-Type': mime, 'Content-Disposition': `attachment; filename="scrolly-${file}"` }, body: fs.readFileSync('./assets/' + file) });
 if (!r.json.id) throw new Error(`upload failed ${r.status} ${JSON.stringify(r.json).slice(0, 200)}`);
 if (alt) await wp('/wp-json/wp/v2/media/' + r.json.id, { method: 'POST', body: JSON.stringify({ alt_text: alt }) });
