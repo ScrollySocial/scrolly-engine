@@ -7,28 +7,36 @@ export const title = 'The Ambition Department: Copy my homework';
 const WHOLESALE_URL = '#homework'; // TODO: the wholesale kit's sales page or add-to-cart link
 const pic = (n) => (media[n] ? img(n) : `../assets/${n}`);
 
+// ManyChat math (monthly billing): $199 x 12 = $2,388, minus $49 and 12 x $6 = $2,267. $39 plan: $468 - $121 = $347.
 const CSS = `
-.hw-hero{padding:clamp(20px,2.4vw,40px) 0 clamp(48px,5vw,80px)}
+.hw-hero{padding:16px 0 32px}
 .hw-hero .s3-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4vw,80px);align-items:center}
 .s3 .hw-hero h1{font-size:clamp(3.6rem,min(8vw,16vh),8rem);line-height:.92;letter-spacing:-.02em}
 .s3 .hw-hero h1 em{display:block;width:fit-content}
 .hw-hero .s3-lede{margin-top:28px;max-width:24em;text-wrap:balance}
 .hw-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:32px}
-.s3 .hw-hero .photo{width:100%;height:min(560px,calc(100vh - 210px));min-height:360px;object-fit:cover;border-radius:20px}
-.hw-story .s3-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:center}
-.hw-story p{margin-top:24px;font-size:var(--s3-fs-body-serif);line-height:1.55;max-width:32em}
+.s3 .hw-hero .photo{width:auto;max-width:100%;height:min(620px,calc(100vh - 160px));min-height:380px;object-fit:contain;margin:0 auto}
+.hw-story .s3-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,96px);align-items:start}
+.hw-story p{font-size:var(--s3-fs-body-serif);line-height:1.55;max-width:32em}
 .hw-story p+p{margin-top:16px}
-.s3 .hw-story img{width:100%;border-radius:20px}
-.hw-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:clamp(28px,3vw,44px);background:var(--s3-mist);border-radius:20px;overflow:hidden}
-.hw-main .txt{padding:clamp(28px,4vw,64px);align-self:center}
-.hw-main p{margin-top:18px;max-width:27em}
-.s3 .hw-main img{height:min(430px,58vh);width:auto;margin:36px auto;align-self:center}
+/* Chat Manager on the footer's Starry Night art. The scrim keeps text on near-solid navy (white and sky stay above AA). */
+.hw-main{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);margin-top:clamp(20px,2vw,32px);border-radius:20px;overflow:hidden;color:#fff;background:linear-gradient(90deg,rgba(7,15,35,.96) 0,rgba(7,15,35,.9) 46%,rgba(7,15,35,.1) 78%),url("${pic('hw-night.webp')}") center/cover #070f23}
+.hw-main .txt{padding:clamp(24px,min(4vw,4.5vh),56px) clamp(24px,4vw,64px);align-self:center}
+.s3 .hw-main h3{font-size:clamp(1.9rem,2.8vw,2.7rem);line-height:1.05;color:#fff}
+.s3 .hw-main h3 b{display:block;font-weight:400;font-size:clamp(5rem,min(10.5vw,18vh),10rem);line-height:.9;letter-spacing:-.02em;color:var(--s3-sky)}
+.hw-main p{margin-top:20px;max-width:30em}
+.hw-main .s3-fine{margin-top:20px;max-width:34em}
+.s3 .hw-main img{height:min(470px,56vh);width:auto;margin:32px auto;align-self:center;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5))}
 .hw-price{font-weight:700}
 .hw-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.5vw,36px)}
 .hw-card{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden}
-.hw-card .shot{height:min(270px,36vh);background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--s3-line)}
-.s3 .hw-card .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
-.s3 .hw-card .shot.sub img{height:auto;width:88%}
+/* laptop: 16:10 screen, thin base */
+.hw-card .shot{padding:clamp(24px,2.6vw,40px) clamp(20px,3vw,48px) 0;background:var(--s3-mist)}
+.hw-lap{width:min(100%,calc(33vh * 1.6));margin:0 auto;padding-bottom:28px}
+.hw-lap .scr{padding:9px 9px 11px;border-radius:14px 14px 0 0;background:#141518;box-shadow:inset 0 0 0 1px #3a3c42}
+.s3 .hw-lap img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:5px}
+.hw-lap .base{position:relative;height:13px;margin:0 -5.5%;border-radius:2px 2px 12px 12px;background:linear-gradient(#e9ebf0,#aeb3bf);box-shadow:0 16px 22px rgba(10,25,48,.22)}
+.hw-lap .base::after{content:"";position:absolute;left:43%;right:43%;top:0;height:5px;border-radius:0 0 6px 6px;background:#959ba8}
 .hw-card .txt{display:flex;flex-direction:column;flex:1;padding:clamp(24px,2.4vw,36px)}
 .hw-card p{margin-top:12px}
 .hw-card .go{margin-top:auto;padding-top:22px}
@@ -49,8 +57,9 @@ const CSS = `
 .hw-free p{margin:12px 0 10px}
 @media(max-width:900px){
  .hw-hero .s3-wrap,.hw-story .s3-wrap,.hw-main,.hw-two,.hw-calc .panel,.hw-free{grid-template-columns:minmax(0,1fr)}
- .s3 .hw-hero .photo{height:auto;min-height:0;aspect-ratio:4/3}
- .s3 .hw-main img{height:420px;margin:0 auto 32px}
+ .s3 .hw-hero .photo{height:auto;min-height:0;width:min(100%,420px)}
+ .hw-main{background:linear-gradient(rgba(7,15,35,.94) 0,rgba(7,15,35,.9) 56%,rgba(7,15,35,.15) 78%),url("${pic('hw-night.webp')}") center/cover #070f23}
+ .s3 .hw-main img{height:420px;margin:0 auto 36px}
 }
 @media(max-width:480px){.hw-calc form{grid-template-columns:1fr}.hw-wait{flex-direction:column}.s3 .hw-wait .s3-btn{width:100%}.s3 .hw-wait input{flex:none}}
 `;
@@ -74,30 +83,29 @@ export function build() {
  <div><h1>Copy my <em class="or">homework.</em></h1>
   <p class="s3-lede">Tools and shortcuts from my handmade business to yours.</p>
   <div class="hw-act"><a class="s3-btn" href="#homework">See what I use</a><a class="s3-link" href="#resources">Start with the free stuff <span aria-hidden="true">→</span></a></div></div>
- <img class="photo" src="${pic('hw-hero-rack.webp')}" alt="Rows of handmade soap bars curing on a wire rack" fetchpriority="high">
+ <img class="photo" src="${pic('hw-hero-notebook.webp')}" alt="A blue composition notebook labeled Homework, name Mercedes, subject Small Business, with an A+ paper behind it" fetchpriority="high">
 </div></section>
 
 <section class="s3-sec tight hw-story"><div class="s3-wrap">
- <img src="${pic('hw-soap-lineup.webp')}" alt="Eight bars of handmade soap in a row, from cream to dark blue" loading="lazy">
- <div><h2 class="s3-h2">I run a small, <em class="or">handmade</em> business.</h2>
-  <p>I have inventory, materials and shipping to pay for before I spend a dollar on marketing. I’ve had to be scrappy and learn things the hard way.</p>
+ <div><h2 class="s3-h2">I run a small, <em class="or">handmade</em> business.</h2></div>
+ <div><p>I have inventory, materials and shipping to pay for before I spend a dollar on marketing. I’ve had to be scrappy and learn things the hard way.</p>
   <p>So copy my homework, skip some of those mistakes, and keep more of your money.</p></div>
 </div></section>
 
-<section class="s3-sec" id="homework"><div class="s3-wrap">
+<section class="s3-sec tight" id="homework"><div class="s3-wrap">
  <h2 class="s3-h2">What I built <em class="or">for my own shop.</em></h2>
- <div class="hw-main"><div class="txt"><h3 class="s3-h3">Turn comments into email signups.</h3>
-  <p>I didn’t want a DM bill that grows with my audience, so I built Chat Manager. Someone comments a word, gets a DM, and joins my email list.</p>
-  <p class="hw-price">$49 once, then about $6 a month for hosting</p>
-  <div class="hw-act"><a class="s3-btn" href="/chat-manager/">See Chat Manager</a></div></div>
+ <div class="hw-main s3-dark"><div class="txt"><h3>Save up to <b>$2,200</b> a year on ManyChat.</h3>
+  <p class="s3-lede">I built Chat Manager so my DM bill stays the same as my audience grows. It turns comments into email signups.</p>
+  <div class="hw-act"><a class="s3-btn" href="/chat-manager/">See Chat Manager</a><span class="hw-price">$49 once, about $6 a month to run</span></div>
+  <p class="s3-fine">First-year savings compared with ManyChat’s $199 a month plan (25,000 people a month). On the $39 plan (2,500 people), you’d save about $347.</p></div>
   <img src="${pic('hw-phone.webp')}" alt="A phone showing a comment, the automatic DM, and a new email signup" loading="lazy"></div>
 </div></section>
 
 <section class="s3-sec tight" id="kits"><div class="s3-wrap"><div class="hw-two">
- <article class="hw-card"><div class="shot"><img src="${pic('hw-wholesale.webp')}" alt="My wholesale order form, with plus and minus buttons for each soap" loading="lazy"></div>
+ <article class="hw-card"><div class="shot"><div class="hw-lap"><div class="scr"><img src="${pic('hw-screen-wholesale.webp')}" alt="My wholesale order form on a laptop, with plus and minus buttons for each soap" loading="lazy"></div><div class="base"></div></div></div>
   <div class="txt"><h3 class="s3-h3">Copy my wholesale workflow</h3><p>Shops order and pay on my own website, with no marketplace commission. Claude sets it up on yours.</p>
   <p class="hw-price">$29</p><div class="go"><a class="s3-btn" href="${WHOLESALE_URL}">Get the wholesale kit</a></div></div></article>
- <article class="hw-card"><div class="shot sub"><img src="${pic('hw-subscribe.webp')}" alt="The subscribe and save box from my shop, with a choice of how often it ships" loading="lazy"></div>
+ <article class="hw-card"><div class="shot"><div class="hw-lap"><div class="scr"><img src="${pic('hw-screen-subscribe.webp')}" alt="A soap page from my shop on a laptop, with the subscribe and save box ticked" loading="lazy"></div><div class="base"></div></div></div>
   <div class="txt"><h3 class="s3-h3">Copy my subscription setup</h3><p>Subscribe and save for WooCommerce shops, without the $279 a year plugin.</p>
   <p class="hw-price">$49, coming soon</p><div class="go"><form class="hw-wait" id="hw-wait" onsubmit="return false"><label class="s3-sr" for="hw-email">Your email</label><input id="hw-email" type="email" placeholder="Your email" autocomplete="email"><button class="s3-btn" type="submit">Tell me first</button></form></div></div></article>
 </div></div></section>
