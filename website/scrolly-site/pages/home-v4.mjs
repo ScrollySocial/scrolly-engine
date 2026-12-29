@@ -55,12 +55,15 @@ const CSS = `
 #resources{padding-bottom:clamp(72px,8vw,128px)}
 .hw-free{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,56px);margin-top:clamp(28px,3vw,44px)}
 .hw-free p{margin:12px 0 10px}
+#resources .s3-h2,.hw-free{text-align:center}
+.hw-free{max-width:900px;margin-left:auto;margin-right:auto}
 @media(max-width:900px){
  .hw-hero .s3-wrap,.hw-story .s3-wrap,.hw-main,.hw-two,.hw-calc .panel,.hw-free{grid-template-columns:minmax(0,1fr)}
  .s3 .hw-hero .photo{height:auto;min-height:0;width:min(100%,420px)}
  .hw-main{background:linear-gradient(rgba(7,15,35,.94) 0,rgba(7,15,35,.9) 56%,rgba(7,15,35,.15) 78%),url("${pic('hw-night.webp')}") center/cover #070f23}
  .s3 .hw-main img{height:420px;margin:0 auto 36px}
 }
+@media(max-width:700px){.hw-hero .hw-act{justify-content:center}.hw-chal{text-align:center;justify-content:center}}
 @media(max-width:480px){.hw-calc form{grid-template-columns:1fr}.hw-wait{flex-direction:column}.s3 .hw-wait .s3-btn{width:100%}.s3 .hw-wait input{flex:none}}
 `;
 
@@ -81,7 +84,7 @@ export function build() {
   return s3shell(`
 <section class="hw-hero"><div class="s3-wrap">
  <div><h1>Copy my <em class="or">homework.</em></h1>
-  <p class="s3-lede">Tools and shortcuts from my handmade business to yours.</p>
+  <p class="s3-lede">Tools and shortcuts from my small business to yours.</p>
   <div class="hw-act"><a class="s3-btn" href="#homework">See what I use</a><a class="s3-link" href="#resources">Start with the free stuff <span aria-hidden="true">→</span></a></div></div>
  <img class="photo" src="${pic('hw-hero-notebook.webp')}" alt="A blue composition notebook labeled Homework, name Mercedes, subject Small Business, with an A+ paper behind it" fetchpriority="high">
 </div></section>
