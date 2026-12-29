@@ -87,13 +87,13 @@ export function build() {
 </div></section>
 
 <section class="s3-sec tight hw-story"><div class="s3-wrap">
- <div><h2 class="s3-h2">I run a small, <em class="or">handmade</em> business.</h2></div>
+ <div><h2 class="s3-h2">I run a small, handmade business.</h2></div>
  <div><p>I have inventory, materials and shipping to pay for before I spend a dollar on marketing. I’ve had to be scrappy and learn things the hard way.</p>
   <p>So copy my homework, skip some of those mistakes, and keep more of your money.</p></div>
 </div></section>
 
 <section class="s3-sec tight" id="homework"><div class="s3-wrap">
- <h2 class="s3-h2">What I built <em class="or">for my own shop.</em></h2>
+ <h2 class="s3-h2">What I built for my own shop.</h2>
  <div class="hw-main s3-dark"><div class="txt"><h3>Save up to <b>$2,200</b> a year on ManyChat.</h3>
   <p class="s3-lede">I built Chat Manager so my DM bill stays the same as my audience grows. It turns comments into email signups.</p>
   <div class="hw-act"><a class="s3-btn" href="/chat-manager/">See Chat Manager</a><span class="hw-price">$49 once, about $6 a month to run</span></div>
@@ -111,13 +111,13 @@ export function build() {
 </div></div></section>
 
 <section class="s3-sec hw-calc" id="calculator"><div class="s3-wrap">
- <h2 class="s3-h2">What can you afford to spend <em class="or">to get an order?</em></h2>
+ <h2 class="s3-h2">What can you afford to spend to get an order?</h2>
  <div class="panel"><form novalidate>${field('price', 'Order total', 30)}${field('cost', 'Materials and packaging', 9)}${field('ship', 'Shipping you pay', 6)}${field('keep', 'Profit you want to keep', 8)}<p class="s3-fine">Includes a card fee of 2.9% + 30¢.</p></form>
  <div class="out s3-dark" aria-live="polite"><p class="s3-num" id="hw-num">$5.83</p><p class="s3-lede" id="hw-cap">is the most you can spend to get this order.</p><p class="s3-fine" id="hw-note">After materials, shipping and the $1.17 card fee, and with your profit set aside.</p></div></div>
 </div></section>
 
 <section class="s3-sec tight" id="resources"><div class="s3-wrap" id="clubs">
- <h2 class="s3-h2">Start with the <em class="or">free stuff.</em></h2>
+ <h2 class="s3-h2">Start with the free stuff.</h2>
  <div class="hw-free">${free('Next Steps quiz', 'Find out what to work on next.', '/next-move/', 'Take the quiz')}${free('Business calculators', 'Work out your prices, sales and views.', '/calculators/', 'Open the calculators')}</div>
  <div class="hw-chal"><div><h3 class="s3-h3">Working on your first $1,000?</h3><p>Take the $1K Challenge and earn the shirt.</p></div><a class="s3-btn" href="/1k-club/">See the Challenge</a></div>
 </div></section>
