@@ -1,5 +1,5 @@
 // Take the merch shirts off the site (Mercedes 2026-12-29: "Want to remove the merch please"). Nothing is deleted.
-// The 6 shirts and the apparel page (/scrolly-shop/) go private, the Apparel menu item goes to draft, and "Shop" links to /shop/.
+// The 6 shirts, the home page's shirt section and the apparel page (/scrolly-shop/) go private, the Apparel menu item goes to draft, and "Shop" links to /shop/.
 // The earned $1K Challenge shirt is not in the Merch category's published products and is left alone.
 //   node hide-merch.mjs          dry run: shows what would change, and which pages still link to the shirts
 //   node hide-merch.mjs --go     do it (saves the old values in ../backups/ first)
@@ -38,8 +38,15 @@ for (const m of menu.filter((x) => x.status === 'publish' && /\/scrolly-shop\/?$
   else console.log(`NOTE: menu item ${m.id} "${name}" also links to the apparel page`);
 }
 if (apparel.status !== 'private') changes.push({ kind: 'page', id: apparel.id, name: '/scrolly-shop/', was: { status: apparel.status }, now: { status: 'private' } });
-for (const c of changes) console.log(`${c.kind} ${c.id} ${c.name}: ${JSON.stringify(c.was)} -> ${JSON.stringify(c.now)}`);
-for (const p of pages.filter((x) => x.status === 'publish' && x.id !== apparel.id)) {
+// The home page's last section ("Less scrolling.") is only the shirts, so the whole section comes out.
+const home = pages.find((p) => p.id === 161);
+const without = home.content.raw.replace(/\s*<section class="hp-merch" id="products">[\s\S]*?<\/section>/, '');
+if (without !== home.content.raw) {
+  if (/scrolly-shop|\/product\//.test(without)) throw new Error('the home page still links to shirts outside its merch section');
+  changes.push({ kind: 'page', id: 161, name: 'home page, shirt section removed', was: { content: home.content.raw }, now: { content: without } });
+}
+for (const c of changes) console.log(`${c.kind} ${c.id} ${c.name}: ${JSON.stringify(c.was).slice(0, 160)} -> ${JSON.stringify(c.now).slice(0, 160)}`);
+for (const p of pages.filter((x) => x.status === 'publish' && x.id !== apparel.id && x.id !== 161)) {
   const hits = [...new Set(p.content.raw.match(/\/(?:scrolly-shop|product\/(?:earn-your-stripes|go-get-em-tiger|goal-digger|stay-wild|easy-tiger|tiger-face))\//g) || [])];
   if (hits.length) console.log(`STILL LINKS: page ${p.id} /${p.slug}/ -> ${hits.join(' ')}`);
 }

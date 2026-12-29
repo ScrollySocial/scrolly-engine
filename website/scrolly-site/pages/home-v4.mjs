@@ -1,14 +1,14 @@
 // Homepage v4 "Copy my homework" (Mercedes 2026-12-29). PREVIEW ONLY until she approves it: page 161 is still built by pages/home.mjs.
 // Build: node build.mjs home-v4, then node preview-home-v4.mjs (adds the new menu and the footer without the tiger).
-// Before publishing: upload assets/hw-*.webp (upload-media.mjs) and set both WAIT.form ids. MailerLite forms can only be made on its website:
-// one embedded form per group, no confirmation email. Until an id is set, that box says signups aren't open yet and sends nothing.
-// When a kit goes live, replace its waitlist() with a buy button.
+// Before publishing: upload assets/hw-*.webp (upload-media.mjs) and try both waitlist boxes once with a real address.
+// Waitlist forms were made with the MailerLite connector 2026-12-29 (account 2596740). They are double opt-in: people confirm by email
+// before they join the list, so the thank-you line tells them to. When a kit goes live, replace its waitlist() with a buy button.
 import { s3shell, media, img } from '../lib.mjs';
 
 export const title = 'The Ambition Department: Copy my homework';
 const WAIT = {
-  wholesale: { form: '', group: '208206732046894275' }, // MailerLite group "Waitlist: Wholesale workflow"
-  subscribe: { form: '', group: '208206731677796133' }, // MailerLite group "Waitlist: Subscription setup"
+  wholesale: { form: '208207533236553200', group: '208206732046894275' }, // MailerLite group "Waitlist: Wholesale workflow"
+  subscribe: { form: '208207533966362320', group: '208206731677796133' }, // MailerLite group "Waitlist: Subscription setup"
 };
 const waitlist = (k) => `<form class="hw-wait" id="hw-wait-${k}" method="post" action="${WAIT[k].form ? `https://assets.mailerlite.com/jsonp/2596740/forms/${WAIT[k].form}/subscribe` : ''}"><label class="s3-sr" for="hw-email-${k}">Your email</label><input id="hw-email-${k}" name="fields[email]" type="email" placeholder="Your email" autocomplete="email" required><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true"><button class="s3-btn" type="submit">Tell me first</button></form><p class="s3-fine hw-said" role="status">I’ll email you when it’s ready. Unsubscribe anytime.</p>`;
 const pic = (n) => (media[n] ? img(n) : `../assets/${n}`);
@@ -86,7 +86,7 @@ r.querySelector('form').addEventListener('submit',function(e){e.preventDefault()
 [].slice.call(document.querySelectorAll('.hw-wait')).forEach(function(f){var note=f.parentNode.querySelector('.hw-said'),b=f.querySelector('button');
 f.addEventListener('submit',function(e){e.preventDefault();if(!f.getAttribute('action')){note.textContent='Signups open soon.';return}
 b.disabled=true;fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(x){return x.json()}).then(function(d){
-if(d.success){f.hidden=true;note.textContent='You’re on the list. I’ll email you when it’s ready.'}else{b.disabled=false;note.textContent='That didn’t go through. Check your email address and try again.'}
+if(d.success){f.hidden=true;note.textContent='Almost there! Check your inbox and confirm your email to join the list.'}else{b.disabled=false;note.textContent='That didn’t go through. Check your email address and try again.'}
 }).catch(function(){b.disabled=false;note.textContent='That didn’t go through. Please try again.'})})});
 })();`;
 

@@ -17,5 +17,5 @@ html body .s3 :is(p,summary),html body .s3 :is(.cdir-in,.cl-in) :is(input,span){
 html body .s3 p.s3-num{font-family:var(--s3-serif)!important}
 .s3 .s3-h2{line-height:1.15!important}.s3 .s3-h3{line-height:1.2!important}
 .s3-btn,.scxg-join,.s3-link{font-weight:700!important}
-@media(min-width:901px){.s3 #clients{padding-top:56px;padding-bottom:56px}}/* Chat Manager: keeps this section on one 720px screen */
+@media(min-width:901px){html body .s3 #clients{padding-top:44px!important;padding-bottom:44px!important}html body .s3 #clients .cm-clients{margin-top:20px}html body .s3 #clients .cm-clients>div{padding-top:12px;padding-bottom:12px}html body .s3 #clients .cm-clients b{font-size:1.4rem;line-height:1.15}}/* Chat Manager: keeps this section on one 720px screen */
 .s3 .s3-num{font-size:clamp(3.2rem,5vw,4.6rem)!important;line-height:1!important}`;

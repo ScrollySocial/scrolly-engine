@@ -11,9 +11,9 @@ const live = await fetch('https://theambitiondepartment.com/', { headers: { 'Use
 let header = live.match(/<div class="scxg scxg-head"[\s\S]*?<\/aside><\/div>/)[0];
 const footer = live.match(/<div class="scxg"><footer class="scxg-ftr">[\s\S]*?<\/footer><\/div>/)[0];
 for (const n of ['Apparel', 'Digital Products']) {
-  const before = header.length;
+  // Apparel left the live menu on 2026-12-29 (hide-merch.mjs), so a missing item is fine; a leftover one is not
   header = header.replace(new RegExp(`<li[^>]*>\\s*<a[^>]*>${n}</a>\\s*</li>`, 'g'), '');
-  if (header.length === before) throw new Error('menu item not found: ' + n);
+  if (header.includes(`>${n}</a>`)) throw new Error('menu item still there: ' + n);
 }
 const js = R('chrome/chrome.js').replace(/<img class="ftiger"[^\n]*?async">/, '');
 if (js.includes('class="ftiger"')) throw new Error('footer tiger still there');
