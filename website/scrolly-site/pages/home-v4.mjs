@@ -1,10 +1,16 @@
 // Homepage v4 "Copy my homework" (Mercedes 2026-12-29). PREVIEW ONLY until she approves it: page 161 is still built by pages/home.mjs.
 // Build: node build.mjs home-v4, then node preview-home-v4.mjs (adds the new menu and the footer without the tiger).
-// Before publishing: upload assets/hw-*.webp (upload-media.mjs), set WHOLESALE_URL, connect the subscription waitlist to its own MailerLite form.
+// Before publishing: upload assets/hw-*.webp (upload-media.mjs) and set both WAIT.form ids. MailerLite forms can only be made on its website:
+// one embedded form per group, no confirmation email. Until an id is set, that box says signups aren't open yet and sends nothing.
+// When a kit goes live, replace its waitlist() with a buy button.
 import { s3shell, media, img } from '../lib.mjs';
 
 export const title = 'The Ambition Department: Copy my homework';
-const WHOLESALE_URL = '#homework'; // TODO: the wholesale kit's sales page or add-to-cart link
+const WAIT = {
+  wholesale: { form: '', group: '208206732046894275' }, // MailerLite group "Waitlist: Wholesale workflow"
+  subscribe: { form: '', group: '208206731677796133' }, // MailerLite group "Waitlist: Subscription setup"
+};
+const waitlist = (k) => `<form class="hw-wait" id="hw-wait-${k}" method="post" action="${WAIT[k].form ? `https://assets.mailerlite.com/jsonp/2596740/forms/${WAIT[k].form}/subscribe` : ''}"><label class="s3-sr" for="hw-email-${k}">Your email</label><input id="hw-email-${k}" name="fields[email]" type="email" placeholder="Your email" autocomplete="email" required><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true"><button class="s3-btn" type="submit">Tell me first</button></form><p class="s3-fine hw-said" role="status">I’ll email you when it’s ready. Unsubscribe anytime.</p>`;
 const pic = (n) => (media[n] ? img(n) : `../assets/${n}`);
 
 // ManyChat math (monthly billing): $199 x 12 = $2,388, minus $49 and 12 x $6 = $2,267. $39 plan: $468 - $121 = $347.
@@ -32,7 +38,7 @@ const CSS = `
 .hw-card{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden}
 /* laptop: 16:10 screen, thin base */
 .hw-card .shot{padding:clamp(24px,2.6vw,40px) clamp(20px,3vw,48px) 0;background:var(--s3-mist)}
-.hw-lap{width:min(100%,calc(33vh * 1.6));margin:0 auto;padding-bottom:28px}
+.hw-lap{width:min(100%,calc(31vh * 1.6));margin:0 auto;padding-bottom:28px}
 .hw-lap .scr{padding:9px 9px 11px;border-radius:14px 14px 0 0;background:#141518;box-shadow:inset 0 0 0 1px #3a3c42}
 .s3 .hw-lap img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:5px}
 .hw-lap .base{position:relative;height:13px;margin:0 -5.5%;border-radius:2px 2px 12px 12px;background:linear-gradient(#e9ebf0,#aeb3bf);box-shadow:0 16px 22px rgba(10,25,48,.22)}
@@ -41,6 +47,8 @@ const CSS = `
 .hw-card p{margin-top:12px}
 .hw-card .go{margin-top:auto;padding-top:22px}
 .hw-wait{display:flex;gap:10px}
+.hw-wait[hidden]{display:none}
+.s3 .hw-card .hw-said{margin-top:12px}
 .s3 .hw-wait input{flex:1;min-width:0;border-radius:999px;padding-left:22px;min-height:56px}
 .s3 .hw-wait .s3-btn{width:auto;padding:17px 24px}
 .hw-calc .panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);margin-top:clamp(24px,3vw,40px);border-radius:20px;overflow:hidden;background:var(--s3-mist)}
@@ -75,6 +83,11 @@ r.querySelector('#hw-num').textContent=ad>0?m(ad):'$0';
 r.querySelector('#hw-cap').textContent=ad>0?'is the most you can spend to get this order.':'left to spend on getting this order.';
 r.querySelector('#hw-note').textContent=ad<0?'You are '+m(ad)+' short of the profit you want. Try a higher price, or a bigger order.':'After materials, shipping and the '+m(fee)+' card fee, and with your profit set aside.'}
 r.querySelector('form').addEventListener('submit',function(e){e.preventDefault()});r.addEventListener('input',go);go();
+[].slice.call(document.querySelectorAll('.hw-wait')).forEach(function(f){var note=f.parentNode.querySelector('.hw-said'),b=f.querySelector('button');
+f.addEventListener('submit',function(e){e.preventDefault();if(!f.getAttribute('action')){note.textContent='Signups open soon.';return}
+b.disabled=true;fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(x){return x.json()}).then(function(d){
+if(d.success){f.hidden=true;note.textContent='You’re on the list. I’ll email you when it’s ready.'}else{b.disabled=false;note.textContent='That didn’t go through. Check your email address and try again.'}
+}).catch(function(){b.disabled=false;note.textContent='That didn’t go through. Please try again.'})})});
 })();`;
 
 const field = (k, label, v) => `<div class="s3-field"><label for="hw-${k}">${label}</label><div class="in"><span aria-hidden="true">$</span><input id="hw-${k}" type="number" inputmode="decimal" min="0" step="0.01" value="${v}"></div></div>`;
@@ -107,10 +120,10 @@ export function build() {
 <section class="s3-sec tight" id="kits"><div class="s3-wrap"><div class="hw-two">
  <article class="hw-card"><div class="shot"><div class="hw-lap"><div class="scr"><img src="${pic('hw-screen-wholesale.webp')}" alt="My wholesale order form on a laptop, with plus and minus buttons for each soap" loading="lazy"></div><div class="base"></div></div></div>
   <div class="txt"><h3 class="s3-h3">Copy my wholesale workflow</h3><p>Shops order and pay on my own website, with no marketplace commission. Claude sets it up on yours.</p>
-  <p class="hw-price">$29</p><div class="go"><a class="s3-btn" href="${WHOLESALE_URL}">Get the wholesale kit</a></div></div></article>
+  <p class="hw-price">$29, coming soon</p><div class="go">${waitlist('wholesale')}</div></div></article>
  <article class="hw-card"><div class="shot"><div class="hw-lap"><div class="scr"><img src="${pic('hw-screen-subscribe.webp')}" alt="A soap page from my shop on a laptop, with the subscribe and save box ticked" loading="lazy"></div><div class="base"></div></div></div>
   <div class="txt"><h3 class="s3-h3">Copy my subscription setup</h3><p>Subscribe and save for WooCommerce shops, without the $279 a year plugin.</p>
-  <p class="hw-price">$49, coming soon</p><div class="go"><form class="hw-wait" id="hw-wait" onsubmit="return false"><label class="s3-sr" for="hw-email">Your email</label><input id="hw-email" type="email" placeholder="Your email" autocomplete="email"><button class="s3-btn" type="submit">Tell me first</button></form></div></div></article>
+  <p class="hw-price">$49, coming soon</p><div class="go">${waitlist('subscribe')}</div></div></article>
 </div></div></section>
 
 <section class="s3-sec hw-calc" id="calculator"><div class="s3-wrap">

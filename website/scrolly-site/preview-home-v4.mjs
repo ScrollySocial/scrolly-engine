@@ -3,8 +3,11 @@
 //         never publish or commit the font until she buys a licence that covers websites.
 //   node build.mjs home-v4 && node preview-home-v4.mjs   -> dist/home-v4.full.html
 import fs from 'fs';
+import { fontFace, googleImport, siteFonts } from './ig-fonts.mjs';
 const R = (f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
-const live = await (await fetch('https://theambitiondepartment.com/', { headers: { 'User-Agent': 'Mozilla/5.0 (preview)' } })).text();
+// menu and footer come from the live site; if it drops the connection, from the copy preview-ig-fonts.mjs keeps
+const live = await fetch('https://theambitiondepartment.com/', { headers: { 'User-Agent': 'Mozilla/5.0 (preview)' }, signal: AbortSignal.timeout(15000) }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .catch((e) => { console.log('live site not reachable (' + (e.cause?.code || e.message) + '), using the kept copy'); return R('dist/ig-src/chat-manager.html'); });
 let header = live.match(/<div class="scxg scxg-head"[\s\S]*?<\/aside><\/div>/)[0];
 const footer = live.match(/<div class="scxg"><footer class="scxg-ftr">[\s\S]*?<\/footer><\/div>/)[0];
 for (const n of ['Apparel', 'Digital Products']) {
@@ -19,15 +22,9 @@ let page = R('dist/home-v4.html').replace(/<!-- \/?wp:html -->/g, '');
 const ig = process.argv.includes('--ig');
 let igCss = '';
 if (ig) {
-  const b64 = fs.readFileSync(new URL('../../automation/carousels/fonts/Magic Seventies.ttf', import.meta.url)).toString('base64');
-  igCss = `@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap');@font-face{font-family:'Magic Seventies';src:url(data:font/ttf;base64,${b64})}
-:root{--s3-serif:'Magic Seventies',Georgia,serif;--s3-sans:'Quicksand',Arial,sans-serif;--s3-fs-h2:clamp(2.3rem,4vw,3.9rem);--s3-fs-h3:clamp(1.75rem,2.3vw,2.3rem)}
-.scxg{--serif:'Magic Seventies',Georgia,serif;--sans:'Quicksand',Arial,sans-serif;font-weight:600}
-.s3{font-weight:500}.s3 .s3-lede{font-weight:600}
-.s3 :is(h1,h2,h3){letter-spacing:0!important;font-variant-ligatures:none}.s3 .s3-h2{line-height:1.15!important}.s3 .s3-h3{line-height:1.2!important}
-.s3 .hw-hero h1{font-size:clamp(3.9rem,min(8.6vw,17vh),8.4rem);line-height:1.02}.s3 .hw-hero h1 em{font-style:normal;background:none;padding:0;margin:0}.hw-hero .s3-lede{margin-top:clamp(40px,8.5vh,72px)}.s3-btn,.scxg-join,.s3-link{font-weight:700!important}
-.s3 .hw-main h3{font-size:clamp(1.7rem,2.4vw,2.3rem);line-height:1.2}.s3 .hw-main h3 b{font-size:clamp(4.6rem,min(9vw,16vh),8.4rem);line-height:.95;margin:.09em 0 -.1em}
-.s3 .s3-num{font-size:clamp(3.2rem,5vw,4.6rem)!important;line-height:1!important}`;
+  igCss = `${googleImport}${fontFace()}${siteFonts}
+.s3 .hw-hero h1{font-size:clamp(3.9rem,min(8.6vw,17vh),8.4rem);line-height:1.02}.s3 .hw-hero h1 em{font-style:normal;background:none;padding:0;margin:0}.hw-hero .s3-lede{margin-top:clamp(40px,8.5vh,72px)}
+.s3 .hw-main h3{font-size:clamp(1.7rem,2.4vw,2.3rem);line-height:1.2}.s3 .hw-main h3 b{font-size:clamp(4.6rem,min(9vw,16vh),8.4rem);line-height:.95;margin:.09em 0 -.1em}`;
   // swash letters (code points from automation/carousels/lib/carousel-fonts.mjs): curled C, big loop under the k
   const h1 = 'Copy my <em class="or">homework.</em>';
   if (!page.includes(h1)) throw new Error('hero headline changed');
