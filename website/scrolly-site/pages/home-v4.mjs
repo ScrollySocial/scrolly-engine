@@ -114,7 +114,7 @@ export function build() {
  <div class="hw-main s3-dark"><div class="txt"><h3>Save up to <b>$2,200</b> a year on ManyChat.</h3>
   <p class="s3-lede">I built Chat Manager so my DM bill stays the same as my audience grows. It turns comments into email signups.</p>
   <div class="hw-act"><a class="s3-btn" href="/chat-manager/">See Chat Manager</a><span class="hw-price">$49 once, about $6 a month to run</span></div>
-  <p class="s3-fine">First-year savings compared with ManyChat’s $199 plan (25,000 people a month), paid monthly. On the $39 plan (2,500 people), you’d save about $347. ManyChat costs less if you pay yearly.</p></div>
+  <p class="s3-fine">First-year savings compared with ManyChat’s $199 a month plan (25,000 people a month). On the $39 plan (2,500 people), you’d save about $347.</p></div>
   <img src="${pic('hw-phone.webp')}" alt="A phone showing a comment, the automatic DM, and a new email signup" loading="lazy"></div>
 </div></section>
 

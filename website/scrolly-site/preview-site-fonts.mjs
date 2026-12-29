@@ -1,11 +1,11 @@
-// The live pages with Mercedes's Instagram fonts on top (ig-fonts.mjs). Publishes nothing. Writes dist/ig-<page>.html.
-//   node preview-ig-fonts.mjs chat-manager 1k-club ...    then open http://localhost:8934/scrolly-site/dist/ig-chat-manager.html
+// The live pages with the new site fonts on top (site-fonts.mjs). Publishes nothing. Writes dist/font-<page>.html.
+//   node preview-site-fonts.mjs chat-manager 1k-club ...    then open http://localhost:8934/scrolly-site/dist/font-chat-manager.html
 import fs from 'fs';
-import { fontFace, googleImport, siteFonts } from './ig-fonts.mjs';
+import { googleImport, siteFonts } from './site-fonts.mjs';
 const B = 'https://theambitiondepartment.com/';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-// Live pages are kept in dist/ig-src/ (delete the folder to refresh). One at a time, with retries: the host drops busy connections.
-const src = new URL('dist/ig-src/', import.meta.url);
+// Live pages are kept in dist/live-src/ (delete the folder to refresh). One at a time, with retries: the host drops busy connections.
+const src = new URL('dist/live-src/', import.meta.url);
 fs.mkdirSync(src, { recursive: true });
 async function live(p) {
   const file = new URL(`${p.replace(/\//g, '_')}.html`, src);
@@ -26,8 +26,8 @@ for (const p of process.argv.slice(2)) {
   h = h.replace(/<img class="ftiger"[\s\S]*?async">/, '').replace(/<li[^>]*>\s*<a[^>]*>(?:Apparel|Digital Products)<\/a>\s*<\/li>/g, '');
   if (h.includes('class="ftiger"')) throw new Error(p + ': footer tiger still there');
   h = h.replace(/<head([^>]*)>/i, `<head$1><base href="${B}">`);
-  h = h.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => `<style id="ig-fonts">${googleImport}${fontFace()}${siteFonts}</style></body>`);
-  if (!h.includes('id="ig-fonts"')) throw new Error(p + ': no </body>');
-  fs.writeFileSync(new URL(`dist/ig-${p.replace(/\//g, '_')}.html`, import.meta.url), h);
+  h = h.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => `<style id="site-fonts">${googleImport}${siteFonts}</style></body>`);
+  if (!h.includes('id="site-fonts"')) throw new Error(p + ': no </body>');
+  fs.writeFileSync(new URL(`dist/font-${p.replace(/\//g, '_')}.html`, import.meta.url), h);
   console.log(p);
 }
