@@ -36,7 +36,7 @@ html body :is(.wp-block-woocommerce-cart,.wp-block-woocommerce-checkout) h2:not(
 html body:not(.scrolly-k1co) :is(.wc-block-components-checkout-order-summary__title,.wc-block-components-checkout-order-summary__title *,.wc-block-components-totals-footer-item,.wc-block-components-totals-footer-item *,.wc-block-components-product-name){font-weight:700!important}
 html body:not(.scrolly-k1co) :is(.wc-block-components-checkout-order-summary__title-text,.wc-block-components-totals-footer-item,.wc-block-components-totals-footer-item *){font-size:18px!important}
 html body .wc-block-cart__totals-title{font-size:15px!important}
-html body .wp-block-woocommerce-cart .wc-block-cart__submit-button{background:#4da3ff!important;color:#0a1930!important}
+html body:not(#x) .wp-block-woocommerce-cart a.wc-block-cart__submit-button{background:#4da3ff!important;color:#0a1930!important}
 @media(max-width:700px){html body .wp-block-woocommerce-cart .wc-block-cart-items .wc-block-cart-items__row{grid-template-columns:64px minmax(0,1fr) max-content!important}html body .wp-block-woocommerce-cart .wc-block-cart-items__row .wc-block-cart-item__total{padding-right:0!important}html body .wp-block-woocommerce-cart .wc-block-cart-items__row .wc-block-cart-item__image img{width:64px}}
 html body.scrolly-k1co .k1co :is(h1,h2,.k1co-tracker-head,.k1co-tracker-head *,.wc-block-components-checkout-step__title){font-family:'Site Digits','Berkshire Swash',Georgia,serif!important;font-weight:400!important}
 html body.scrolly-k1co .k1co .wc-block-components-checkout-step__title{font-size:26px!important}
