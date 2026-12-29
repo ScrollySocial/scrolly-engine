@@ -83,7 +83,8 @@ if (SCRIPT.includes('&')) throw new Error('home script must not contain &');
 
 export const title = 'The Ambition Department: Make your first $1,000';
 export const slug = 'scrolly-home';
-export const id = 161;
+// RETIRED 2026-12-29: page 161 is now pages/home-v4.mjs. No id here, so publish.mjs can't put this old version back by accident.
+export const id = null;
 
 export function build() {
   const body = `

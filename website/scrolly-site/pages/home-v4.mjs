@@ -1,10 +1,11 @@
-// Homepage v4 "Copy my homework" (Mercedes 2026-12-29). PREVIEW ONLY until she approves it: page 161 is still built by pages/home.mjs.
+// Homepage v4 "Copy my homework" (Mercedes 2026-12-29). LIVE on page 161 since 2026-12-29 (pages/home.mjs is the old one).
 // Build: node build.mjs home-v4, then node preview-home-v4.mjs (adds the new menu and the footer without the tiger).
 // Before publishing: upload assets/hw-*.webp (upload-media.mjs) and try both waitlist boxes once with a real address.
 // Waitlist forms were made with the MailerLite connector 2026-12-29 (account 2596740). They are double opt-in: people confirm by email
 // before they join the list, so the thank-you line tells them to. When a kit goes live, replace its waitlist() with a buy button.
 import { s3shell, media, img } from '../lib.mjs';
 
+export const id = 161;
 export const title = 'The Ambition Department: Copy my homework';
 const WAIT = {
   wholesale: { form: '208207533236553200', group: '208206732046894275' }, // MailerLite group "Waitlist: Wholesale workflow"
@@ -74,6 +75,9 @@ const CSS = `
 }
 @media(max-width:700px){.hw-hero .hw-act{justify-content:center}.hw-chal{text-align:center;justify-content:center}}
 @media(max-width:480px){.hw-calc form{grid-template-columns:1fr}.hw-wait{flex-direction:column}.s3 .hw-wait .s3-btn{width:100%}.s3 .hw-wait input{flex:none}}
+/* sizes for Berkshire Swash */
+.s3 .hw-hero h1{font-size:clamp(3.2rem,min(7.4vw,15vh),7.2rem);line-height:1.02}.s3 .hw-hero h1 em{font-style:normal;background:none;padding:0;margin:0}
+.s3 .hw-main h3{font-size:clamp(1.5rem,2.1vw,2rem);line-height:1.2}.s3 .hw-main h3 b{font-size:clamp(4.2rem,min(8vw,14vh),7.4rem);line-height:1;margin:-.06em 0 .16em}
 `;
 
 // Keep '&' out of the script (WordPress mangles it). Card fee: 2.9% + $0.30, the usual US online card rate; it is shown beside the form.

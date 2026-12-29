@@ -10,7 +10,8 @@ If a page idea breaks one of their rules, don't do it. When something changes, u
 ## Working rules for this folder
 
 - **New or migrated pages:** wrap the body with `s3shell(body, css, script)` from `lib.mjs` and use the `.s3-*` components and `--s3-*` tokens from `chrome/v3.css`; page CSS is for layout only. A pattern needed on more than one page belongs in `v3.css`, not in a page.
-- **Homepage:** `pages/home.mjs` + `home.css` (its own `.hp` styles, on the same scale).
+- **Homepage:** `pages/home-v4.mjs` (LIVE 2026-12-29, `.s3` + `.hw-*`). `pages/home.mjs` + `home.css` are retired.
+- **Fonts:** `site-fonts.mjs` (Berkshire Swash + Quicksand), added last to the global CSS by `chrome/install-chrome.mjs`. Keep the line breaks in `chrome.js`.
 - **Header and footer:** `chrome/chrome.css` + `chrome.js`.
 - **Never** put a header or footer in page content, and never hide the global ones.
 - **Old pages** still on `shared.css` (`.scx`) keep working until they're migrated; don't extend that system.

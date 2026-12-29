@@ -1,6 +1,6 @@
 // The new site fonts (Mercedes 2026-12-29): Berkshire Swash headings, Quicksand text. Both are free Google fonts, fine for websites.
 // Her Instagram headline font, Magic Seventies, needs a paid licence; she'll buy it once there are sales. Don't put it on the site before that.
-// PREVIEW ONLY until she approves. When it goes live, move these rules into chrome/v3.css + chrome/chrome.css.
+// LIVE from 2026-12-29: chrome/install-chrome.mjs adds liveCss to the end of the global stylesheet. The @import itself is the first line of chrome/v3.css.
 export const googleImport = "@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Quicksand:wght@500;600;700&display=swap');";
 // Berkshire's 1 looks like a small capital I ("$IK"), so digits and $ in headings come from Yeseva One (also a free Google font).
 export const siteFonts = `@font-face{font-family:'Site Digits';font-display:swap;unicode-range:U+24,U+30-39;src:url(https://fonts.gstatic.com/s/yesevaone/v24/OpNJno4ck8vc-xYpwWWxli1VWw.woff2) format('woff2')}
@@ -51,3 +51,5 @@ h1,h2,h3,legend{letter-spacing:0!important}h1 em,h2 em{font-style:normal}
 .intro,input,select,textarea{font-family:var(--s3-sans)!important}
 body .locator legend{font:700 1.3rem/1.3 var(--s3-sans)!important}
 `;
+
+export const liveCss = siteFonts + popupFonts + checkoutFonts;
