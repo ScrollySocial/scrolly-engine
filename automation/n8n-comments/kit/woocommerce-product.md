@@ -23,3 +23,9 @@ product, no shipping, no setup calls.
    change, so existing buyers get the new file in My Account). The site answers 502 on the 40 MB video although the file
    arrives: finish with `--go --media <zip id>,<video id>`, which compares both files byte for byte first.
 3. Buyers unzip it over their folder and say "update my Chat Manager".
+
+## Customer help email
+
+Purchase note on product 1764 (shows in the order emails, thank-you page and order page), set 2026-12-28: "Need help with Chat Manager?
+Email us at customers@theambitiondepartment.com", then the affiliate line. The address is also in the setup guide, the setup skill
+and the welcome video. NOT YET CONFIRMED that customers@ receives mail (Namecheap Private Email): Mercedes to send a test.
