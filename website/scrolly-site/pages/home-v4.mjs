@@ -13,6 +13,7 @@ const WAIT = {
 const waitlist = (k) => `<form class="hw-wait" id="hw-wait-${k}" method="post" action="${WAIT[k].form ? `https://assets.mailerlite.com/jsonp/2596740/forms/${WAIT[k].form}/subscribe` : ''}"><label class="s3-sr" for="hw-email-${k}">Your email</label><input id="hw-email-${k}" name="fields[email]" type="email" placeholder="Your email" autocomplete="email" required><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true"><button class="s3-btn" type="submit">Tell me first</button></form><p class="s3-fine hw-said" role="status">I’ll email you when it’s ready. Unsubscribe anytime.</p>`;
 const pic = (n) => (media[n] ? img(n) : `../assets/${n}`);
 
+// Prices read on manychat.com/pricing 2026-12-29. Paid yearly, the 25,000 plan is $1,668, so the saving is $1,547.
 // ManyChat math (monthly billing): $199 x 12 = $2,388, minus $49 and 12 x $6 = $2,267. $39 plan: $468 - $121 = $347.
 const CSS = `
 .hw-hero{padding:16px 0 32px}
@@ -113,7 +114,7 @@ export function build() {
  <div class="hw-main s3-dark"><div class="txt"><h3>Save up to <b>$2,200</b> a year on ManyChat.</h3>
   <p class="s3-lede">I built Chat Manager so my DM bill stays the same as my audience grows. It turns comments into email signups.</p>
   <div class="hw-act"><a class="s3-btn" href="/chat-manager/">See Chat Manager</a><span class="hw-price">$49 once, about $6 a month to run</span></div>
-  <p class="s3-fine">First-year savings compared with ManyChat’s $199 a month plan (25,000 people a month). On the $39 plan (2,500 people), you’d save about $347.</p></div>
+  <p class="s3-fine">First-year savings compared with ManyChat’s $199 plan (25,000 people a month), paid monthly. On the $39 plan (2,500 people), you’d save about $347. ManyChat costs less if you pay yearly.</p></div>
   <img src="${pic('hw-phone.webp')}" alt="A phone showing a comment, the automatic DM, and a new email signup" loading="lazy"></div>
 </div></section>
 
