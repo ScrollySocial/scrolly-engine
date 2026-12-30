@@ -1,4 +1,5 @@
 // Homepage v4 "Copy my homework" (Mercedes 2026-12-29). LIVE on page 161 since 2026-12-29 (pages/home.mjs is the old one).
+// 2026-12-30: personal hero (her photo) + soap section + "wholesale setup" are PREVIEW ONLY until she OKs them. Pictures: node shoot-home-v4.mjs <folder>.
 // Build: node build.mjs home-v4, then node preview-home-v4.mjs (adds the new menu and the footer without the tiger).
 // Before publishing: upload assets/hw-*.webp (upload-media.mjs) and try both waitlist boxes once with a real address.
 // Waitlist forms were made with the MailerLite connector 2026-12-29 (account 2596740). They are double opt-in: people confirm by email
@@ -23,8 +24,15 @@ const CSS = `
 .s3 .hw-hero h1 em{display:block;width:fit-content}
 .hw-hero .s3-lede{margin-top:28px;max-width:24em;text-wrap:balance}
 .hw-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:32px}
-.s3 .hw-hero .photo{width:auto;max-width:100%;height:min(620px,calc(100vh - 160px));min-height:380px;object-fit:contain;margin:0 auto}
-.hw-story .s3-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,96px);align-items:start}
+.hw-pics{position:relative;width:fit-content;margin:0 auto;padding:0 0 28px clamp(60px,9vw,150px)}
+.s3 .hw-pics .me{width:auto;max-width:100%;height:min(580px,calc(100vh - 200px));min-height:360px;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
+.s3 .hw-pics .book{position:absolute;left:0;bottom:0;width:52%;height:auto}
+.hw-story .s3-wrap{row-gap:28px!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,96px);align-items:start}
+.hw-story .who{display:flex;align-items:center;gap:clamp(18px,2vw,32px)}
+.s3 .hw-story .face{flex:none;width:clamp(104px,11vw,168px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.hw-story figure{margin:0;grid-row:span 2;align-self:center;text-align:center}
+.s3 .hw-story figure img{width:100%;height:auto;filter:drop-shadow(0 16px 20px rgba(10,25,48,.18))}
+.hw-story figcaption{margin-top:22px}
 .hw-story p{font-size:var(--s3-fs-body-serif);line-height:1.55;max-width:32em}
 .hw-story p+p{margin-top:16px}
 /* Chat Manager on the footer's Starry Night art. The scrim keeps text on near-solid navy (white and sky stay above AA). */
@@ -69,14 +77,16 @@ const CSS = `
 .hw-free{max-width:900px;margin-left:auto;margin-right:auto}
 @media(max-width:900px){
  .hw-hero .s3-wrap,.hw-story .s3-wrap,.hw-main,.hw-two,.hw-calc .panel,.hw-free{grid-template-columns:minmax(0,1fr)}
- .s3 .hw-hero .photo{height:auto;min-height:0;width:min(100%,420px)}
+ .hw-pics{width:min(100%,400px);padding:0 0 24px 56px}.s3 .hw-pics .me{width:100%;height:auto;min-height:0}
+ .hw-story figure{grid-row:auto}
  .hw-main{background:linear-gradient(rgba(7,15,35,.94) 0,rgba(7,15,35,.9) 56%,rgba(7,15,35,.15) 78%),url("${pic('hw-night.webp')}") center/cover #070f23}
  .s3 .hw-main img{height:420px;margin:0 auto 36px}
 }
 @media(max-width:700px){.hw-hero .hw-act{justify-content:center}.hw-chal{text-align:center;justify-content:center}}
 @media(max-width:480px){.hw-calc form{grid-template-columns:1fr}.hw-wait{flex-direction:column}.s3 .hw-wait .s3-btn{width:100%}.s3 .hw-wait input{flex:none}}
 /* sizes for Berkshire Swash */
-.s3 .hw-hero h1{font-size:clamp(3.2rem,min(7.4vw,15vh),7.2rem);line-height:1.02}.s3 .hw-hero h1 em{font-style:normal;background:none;padding:0;margin:0}
+.s3 .hw-hero h1{font-size:clamp(2.7rem,min(5.2vw,10.4vh),5.4rem);line-height:1.05}
+.s3 .hw-hero .hw-sub{margin-top:22px;font-family:var(--s3-serif);font-size:clamp(1.7rem,2.7vw,2.7rem);line-height:1.15}
 .s3 .hw-main h3{font-size:clamp(1.5rem,2.1vw,2rem);line-height:1.2}.s3 .hw-main h3 b{font-size:clamp(4.2rem,min(8vw,14vh),7.4rem);line-height:1;margin:-.06em 0 .16em}
 `;
 
@@ -101,15 +111,16 @@ const free = (h, p, href, l) => `<div><h3 class="s3-h3">${h}</h3><p>${p}</p><a c
 export function build() {
   return s3shell(`
 <section class="hw-hero"><div class="s3-wrap">
- <div><h1>Copy my <em class="or">homework.</em></h1>
-  <p class="s3-lede">Tools and shortcuts from my small business to yours.</p>
-  <div class="hw-act"><a class="s3-btn" href="#homework">See what I use</a><a class="s3-link" href="#resources">Start with the free stuff <span aria-hidden="true">→</span></a></div></div>
- <img class="photo" src="${pic('hw-hero-notebook.webp')}" alt="A blue composition notebook labeled Homework, name Mercedes, subject Small Business, with an A+ paper behind it" fetchpriority="high">
+ <div><h1>Claude can replace your paid subscriptions.</h1>
+  <div class="hw-sub">Copy my homework.</div>
+  <div class="hw-act"><a class="s3-btn" href="#homework">See my projects</a><a class="s3-link" href="/chat-manager/">Replace ManyChat <span aria-hidden="true">→</span></a></div></div>
+ <div class="hw-pics"><img class="me" src="${pic('hw-hero-me.webp')}" alt="Mercedes smiling behind her laptop" fetchpriority="high"><img class="book" src="${pic('hw-hero-notebook.webp')}" alt="A blue composition notebook labeled Homework, name Mercedes, subject Small Business, with an A+ paper behind it"></div>
 </div></section>
 
 <section class="s3-sec tight hw-story"><div class="s3-wrap">
- <div><h2 class="s3-h2">I run a small, handmade business.</h2></div>
- <div><p>I have inventory, materials and shipping to pay for before I spend a dollar on marketing. I’ve had to be scrappy and learn things the hard way.</p>
+ <div class="who"><img class="face" src="${pic('hw-me-circle.webp')}" alt="Mercedes" loading="lazy"><h2 class="s3-h2">I run a small, handmade business.</h2></div>
+ <figure><img src="${pic('hw-soaps.webp')}" alt="Eight bars of my handmade soap in a row, from cream and red to green, purple and charcoal" loading="lazy"><figcaption><a class="s3-link" href="https://sudsyday.com/">Sudsy Day, my soap shop <span aria-hidden="true">→</span></a></figcaption></figure>
+ <div class="say"><p>I have inventory, materials and shipping to pay for before I spend a dollar on marketing. I’ve had to be scrappy and learn things the hard way.</p>
   <p>So copy my homework, skip some of those mistakes, and keep more of your money.</p></div>
 </div></section>
 
@@ -124,7 +135,7 @@ export function build() {
 
 <section class="s3-sec tight" id="kits"><div class="s3-wrap"><div class="hw-two">
  <article class="hw-card"><div class="shot"><div class="hw-lap"><div class="scr"><img src="${pic('hw-screen-wholesale.webp')}" alt="My wholesale order form on a laptop, with plus and minus buttons for each soap" loading="lazy"></div><div class="base"></div></div></div>
-  <div class="txt"><h3 class="s3-h3">Copy my wholesale workflow</h3><p>Shops order and pay on my own website, with no marketplace commission. Claude sets it up on yours.</p>
+  <div class="txt"><h3 class="s3-h3">Copy my wholesale setup</h3><p>Shops order and pay on my own website, with no marketplace commission. Claude sets it up on yours.</p>
   <p class="hw-price">$29, coming soon</p><div class="go">${waitlist('wholesale')}</div></div></article>
  <article class="hw-card"><div class="shot"><div class="hw-lap"><div class="scr"><img src="${pic('hw-screen-subscribe.webp')}" alt="A soap page from my shop on a laptop, with the subscribe and save box ticked" loading="lazy"></div><div class="base"></div></div></div>
   <div class="txt"><h3 class="s3-h3">Copy my subscription setup</h3><p>Subscribe and save for WooCommerce shops, without the $279 a year plugin.</p>
