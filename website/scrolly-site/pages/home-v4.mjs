@@ -1,5 +1,6 @@
 // Homepage v4 "Copy my homework" (Mercedes 2026-12-29). LIVE on page 161 since 2026-12-29 (pages/home.mjs is the old one).
 // 2026-12-30: personal hero (her photo) + soap section + "wholesale setup" are PREVIEW ONLY until she OKs them. Pictures: node shoot-home-v4.mjs <folder>.
+// Hero photo: IMG_2508.MOV at 3:53 (her striped sweater, the Diaries episode 3 cover pose), HDR toned down, cut out on brand sky.
 // Build: node build.mjs home-v4, then node preview-home-v4.mjs (adds the new menu and the footer without the tiger).
 // Before publishing: upload assets/hw-*.webp (upload-media.mjs) and try both waitlist boxes once with a real address.
 // Waitlist forms were made with the MailerLite connector 2026-12-29 (account 2596740). They are double opt-in: people confirm by email
@@ -24,14 +25,13 @@ const CSS = `
 .s3 .hw-hero h1 em{display:block;width:fit-content}
 .hw-hero .s3-lede{margin-top:28px;max-width:24em;text-wrap:balance}
 .hw-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:32px}
-.hw-pics{position:relative;width:fit-content;margin:0 auto;padding:0 0 28px clamp(60px,9vw,150px)}
-.s3 .hw-pics .me{width:auto;max-width:100%;height:min(580px,calc(100vh - 200px));min-height:360px;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
-.s3 .hw-pics .book{position:absolute;left:0;bottom:0;width:52%;height:auto}
+.hw-pics{position:relative;width:min(100%,540px,calc((100vh - 170px)*.93));margin:0 auto}
+.s3 .hw-pics .me{display:block;width:100%;height:auto}
+.s3 .hw-pics .book{position:absolute;left:-13%;bottom:-3%;width:42%;height:auto}
 .hw-story .s3-wrap{row-gap:28px!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,96px);align-items:start}
-.hw-story .who{display:flex;align-items:center;gap:clamp(18px,2vw,32px)}
-.s3 .hw-story .face{flex:none;width:clamp(104px,11vw,168px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover}
 .hw-story figure{margin:0;grid-row:span 2;align-self:center;text-align:center}
-.s3 .hw-story figure img{width:100%;height:auto;filter:drop-shadow(0 16px 20px rgba(10,25,48,.18))}
+.s3 .hw-story figure img{width:min(100%,520px,calc(100vh - 230px));height:auto;margin:0 auto}
+.s3 .hw-story h2{align-self:end;font-size:clamp(2.3rem,4vw,3.9rem);line-height:1.08}
 .hw-story figcaption{margin-top:22px}
 .hw-story p{font-size:var(--s3-fs-body-serif);line-height:1.55;max-width:32em}
 .hw-story p+p{margin-top:16px}
@@ -77,8 +77,8 @@ const CSS = `
 .hw-free{max-width:900px;margin-left:auto;margin-right:auto}
 @media(max-width:900px){
  .hw-hero .s3-wrap,.hw-story .s3-wrap,.hw-main,.hw-two,.hw-calc .panel,.hw-free{grid-template-columns:minmax(0,1fr)}
- .hw-pics{width:min(100%,400px);padding:0 0 24px 56px}.s3 .hw-pics .me{width:100%;height:auto;min-height:0}
- .hw-story figure{grid-row:auto}
+ .hw-pics{width:min(82%,400px);left:3%}
+ .hw-story figure{grid-row:auto}.s3 .hw-story figure img{width:min(100%,420px)}
  .hw-main{background:linear-gradient(rgba(7,15,35,.94) 0,rgba(7,15,35,.9) 56%,rgba(7,15,35,.15) 78%),url("${pic('hw-night.webp')}") center/cover #070f23}
  .s3 .hw-main img{height:420px;margin:0 auto 36px}
 }
@@ -113,13 +113,13 @@ export function build() {
 <section class="hw-hero"><div class="s3-wrap">
  <div><h1>Claude can replace your paid subscriptions.</h1>
   <div class="hw-sub">Copy my homework.</div>
-  <div class="hw-act"><a class="s3-btn" href="#homework">See my projects</a><a class="s3-link" href="/chat-manager/">Replace ManyChat <span aria-hidden="true">→</span></a></div></div>
- <div class="hw-pics"><img class="me" src="${pic('hw-hero-me.webp')}" alt="Mercedes smiling behind her laptop" fetchpriority="high"><img class="book" src="${pic('hw-hero-notebook.webp')}" alt="A blue composition notebook labeled Homework, name Mercedes, subject Small Business, with an A+ paper behind it"></div>
+  <div class="hw-act"><a class="s3-btn" href="/chat-manager/">Replace ManyChat</a></div></div>
+ <div class="hw-pics"><img class="me" src="${pic('hw-hero-sweater.webp')}" alt="Mercedes smiling in a blue and white striped sweater" fetchpriority="high"><img class="book" src="${pic('hw-hero-notebook.webp')}" alt="A blue composition notebook labeled Homework, name Mercedes, subject Small Business, with an A+ paper behind it"></div>
 </div></section>
 
 <section class="s3-sec tight hw-story"><div class="s3-wrap">
- <div class="who"><img class="face" src="${pic('hw-me-circle.webp')}" alt="Mercedes" loading="lazy"><h2 class="s3-h2">I run a small, handmade business.</h2></div>
- <figure><img src="${pic('hw-soaps.webp')}" alt="Eight bars of my handmade soap in a row, from cream and red to green, purple and charcoal" loading="lazy"><figcaption><a class="s3-link" href="https://sudsyday.com/">Sudsy Day, my soap shop <span aria-hidden="true">→</span></a></figcaption></figure>
+ <h2 class="s3-h2">I run a small, handmade business.</h2>
+ <figure><img src="${pic('hw-soap-flower.webp')}" alt="Mercedes smiling in the middle of a flower made from eight bars of her handmade soap" loading="lazy"><figcaption><a class="s3-link" href="https://sudsyday.com/">Sudsy Day, my soap shop <span aria-hidden="true">→</span></a></figcaption></figure>
  <div class="say"><p>I have inventory, materials and shipping to pay for before I spend a dollar on marketing. I’ve had to be scrappy and learn things the hard way.</p>
   <p>So copy my homework, skip some of those mistakes, and keep more of your money.</p></div>
 </div></section>
