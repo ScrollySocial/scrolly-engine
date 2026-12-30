@@ -1,0 +1,9 @@
+/* two torn layers + hero foil stars (Mercedes 2026-12-30). --aw = drawn width of the art; it is 351/1672 as tall as it is wide.
+   The footer is pulled up by the depth of the tear (115px of 1672), so the section above shows through it. */
+.scxg-ftr.v3{--aw:max(100vw,1150px);margin-top:calc(var(--aw) * -.069);background-image:var(--ftr-strips,none),linear-gradient(var(--fnavy),var(--fnavy));background-position:top center,0 calc(var(--aw) * .2);background-size:max(100%,1150px) auto,100% 100%}
+.scxg-ftr .fstars{aspect-ratio:1672/351}
+.scxg-ftr .fhero{display:block;min-height:0;height:calc(var(--aw) * .15);padding:0}
+/* room at the end of every page so the raised tear never touches the last line */
+.s3 #main>:last-child::after{content:"";display:block;height:calc(max(100vw,1150px) * .045)}
+/* as many equal columns as the menu has (one went away with Apparel, which left a hole on the right) */
+@media(min-width:1001px){.scxg-ftr .fnav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
