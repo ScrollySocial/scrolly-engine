@@ -1,6 +1,5 @@
 // Homepage v4 "Copy my homework" (Mercedes 2026-12-29). LIVE on page 161 since 2026-12-29 (pages/home.mjs is the old one).
-// 2026-12-30: personal hero (her photo) + soap section + "wholesale setup" are PREVIEW ONLY until she OKs them. Pictures: node shoot-home-v4.mjs <folder>.
-// Hero photo: IMG_2508.MOV at 3:53 (her striped sweater, the Diaries episode 3 cover pose), HDR toned down, cut out on brand sky.
+// 2026-12-30: folder hero, soap-cost section and Instagram series, approved from mockups/hero-folder-v8-2026-12-30 (right.html).
 // Build: node build.mjs home-v4, then node preview-home-v4.mjs (adds the new menu and the footer without the tiger).
 // Before publishing: upload assets/hw-*.webp (upload-media.mjs) and try both waitlist boxes once with a real address.
 // Waitlist forms were made with the MailerLite connector 2026-12-29 (account 2596740). They are double opt-in: people confirm by email
@@ -19,22 +18,7 @@ const pic = (n) => (media[n] ? img(n) : `../assets/${n}`);
 // Prices read on manychat.com/pricing 2026-12-29. Paid yearly, the 25,000 plan is $1,668, so the saving is $1,547.
 // ManyChat math (monthly billing): $199 x 12 = $2,388, minus $49 and 12 x $6 = $2,267. $39 plan: $468 - $121 = $347.
 const CSS = `
-.hw-hero{padding:16px 0 32px}
-.hw-hero .s3-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4vw,80px);align-items:center}
-.s3 .hw-hero h1{font-size:clamp(3.6rem,min(8vw,16vh),8rem);line-height:.92;letter-spacing:-.02em}
-.s3 .hw-hero h1 em{display:block;width:fit-content}
-.hw-hero .s3-lede{margin-top:28px;max-width:24em;text-wrap:balance}
 .hw-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:32px}
-.hw-pics{position:relative;width:min(100%,540px,calc((100vh - 170px)*.93));margin:0 auto}
-.s3 .hw-pics .me{display:block;width:100%;height:auto}
-.s3 .hw-pics .book{position:absolute;left:-13%;bottom:-3%;width:42%;height:auto}
-.hw-story .s3-wrap{row-gap:28px!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,96px);align-items:start}
-.hw-story figure{margin:0;grid-row:span 2;align-self:center;text-align:center}
-.s3 .hw-story figure img{width:min(100%,520px,calc(100vh - 230px));height:auto;margin:0 auto}
-.s3 .hw-story h2{align-self:end;font-size:clamp(2.3rem,4vw,3.9rem);line-height:1.08}
-.hw-story figcaption{margin-top:22px}
-.hw-story p{font-size:var(--s3-fs-body-serif);line-height:1.55;max-width:32em}
-.hw-story p+p{margin-top:16px}
 /* Chat Manager on the footer's Starry Night art. The scrim keeps text on near-solid navy (white and sky stay above AA). */
 .hw-main{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);margin-top:clamp(20px,2vw,32px);border-radius:20px;overflow:hidden;color:#fff;background:linear-gradient(90deg,rgba(7,15,35,.96) 0,rgba(7,15,35,.9) 46%,rgba(7,15,35,.1) 78%),url("${pic('hw-night.webp')}") center/cover #070f23}
 .hw-main .txt{padding:clamp(24px,min(4vw,4.5vh),56px) clamp(24px,4vw,64px);align-self:center}
@@ -76,18 +60,167 @@ const CSS = `
 #resources .s3-h2,.hw-free{text-align:center}
 .hw-free{max-width:900px;margin-left:auto;margin-right:auto}
 @media(max-width:900px){
- .hw-hero .s3-wrap,.hw-story .s3-wrap,.hw-main,.hw-two,.hw-calc .panel,.hw-free{grid-template-columns:minmax(0,1fr)}
- .hw-pics{width:min(82%,400px);left:3%}
- .hw-story figure{grid-row:auto}.s3 .hw-story figure img{width:min(100%,420px)}
+ .hw-main,.hw-two,.hw-calc .panel,.hw-free{grid-template-columns:minmax(0,1fr)}
  .hw-main{background:linear-gradient(rgba(7,15,35,.94) 0,rgba(7,15,35,.9) 56%,rgba(7,15,35,.15) 78%),url("${pic('hw-night.webp')}") center/cover #070f23}
  .s3 .hw-main img{height:420px;margin:0 auto 36px}
 }
-@media(max-width:700px){.hw-hero .hw-act{justify-content:center}.hw-chal{text-align:center;justify-content:center}}
+@media(max-width:700px){.hw-chal{text-align:center;justify-content:center}}
 @media(max-width:480px){.hw-calc form{grid-template-columns:1fr}.hw-wait{flex-direction:column}.s3 .hw-wait .s3-btn{width:100%}.s3 .hw-wait input{flex:none}}
 /* sizes for Berkshire Swash */
-.s3 .hw-hero h1{font-size:clamp(2.7rem,min(5.2vw,10.4vh),5.4rem);line-height:1.05}
-.s3 .hw-hero .hw-sub{margin-top:22px;font-family:var(--s3-serif);font-size:clamp(1.7rem,2.7vw,2.7rem);line-height:1.15}
 .s3 .hw-main h3{font-size:clamp(1.5rem,2.1vw,2rem);line-height:1.2}.s3 .hw-main h3 b{font-size:clamp(4.2rem,min(8vw,14vh),7.4rem);line-height:1;margin:-.06em 0 .16em}
+.hw-made{margin-top:10px}
+/* Folder hero, soap section and Instagram series (approved by Mercedes 2026-12-30, from mockups/hero-folder-v8-2026-12-30).
+   Classes start with hx- so they can't touch the header, footer or theme. Handwriting: Covered By Your Grace, free Google font. */
+@font-face{font-family:'Covered By Your Grace';font-display:swap;src:url(https://fonts.gstatic.com/s/coveredbyyourgrace/v17/QGYwz-AZahWOJJI9kykWW9mD6opopoqXSOSEEQgs.woff2) format('woff2')}
+.hx,.hx *{box-sizing:border-box}
+.hx{font-family:Quicksand,sans-serif}
+html body .s3 .hx-hand,html body .s3 .hx-fold span{font-family:'Covered By Your Grace',cursive!important;font-weight:400!important}
+.hx .s3-wrap{display:block!important}
+.hw-hero.hx{padding:14px 0 26px!important;overflow:visible;text-align:center}
+.s3 .hx h1{font-size:clamp(2.35rem,min(4.4vw,7.4vh),4.4rem)!important;font-weight:400!important;line-height:1.08!important;letter-spacing:0!important;color:#0a1930;max-width:15.5em;margin:0 auto;text-wrap:balance}
+.s3 .hx .hx-go{margin-top:clamp(14px,2.4vh,26px)}
+.hx-scene{position:relative;container-type:inline-size;width:min(100%,calc((100vh - 384px)*1.62),900px);aspect-ratio:1.62;margin:clamp(40px,6.4vh,68px) auto 0}
+.hx-c{position:absolute;transform:rotate(var(--r));border-radius:2cqw;overflow:hidden;box-shadow:0 1.6cqw 3.4cqw rgba(10,25,48,.2);background:#fff;text-align:left}
+.s3 .hx-c img{display:block;width:100%;height:auto}
+.hx-c.hx-scr{border:.6cqw solid #fff}
+.hx-c.hx-ph{background:none;box-shadow:none;border-radius:0;overflow:visible;filter:drop-shadow(0 1.4cqw 2cqw rgba(10,25,48,.3))}
+.hx-nb{left:8%;top:-6%;width:29%}
+.hx-sub{left:73%;top:19%;width:31%}
+.hx-dm{left:37.5%;top:-2%;width:22%}
+.hx-sb{left:59%;top:0;width:21%}
+.hx-who{left:-4%;top:40%;width:31%}
+.hx-mk{left:78%;top:46%;width:21%}
+.hx-inb{left:25%;top:27%;width:37%}
+.hx-pho{left:58%;top:26%;width:19%}
+.hx-pr{padding:1.8cqw 1.7cqw 7cqw}
+.hx-pr small{display:block;white-space:nowrap;letter-spacing:-.02em;line-height:1.2;font-size:max(1.9cqw,15px);font-weight:600}
+.hx-pr s{display:block;font-size:7.4cqw;font-weight:600;letter-spacing:-.05em;line-height:1.08;text-decoration-thickness:.55cqw}
+.hx-pr em{display:block;line-height:1.2;font-style:normal;font-size:max(1.9cqw,15px);font-weight:500}
+.hx-pink{background:#8fd14f;color:#0a1930}
+.hx-yel{background:#4da3ff;color:#0a1930}
+.hx-navy{background:#0a1930;color:#fff}
+.hx-fold,.hx-shade{position:absolute;left:22.5%;right:22.5%;bottom:0;aspect-ratio:1318/834}
+.hx-shade{aspect-ratio:auto;inset:auto 26% -2% 26%;height:30%;background:#0a1930;opacity:.28;filter:blur(3cqw)}
+.s3 .hx-fold img{display:block;width:100%;height:auto}
+.hx-fold span{position:absolute;left:0;right:0;top:56%;color:#0a1930;font-size:9.4cqw;line-height:.95;text-align:center;transform:translateY(-50%) rotate(-3deg)}
+.hx-fold span u{display:block;text-decoration:none}
+.hx-b{position:absolute;display:grid;place-items:center;width:8cqw;height:8cqw;border-radius:50%;color:#0a1930;box-shadow:0 1cqw 2cqw rgba(10,25,48,.16)}
+.hx-b svg{width:50%;height:50%}
+.hx-b1{left:-5%;top:10%;background:#4da3ff}
+.hx-b2{left:84%;top:3%;background:#8fd14f}
+.hx-b3{left:12%;top:79%;background:#fff}
+.hx-b4{left:73%;top:86%;background:#8fd14f}
+.hx-b5{left:101%;top:62%;background:#dfe4f0}
+.s3 .hx-scene .hx-st{position:absolute;height:auto;filter:drop-shadow(0 .6cqw .8cqw rgba(10,25,48,.22))}
+.s3 .hx-t1{left:-10%;top:29%;width:9.5%;transform:rotate(-14deg)}
+.s3 .hx-t2{left:81%;top:-9%;width:7%;transform:rotate(10deg)}
+.s3 .hx-t3{left:97%;top:3%;width:9%;transform:rotate(14deg)}
+.s3 .hx-t4{left:17%;top:70%;width:8%;transform:rotate(-8deg)}
+.s3 .hx-t5{left:92%;top:88%;width:7%;transform:rotate(18deg)}
+.s3 .hx-t6{left:0;top:74%;width:5.5%;transform:rotate(22deg)}
+.s3 .hw-story.hx{background:none;padding:clamp(40px,5vw,64px) 0 56px!important}
+.hx-pan{border-radius:32px;background:#dfe4f0;padding:clamp(32px,3.4vw,52px)}
+.hx-top{display:flex;justify-content:center;align-items:center;gap:clamp(40px,4.4vw,68px)}
+.hx-who2{position:relative;flex:none;width:clamp(230px,20vw,290px)}
+.hx-shopline{display:flex;align-items:center;gap:22px;margin-top:22px}
+.s3 .hx-shopline .hx-logo{width:150px;height:auto}
+.s3 .hx h2{font-size:clamp(2rem,3.4vw,3.1rem)!important;font-weight:400!important;line-height:1.08!important;color:#0a1930;margin:0;text-wrap:balance}
+.s3 .hx .hx-mid p{font-size:1.1rem;line-height:1.5;margin:14px 0 0;max-width:27em}
+.hx-talk{flex:none}
+.s3 .hx-face{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;border:9px solid #8fd14f;box-shadow:0 0 0 12px rgba(255,255,255,.6)}
+.hx-note{position:absolute;left:84%;top:-5%;width:264px;text-align:left;background:#fff;border-radius:22px;padding:18px 22px 14px;transform:rotate(5deg);box-shadow:0 16px 32px rgba(10,25,48,.18)}
+.hx-pan{padding-top:clamp(74px,6.4vw,96px)}
+.hw-story.hx{padding-top:clamp(64px,6vw,88px)!important}
+.hx-side .hx-mid{flex:none}
+.s3 .hx .hx-side h2{white-space:nowrap;text-wrap:nowrap}
+.s3 .hx .hx-side .hx-mid p{max-width:35em}
+.hx-side .hx-note{left:auto;right:70%;top:auto;bottom:calc(100% - 14px);width:268px;transform:rotate(4deg)}
+.hx-top.hx-right{padding-right:90px}
+.hx-right .hx-note{right:auto;left:62%;transform:rotate(-4deg)}
+.s3 .hx-right .hx-note:before{right:auto;left:26px;transform:rotate(38deg) skew(12deg,12deg)}
+.s3 .hx .hx-note p{text-wrap:balance}
+.hx-note:before{content:'';position:absolute;right:26px;bottom:-9px;width:24px;height:24px;background:#fff;transform:rotate(52deg) skew(12deg,12deg);border-radius:4px}
+.s3 .hx .hx-note p{color:#0a1930!important;font-size:1.1rem;line-height:1.42;margin:0 0 8px}
+.hx .hx-note strong{color:#3f7a12;font-size:1.9rem;line-height:1;display:block}
+.hx-row{position:relative;margin:clamp(26px,3.6vh,44px) 0 0}
+.hx-row svg{position:absolute;left:calc(-1*clamp(32px,3.4vw,52px));right:0;top:0;width:calc(100% + 2*clamp(32px,3.4vw,52px));height:124px}
+.hx-soaps{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);justify-items:center}
+.hx-sp{text-align:center;width:118px}
+.hx-sp:nth-child(even){--t:9deg}
+.hx-sp .hx-ci{position:relative;display:block;overflow:hidden;width:100%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 12px 26px rgba(10,25,48,.14)}
+.s3 .hx-sp img{position:absolute;left:50%;top:50%;height:66%;width:auto;max-width:none;transform:translate(-50%,-50%) rotate(var(--t,-8deg))}
+.hx-sp b{position:relative;display:inline-block;margin:-10px -30px 0;background:#0a1930;color:#fff;font-weight:600;font-size:1.02rem;line-height:1.2;border-radius:12px;padding:8px 14px 9px;white-space:nowrap}
+.hx-sp b:before{content:'';position:absolute;left:50%;top:-4px;width:12px;height:12px;background:#0a1930;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.hw-series.hx{padding:clamp(28px,3vw,48px) 0 clamp(48px,6vw,80px)}
+.hx-sh{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:26px}
+.hx-igs{display:flex;flex-wrap:wrap;gap:6px 28px}
+.s3 .hx .hx-ig{color:#0a1930;font-weight:700;font-size:1.12rem;text-decoration:underline;text-decoration-color:#8fd14f;text-decoration-thickness:3px;text-underline-offset:6px;padding:10px 0}
+.hw-series ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.hx-pic2{position:relative;overflow:hidden;border-radius:24px;height:clamp(250px,40vh,330px)}
+.hx-g .hx-pic2{background:#8fd14f}
+.hx-y .hx-pic2{background:#fff3b0}
+.hx-w .hx-pic2{background:#fff}
+.hx-v .hx-pic2{background:#dfe4f0}
+.hx-big{position:absolute;left:20px;top:18px;z-index:2}
+.hx .hx-big strong{display:block;font:400 clamp(3rem,4.6vw,4.4rem)/1 'Site Digits','Berkshire Swash',serif;color:#0a1930}
+.hx .hx-big span{display:block;font-size:1.8rem;line-height:1;color:#0a1930;margin-top:2px}
+.s3 .hx-pic2 img{position:absolute;max-width:none;height:auto}
+.s3 .hx-p1{width:112%;left:14%;top:50%;transform:rotate(-5deg);border:5px solid #fff;border-radius:12px;box-shadow:0 12px 26px rgba(10,25,48,.2)}
+.s3 .hx-p2{width:112%;left:-6%;bottom:-6%}
+.s3 .hx-p3{width:86%;right:-20%;bottom:-20%;mix-blend-mode:multiply}
+.s3 .hx-p4{width:94%;right:-9%;bottom:0}
+.hx .hx-se small{display:block;font-size:1.6rem;line-height:1;margin:16px 0 6px;color:#0a1930}
+.s3 .hx .hx-se h3{font-family:Quicksand,sans-serif!important;font-weight:700!important;font-size:1.12rem!important;line-height:1.35!important;letter-spacing:0!important;color:#0a1930;margin:0}
+@media(max-width:900px){
+.s3 .hx-t1{left:-3%;top:-9%;width:13%}
+.s3 .hx-t2{left:67%;top:-9%;width:10%}
+.s3 .hx-t3{left:91%;top:44%;width:12%}
+.s3 .hx-t4{left:-4%;top:70%;width:11%}
+.s3 .hx-t5,.s3 .hx-t6{display:none}
+.hx-scene{width:94%;aspect-ratio:.86;margin-top:52px}
+.hx-c.hx-nb,.hx-c.hx-sub,.hx-c.hx-who{display:none}
+.hx-inb{left:0;top:33%;width:66%}
+.hx-pho{left:59%;top:30%;width:31%}
+.hx-pr{padding:12px 11px 40px;border-radius:14px}
+.hx-pr s{font-size:10.4cqw}
+.hx-dm{left:-3%;top:1%;width:37%}
+.hx-sb{left:32%;top:-3%;width:36%;--r:2deg!important}
+.hx-mk{left:66%;top:2%;width:35%}
+.hx-fold{left:4%;right:4%}
+.hx-shade{inset:auto 10% -2% 10%}
+.hx-fold span{font-size:15cqw}
+.hx-b{width:13cqw;height:13cqw}
+.hx-b1{left:-5%;top:50%}
+.hx-b2{left:92%;top:27%}
+.hx-b3{left:-3%;top:88%}
+.hx-b4{left:89%;top:87%}
+.hx-b5{display:none}
+.hx-top{grid-template-columns:minmax(0,1fr)}
+.hx-pan{padding:32px 20px}
+.hx-pan{padding-top:104px}
+.hx-top.hx-right{flex-direction:column-reverse;gap:26px;padding:0;text-align:center}
+.s3 .hx .hx-side h2{white-space:normal;text-wrap:balance}
+.hx-shopline{flex-direction:column;gap:18px}
+.hx-shopline .s3-btn{width:100%}
+.hx-who2{width:100%;display:flex;flex-direction:column-reverse;align-items:center;gap:26px}
+.s3 .hx-face{width:200px}
+.hx-side .hx-who2{width:200px;display:block}
+.hx-right .hx-note{left:24%;right:auto;transform:rotate(-3deg)}
+.hx-side .hx-note{bottom:calc(100% - 10px);width:216px}
+.s3 .hx .hx-note p{font-size:1rem}
+.hx-note:before{right:34px}
+.hx-pr small{white-space:normal}
+.hx-row svg{display:none}
+.hx-soaps{grid-template-columns:repeat(3,1fr);gap:18px 0}
+.hx-sp{width:86px}
+.hx-sp b{font-size:15px;padding:7px 10px 8px}
+.hx-sh{flex-direction:column;align-items:flex-start}
+.hw-series ul{grid-template-columns:1fr 1fr;gap:26px 14px}
+.hx-pic2{height:230px}
+.hx-big{left:14px;top:14px}
+.hx .hx-big span{font-size:1.5rem}
+.s3 .hx-p1{top:50%}
+}
 `;
 
 // Keep '&' out of the script (WordPress mangles it). Card fee: 2.9% + $0.30, the usual US online card rate; it is shown beside the form.
@@ -110,22 +243,28 @@ const free = (h, p, href, l) => `<div><h3 class="s3-h3">${h}</h3><p>${p}</p><a c
 
 export function build() {
   return s3shell(`
-<section class="hw-hero"><div class="s3-wrap">
- <div><h1>Claude can replace your paid subscriptions.</h1>
-  <div class="hw-sub">Copy my homework.</div>
-  <div class="hw-act"><a class="s3-btn" href="/chat-manager/">Replace ManyChat</a></div></div>
- <div class="hw-pics"><img class="me" src="${pic('hw-hero-sweater.webp')}" alt="Mercedes smiling in a blue and white striped sweater" fetchpriority="high"><img class="book" src="${pic('hw-hero-notebook.webp')}" alt="A blue composition notebook labeled Homework, name Mercedes, subject Small Business, with an A+ paper behind it"></div>
-</div></section>
+<section class="hw-hero hx"><div class="s3-wrap"><h1>Replace your business subscriptions using Claude</h1><a class="s3-btn hx-go" href="/chat-manager/">Replace ManyChat</a><div class="hx-scene">
+ <div class="hx-c hx-pic hx-scr hx-sub" style="--r:9deg"><img src="${pic('hw-screen-subscribe.webp')}" alt="My soap shop with subscribe and save"></div>
+ <div class="hx-c hx-pr hx-pink hx-dm" style="--r:-3deg"><small>Instagram DMs</small><s>$199</s><em>a month</em></div>
+ <div class="hx-c hx-ph hx-nb" style="--r:-5deg"><img src="${pic('hw-notebook.webp')}" alt="A homework notebook with Mercedes, Small Business on the label and a page graded A plus"></div>
+ <div class="hx-c hx-pr hx-yel hx-sb" style="--r:8deg"><small>Subscriptions</small><s>$279</s><em>a year</em></div>
+ <div class="hx-c hx-pic hx-scr hx-who" style="--r:-9deg"><img src="${pic('hw-screen-wholesale.webp')}" alt="My wholesale order page"></div>
+ <div class="hx-c hx-pr hx-navy hx-mk" style="--r:11deg"><small>Wholesale</small><s>15%</s><em>an order</em></div>
+ <div class="hx-c hx-pic hx-scr hx-inb" style="--r:-5deg"><img src="${pic('hw-inbox.webp')}" alt="The Chat Manager inbox"></div>
+ <div class="hx-c hx-ph hx-pho" style="--r:5deg"><img src="${pic('hw-phone.webp')}" alt="An automatic DM on a phone"></div>
+ <div class="hx-shade"></div><div class="hx-fold"><img src="${pic('hw-folder.webp')}" alt=""><span><u>Copy my </u><u>homework</u></span></div>
+ <span class="hx-b hx-b1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span><span class="hx-b hx-b2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg></span><span class="hx-b hx-b3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M21 3L3 10l7 3 3 8zM21 3L10 13"/></svg></span><span class="hx-b hx-b4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/></svg></span><span class="hx-b hx-b5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg></span><img class="hx-st hx-t1" src="${pic('hw-star-1.webp')}" alt=""><img class="hx-st hx-t2" src="${pic('hw-star-2.webp')}" alt=""><img class="hx-st hx-t3" src="${pic('hw-star-3.webp')}" alt=""><img class="hx-st hx-t4" src="${pic('hw-star-4.webp')}" alt=""><img class="hx-st hx-t5" src="${pic('hw-star-2.webp')}" alt=""><img class="hx-st hx-t6" src="${pic('hw-star-1.webp')}" alt=""></div></div></section>
 
-<section class="s3-sec tight hw-story"><div class="s3-wrap">
- <h2 class="s3-h2">I run a small, handmade business.</h2>
- <figure><img src="${pic('hw-soap-flower.webp')}" alt="Mercedes smiling in the middle of a flower made from eight bars of her handmade soap" loading="lazy"><figcaption><a class="s3-link" href="https://sudsyday.com/">Sudsy Day, my soap shop <span aria-hidden="true">→</span></a></figcaption></figure>
- <div class="say"><p>I have inventory, materials and shipping to pay for before I spend a dollar on marketing. I’ve had to be scrappy and learn things the hard way.</p>
-  <p>So copy my homework, skip some of those mistakes, and keep more of your money.</p></div>
-</div></section>
+<section class="hw-story hx" id="my-shop"><div class="s3-wrap"><div class="hx-pan">
+ <div class="hx-top hx-side hx-right"><div class="hx-mid"><h2>I run a small, handmade business.</h2><p>I have inventory, materials and shipping to pay for before I spend a dollar on marketing. I’ve had to be scrappy and learn things the hard way.</p><div class="hx-shopline"><a class="s3-btn" href="https://sudsyday.com/">Check it out</a><img loading="lazy" class="hx-logo" src="${pic('hw-sudsy-logo.webp')}" alt="Sudsy Day"></div></div>
+ <div class="hx-talk"><div class="hx-who2"><img loading="lazy" class="hx-face" src="${pic('hw-me-round.webp')}" alt="Mercedes smiling in a blue and white striped sweater"><div class="hx-note"><p>Copy my homework. Skip my mistakes, and keep more of YOUR money.</p><strong class="hx-hand">Mercedes</strong></div></div></div></div>
+ <div class="hx-row"><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M1220,22 C1110,0 1020,108 906,108 S640,12 440,12 S140,104 -20,52" fill="none" stroke="#4da3ff" stroke-width="16" vector-effect="non-scaling-stroke"/></svg>
+ <ul class="hx-soaps" aria-label="What a handmade business pays for"><li class="hx-sp hx-k1"><span class="hx-ci"><img loading="lazy" src="${pic('hw-bar-amber-glow.webp')}" alt=""></span><b>Inventory</b></li><li class="hx-sp hx-k2"><span class="hx-ci"><img loading="lazy" src="${pic('hw-bar-crimson-cinnamon.webp')}" alt=""></span><b>COGS</b></li><li class="hx-sp hx-k3"><span class="hx-ci"><img loading="lazy" src="${pic('hw-bar-amethyst-bloom.webp')}" alt=""></span><b>Shipping</b></li><li class="hx-sp hx-k4"><span class="hx-ci"><img loading="lazy" src="${pic('hw-bar-sunshine-splash.webp')}" alt=""></span><b>Packaging</b></li><li class="hx-sp hx-k5"><span class="hx-ci"><img loading="lazy" src="${pic('hw-bar-unscented.webp')}" alt=""></span><b>Fees</b></li><li class="hx-sp hx-k6"><span class="hx-ci"><img loading="lazy" src="${pic('hw-bar-indigo-tide.webp')}" alt=""></span><b>Taxes</b></li></ul></div>
+ </div></div></section>
 
 <section class="s3-sec tight" id="homework"><div class="s3-wrap">
- <h2 class="s3-h2">What I built for my own shop.</h2>
+ <h2 class="s3-h2">Use what I’ve made.</h2>
+ <p class="s3-lede hw-made">Here’s what I made to save on monthly subscriptions.</p>
  <div class="hw-main s3-dark"><div class="txt"><h3>Save up to <b>$2,200</b> a year on ManyChat.</h3>
   <p class="s3-lede">I built Chat Manager so my DM bill stays the same as my audience grows. It turns comments into email signups.</p>
   <div class="hw-act"><a class="s3-btn" href="/chat-manager/">See Chat Manager</a><span class="hw-price">$49 once, about $6 a month to run</span></div>
@@ -141,6 +280,13 @@ export function build() {
   <div class="txt"><h3 class="s3-h3">Copy my subscription setup</h3><p>Subscribe and save for WooCommerce shops, without the $279 a year plugin.</p>
   <p class="hw-price">$49, coming soon</p><div class="go">${waitlist('subscribe')}</div></div></article>
 </div></div></section>
+
+<section class="hw-series hx"><div class="s3-wrap"><div class="hx-sh"><h2>Follow the journey on Instagram</h2><div class="hx-igs"><a class="hx-ig" href="https://www.instagram.com/ambitiondepthq">@ambitiondepthq</a><a class="hx-ig" href="https://www.instagram.com/sudsyday">@sudsyday</a></div></div><ul>
+ <li class="hx-se hx-g"><div class="hx-pic2"><div class="hx-big"><strong>500</strong><span class="hx-hand">orders</span></div><img loading="lazy" class="hx-p1" src="${pic('hw-inbox.webp')}" alt=""></div><small class="hx-hand">Series #1</small><h3>Can I get 500 orders of Chat Manager in 30 days?</h3></li>
+ <li class="hx-se hx-y"><div class="hx-pic2"><div class="hx-big"><strong>1,000</strong><span class="hx-hand">subscribers</span></div><img loading="lazy" class="hx-p2" src="${pic('hw-soaps.webp')}" alt=""></div><small class="hx-hand">Series #2</small><h3>Can I get 1,000 email subscribers in 30 days on Sudsy Day?</h3></li>
+ <li class="hx-se hx-w"><div class="hx-pic2"><div class="hx-big"><strong>45</strong><span class="hx-hand">alternatives</span></div><img loading="lazy" class="hx-p3" src="${pic('hw-sunflower.webp')}" alt=""></div><small class="hx-hand">Series #3</small><h3>45 natural alternatives to Botox</h3></li>
+ <li class="hx-se hx-v"><div class="hx-pic2"><div class="hx-big"><strong>30</strong><span class="hx-hand">days</span></div><img loading="lazy" class="hx-p4" src="${pic('hw-me-pink.webp')}" alt=""></div><small class="hx-hand">Series #4</small><h3>Can you tell a difference after 30 days of facial massage?</h3></li>
+ </ul></div></section>
 
 <section class="s3-sec hw-calc" id="calculator"><div class="s3-wrap">
  <h2 class="s3-h2">What can you afford to spend to get an order?</h2>

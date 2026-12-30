@@ -7,8 +7,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const keys = process.argv.slice(2);
 const registry = {};
 for (const f of fs.readdirSync(path.join(here, 'pages')).filter((f) => f.endsWith('.mjs'))) {
-  const mod = await import(pathToFileURL(path.join(here, 'pages', f)).href);
-  const outs = mod.buildAll ? mod.buildAll() : [{ key: f.replace('.mjs', ''), id: mod.id }];
+  let outs, mod;
+  // a page file that can't build right now (e.g. the shirt shop while the shirts are private) must not stop the others
+  try { mod = await import(pathToFileURL(path.join(here, 'pages', f)).href); outs = mod.buildAll ? mod.buildAll() : [{ key: f.replace('.mjs', ''), id: mod.id }]; } catch (e) { console.log('skipped', f, '-', e.message); continue; }
   for (const o of outs) registry[o.key || f.replace('.mjs', '')] = { id: o.id, meta: o.meta };
 }
 for (const k of keys) {
