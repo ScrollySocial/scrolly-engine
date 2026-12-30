@@ -14,7 +14,7 @@ const section = (v) => `<section class="s3-sec tight hx-use ${v}" id="homework">
 <p>I built Chat Manager so my DM bill stays the same as my audience grows. It turns comments into email signups.</p>
 <div class="hx-do"><a class="s3-btn" href="/chat-manager/">See Chat Manager</a><span>$49 once, about $6 a month to run</span></div>
 <p class="s3-fine">First-year savings compared with ManyChat’s $199 a month plan (25,000 people a month). On the $39 plan (2,500 people), you’d save about $347.</p></div>
-<div class="hx-art"><div class="hx-tag hx-t-old"><small>ManyChat</small><s>$199</s><em>a month</em></div><img class="hx-win" src="${pic('hw-inbox.webp')}" alt="The Chat Manager inbox" loading="lazy"><img class="hx-tel" src="${pic('hw-phone.webp')}" alt="A phone showing a comment, the automatic DM, and a new email signup" loading="lazy">
+<div class="hx-art"><div class="hx-tag hx-t-old"><small>ManyChat</small><s>$199</s><em>a month</em></div><div class="hx-win"><img src="${pic('hw-inbox.webp')}" alt="The Chat Manager inbox" loading="lazy"></div><img class="hx-tel" src="${pic('hw-phone.webp')}" alt="A phone showing a comment, the automatic DM, and a new email signup" loading="lazy">
 <div class="hx-tag hx-t-new"><small>Chat Manager</small><strong>$49</strong><em>once</em></div>${star(1, 'hx-f1')}${star(4, 'hx-f2')}${star(2, 'hx-f3')}${bub('hx-u1', 'chat')}${bub('hx-u2', 'heart')}</div></div></div></section>`;
 const css = `@font-face{font-family:Pacifico;font-display:swap;src:url(PACIFICO) format('woff2')}
 html body .s3 p.hx-fun:not(#x):not(#y){font:400 clamp(1.35rem,2vw,1.8rem)/1.5 Pacifico,cursive!important;font-variant-ligatures:normal!important;color:#3f7a12;margin:6px 0 0}
@@ -25,8 +25,8 @@ html body .s3 p.hx-fun:not(#x):not(#y){font:400 clamp(1.35rem,2vw,1.8rem)/1.5 Pa
 .s3 .hx-say .s3-fine{margin-top:16px;font-size:15px;line-height:1.45;color:#4a5568}.s3 .navy .hx-say .s3-fine{color:#dfe4f0}
 .hx-art{position:relative;container-type:inline-size;width:min(100%,60vh * 1.34);aspect-ratio:1.34;margin:0 auto}
 .s3 .hx-art img{position:absolute;height:auto;max-width:none}
-.s3 .hx-win{left:3%;top:28.5%;width:74%;background:#fff;transform:rotate(-4deg);border:5px solid #fff;border-radius:14px;box-shadow:0 14px 34px rgba(10,25,48,.24)}
-.s3 .hx-tel{right:3%;top:4%;width:33%;transform:rotate(5deg);filter:drop-shadow(0 16px 22px rgba(10,25,48,.32))}
+.s3 .hx-win{position:absolute;overflow:hidden;left:3%;top:28.5%;width:74%;background:#fff;transform:rotate(-4deg);border:5px solid #fff;border-radius:14px;box-shadow:0 14px 34px rgba(10,25,48,.24)}
+.s3 .hx-win img{position:static;display:block;width:101.6%;margin:-.8%}.s3 .hx-tel{right:3%;top:4%;width:33%;transform:rotate(5deg);filter:drop-shadow(0 16px 22px rgba(10,25,48,.32))}
 .hx-tag{position:absolute;border-radius:16px;padding:2.4cqw 2.8cqw 2.6cqw;box-shadow:0 12px 26px rgba(10,25,48,.2);color:#0a1930;line-height:1.15;font-weight:600}.hx-tag small,.hx-tag em{display:block;font-size:max(2.7cqw,15px);font-style:normal}.hx-tag s,.hx-tag strong{display:block;font-weight:600;font-size:9.6cqw;letter-spacing:-.05em;line-height:1.08;text-decoration-thickness:.7cqw}
 .hx-t-old{left:12%;top:-2%;background:#dfe4f0;transform:rotate(-6deg)}.hx-t-new{left:42%;bottom:1%;background:#8fd14f;transform:rotate(-5deg)}
 .s3 .hx-f1{left:-3%;top:12%;width:12%;transform:rotate(-14deg)}.s3 .hx-f2{left:48%;top:3%;width:10%;transform:rotate(12deg)}.s3 .hx-f3{left:12%;bottom:0;width:8%;transform:rotate(18deg)}.s3 .hx-foil{filter:drop-shadow(0 4px 6px rgba(10,25,48,.25))}
@@ -42,5 +42,5 @@ await Promise.all(vs.flatMap((v) => [['desktop', 1440, 900], ['laptop', 1280, 72
   await p.goto(pathToFileURL(`${H}${v}.html`).href, { waitUntil: 'load', timeout: 40000 });
   const r = await p.evaluate(async () => { document.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; }); await document.fonts.ready; await Promise.all([...document.querySelectorAll('.s3 img')].map((i) => i.decode().catch(() => 0))); const s = document.querySelector('.hx-use'), t = s.getBoundingClientRect();
     return { y: Math.round(t.top), h: Math.round(t.height), sideways: document.documentElement.scrollWidth - innerWidth, broken: [...s.querySelectorAll('img')].filter((i) => !i.naturalWidth).length, small: [...s.querySelectorAll('*')].filter((e) => e.innerText && e.offsetWidth && parseFloat(getComputedStyle(e).fontSize) < 15).length, fun: document.fonts.check('20px Pacifico') }; });
-  console.log(v, d, JSON.stringify(r)); await p.screenshot({ path: `${H}${v}-${d}.jpg`, quality: 90, clip: { x: 0, y: r.y, width, height: r.h }, captureBeyondViewport: true }); await p.close(); })));
+  console.log(v, d, JSON.stringify(r)); await p.screenshot({ path: `${H}${v}-${d}.jpg`, quality: 90, clip: { x: 0, y: r.y, width, height: r.h }, captureBeyondViewport: true }); if (d !== 'laptop') await p.screenshot({ path: `${H}page-${v}-${d}.jpg`, quality: 88, fullPage: true }); await p.close(); })));
 await b.close();
