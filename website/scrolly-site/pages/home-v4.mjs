@@ -134,10 +134,10 @@ export function build() {
 </div></section>
 
 <section class="s3-sec tight" id="kits"><div class="s3-wrap"><div class="hw-two">
- <article class="hw-card"><div class="shot"><div class="hw-lap"><div class="scr"><img src="${pic('hw-screen-wholesale.webp')}" alt="My wholesale order form on a laptop, with plus and minus buttons for each soap" loading="lazy"></div><div class="base"></div></div></div>
+ <article class="hw-card" id="wholesale" style="scroll-margin-top:110px"><div class="shot"><div class="hw-lap"><div class="scr"><img src="${pic('hw-screen-wholesale.webp')}" alt="My wholesale order form on a laptop, with plus and minus buttons for each soap" loading="lazy"></div><div class="base"></div></div></div>
   <div class="txt"><h3 class="s3-h3">Copy my wholesale setup</h3><p>Shops order and pay on my own website, with no marketplace commission. Claude sets it up on yours.</p>
   <p class="hw-price">$29, coming soon</p><div class="go">${waitlist('wholesale')}</div></div></article>
- <article class="hw-card"><div class="shot"><div class="hw-lap"><div class="scr"><img src="${pic('hw-screen-subscribe.webp')}" alt="A soap page from my shop on a laptop, with the subscribe and save box ticked" loading="lazy"></div><div class="base"></div></div></div>
+ <article class="hw-card" id="subscription" style="scroll-margin-top:110px"><div class="shot"><div class="hw-lap"><div class="scr"><img src="${pic('hw-screen-subscribe.webp')}" alt="A soap page from my shop on a laptop, with the subscribe and save box ticked" loading="lazy"></div><div class="base"></div></div></div>
   <div class="txt"><h3 class="s3-h3">Copy my subscription setup</h3><p>Subscribe and save for WooCommerce shops, without the $279 a year plugin.</p>
   <p class="hw-price">$49, coming soon</p><div class="go">${waitlist('subscribe')}</div></div></article>
 </div></div></section>
@@ -151,7 +151,6 @@ export function build() {
 <section class="s3-sec tight" id="resources"><div class="s3-wrap" id="clubs">
  <h2 class="s3-h2">Start with the free stuff.</h2>
  <div class="hw-free">${free('Next Steps quiz', 'Find out what to work on next.', '/next-move/', 'Take the quiz')}${free('Business calculators', 'Work out your prices, sales and views.', '/calculators/', 'Open the calculators')}</div>
- <div class="hw-chal"><div><h3 class="s3-h3">Working on your first $1,000?</h3><p>Take the $1K Challenge and earn the shirt.</p></div><a class="s3-btn" href="/1k-club/">See the Challenge</a></div>
 </div></section>
 `, CSS, SCRIPT);
 }
