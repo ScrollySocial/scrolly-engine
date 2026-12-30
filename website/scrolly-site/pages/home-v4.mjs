@@ -18,15 +18,6 @@ const pic = (n) => (media[n] ? img(n) : `../assets/${n}`);
 // Prices read on manychat.com/pricing 2026-12-29. Paid yearly, the 25,000 plan is $1,668, so the saving is $1,547.
 // ManyChat math (monthly billing): $199 x 12 = $2,388, minus $49 and 12 x $6 = $2,267. $39 plan: $468 - $121 = $347.
 const CSS = `
-.hw-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:32px}
-/* Chat Manager on the footer's Starry Night art. The scrim keeps text on near-solid navy (white and sky stay above AA). */
-.hw-main{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);margin-top:clamp(20px,2vw,32px);border-radius:20px;overflow:hidden;color:#fff;background:linear-gradient(90deg,rgba(7,15,35,.96) 0,rgba(7,15,35,.9) 46%,rgba(7,15,35,.1) 78%),url("${pic('hw-night.webp')}") center/cover #070f23}
-.hw-main .txt{padding:clamp(24px,min(4vw,4.5vh),56px) clamp(24px,4vw,64px);align-self:center}
-.s3 .hw-main h3{font-size:clamp(1.9rem,2.8vw,2.7rem);line-height:1.05;color:#fff}
-.s3 .hw-main h3 b{display:block;font-weight:400;font-size:clamp(5rem,min(10.5vw,18vh),10rem);line-height:.9;letter-spacing:-.02em;color:var(--s3-sky)}
-.hw-main p{margin-top:20px;max-width:30em}
-.hw-main .s3-fine{margin-top:20px;max-width:34em}
-.s3 .hw-main img{height:min(470px,56vh);width:auto;margin:32px auto;align-self:center;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5))}
 .hw-price{font-weight:700}
 .hw-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.5vw,36px)}
 .hw-card{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden}
@@ -60,15 +51,29 @@ const CSS = `
 #resources .s3-h2,.hw-free{text-align:center}
 .hw-free{max-width:900px;margin-left:auto;margin-right:auto}
 @media(max-width:900px){
- .hw-main,.hw-two,.hw-calc .panel,.hw-free{grid-template-columns:minmax(0,1fr)}
- .hw-main{background:linear-gradient(rgba(7,15,35,.94) 0,rgba(7,15,35,.9) 56%,rgba(7,15,35,.15) 78%),url("${pic('hw-night.webp')}") center/cover #070f23}
- .s3 .hw-main img{height:420px;margin:0 auto 36px}
+ .hw-two,.hw-calc .panel,.hw-free{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:700px){.hw-chal{text-align:center;justify-content:center}}
 @media(max-width:480px){.hw-calc form{grid-template-columns:1fr}.hw-wait{flex-direction:column}.s3 .hw-wait .s3-btn{width:100%}.s3 .hw-wait input{flex:none}}
 /* sizes for Berkshire Swash */
-.s3 .hw-main h3{font-size:clamp(1.5rem,2.1vw,2rem);line-height:1.2}.s3 .hw-main h3 b{font-size:clamp(4.2rem,min(8vw,14vh),7.4rem);line-height:1;margin:-.06em 0 .16em}
-.hw-made{margin-top:10px}
+/* Chat Manager section, white version picked by Mercedes 2026-12-30 (mockups/chat-manager-section-2026-12-30). Pacifico (free) stands in for
+   Chocolate, which is personal use only until its commercial licence is bought. */
+@font-face{font-family:Pacifico;font-display:swap;src:url(https://fonts.gstatic.com/s/pacifico/v23/FwZY7-Qmy14u9lezJ-6H6Mk.woff2) format('woff2')}
+html body .s3 p.hx-fun:not(#x):not(#y){font:400 clamp(1.35rem,2vw,1.8rem)/1.5 Pacifico,cursive!important;font-variant-ligatures:normal!important;color:#3f7a12;margin:6px 0 0}
+.hx-cm{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,3vw,52px);align-items:center;margin-top:clamp(18px,3vh,30px);border-radius:32px;padding:clamp(26px,4.2vh,44px) clamp(28px,4vw,60px)}
+.hx-cm{background:#fff;color:#0a1930}
+.s3 .hx-say h3{font-size:clamp(1.45rem,2vw,1.9rem)!important;line-height:1.2!important;color:inherit;margin:0}.s3 .hx-say h3 b{display:block;font-weight:400;font-size:clamp(4rem,min(7vw,12.5vh),6.6rem);line-height:1;margin:-.04em 0 .12em;color:#3f7a12}
+.hx-say p{margin-top:16px;font-size:1.12rem;line-height:1.5;max-width:30em}.hx-do{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:22px;font-weight:700}
+.s3 .hx-say .s3-fine{margin-top:16px;font-size:15px;line-height:1.45;color:#4a5568}
+.hx-art{position:relative;container-type:inline-size;width:min(100%,60vh * 1.34);aspect-ratio:1.34;margin:0 auto}
+.s3 .hx-art img{position:absolute;height:auto;max-width:none}
+.s3 .hx-win{position:absolute;overflow:hidden;left:3%;top:28.5%;width:74%;background:#fff;transform:rotate(-4deg);border:5px solid #fff;border-radius:14px;box-shadow:0 14px 34px rgba(10,25,48,.24)}
+.s3 .hx-win img{position:static;display:block;width:101.6%;margin:-.8%}.s3 .hx-tel{right:3%;top:4%;width:33%;transform:rotate(5deg);filter:drop-shadow(0 16px 22px rgba(10,25,48,.32))}
+.hx-tag{position:absolute;border-radius:16px;padding:2.4cqw 2.8cqw 2.6cqw;box-shadow:0 12px 26px rgba(10,25,48,.2);color:#0a1930;line-height:1.15;font-weight:600}.hx-tag small,.hx-tag em{display:block;font-size:max(2.7cqw,15px);font-style:normal}.hx-tag s,.hx-tag strong{display:block;font-weight:600;font-size:9.6cqw;letter-spacing:-.05em;line-height:1.08;text-decoration-thickness:.7cqw}
+.hx-t-old{left:12%;top:-2%;background:#dfe4f0;transform:rotate(-6deg)}.hx-t-new{left:42%;bottom:1%;background:#8fd14f;transform:rotate(-5deg)}
+.s3 .hx-f1{left:-3%;top:12%;width:12%;transform:rotate(-14deg)}.s3 .hx-f2{left:48%;top:3%;width:10%;transform:rotate(12deg)}.s3 .hx-f3{left:12%;bottom:0;width:8%;transform:rotate(18deg)}.s3 .hx-foil{filter:drop-shadow(0 4px 6px rgba(10,25,48,.25))}
+.hx-bub{position:absolute;display:grid;place-items:center;width:10cqw;height:10cqw;border-radius:50%;color:#0a1930;box-shadow:0 8px 16px rgba(10,25,48,.18)}.hx-bub svg{width:50%;height:50%}.hx-u1{left:-4%;top:62%;background:#4da3ff}.hx-u2{right:-3%;top:70%;background:#fff}.hx-u2{background:#dfe4f0}
+@media(max-width:900px){.hx-cm{grid-template-columns:minmax(0,1fr);padding:28px 20px 34px;border-radius:26px}.hx-art{width:100%;aspect-ratio:1.02;margin-top:6px}.s3 .hx-win{top:32%;width:86%;left:-1%}.s3 .hx-tel{width:38%;right:0;top:3%}.hx-t-old{left:6%}.hx-t-new{left:26%;bottom:2%}.s3 .hx-f1{top:26%}.s3 .hx-f2{left:46%}.hx-do .s3-btn{width:100%}.hx-tag s,.hx-tag strong{font-size:12cqw}.hx-u1{top:76%}.hx-bub{width:12cqw;height:12cqw}}
 /* Folder hero, soap section and Instagram series (approved by Mercedes 2026-12-30, from mockups/hero-folder-v8-2026-12-30).
    Classes start with hx- so they can't touch the header, footer or theme. Handwriting: Covered By Your Grace, free Google font. */
 @font-face{font-family:'Covered By Your Grace';font-display:swap;src:url(https://fonts.gstatic.com/s/coveredbyyourgrace/v17/QGYwz-AZahWOJJI9kykWW9mD6opopoqXSOSEEQgs.woff2) format('woff2')}
@@ -262,15 +267,14 @@ export function build() {
  <ul class="hx-soaps" aria-label="What a handmade business pays for"><li class="hx-sp hx-k1"><span class="hx-ci"><img loading="lazy" src="${pic('hw-bar-amber-glow.webp')}" alt=""></span><b>Inventory</b></li><li class="hx-sp hx-k2"><span class="hx-ci"><img loading="lazy" src="${pic('hw-bar-crimson-cinnamon.webp')}" alt=""></span><b>COGS</b></li><li class="hx-sp hx-k3"><span class="hx-ci"><img loading="lazy" src="${pic('hw-bar-amethyst-bloom.webp')}" alt=""></span><b>Shipping</b></li><li class="hx-sp hx-k4"><span class="hx-ci"><img loading="lazy" src="${pic('hw-bar-sunshine-splash.webp')}" alt=""></span><b>Packaging</b></li><li class="hx-sp hx-k5"><span class="hx-ci"><img loading="lazy" src="${pic('hw-bar-unscented.webp')}" alt=""></span><b>Fees</b></li><li class="hx-sp hx-k6"><span class="hx-ci"><img loading="lazy" src="${pic('hw-bar-indigo-tide.webp')}" alt=""></span><b>Taxes</b></li></ul></div>
  </div></div></section>
 
-<section class="s3-sec tight" id="homework"><div class="s3-wrap">
- <h2 class="s3-h2">Use what I’ve made.</h2>
- <p class="s3-lede hw-made">Here’s what I made to save on monthly subscriptions.</p>
- <div class="hw-main s3-dark"><div class="txt"><h3>Save up to <b>$2,200</b> a year on ManyChat.</h3>
-  <p class="s3-lede">I built Chat Manager so my DM bill stays the same as my audience grows. It turns comments into email signups.</p>
-  <div class="hw-act"><a class="s3-btn" href="/chat-manager/">See Chat Manager</a><span class="hw-price">$49 once, about $6 a month to run</span></div>
-  <p class="s3-fine">First-year savings compared with ManyChat’s $199 a month plan (25,000 people a month). On the $39 plan (2,500 people), you’d save about $347.</p></div>
-  <img src="${pic('hw-phone.webp')}" alt="A phone showing a comment, the automatic DM, and a new email signup" loading="lazy"></div>
-</div></section>
+<section class="s3-sec tight hx-use" id="homework"><div class="s3-wrap">
+<h2 class="s3-h2">Use what I’ve made.</h2><p class="hx-fun">Own your tools and stop paying for subscriptions.</p>
+<div class="hx-cm"><div class="hx-say"><h3>Save up to <b>$2,200</b> a year on ManyChat.</h3>
+<p>I built Chat Manager so my DM bill stays the same as my audience grows. It turns comments into email signups.</p>
+<div class="hx-do"><a class="s3-btn" href="/chat-manager/">See Chat Manager</a><span>$49 once, about $6 a month to run</span></div>
+<p class="s3-fine">First-year savings compared with ManyChat’s $199 a month plan (25,000 people a month). On the $39 plan (2,500 people), you’d save about $347.</p></div>
+<div class="hx-art"><div class="hx-tag hx-t-old"><small>ManyChat</small><s>$199</s><em>a month</em></div><div class="hx-win"><img src="${pic('hw-inbox.webp')}" alt="The Chat Manager inbox" loading="lazy"></div><img class="hx-tel" src="${pic('hw-phone.webp')}" alt="A phone showing a comment, the automatic DM, and a new email signup" loading="lazy">
+<div class="hx-tag hx-t-new"><small>Chat Manager</small><strong>$49</strong><em>once</em></div><img class="hx-foil hx-f1" src="${pic('hw-star-1.webp')}" alt=""><img class="hx-foil hx-f2" src="${pic('hw-star-4.webp')}" alt=""><img class="hx-foil hx-f3" src="${pic('hw-star-2.webp')}" alt=""><span class="hx-bub hx-u1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span><span class="hx-bub hx-u2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg></span></div></div></div></section>
 
 <section class="s3-sec tight" id="kits"><div class="s3-wrap"><div class="hw-two">
  <article class="hw-card" id="wholesale" style="scroll-margin-top:110px"><div class="shot"><div class="hw-lap"><div class="scr"><img src="${pic('hw-screen-wholesale.webp')}" alt="My wholesale order form on a laptop, with plus and minus buttons for each soap" loading="lazy"></div><div class="base"></div></div></div>
