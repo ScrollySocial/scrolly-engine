@@ -71,32 +71,21 @@ body{background:#f7f3ec}
 .scxg-ftr a:hover{text-decoration:underline}
 .scxg-ftr hr{border:0;height:1px;background:rgba(223,228,240,.25);margin:26px 0 16px}
 .scxg-ftr .copy{font-size:17px;color:var(--mist-ink)}
-/* art: three layers from the 2026-10-19 mockup (sky, torn strips, foil stars); URLs come from chrome.js CFG.art as custom properties.
-   The sky layer's torn top edge is see-through, and the footer is pulled up by the edge's depth (58 of 1672px), so the section above
-   shows through the tear on every page with no strip of page colour between them. Under the art the footer is #070f23, the art's
-   own bottom navy, so the two read as one sheet of paper. */
-.scxg-ftr.v3{position:relative;z-index:2;margin-top:calc(max(100vw,1150px) * -.035);padding:0;overflow:hidden;background-color:transparent;
-  background-image:var(--ftr-strips,none),var(--ftr-sky,none),linear-gradient(var(--fnavy),var(--fnavy));
-  background-position:top center,top center,0 calc(max(100vw,1150px) * .2);background-repeat:no-repeat;background-size:max(100%,1150px) auto,max(100%,1150px) auto,100% 100%}
-/* desktop (2026-10-23, the footer was taller than a laptop screen): the torn strips are lifted 15% of the art's width over the swirl's
-   tail, and a navy layer between strips and sky starts where the lifted strips end, so the sky's lighter bottom never shows below them.
-   2026-10-26: both move up by however much the height cap (--fw, below) shrinks the tiger row, so the menu text stays on the bottom paper. */
-@media(min-width:1001px){.scxg-ftr.v3{background-image:var(--ftr-strips,none),linear-gradient(var(--fnavy),var(--fnavy)),var(--ftr-sky,none);
-  background-position:center calc(max(100vw,1150px) * -.15 - (max(100vw,1150px) - var(--fw)) * .32),0 calc(max(100vw,1150px) * .4 - (max(100vw,1150px) - var(--fw)) * .32),top center;background-size:max(100%,1150px) auto,100% 100%,max(100%,1150px) auto}}
-.scxg-ftr .fstars{position:absolute;top:0;left:50%;z-index:0;width:max(100%,1150px);aspect-ratio:1672/941;transform:translateX(-50%);background-image:var(--ftr-stars);background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;animation:scxgtw 5s ease-in-out infinite}
+/* art (Mercedes 2026-12-30): the two torn navy layers + six gold foil stars from the home hero; URLs come from chrome.js CFG.art.
+   Made by mockups/footer-2026-12-30/art.py. --aw = drawn width of the art (351/1672 as tall as wide). The footer is pulled up by the depth
+   of the tear (115px of 1672) so the section above shows through it; every page gets that room back at its end, so text is never covered. */
+.scxg-ftr.v3{--aw:max(100vw,1150px);position:relative;z-index:2;margin-top:calc(var(--aw) * -.069);padding:0;overflow:hidden;background-color:transparent;
+  background-image:var(--ftr-strips,none),linear-gradient(var(--fnavy),var(--fnavy));background-position:top center,0 calc(var(--aw) * .2);background-repeat:no-repeat;background-size:max(100%,1150px) auto,100% 100%}
+.s3 #main>:last-child::after{content:"";display:block;height:calc(max(100vw,1150px) * .055)}
+body:not(:has(.s3 #main)) .scxg-ftr.v3{margin-top:calc(var(--aw) * -.02)}
+.scxg-ftr .fstars{position:absolute;top:0;left:50%;z-index:0;width:max(100%,1150px);aspect-ratio:1672/351;transform:translateX(-50%);background-image:var(--ftr-stars);background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;animation:scxgtw 5s ease-in-out infinite}
 /* foil glint: a brighter copy of the star layer, revealed by a diagonal band that sweeps across */
 .scxg-ftr .fstars::after{content:"";position:absolute;inset:0;background:inherit;filter:brightness(1.8) saturate(1.15);-webkit-mask:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%) 150% 0/300% 100% no-repeat;mask:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%) 150% 0/300% 100% no-repeat;animation:scxgglint 8s ease-in-out infinite}
 @keyframes scxgtw{0%,100%{opacity:1}50%{opacity:.82}}
 @keyframes scxgglint{0%{-webkit-mask-position:150% 0;mask-position:150% 0}60%,100%{-webkit-mask-position:-50% 0;mask-position:-50% 0}}
 @media(prefers-reduced-motion:reduce){.scxg-ftr .fstars,.scxg-ftr .fstars::after{animation:none}.scxg-ftr .fstars::after{display:none}}
 .scxg-ftr .w{position:relative;z-index:1;width:calc(100% - 2 * var(--gut));margin:0 auto}
-/* the tiger row reaches down past the art's (lifted) torn-paper strips (to 32% of the art's width), so the tiger stands on them and the
-   menu columns start on the plain navy below, never crossed by a paper edge */
-/* --fw: the width the tiger row is sized from. Capped by the window height (2026-10-26, Mercedes: "you shouldn't have to scroll on the FOOTER"),
-   so tiger row + menu + legal row (~275px) always fit one screen; on short wide windows the tiger simply gets smaller. */
-.scxg-ftr{--fw:min(max(100vw,1150px),calc((100vh - 300px) / .32))}
-.scxg-ftr .fhero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(420px,.7fr);align-items:end;gap:20px;min-height:calc(var(--fw) * .32);padding-top:calc(var(--fw) * .04)}
-.scxg-ftr .ftiger{display:block;width:min(1400px,80vw,calc(var(--fw) * .8));max-width:none;height:auto;margin-left:-16vw;align-self:end;position:relative;z-index:1}
+.scxg-ftr .fhero{height:calc(var(--aw) * .15)}
 .scxg-ftr .fbrand{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;align-self:center;padding-right:3vw;position:relative;z-index:2}
 .scxg-ftr .fquote{margin:0;font:italic 400 clamp(2.8rem,3.9vw,5.4rem)/1 var(--serif);letter-spacing:-.01em;color:#f5f1ff;white-space:nowrap;text-shadow:0 0 18px #050f20,0 0 36px #050f20}
 .scxg-ftr .fquote em{color:var(--pink)}
@@ -113,7 +102,7 @@ body{background:#f7f3ec}
 .scxg-ftr .social a{width:44px;height:44px;display:grid;place-items:center;color:#fff}
 .scxg-ftr .social a:hover{color:var(--sky)}
 .scxg-ftr .social svg{width:22px;height:22px}
-.scxg-ftr .fnav{display:grid;grid-template-columns:1.2fr repeat(3,1fr) 1.6fr;gap:38px;align-items:start;padding:16px 0 8px}
+.scxg-ftr .fnav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:38px;align-items:start;padding:16px 0 8px}
 .scxg-ftr .fid .social{margin-top:18px;gap:6px;margin-left:-10px}
 .scxg-ftr .fsign .signup{max-width:360px}
 .scxg-ftr .fnav .logo .scxg-wm{font-size:2.4rem}
@@ -123,7 +112,7 @@ body{background:#f7f3ec}
 .scxg-ftr .col .scxg-soon{color:var(--mist-ink)}
 .scxg-ftr .fbot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 36px;padding:4px 0 12px;font-size:17px;color:var(--mist-ink)}
 .scxg-ftr .fbot a{display:inline-flex;align-items:center;min-height:44px;color:var(--mist-ink)}
-@media(max-width:1000px){.scxg-ftr .fhero{grid-template-columns:1fr;min-height:0;padding-top:calc(max(100vw,1150px) * .345)}.scxg-ftr .ftiger{width:125%;max-width:none;margin-left:-22%}.scxg-ftr .fbrand{padding:0 20px 28px}.scxg-ftr .fquote{white-space:normal}.scxg-ftr .fnav{grid-template-columns:repeat(2,1fr)}.scxg-ftr .fnav>.fid,.scxg-ftr .fnav>.fsign{grid-column:1/-1}}
+@media(max-width:1000px){.scxg-ftr .fbrand{padding:0 20px 28px}.scxg-ftr .fquote{white-space:normal}.scxg-ftr .fnav{grid-auto-flow:row;grid-template-columns:repeat(2,1fr)}.scxg-ftr .fnav>.fid,.scxg-ftr .fnav>.fsign{grid-column:1/-1}}
 @media(max-width:700px){.scxg-ftr .w{width:calc(100% - 32px)}.scxg-ftr .fbrand{padding:0 16px 24px}.scxg-ftr .fquote{font-size:2.6rem}.scxg-ftr .fbot{gap:4px 24px}}
 /* WooCommerce block cart/checkout buttons: sky pill, navy text (white on sky fails contrast), no underline */
 body .wc-block-cart__submit-button,body .wc-block-components-checkout-place-order-button,body .wc-block-components-button:not(.is-link){color:#0a1930!important;text-decoration:none!important;border-radius:999px!important}
@@ -175,3 +164,4 @@ html body .wc-block-checkout .wc-block-components-radio-control__input[type=radi
 /* WP admin bar (logged-in admins only): v3.css's theme layer turns every input[type=submit] into a pill, which made the
    admin bar's hidden search submit show up as a big "Search" button over the header. WordPress submits that search on Enter. */
 html body #wpadminbar #adminbarsearch .adminbar-button{display:none!important}
+.scxg-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -48,11 +48,10 @@
     if(el.parentElement){if(!el.classList.contains('scxg-shirt-sec'))el.classList.add('scxg-shirt-sec')}}
   if(document.querySelector('.wp-block-woocommerce-checkout,.wc-block-checkout')){shirtSec();new MutationObserver(function(){shirtSec()}).observe(document.body,{childList:true,subtree:true})}
   document.addEventListener('keydown',function(e){var r=root();if(e.key==='Escape'&&r&&r.classList.contains('scxg-open'))set(false)});
-  /* v3 (2026-10-03), rebrand 2026-10-19. CFG: footer art layers (navy torn-paper Starry Night: sky with a see-through torn top edge, torn
-     strips, foil stars; source files in website/scrolly-site/assets/ftr-*.webp, upload them to WP media and set the URLs here), the footer
+  /* v3 (2026-10-03), rebrand 2026-10-19. CFG: footer art layers (two torn navy layers, foil stars; source files in website/scrolly-site/assets/ftr-layers.webp + ftr-foil.webp), the footer
      tiger (swap in the "Mercedes riding a tiger" image here when it exists), header Join button, quote (last word in hot pink = Mercedes's
      voice), and the footer signup + social links. */
-  var CFG={art:{sky:'https://theambitiondepartment.com/wp-content/uploads/2026/10/scrolly-ftr-sky.webp',strips:'https://theambitiondepartment.com/wp-content/uploads/2026/10/scrolly-ftr-strips.webp',stars:'https://theambitiondepartment.com/wp-content/uploads/2026/10/scrolly-ftr-stars.webp'},
+  var CFG={art:{strips:'https://theambitiondepartment.com/wp-content/uploads/2026/12/scrolly-ftr-layers-1.webp',stars:'https://theambitiondepartment.com/wp-content/uploads/2026/12/scrolly-ftr-foil.webp'},
     tiger:'',tw:1800,th:600,
     join:['/next-move/','Take the quiz'],quote:null, // 2026-10-26: 'Go get ’em, Tiger.' removed at Mercedes's request
     signup:{action:'https://assets.mailerlite.com/jsonp/2596740/forms/200782368424855203/subscribe',field:'fields[email]'},/* MailerLite form 2QLk6d "Less scrolling, more Scrolly" */
@@ -76,7 +75,7 @@
     var sign='',soc='';
     if(CFG.signup)sign+='<form class="signup" method="post" action="'+esc(CFG.signup.action)+'" target="_blank"><label for="scxg-email" style="position:absolute;left:-9999px">Your email</label><input id="scxg-email" type="email" name="'+esc(CFG.signup.field)+'" placeholder="Your email" autocomplete="email" required><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true"><button type="submit" aria-label="Subscribe">→</button></form><p class="signup-note" role="status">Organic marketing tips by email. Unsubscribe anytime.</p>';
     if(CFG.social.length)soc+='<div class="social">'+CFG.social.map(function(s){return '<a href="'+esc(s[1])+'" aria-label="The Ambition Department on '+esc(s[0])+' (opens in a new tab)" rel="noopener" target="_blank">'+(ICO[s[0]]||esc(s[0]))+'</a>'}).join('')+'</div>';
-    if(CFG.art){f.style.setProperty('--ftr-sky','url("'+CFG.art.sky+'")');f.style.setProperty('--ftr-strips','url("'+CFG.art.strips+'")');f.style.setProperty('--ftr-stars','url("'+CFG.art.stars+'")')}
+    if(CFG.art){f.style.setProperty('--ftr-strips','url("'+CFG.art.strips+'")');f.style.setProperty('--ftr-stars','url("'+CFG.art.stars+'")')}
     f.innerHTML=(CFG.art?'<div class="fstars" aria-hidden="true"></div>':'')
       +'<div class="fhero">'+(CFG.tiger?'<img class="ftiger" src="'+CFG.tiger+'" alt="" width="'+CFG.tw+'" height="'+CFG.th+'" loading="lazy" decoding="async">':'')+(CFG.quote?'<div class="fbrand"><p class="fquote">'+esc(CFG.quote[0])+' <em>'+esc(CFG.quote[1])+'</em></p></div>':'')+'</div>'
       +'<div class="w fnav">'+'<div class="fid">'+(logo?logo.outerHTML:'')+soc+'</div>'+cols+(sign?'<div class="col fsign"><h2>Tips by email</h2>'+sign+'</div>':'')+'</div>'
@@ -89,6 +88,12 @@
       }).catch(function(){btn.disabled=false;sf.submit()})})}
   /* Menu items whose URL ends in #coming-soon render as plain "Coming soon" text, never as dead links. */
   function soon(){[].slice.call(document.querySelectorAll('.scxg a[href$="#coming-soon"]')).forEach(function(a){var s=document.createElement('span');s.className='scxg-soon';s.innerHTML=esc(a.textContent)+' <em>Coming soon</em>';a.parentNode.replaceChild(s,a)})}
-  function v3(){join();foot();soon()}
+  /* Links to other websites open in a new tab (Mercedes 2026-12-30). Marked at load, and again on click for links added later. */
+  function out(a){if(a.target||a.hasAttribute('download')||!/^https?:$/.test(a.protocol)||/(^|\.)(theambitiondepartment|scrollyseo)\.com$/.test(a.hostname)||a.hostname===location.hostname)return;
+    a.target='_blank';a.relList.add('noopener');
+    if(a.hasAttribute('aria-label'))a.setAttribute('aria-label',a.getAttribute('aria-label')+' (opens in a new tab)');
+    else{var s=document.createElement('span');s.className='scxg-sr';s.textContent=' (opens in a new tab)';a.appendChild(s)}}
+  document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(a)out(a)},true);
+  function v3(){join();foot();soon();[].slice.call(document.querySelectorAll('a[href]')).forEach(out)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',v3);else v3();
 })();
