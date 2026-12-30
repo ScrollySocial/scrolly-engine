@@ -6,7 +6,7 @@ edge=[next((y for y in range(a.height) if a.getpixel((x,y))>200),0) for x in ran
 L.save('assets/ftr-layers.webp',quality=90); print('edge',min(edge),max(edge),[edge[x] for x in range(0,1672,150)])
 c=Image.new('RGBA',L.size)
 # x, how far below the torn edge its centre sits, size, turn, which star
-for x,d,w,r,n in [(70,62,92,-14,1),(190,40,44,12,3),(300,50,50,20,2),(430,30,38,-8,4),(545,54,84,10,4),(668,34,40,-18,2),(770,50,62,16,1),(880,44,92,-10,3),(985,28,38,10,2),(1078,50,66,-16,4),(1190,46,42,14,1),(1300,58,98,8,2),(1425,36,42,-12,3),(1520,76,66,18,1),(1622,48,46,-6,4)]:
+for x,d,w,r,n in [(150,62,84,-14,1),(236,34,38,12,3),(690,52,64,10,4),(1010,46,42,-12,2),(1330,60,92,8,2),(1450,38,40,-10,3)]:
     i=Image.open(f'assets/hw-star-{n}.webp').convert('RGBA'); i=i.resize((w,round(i.height*w/i.width)),Image.LANCZOS).rotate(r,Image.BICUBIC,expand=True)
     e=max(edge[max(0,x-w//3):x+w//3]); c.alpha_composite(i,(max(0,min(1672-i.width,x-i.width//2)),max(0,e+d-i.height//2)))
 c.save('assets/ftr-foil.webp',quality=90)
