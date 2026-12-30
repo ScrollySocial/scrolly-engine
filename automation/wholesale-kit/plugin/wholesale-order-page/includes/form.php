@@ -40,17 +40,34 @@ add_action(
 			$form['errors'][] = 'This page was open for a long time. Please try again.';
 			return;
 		}
-		$s            = wop_settings();
-		$items        = wop_items();
-		$read         = wop_read_sets( is_array( $_POST['sets'] ?? null ) ? wp_unslash( $_POST['sets'] ) : array(), $items, $s['max_sets'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$s      = wop_settings();
+		$posted = is_array( $_POST['sets'] ?? null ) ? wp_unslash( $_POST['sets'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$items  = array();
+		$gone   = '';
+		foreach ( $posted as $id => $n ) {
+			$item = ! in_array( $n, array( '', '0' ), true ) ? wop_item( (int) $id ) : null;
+			if ( $item ) {
+				$items[ (int) $id ] = $item;
+			} elseif ( ! in_array( $n, array( '', '0' ), true ) ) {
+				$gone = 'Something you picked isn\'t sold wholesale any more, so it\'s off the list. Please check your order.';
+			}
+		}
+		$read         = wop_read_picks( $posted, $items, $s['max_sets'] );
 		$errors       = $read['errors'];
-		$form['sets'] = $read['sets'];
+		$form['sets'] = $read['picked'];
+		if ( $gone ) {
+			$errors[] = $gone;
+		}
+		// Servers drop fields after the first 1,000 or so. The last field on the form shows that all of it arrived.
+		if ( empty( $_POST['wop_end'] ) ) {
+			$errors[] = 'Your order was too long for our website to read, so nothing was ordered. Please turn on JavaScript in your browser and try again, or email us your order.';
+		}
 		if ( ! $errors ) {
 			$lines = array();
-			foreach ( $read['sets'] as $id => $n ) {
-				$lines[] = $items[ $id ] + array( 'qty' => $n * $items[ $id ]['set'] );
+			foreach ( $read['picked'] as $id => $n ) {
+				$lines[] = $items[ $id ] + array( 'qty' => wop_qty( $items[ $id ], $n ) );
 			}
-			$errors = wop_problems( $lines, $s['min_sets'], $s['min_total'], 'wop_money' );
+			$errors = array_merge( wop_problems( $lines, $s['min_sets'], $s['min_total'], 'wop_money' ), wop_stock_problems( $lines ) );
 		}
 		$cert = $s['certificate'] ? wop_cert_save( $_FILES['wop_cert'] ?? null ) : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		if ( is_array( $cert ) ) {
@@ -73,17 +90,16 @@ add_action(
 			WC()->cart->remove_cart_item( $key );
 		}
 		$added = array();
-		foreach ( $read['sets'] as $id => $n ) {
+		foreach ( $read['picked'] as $id => $n ) {
 			$product                 = wc_get_product( $id );
 			$parent                  = $product->get_parent_id();
 			$GLOBALS['wop_adding'][] = $id;
 			$GLOBALS['wop_adding'][] = $parent;
-			$key                     = WC()->cart->add_to_cart( $parent ? $parent : $id, $n * $items[ $id ]['set'], $parent ? $id : 0, $parent ? $product->get_variation_attributes() : array(), array( 'wop' => 1 ) );
+			$key                     = WC()->cart->add_to_cart( $parent ? $parent : $id, wop_qty( $items[ $id ], $n ), $parent ? $id : 0, $parent ? $product->get_variation_attributes() : array(), array( 'wop' => 1 ) );
 			if ( $key ) {
 				$added[] = $key;
 			} else {
-				$left     = $product->managing_stock() && $product->get_stock_quantity() > 0 ? (int) $product->get_stock_quantity() : 0;
-				$errors[] = $left ? sprintf( 'We only have %d of %s right now, so please pick fewer sets.', $left, $items[ $id ]['name'] ) : $items[ $id ]['name'] . ' is out of stock right now. Please take it off your order.';
+				$errors[] = $items[ $id ]['name'] . ' couldn\'t be added. Please take it off your order, or email us.';
 			}
 		}
 		wc_clear_notices();
@@ -99,6 +115,117 @@ add_action(
 	}
 );
 
+/** One number box, with its buttons, for one thing shops can buy. */
+function wop_box( $id, $item, $n, $steps = true ) {
+	$s    = wop_settings();
+	$max  = $s['max_sets'] * ( $item['mix'] ? $item['set'] : 1 );
+	$unit = $item['mix'] || 1 === $item['set'] ? $item['name'] : 'sets of ' . $item['name'];
+	if ( null !== $item['left'] && $item['left'] < ( $item['mix'] ? 1 : $item['set'] ) && ! $n ) {
+		return '<span class="wop-out">Sold out</span>';
+	}
+	$button = function ( $by, $sign, $word ) use ( $unit ) {
+		return '<button type="button" class="wop-step" data-step="' . $by . '" aria-label="' . esc_attr( $word . ' ' . $unit ) . '">' . $sign . '</button>';
+	};
+	return '<span class="wop-qty">' . ( $steps ? $button( -1, '&minus;', 'Fewer' ) : '' )
+		. '<input id="wop-sets-' . (int) $id . '" name="sets[' . (int) $id . ']" type="number" inputmode="numeric" min="0" step="1" max="' . (int) $max . '" value="' . (int) $n . '" data-price="' . esc_attr( $item['price'] ) . '" aria-label="' . esc_attr( 'How many ' . $unit ) . '">'
+		. ( $steps ? $button( 1, '+', 'More' ) : '' ) . '</span>';
+}
+
+/** What an option is called to shoppers: "Navy", not "navy". */
+function wop_option_name( $attribute, $value ) {
+	$taxonomy = 0 === strpos( $attribute, 'attribute_' ) ? substr( $attribute, 10 ) : $attribute;
+	$term     = taxonomy_exists( $taxonomy ) ? get_term_by( 'slug', $value, $taxonomy ) : null;
+	return $term ? wp_specialchars_decode( $term->name ) : $value;
+}
+
+/** Sizes across the top and colors down the side, for a product with two kinds of options. */
+function wop_grid( array $options, array $sets ) {
+	$keys = array_keys( reset( $options )['options'] );
+	$seen = array( array(), array() );
+	foreach ( $options as $id => $o ) {
+		foreach ( $keys as $k => $key ) {
+			$seen[ $k ][ $o['options'][ $key ] ] = 1;
+		}
+	}
+	$size   = preg_grep( '/size/i', $keys );
+	$across = $size ? key( $size ) : ( count( $seen[0] ) < count( $seen[1] ) ? 0 : 1 );
+	$down   = 1 - $across;
+	$cells  = array();
+	foreach ( $options as $id => $o ) {
+		$cells[ $o['options'][ $keys[ $down ] ] ][ $o['options'][ $keys[ $across ] ] ] = $id;
+	}
+	$prices = count( array_unique( array_column( $options, 'price' ) ) ) > 1;
+	$html   = '<div class="wop-scroll" tabindex="0" role="group" aria-label="' . esc_attr( 'Options for ' . reset( $options )['group_name'] ) . '"><table class="wop-grid"><thead><tr><th scope="col">' . esc_html( wc_attribute_label( $keys[ $down ], wc_get_product( reset( $options )['group'] ) ) ) . '</th>';
+	foreach ( array_keys( $seen[ $across ] ) as $a ) {
+		$html .= '<th scope="col">' . esc_html( wop_option_name( $keys[ $across ], $a ) ) . '</th>';
+	}
+	$html .= '</tr></thead><tbody>';
+	foreach ( array_keys( $seen[ $down ] ) as $d ) {
+		$html .= '<tr><th scope="row">' . esc_html( wop_option_name( $keys[ $down ], $d ) ) . '</th>';
+		foreach ( array_keys( $seen[ $across ] ) as $a ) {
+			$id    = $cells[ $d ][ $a ] ?? 0;
+			$html .= '<td>' . ( $id ? wop_box( $id, $options[ $id ], $sets[ $id ] ?? 0, false ) . ( $prices ? '<small>' . esc_html( wop_money( $options[ $id ]['price'] ) ) . '</small>' : '' ) : '<span aria-label="Not made">&ndash;</span>' ) . '</td>';
+		}
+		$html .= '</tr>';
+	}
+	return $html . '</tbody></table></div>';
+}
+
+/** One product on the page. $options is id => item: one of them, or one for each size, color or scent. */
+function wop_product_html( array $options, array $sets ) {
+	$one    = reset( $options );
+	$many   = (bool) $one['options'];
+	$low    = min( array_column( $options, 'price' ) );
+	$high   = max( array_column( $options, 'price' ) );
+	$range  = function ( $a, $b ) { return wop_money( $a ) . ( $b > $a ? ' to ' . wop_money( $b ) : '' ); };
+	$price  = $range( $low, $high ) . ' each';
+	if ( $one['set'] > 1 ) {
+		$price = ( $one['mix'] ? 'Mixed set of ' : 'Set of ' ) . $one['set'] . ' for ' . $range( $low * $one['set'], $high * $one['set'] ) . ' (' . $price . ')';
+	}
+	$retail = array_column( $options, 'retail' );
+	$facts  = array( 'Suggested retail ' . $range( min( $retail ), max( $retail ) ) );
+	if ( $one['min'] > 1 ) {
+		$facts[] = 'Minimum ' . $one['min'];
+	}
+	$sku = $one['code'];
+	if ( $sku ) {
+		$facts[] = 'Item ' . $sku;
+	}
+	if ( ! $many && $one['barcode'] ) {
+		$facts[] = 'Barcode ' . $one['barcode'];
+	}
+	$image = $one['image'];
+	$find  = strtolower( implode( ' ', array_merge( array( $one['group_name'], $sku ), array_column( $options, 'name' ), array_column( $options, 'sku' ), array_column( $options, 'barcode' ) ) ) );
+	$data  = array( 'set' => $one['set'], 'mix' => $one['mix'] ? 1 : 0, 'min' => $one['min'], 'addon' => $one['addon'] ? 1 : 0, 'cat' => $one['cat_min']['id'] ?? 0, 'name' => $one['group_name'], 'find' => $find );
+	$html  = '<li class="wop-product' . ( $one['addon'] ? ' wop-addon' : '' ) . '"';
+	foreach ( $data as $k => $v ) {
+		$html .= ' data-' . $k . '="' . esc_attr( $v ) . '"';
+	}
+	$html .= '><div class="wop-row">' . ( $image ? wp_get_attachment_image( $image, 'thumbnail', false, array( 'alt' => '', 'class' => 'wop-img', 'loading' => 'lazy' ) ) : '<span class="wop-img" aria-hidden="true"></span>' );
+	$text  = esc_html( $one['group_name'] ) . '<small>' . esc_html( ( $one['addon'] ? 'Add-on. ' : '' ) . $price ) . '</small><small>' . esc_html( implode( ' · ', $facts ) ) . '</small>';
+	if ( ! $many ) {
+		$id = key( $options );
+		return $html . '<label class="wop-name" for="wop-sets-' . (int) $id . '">' . $text . '</label>' . wop_box( $id, $one, $sets[ $id ] ?? 0 ) . '<span class="wop-unit" aria-hidden="true">' . ( $one['set'] > 1 ? 'sets' : '' ) . '</span></div><p class="wop-state" data-state></p></li>';
+	}
+	$grid  = 2 === count( $one['options'] );
+	$open  = count( $options ) <= 3 || array_intersect_key( $sets, $options );
+	$html .= '<div class="wop-name">' . $text . '</div></div><details class="wop-options"' . ( $open ? ' open' : '' ) . '><summary>' . esc_html( 'Choose options (' . count( $options ) . ')' ) . '</summary><p class="wop-hint">' . esc_html( $one['mix'] || 1 === $one['set'] ? 'Type how many pieces you want of each.' : 'Type how many sets of ' . $one['set'] . ' you want of each.' ) . '</p>';
+	if ( $grid ) {
+		$html .= wop_grid( $options, $sets );
+	} else {
+		$html .= '<ul class="wop-list">';
+		foreach ( $options as $id => $o ) {
+			$label = array();
+			foreach ( $o['options'] as $k => $v ) {
+				$label[] = wop_option_name( $k, $v );
+			}
+			$html .= '<li class="wop-row"><label class="wop-name" for="wop-sets-' . (int) $id . '">' . esc_html( implode( ', ', $label ) ) . ( $high > $low ? '<small>' . esc_html( wop_money( $o['price'] ) ) . ' each</small>' : '' ) . '</label>' . wop_box( $id, $o, $sets[ $id ] ?? 0 ) . '<span class="wop-unit" aria-hidden="true">' . ( $o['set'] > 1 && ! $o['mix'] ? 'sets' : '' ) . '</span></li>';
+		}
+		$html .= '</ul>';
+	}
+	return $html . '</details><p class="wop-state" data-state></p></li>';
+}
+
 /** The lines under "How it works", written from the settings so they always match what the checkout does. */
 function wop_how_it_works() {
 	$s     = wop_settings();
@@ -113,15 +240,27 @@ function wop_how_it_works() {
 	if ( 1 === count( $prices ) ) {
 		$rows[] = array( 'Price', wop_money( reset( $prices ) ) . ' a ' . $s['piece'] . ( 1 === count( $retail ) && reset( $retail ) > reset( $prices ) ? '. Retail is ' . wop_money( reset( $retail ) ) . '.' : '.' ) );
 	} else {
-		$rows[] = array( 'Price', 'from ' . wop_money( min( $prices ) ) . ' to ' . wop_money( max( $prices ) ) . ' a ' . $s['piece'] . ', shown next to each one.' );
+		$rows[] = array( 'Price', 'from ' . wop_money( min( $prices ) ) . ' to ' . wop_money( max( $prices ) ) . ' each, shown next to each product.' );
 	}
 	$sizes  = array_unique( array_column( $main, 'set' ) );
-	$rows[] = array( 'Sets', 1 === count( $sizes ) ? 'each set is ' . reset( $sizes ) . ' of the same ' . $s['piece'] . '.' : 'the number in a set is shown next to each ' . $s['piece'] . '.' );
+	$mixes  = array_filter( array_column( $main, 'mix' ) );
+	if ( array( 1 ) !== array_values( $sizes ) ) {
+		$rows[] = array( 'Sets', 1 === count( $sizes ) && ! $mixes ? 'each set is ' . reset( $sizes ) . ' of the same ' . $s['piece'] . '.' : 'the number in a set is shown next to each product' . ( $mixes ? ', and whether you can mix the options.' : '.' ) );
+	}
 	$min    = $s['min_sets'] . ( 1 === (int) $s['min_sets'] ? ' set' : ' sets' );
 	if ( 1 === count( $sizes ) ) {
 		$min .= ' (' . $s['min_sets'] * reset( $sizes ) . ' ' . $s['pieces'] . ')';
 	}
 	$rows[] = array( 'Minimum order', $min . ( $s['min_total'] > 0 ? ', and at least ' . wop_money( $s['min_total'] ) . ' before shipping' : '' ) . '. You can mix and match.' );
+	$cats = array();
+	foreach ( $items as $i ) {
+		if ( $i['cat_min'] ) {
+			$cats[ $i['cat_min']['id'] ] = $i['cat_min']['name'] . ': ' . $i['cat_min']['min'];
+		}
+	}
+	if ( $cats ) {
+		$rows[] = array( 'If you order from these', 'the fewest you can order is ' . implode( ', ', $cats ) . '.' );
+	}
 	if ( count( $main ) < count( $items ) ) {
 		$rows[] = array( 'Add-ons', 'you can add these to any wholesale order. They don\'t count toward the minimum number of sets.' );
 	}
@@ -135,6 +274,9 @@ function wop_how_it_works() {
 	}
 	if ( wc_tax_enabled() && $s['certificate'] ) {
 		$rows[] = array( 'Sales tax', 'add your resale certificate to the order form and we won\'t charge sales tax. Without one, any sales tax is added at checkout.' );
+	}
+	if ( 'required' === $s['accounts'] ) {
+		$rows[] = array( 'Account', 'you make one at checkout, or log in. It keeps your past orders in one place, so it\'s quick to order again.' );
 	}
 	if ( $s['barcodes'] ) {
 		$rows[] = array( 'Barcodes', 'yes' === $s['barcodes'] ? 'our packaging has barcodes.' : 'our packaging doesn\'t have barcodes.' );
@@ -168,7 +310,14 @@ add_shortcode(
 		$errors = $GLOBALS['wop_form']['errors'];
 		$sets   = $GLOBALS['wop_form']['sets'] ?? wop_cart_sets();
 		$cert   = wop_session_cert();
-		$rules  = array(
+		$cats   = array();
+		foreach ( $items as $item ) {
+			if ( $item['cat_min'] ) {
+				$cats[ $item['cat_min']['id'] ] = $item['cat_min'];
+			}
+		}
+		$rules = array(
+			'catMins'  => array_values( $cats ),
 			'minSets'  => (int) $s['min_sets'],
 			'minTotal' => (float) $s['min_total'],
 			'piece'    => $s['piece'],
@@ -193,25 +342,55 @@ add_shortcode(
 			<form method="post" action="#wholesale-order" enctype="multipart/form-data">
 				<input type="hidden" name="wop_order" value="1">
 				<?php wp_nonce_field( 'wop_order', '_wop_order', false ); ?>
-				<ul class="wop-list">
 				<?php
-				foreach ( $items as $id => $item ) :
-					$field = 'wop-sets-' . $id;
+				$groups = array();
+				foreach ( $items as $id => $item ) {
+					$groups[ $item['addon'] ? 'addons' : $item['cat'] ][ $item['group'] ][ $id ] = $item;
+				}
+				$names = array( 'addons' => 'Add-ons', 0 => 'More' );
+				$order = array();
+				foreach ( array_keys( $groups ) as $cat ) {
+					$term = isset( $names[ $cat ] ) || (int) get_option( 'default_product_cat' ) === (int) $cat ? null : get_term( $cat, 'product_cat' );
+					if ( $term instanceof WP_Term ) {
+						$names[ $cat ] = wp_specialchars_decode( $term->name );
+						$order[ $cat ] = array( 0, (int) get_term_meta( $cat, 'order', true ), strtolower( $names[ $cat ] ) );
+					} else {
+						$names[ $cat ] = $names[ $cat ] ?? 'More';
+						$order[ $cat ] = array( 'addons' === $cat ? 2 : 1, 0, '' );
+					}
+				}
+				asort( $order );
+				$count = array_sum( array_map( 'count', $groups ) );
+				if ( $count > 8 ) :
 					?>
-					<li class="wop-row<?php echo $item['addon'] ? ' wop-addon' : ''; ?>">
-						<?php echo $item['image'] ? wp_get_attachment_image( $item['image'], 'thumbnail', false, array( 'alt' => '', 'class' => 'wop-img' ) ) : '<span class="wop-img" aria-hidden="true"></span>'; ?>
-						<label for="<?php echo esc_attr( $field ); ?>"><?php echo esc_html( $item['name'] ); ?>
-							<small><?php echo esc_html( ( $item['addon'] ? 'Add-on. ' : '' ) . 'Set of ' . $item['set'] . ' for ' . wop_money( $item['set'] * $item['price'] ) . ' (' . wop_money( $item['price'] ) . ' each)' ); ?></small>
-						</label>
-						<span class="wop-qty">
-							<button type="button" class="wop-step" data-step="-1" aria-label="<?php echo esc_attr( 'One less set of ' . $item['name'] ); ?>">&minus;</button>
-							<input id="<?php echo esc_attr( $field ); ?>" name="sets[<?php echo (int) $id; ?>]" type="number" inputmode="numeric" min="0" max="<?php echo (int) $s['max_sets']; ?>" step="1" value="<?php echo (int) ( $sets[ $id ] ?? 0 ); ?>" data-price="<?php echo esc_attr( $item['price'] ); ?>" data-set="<?php echo (int) $item['set']; ?>"<?php echo $item['addon'] ? ' data-addon="1"' : ''; ?>>
-							<button type="button" class="wop-step" data-step="1" aria-label="<?php echo esc_attr( 'One more set of ' . $item['name'] ); ?>">+</button>
-						</span>
-						<span class="wop-unit" aria-hidden="true">sets</span>
-					</li>
+					<div class="wop-tools" hidden>
+						<label for="wop-find">Find a product</label>
+						<input id="wop-find" type="search" autocomplete="off" data-find>
+						<?php if ( count( $order ) > 1 ) : ?>
+							<div class="wop-chips" role="group" aria-label="Categories">
+								<button type="button" class="wop-chip" data-show="" aria-pressed="true">Everything</button>
+								<?php foreach ( array_keys( $order ) as $cat ) : ?>
+									<button type="button" class="wop-chip" data-show="<?php echo esc_attr( $cat ); ?>" aria-pressed="false"><?php echo esc_html( $names[ $cat ] ); ?></button>
+								<?php endforeach; ?>
+							</div>
+						<?php endif; ?>
+						<p class="wop-found" role="status" data-found></p>
+					</div>
+				<?php endif; ?>
+				<?php foreach ( array_keys( $order ) as $cat ) : ?>
+					<div class="wop-cat" data-cat="<?php echo esc_attr( $cat ); ?>">
+						<?php if ( count( $order ) > 1 ) : ?>
+							<h3><?php echo esc_html( $names[ $cat ] ); ?></h3>
+						<?php endif; ?>
+						<ul class="wop-list">
+							<?php
+							foreach ( $groups[ $cat ] as $options ) {
+								echo wop_product_html( $options, $sets ); // phpcs:ignore WordPress.Security.EscapeOutput -- every value is escaped where it's built.
+							}
+							?>
+						</ul>
+					</div>
 				<?php endforeach; ?>
-				</ul>
 				<p class="wop-total" aria-live="polite" data-total></p>
 				<?php if ( $s['certificate'] && wc_tax_enabled() ) : ?>
 					<div class="wop-cert">
@@ -223,6 +402,7 @@ add_shortcode(
 						<input id="wop-cert" name="wop_cert" type="file" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.webp,application/pdf,image/*" aria-describedby="wop-cert-hint">
 					</div>
 				<?php endif; ?>
+				<input type="hidden" name="wop_end" value="1">
 				<p><button class="button alt wp-element-button wop-go" type="submit">Check out</button></p>
 			</form>
 			<?php

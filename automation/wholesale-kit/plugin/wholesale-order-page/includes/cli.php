@@ -20,7 +20,7 @@ WP_CLI::add_command(
 			WP_CLI::error_multi_line( $r['errors'] );
 			WP_CLI::error( 'Nothing was changed.' );
 		}
-		wop_save_settings( $r['settings'] );
+		wop_save_settings( $r['settings'], $r['products'] );
 		WP_CLI::success( 'Saved.' );
 	}
 );

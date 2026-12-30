@@ -1,50 +1,109 @@
 <?php
-/** The wholesale rules: sets, minimum, shipping. Plain functions with no WordPress in them, so they're easy to test. */
+/** The wholesale rules: sets, minimums, shipping. Plain functions with no WordPress in them, so they're easy to test. */
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Reads the sets picked on the page.
- * $items is id => array( name, price, set, addon ). Returns array( 'sets' => id => sets, 'errors' => [...] ).
- */
-function wop_read_sets( array $posted, array $items, $max_sets ) {
-	$sets   = array();
+/** Reads a price typed as "12.50" or "40%". Returns array( price|null, percent|null ), or null when it isn't one. */
+function wop_parse_price( $text ) {
+	$text = trim( (string) $text );
+	if ( preg_match( '/^(\d+(?:\.\d+)?)\s*%$/', $text, $m ) ) {
+		return $m[1] > 0 && $m[1] < 100 ? array( null, (float) $m[1] ) : null;
+	}
+	return preg_match( '/^\d*\.?\d+$/', $text ) && $text > 0 ? array( (float) $text, null ) : null;
+}
+
+/** Shops pick sets, except when a product's options can be mixed in a set: then they pick single pieces. */
+function wop_qty( array $item, $n ) {
+	return ! empty( $item['mix'] ) ? $n : $n * $item['set'];
+}
+
+/** Checks the numbers typed on the page. $items is id => item. Returns array( 'picked' => id => number, 'errors' => [...] ). */
+function wop_read_picks( array $posted, array $items, $max_sets ) {
+	$picked = array();
 	$errors = array();
 	foreach ( $items as $id => $item ) {
 		$raw = $posted[ $id ] ?? '';
 		$raw = is_scalar( $raw ) ? trim( (string) $raw ) : 'x';
 		$raw = '' === $raw ? '0' : $raw;
-		$n   = ctype_digit( $raw ) && strlen( $raw ) < 6 ? (int) $raw : -1;
-		if ( $n < 0 || $n > $max_sets ) {
-			$errors[] = sprintf( 'Please pick a whole number of sets for %s, up to %d.', $item['name'], $max_sets );
+		$max = ! empty( $item['mix'] ) ? $max_sets * $item['set'] : $max_sets;
+		$n   = ctype_digit( $raw ) && strlen( $raw ) < 8 ? (int) $raw : -1;
+		if ( $n < 0 || $n > $max ) {
+			$errors[] = sprintf( 'Please pick a whole number of %s for %s, up to %d.', empty( $item['mix'] ) ? 'sets' : 'pieces', $item['name'], $max );
 			continue;
 		}
 		if ( $n > 0 ) {
-			$sets[ $id ] = $n;
+			$picked[ $id ] = $n;
 		}
 	}
-	return array( 'sets' => $sets, 'errors' => $errors );
+	return array( 'picked' => $picked, 'errors' => $errors );
+}
+
+/** Adds up lines by product, so sizes and colors of one product count together. */
+function wop_groups( array $lines ) {
+	$groups = array();
+	foreach ( $lines as $i => $l ) {
+		$key = $l['group'] ?? 'line-' . $i;
+		$set = max( 1, (int) $l['set'] );
+		if ( ! isset( $groups[ $key ] ) ) {
+			$groups[ $key ] = array( 'name' => $l['group_name'] ?? $l['name'], 'set' => $set, 'mix' => ! empty( $l['mix'] ), 'min' => (int) ( $l['min'] ?? 0 ), 'addon' => ! empty( $l['addon'] ), 'qty' => 0, 'sets' => 0, 'boxes' => 0 );
+		}
+		$groups[ $key ]['qty'] += $l['qty'];
+		if ( empty( $l['mix'] ) ) {
+			$groups[ $key ]['sets']  += intdiv( $l['qty'], $set );
+			$groups[ $key ]['boxes'] += (int) ceil( $l['qty'] / $set );
+		}
+	}
+	foreach ( $groups as $key => $g ) {
+		if ( $g['mix'] ) {
+			$groups[ $key ]['sets']  = intdiv( $g['qty'], $g['set'] );
+			$groups[ $key ]['boxes'] = (int) ceil( $g['qty'] / $g['set'] );
+		}
+	}
+	return $groups;
+}
+
+/** How many sets are shipped, add-ons included. */
+function wop_boxes( array $lines ) {
+	return array_sum( array_column( wop_groups( $lines ), 'boxes' ) );
 }
 
 /**
  * What's wrong with a wholesale order, checked on the page and again before payment.
- * $lines is a list of array( name, qty, price, set, addon ). $money formats an amount.
+ * $lines is a list of array( name, qty, price, set, addon ) and, when they apply, group, group_name, mix, min and
+ * cat_min = array( id, name, min ). $money formats an amount.
  */
 function wop_problems( array $lines, $min_sets, $min_total, $money ) {
 	$problems = array();
-	$sets     = 0;
 	$total    = 0;
+	$cats     = array();
 	foreach ( $lines as $l ) {
 		$set = max( 1, (int) $l['set'] );
-		if ( $l['qty'] % $set ) {
+		if ( empty( $l['mix'] ) && $l['qty'] % $set ) {
 			$down       = max( $set, intdiv( $l['qty'], $set ) * $set );
 			$up         = ( intdiv( $l['qty'], $set ) + 1 ) * $set;
 			$problems[] = sprintf( '%s comes in sets of %d. Please change it to %s.', $l['name'], $set, $down === $up ? $up : $down . ' or ' . $up );
 		}
-		if ( empty( $l['addon'] ) ) {
-			$sets += intdiv( $l['qty'], $set );
-		}
 		$total += $l['qty'] * $l['price'];
+		if ( ! empty( $l['cat_min'] ) ) {
+			$c                       = $l['cat_min'];
+			$cats[ $c['id'] ]        = $cats[ $c['id'] ] ?? $c + array( 'qty' => 0 );
+			$cats[ $c['id'] ]['qty'] += $l['qty'];
+		}
+	}
+	$sets = 0;
+	foreach ( wop_groups( $lines ) as $g ) {
+		$sets += $g['addon'] ? 0 : $g['sets'];
+		if ( $g['mix'] && $g['qty'] % $g['set'] ) {
+			$problems[] = sprintf( '%s comes in sets of %d, and you can mix the options. You picked %d, so please add %d more.', $g['name'], $g['set'], $g['qty'], $g['set'] - $g['qty'] % $g['set'] );
+		}
+		if ( $g['qty'] < $g['min'] ) {
+			$problems[] = sprintf( 'The minimum for %s is %d. You picked %d.', $g['name'], $g['min'], $g['qty'] );
+		}
+	}
+	foreach ( $cats as $c ) {
+		if ( $c['qty'] < $c['min'] ) {
+			$problems[] = sprintf( 'The minimum for %s is %d. You picked %d.', $c['name'], $c['min'], $c['qty'] );
+		}
 	}
 	if ( $sets < $min_sets ) {
 		$short      = $min_sets - $sets;

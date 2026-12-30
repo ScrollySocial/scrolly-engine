@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawn } from 'node:child_process';
+import { shopOn } from './lib.mjs';
 const GROUPS = { orders: 8862, rules: 8863, tax: 8864, other: 8865 };
 const shop = process.argv[2], group = process.argv[3];
 if (!group) {
@@ -18,47 +19,10 @@ const B = `http://localhost:${GROUPS[group]}`;
 const mailFile = join(shop, 'mail', `mail-${GROUPS[group]}.log`);
 let pass = 0, fail = 0;
 const ok = (name, good, extra) => { good ? pass++ : fail++; console.log(`${good ? 'PASS' : 'FAIL'}  ${name}${good ? '' : '   got: ' + JSON.stringify(extra)}`); };
-const state = async (q, body) => (await fetch(`${B}/?t_state=${q}`, { method: body ? 'POST' : 'GET', body: body && JSON.stringify(body) })).json();
+const { Shopper, state } = shopOn(B);
 const mails = () => { try { return readFileSync(mailFile, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)); } catch { return []; } };
 const certMails = () => mails().filter((m) => /resale certificate/.test(m.subject));
 const PDF = new Blob(['%PDF-1.4 test certificate'], { type: 'application/pdf' });
-
-class Shopper {
-  jar = {}; nonce = '';
-  async go(path, opt = {}) {
-    const r = await fetch(path.startsWith('http') ? path : B + path, { redirect: 'manual', ...opt, headers: { cookie: Object.entries(this.jar).map(([k, v]) => `${k}=${v}`).join('; '), ...(this.nonce ? { Nonce: this.nonce } : {}), ...opt.headers } });
-    for (const c of r.headers.getSetCookie()) { const [k, ...v] = c.split(';')[0].split('='); this.jar[k] = v.join('='); }
-    if (r.headers.get('nonce')) this.nonce = r.headers.get('nonce');
-    return r;
-  }
-  async html(path) { return (await this.go(path)).text(); }
-  // Fill in the wholesale page and press "Check out"
-  async order(sets, { cert, certName = 'cert.pdf', remove, nonce } = {}) {
-    const page = await this.html('/wholesale/');
-    const f = new FormData();
-    f.set('wop_order', '1'); f.set('_wop_order', nonce ?? page.match(/name="_wop_order" value="([^"]+)"/)[1]);
-    for (const [id, n] of Object.entries(sets)) f.set(`sets[${id}]`, String(n));
-    if (cert) f.set('wop_cert', cert, certName);
-    if (remove) f.set('wop_cert_remove', '1');
-    const r = await this.go('/wholesale/', { method: 'POST', body: f });
-    const text = r.status === 200 ? await r.text() : '';
-    return { to: r.headers.get('location') || '', errors: [...(text.match(/class="wop-errors"[\s\S]*?<\/div>/)?.[0].matchAll(/<p>(.*?)<\/p>/g) ?? [])].map((m) => m[1].replace(/&#0?39;|&#8217;/g, "'")), text };
-  }
-  async api(path, body) { const r = await this.go('/wp-json/wc/store/v1' + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {}); return { status: r.status, ...(await r.json()) }; }
-  addr(email, state = 'TX') { return { first_name: 'Sam', last_name: 'Buyer', company: 'Corner Shop', address_1: '5 Main St', city: 'Dallas', state, postcode: '75201', country: 'US', email, phone: '5555550100' }; }
-  async cart(email = 'shop@example.test') { const a = this.addr(email); await this.api('/cart'); return this.api('/cart/update-customer', { billing_address: a, shipping_address: a }); }
-  // The newer block checkout
-  async pay(email = 'shop@example.test') { const a = this.addr(email); await this.cart(email); return this.api('/checkout', { billing_address: a, shipping_address: a, payment_method: 't_card' }); }
-  // The classic checkout
-  async payClassic(email = 'shop@example.test') {
-    const page = await this.html('/classic-checkout/');
-    const n = page.match(/name="woocommerce-process-checkout-nonce" value="([^"]+)"/)?.[1];
-    const a = this.addr(email), p = new URLSearchParams({ 'woocommerce-process-checkout-nonce': n, payment_method: 't_card' });
-    for (const [k, v] of Object.entries(a)) { p.set('billing_' + k, v); p.set('shipping_' + k, v); }
-    const m = page.match(/name="shipping_method\[0\]"[^>]*value="([^"]+)"/)?.[1]; if (m) p.set('shipping_method[0]', m);
-    return (await this.go('/?wc-ajax=checkout', { method: 'POST', body: p })).json();
-  }
-}
 
 // ---- the owner sets it up through the settings screen ----
 writeFileSync(mailFile, '');
@@ -78,7 +42,7 @@ const S = { set_size: 12, min_sets: 2, max_sets: 50, made_to_order: true, piece:
   products: [{ name: 'Fig Candle', price: 9 }, { sku: 'PINE', price: 9 }, { id: ROSE, price: 9 }, { sku: 'WINTER', price: 9 }, { sku: 'MELT', price: 4.5, set: 6 }, { sku: 'WICK', price: 4, addon: true }] };
 ok('bad settings: every problem named, nothing saved', /No product found/.test(await load({ ...S, products: [{ sku: 'NOPE', price: 9 }] })) && /Pick your wholesale products/.test(await owner.html('/wp-admin/admin.php?page=wholesale-order-page')));
 ok('text that is not a settings file is refused', /isn&#039;t a settings file|isn’t a settings file/.test(await load('hello')));
-ok('good settings load (by name, SKU, id, and a product with options)', /7 products on the wholesale page/.test(await load(S)));
+ok('good settings load (by name, SKU, id, and a product with options)', /6 products on the wholesale page/.test(await load(S)));
 await owner.go(`/wp-admin/admin.php?page=wholesale-order-page&wop_do=page&_wpnonce=${nonce}`);
 const list = await owner.html('/wp-admin/admin.php?page=wholesale-order-page');
 ok('page is made as a draft', /still a draft/.test(list));

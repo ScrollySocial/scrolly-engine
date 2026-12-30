@@ -11,11 +11,11 @@ function wop_line_id( $line ) {
 function wop_cart_lines() {
 	$lines = array();
 	if ( WC()->cart ) {
-		$items = wop_items();
 		foreach ( WC()->cart->get_cart() as $key => $line ) {
 			if ( ! empty( $line['wop'] ) ) {
 				$id            = wop_line_id( $line );
-				$lines[ $key ] = ( $items[ $id ] ?? array( 'name' => $line['data']->get_name(), 'price' => 0, 'set' => 1, 'addon' => false, 'gone' => true ) ) + array( 'id' => $id, 'qty' => (int) $line['quantity'] );
+				$item          = wop_item( $id );
+				$lines[ $key ] = ( $item ? $item : array( 'name' => $line['data']->get_name(), 'price' => 0, 'set' => 1, 'addon' => false, 'mix' => false, 'gone' => true ) ) + array( 'id' => $id, 'qty' => (int) $line['quantity'] );
 			}
 		}
 	}
@@ -26,11 +26,11 @@ function wop_cart_has_retail() {
 	return WC()->cart && count( WC()->cart->get_cart() ) > count( wop_cart_lines() );
 }
 
-/** Sets already in the cart, to fill in the page when a shop comes back to change something. */
+/** What's already in the cart, as the numbers typed on the page, to fill in the page when a shop comes back to change something. */
 function wop_cart_sets() {
 	$sets = array();
 	foreach ( wop_cart_lines() as $l ) {
-		$sets[ $l['id'] ] = ( $sets[ $l['id'] ] ?? 0 ) + intdiv( $l['qty'], $l['set'] );
+		$sets[ $l['id'] ] = ( $sets[ $l['id'] ] ?? 0 ) + ( $l['mix'] ? $l['qty'] : intdiv( $l['qty'], $l['set'] ) );
 	}
 	return $sets;
 }
@@ -63,12 +63,11 @@ function wop_ids_in_cart() {
 add_action(
 	'woocommerce_before_calculate_totals',
 	function ( $cart ) {
-		$items     = wop_items();
 		$wholesale = 0;
 		foreach ( $cart->get_cart() as $line ) {
-			$id = wop_line_id( $line );
-			if ( ! empty( $line['wop'] ) && isset( $items[ $id ] ) ) {
-				$line['data']->set_price( $items[ $id ]['price'] );
+			$item = ! empty( $line['wop'] ) ? wop_item( wop_line_id( $line ) ) : null;
+			if ( $item ) {
+				$line['data']->set_price( $item['price'] );
 				++$wholesale;
 			}
 		}
@@ -155,14 +154,19 @@ add_filter(
 	2
 );
 
+/** "sets of 12 at ", "mixed sets of 12 at ", or nothing when it's sold one by one. */
+function wop_set_text( $item ) {
+	return $item['set'] > 1 ? ( $item['mix'] ? 'mixed sets of ' : 'sets of ' ) . $item['set'] . ' at ' : '';
+}
+
 /* ---------- what people see in the cart, checkout and emails ---------- */
 
 add_filter(
 	'woocommerce_get_item_data',
 	function ( $data, $line ) {
-		$item = ! empty( $line['wop'] ) ? ( wop_items()[ wop_line_id( $line ) ] ?? null ) : null;
+		$item = ! empty( $line['wop'] ) ? wop_item( wop_line_id( $line ) ) : null;
 		if ( $item ) {
-			$data[] = array( 'key' => 'Wholesale', 'value' => 'sets of ' . $item['set'] . ' at ' . wop_money( $item['price'] ) . ' each' );
+			$data[] = array( 'key' => 'Wholesale', 'value' => wop_set_text( $item ) . wop_money( $item['price'] ) . ' each' );
 		}
 		return $data;
 	},
@@ -173,8 +177,8 @@ add_action(
 	'woocommerce_checkout_create_order_line_item',
 	function ( $item, $key, $values ) {
 		if ( ! empty( $values['wop'] ) ) {
-			$set = wop_items()[ wop_line_id( $values ) ]['set'] ?? 1;
-			$item->add_meta_data( 'Wholesale', 'sets of ' . $set, true );
+			$own = wop_item( wop_line_id( $values ) );
+			$item->add_meta_data( 'Wholesale', $own && $own['set'] > 1 ? rtrim( wop_set_text( $own ), ' at' ) : 'yes', true );
 			$item->add_meta_data( '_wop', wop_settings()['made_to_order'] ? 'made' : 'stock', true );
 		}
 	},
@@ -185,8 +189,8 @@ foreach ( array( 'woocommerce_store_api_product_quantity_multiple_of', 'woocomme
 	add_filter(
 		$wop_hook,
 		function ( $value, $product, $line = null ) {
-			$item = is_array( $line ) && ! empty( $line['wop'] ) ? ( wop_items()[ wop_line_id( $line ) ] ?? null ) : null;
-			return $item ? $item['set'] : $value;
+			$item = is_array( $line ) && ! empty( $line['wop'] ) ? wop_item( wop_line_id( $line ) ) : null;
+			return $item && ! $item['mix'] ? $item['set'] : $value;
 		},
 		10,
 		3
@@ -198,7 +202,7 @@ add_filter(
 	'woocommerce_order_again_cart_item_data',
 	function ( $data, $item ) {
 		$id = (int) ( $item->get_variation_id() ? $item->get_variation_id() : $item->get_product_id() );
-		if ( $item->get_meta( '_wop' ) && isset( wop_items()[ $id ] ) ) {
+		if ( $item->get_meta( '_wop' ) && wop_item( $id ) ) {
 			$data['wop']             = 1;
 			$GLOBALS['wop_adding'][] = $id;
 			$GLOBALS['wop_adding'][] = (int) $item->get_product_id();
@@ -213,10 +217,15 @@ add_filter(
 
 function wop_cart_problems() {
 	$lines = wop_cart_lines();
-	if ( ! $lines ) {
-		return array();
-	}
 	$problems = array();
+	foreach ( WC()->cart ? WC()->cart->get_cart() : array() as $line ) {
+		if ( empty( $line['wop'] ) && 'only' === get_post_meta( $line['product_id'], '_wop_include', true ) ) {
+			$problems[] = $line['data']->get_name() . ' is only sold wholesale. Please order it on the wholesale page.';
+		}
+	}
+	if ( ! $lines ) {
+		return $problems;
+	}
 	foreach ( $lines as $l ) {
 		if ( ! empty( $l['gone'] ) ) {
 			$problems[] = $l['name'] . ' isn\'t available wholesale any more. Please remove it from your cart.';
@@ -226,7 +235,7 @@ function wop_cart_problems() {
 		return $problems;
 	}
 	$s        = wop_settings();
-	$problems = wop_problems( $lines, $s['min_sets'], $s['min_total'], 'wop_money' );
+	$problems = array_merge( wop_problems( $lines, $s['min_sets'], $s['min_total'], 'wop_money' ), wop_stock_problems( $lines ) );
 	if ( wop_session_cert() && wop_cart_has_retail() ) {
 		$problems[] = 'Your resale certificate only covers wholesale items. Please order the other items in your cart separately.';
 	}
@@ -283,11 +292,7 @@ add_filter(
 			$kept[ $id ] = $rates[ $id ];
 		}
 		if ( '' !== $pick['priced'] ) {
-			$sets = 0;
-			foreach ( $lines as $l ) {
-				$sets += (int) ceil( $l['qty'] / $l['set'] );
-			}
-			$cost   = wop_ship_cost( $sets, $s['ship_base'], $s['ship_per_set'] );
+			$cost   = wop_ship_cost( wop_boxes( $lines ), $s['ship_base'], $s['ship_per_set'] );
 			$mixed  = wop_cart_has_retail();
 			$cost  += $mixed ? (float) $kept[ $pick['priced'] ]->get_cost() : 0; // Retail items in the same cart still pay their own shipping.
 			$exempt = WC()->customer && WC()->customer->get_is_vat_exempt();
@@ -299,6 +304,43 @@ add_filter(
 		return $kept;
 	},
 	100,
+	2
+);
+
+/* ---------- accounts ---------- */
+
+/** Shops can always make an account while they check out. When the owner wants one for every wholesale order, they have to. */
+add_filter(
+	'woocommerce_checkout_registration_enabled',
+	function ( $on ) {
+		return $on || (bool) wop_cart_lines();
+	}
+);
+add_filter(
+	'woocommerce_checkout_registration_required',
+	function ( $required ) {
+		return $required || ( ! is_user_logged_in() && 'required' === wop_settings()['accounts'] && wop_cart_lines() );
+	}
+);
+
+/** Someone who has ordered wholesale gets a "Wholesale" link in My Account. */
+add_filter(
+	'woocommerce_account_menu_items',
+	function ( $links ) {
+		if ( 'publish' !== get_post_status( wop_settings()['page_id'] ) || ! get_user_meta( get_current_user_id(), '_wop_shop', true ) ) {
+			return $links;
+		}
+		$at = array_search( 'orders', array_keys( $links ), true );
+		$at = false === $at ? 0 : $at + 1;
+		return array_slice( $links, 0, $at, true ) + array( 'wholesale-page' => 'Wholesale' ) + array_slice( $links, $at, null, true );
+	}
+);
+add_filter(
+	'woocommerce_get_endpoint_url',
+	function ( $url, $endpoint ) {
+		return 'wholesale-page' === $endpoint ? get_permalink( wop_settings()['page_id'] ) : $url;
+	},
+	10,
 	2
 );
 
@@ -348,6 +390,9 @@ function wop_order_confirmed( $order_id ) {
 	}
 	$order->update_meta_data( '_wop_noted', 1 );
 	$order->save();
+	if ( $order->get_customer_id() ) {
+		update_user_meta( $order->get_customer_id(), '_wop_shop', 1 );
+	}
 	$order->add_order_note( $note );
 	if ( $cert ) {
 		wop_cert_send( $order, $note );

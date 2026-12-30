@@ -13,7 +13,7 @@ add_action('plugins_loaded',function(){ if(!class_exists('WC_Payment_Gateway'))r
 add_action('wp_loaded',function(){ if(!isset($_GET['t_state']))return; $q=$_GET['t_state'];$d=json_decode(file_get_contents('php://input'),true);
  if($q==='opt'){foreach($d as $k=>$v)update_option($k,$v);$r='ok';}
  elseif($q==='order'){$o=wc_get_order((int)$_GET['id']);$r=['status'=>$o->get_status(),'total'=>$o->get_total(),'tax'=>$o->get_total_tax(),'ship'=>$o->get_shipping_total(),'items'=>array_values(array_map(fn($i)=>[$i->get_name(),$i->get_quantity(),(float)$i->get_total(),$i->get_meta('Wholesale')],$o->get_items())),'cert'=>$o->get_meta('_wop_cert'),'exempt'=>$o->get_meta('is_vat_exempt'),'notes'=>array_map(fn($n)=>$n->content,wc_get_order_notes(['order_id'=>$o->get_id()]))];}
- elseif($q==='reset'){foreach(get_posts(['post_type'=>'page','post_status'=>'any','title'=>'Wholesale','numberposts'=>-1]) as $x)wp_delete_post($x->ID,true);foreach(glob(wop_cert_dir().'/*.bin') as $f)unlink($f);wc_update_product_stock(wc_get_product_id_by_sku('ROSE'),5);$r='ok';}
+ elseif($q==='reset'){foreach(wop_ids_with_answers() as $x){$y=wc_get_product($x);wop_save_product($y,[]);$y->save();}foreach(get_posts(['post_type'=>'page','post_status'=>'any','title'=>'Wholesale','numberposts'=>-1]) as $x)wp_delete_post($x->ID,true);foreach(glob(wop_cert_dir().'/*.bin') as $f)unlink($f);wc_update_product_stock(wc_get_product_id_by_sku('ROSE'),5);$r='ok';}
  elseif($q==='finish'){$o=wc_get_order((int)$_GET['id']);$o->set_customer_id(1);$o->set_status('completed');$o->save();$r='ok';}
  elseif($q==='recalc'){$o=wc_get_order((int)$_GET['id']);$o->calculate_totals(true);$r=['tax'=>$o->get_total_tax()];}
  elseif($q==='stock'){$r=wc_get_product((int)$_GET['id'])->get_stock_quantity();}

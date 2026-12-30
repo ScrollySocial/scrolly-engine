@@ -27,18 +27,30 @@ function wop_checklist() {
 	$items = wop_items();
 	$out   = array();
 	$main  = array_filter( $items, function ( $i ) { return ! $i['addon']; } );
-	$out[] = $main ? array( 'ok', count( $items ) . ' products on the wholesale page.' ) : array( 'fix', 'Pick your wholesale products and prices.' );
-	if ( count( $items ) < count( $s['products'] ) ) {
-		$out[] = array( 'look', 'Some products you picked were deleted from the shop, so they no longer show.' );
+	$count = count( array_unique( array_column( $items, 'group' ) ) );
+	$out[] = $main ? array( 'ok', $count . ( 1 === $count ? ' product' : ' products' ) . ' on the wholesale page.' ) : array( 'fix', 'Pick your wholesale products and prices.' );
+	$few   = function ( $names ) {
+		$names = array_values( array_unique( $names ) );
+		return implode( ', ', array_slice( $names, 0, 5 ) ) . ( count( $names ) > 5 ? ' and ' . ( count( $names ) - 5 ) . ' more' : '' );
+	};
+	$cannot = $GLOBALS['wop_cannot_order'] ?? array();
+	foreach ( array_slice( $cannot, 0, 5 ) as $why ) {
+		$out[] = array( 'look', 'Not on the page: ' . $why );
 	}
-	foreach ( $items as $id => $i ) {
-		$p = wc_get_product( $id );
-		if ( ! $s['made_to_order'] && ! $p->is_in_stock() ) {
-			$out[] = array( 'look', $i['name'] . ' is out of stock, so shops can\'t order it until you restock (or turn on made to order).' );
-		}
-		if ( 'store' === $s['shipping'] && ! $p->get_weight() ) {
-			$out[] = array( 'look', $i['name'] . ' has no weight. Live carrier prices need one.' );
-		}
+	if ( count( $cannot ) > 5 ) {
+		$out[] = array( 'look', ( count( $cannot ) - 5 ) . ' more are not on the page. The Wholesale column in your products list says why.' );
+	}
+	$dear  = array_column( array_filter( $items, function ( $i ) { return $i['price'] >= $i['retail']; } ), 'name' );
+	$empty = array_column( array_filter( $items, function ( $i ) { return null !== $i['left'] && $i['left'] < ( $i['mix'] ? 1 : $i['set'] ); } ), 'name' );
+	$light = array_column( array_filter( $items, function ( $i ) { return ! $i['weighs']; } ), 'group_name' );
+	if ( $dear ) {
+		$out[] = array( 'look', 'The wholesale price isn\'t lower than retail for: ' . $few( $dear ) . '.' );
+	}
+	if ( $empty ) {
+		$out[] = array( 'look', 'There isn\'t enough stock for one set, so shops can\'t order: ' . $few( $empty ) . '.' );
+	}
+	if ( 'store' === $s['shipping'] && $light ) {
+		$out[] = array( 'look', 'Live carrier prices need a weight. These have none: ' . $few( $light ) . '.' );
 	}
 	$page = $s['page_id'] ? get_post( $s['page_id'] ) : null;
 	if ( ! $page || 'trash' === $page->post_status ) {
@@ -107,13 +119,11 @@ add_action(
 			$result = wop_clean_settings( json_decode( preg_replace( '/^\xEF\xBB\xBF/', '', $text ), true ) );
 		} elseif ( 'save' === $do ) {
 			$in             = (array) wp_unslash( $_POST['wop'] ?? array() ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-			$in['products'] = array();
-			foreach ( (array) ( $in['rows'] ?? array() ) as $id => $row ) {
-				if ( ! empty( $row['on'] ) ) {
-					$in['products'][] = array( 'id' => (int) $id, 'price' => $row['price'] ?? '', 'set' => $row['set'] ?? 0, 'addon' => ! empty( $row['addon'] ) );
-				}
+			$in['categories'] = array();
+			foreach ( (array) ( $in['cats'] ?? array() ) as $id => $row ) {
+				$in['categories'][] = array( 'id' => (int) $id ) + (array) $row;
 			}
-			unset( $in['rows'] );
+			unset( $in['cats'] );
 			$notes = array();
 			foreach ( preg_split( '/\R/', (string) ( $in['notes'] ?? '' ) ) as $line ) {
 				$bits = explode( ':', $line, 2 );
@@ -138,7 +148,7 @@ add_action(
 			$say['errors'] = $result['errors'];
 			$say['notes']  = array_merge( $say['notes'], $result['notes'] );
 			if ( ! $result['errors'] ) {
-				wop_save_settings( $result['settings'] );
+				wop_save_settings( $result['settings'], $result['products'] );
 				$say['saved'] = 'Saved. Your wholesale page is using these settings now.';
 			}
 		}
@@ -155,7 +165,7 @@ function wop_admin_page() {
 	$do    = function ( $what ) {
 		return wp_nonce_url( add_query_arg( 'wop_do', $what, wop_admin_url() ), 'wop_admin' );
 	};
-	$catalog = wop_catalog();
+	$cats    = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) );
 	$notes   = implode( "\n", array_map( function ( $n ) { return $n['title'] . ': ' . $n['text']; }, $s['notes'] ) );
 	$text    = function ( $key, $label, $hint = '', $type = 'text', $extra = '' ) use ( $s ) {
 		echo '<tr><th scope="row"><label for="wop-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label></th><td><input id="wop-' . esc_attr( $key ) . '" name="wop[' . esc_attr( $key ) . ']" type="' . esc_attr( $type ) . '" value="' . esc_attr( $s[ $key ] ) . '" class="' . ( 'number' === $type ? 'small-text' : 'regular-text' ) . '" ' . $extra . '>' . ( $hint ? '<p class="description">' . esc_html( $hint ) . '</p>' : '' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -222,35 +232,60 @@ function wop_admin_page() {
 		<form method="post" action="<?php echo esc_url( wop_admin_url() ); ?>">
 			<?php wp_nonce_field( 'wop_admin' ); ?>
 			<input type="hidden" name="wop_do" value="save">
+			<h3>Your whole shop</h3>
+			<table class="form-table" role="presentation">
+				<?php
+				$pick( 'include', 'Which products are wholesale', array( 'chosen' => 'Only the ones I pick', 'all' => 'Everything in my shop, and new products too' ) );
+				$text( 'discount', 'Percent off retail', 'For products without a price of their own. 50 means half of retail. 0 means every product needs its own price.', 'number', 'min="0" max="99" step="any"' );
+				$text( 'set_size', 'How many in a set', '1 means shops can order any number.', 'number', 'min="1"' );
+				$pick( 'mix', 'Sizes, colors and scents', array( '0' => 'Each set is all the same', '1' => 'Can be mixed in a set' ) );
+				?>
+			</table>
+			<h3>Categories</h3>
+			<p>Fill in a category only if it's different from your whole shop.</p>
 			<table class="widefat striped" style="max-width:980px">
-				<thead><tr><th scope="col">Wholesale</th><th scope="col">Product</th><th scope="col">Retail</th><th scope="col">Wholesale price each</th><th scope="col">In a set</th><th scope="col">Add-on</th></tr></thead>
+				<thead><tr><th scope="col">Category</th><th scope="col">Wholesale</th><th scope="col">Percent off retail</th><th scope="col">In a set</th><th scope="col">Minimum pieces</th><th scope="col">Mix options</th></tr></thead>
 				<tbody>
 				<?php
-				foreach ( $catalog as $c ) :
-					$row = $s['products'][ $c['id'] ] ?? null;
-					$n   = 'wop[rows][' . $c['id'] . ']';
+				foreach ( $cats as $t ) :
+					$row  = $s['categories'][ $t->term_id ] ?? array();
+					$n    = 'wop[cats][' . $t->term_id . ']';
+					$name = wp_specialchars_decode( $t->name );
+					$list = function ( $key, $label ) use ( $n, $row, $name ) {
+						echo '<select name="' . esc_attr( $n . '[' . $key . ']' ) . '" aria-label="' . esc_attr( $label . ': ' . $name ) . '">';
+						foreach ( array( '' => 'Same as my shop', 'yes' => 'Yes', 'no' => 'No' ) as $v => $word ) {
+							echo '<option value="' . esc_attr( $v ) . '"' . selected( $row[ $key ] ?? '', $v, false ) . '>' . esc_html( $word ) . '</option>';
+						}
+						echo '</select>';
+					};
+					$num = function ( $key, $label ) use ( $n, $row, $name ) {
+						echo '<input type="number" min="0" step="' . ( 'discount' === $key ? 'any' : '1' ) . '" class="small-text" name="' . esc_attr( $n . '[' . $key . ']' ) . '" value="' . esc_attr( $row[ $key ] ?? '' ) . '" aria-label="' . esc_attr( $label . ': ' . $name ) . '">';
+					};
 					?>
 					<tr>
-						<td><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[on]" value="1" aria-label="<?php echo esc_attr( 'Sell ' . $c['name'] . ' wholesale' ); ?>"<?php checked( (bool) $row ); ?>></td>
-						<td><?php echo esc_html( $c['name'] . ( 'publish' === $c['status'] ? '' : ' (' . $c['status'] . ')' ) ); ?></td>
-						<td><?php echo esc_html( wop_money( $c['retail'] ) ); ?></td>
-						<td><input type="number" step="any" min="0" class="small-text" style="width:90px" name="<?php echo esc_attr( $n ); ?>[price]" value="<?php echo esc_attr( $row['price'] ?? '' ); ?>" aria-label="<?php echo esc_attr( 'Wholesale price of ' . $c['name'] ); ?>"></td>
-						<td><input type="number" min="1" class="small-text" name="<?php echo esc_attr( $n ); ?>[set]" value="<?php echo esc_attr( ! empty( $row['set'] ) ? $row['set'] : '' ); ?>" placeholder="<?php echo esc_attr( $s['set_size'] ); ?>" aria-label="<?php echo esc_attr( 'How many ' . $c['name'] . ' in a set' ); ?>"></td>
-						<td><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[addon]" value="1" aria-label="<?php echo esc_attr( $c['name'] . ' is an add-on' ); ?>"<?php checked( ! empty( $row['addon'] ) ); ?>></td>
+						<th scope="row"><?php echo esc_html( ( $t->parent ? '— ' : '' ) . $name . ' (' . $t->count . ')' ); ?></th>
+						<td><?php $list( 'include', 'Wholesale' ); ?></td>
+						<td><?php $num( 'discount', 'Percent off retail' ); ?></td>
+						<td><?php $num( 'set', 'In a set' ); ?></td>
+						<td><?php $num( 'min', 'Minimum pieces' ); ?></td>
+						<td><?php $list( 'mix', 'Mix options' ); ?></td>
 					</tr>
 				<?php endforeach; ?>
 				</tbody>
 			</table>
-			<p class="description">Add-ons can go in any wholesale order, but don't count toward the minimum number of sets. Leave "In a set" empty to use the number below.<?php echo count( $catalog ) >= 500 ? ' Only your first 500 products are listed. Use the settings file for the rest.' : ''; ?></p>
+			<h3>One product</h3>
+			<p>Open the product and use its <strong>Wholesale</strong> tab. What you set there wins over the rules here. <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=product' ) ); ?>">Your products list</a> shows what shops pay for each one.</p>
+			<h3>Orders</h3>
 			<table class="form-table" role="presentation">
 				<?php
-				$text( 'set_size', 'How many in a set', '', 'number', 'min="1"' );
 				$text( 'min_sets', 'Minimum sets in an order', '', 'number', 'min="1"' );
 				$text( 'min_total', 'Minimum order total', 'Before shipping. 0 means no minimum total.', 'number', 'min="0" step="any"' );
 				$text( 'max_sets', 'Most sets of one product', '', 'number', 'min="1"' );
 				$text( 'piece', 'One of them is called a', 'candle, bar, card, print' );
 				$text( 'pieces', 'More than one are called', 'candles, bars, cards, prints' );
 				$pick( 'made_to_order', 'Stock', array( '0' => 'Shops can only order what I have in stock', '1' => 'I make wholesale to order, so my stock count doesn\'t limit it' ) );
+				$text( 'keep_back', 'Keep back for my regular shop', 'Of each product with a stock count. Shops can\'t order the last ones. Not used when you make to order.', 'number', 'min="0"' );
+				$pick( 'accounts', 'Accounts', array( 'optional' => 'Shops can order without one, or make one at checkout', 'required' => 'Shops need one. They make it at checkout' ) );
 				$text( 'lead_time', 'Lead time', 'For example: 3 to 4 weeks' );
 				$pick( 'shipping', 'Shipping', array( 'store' => 'Use my shop\'s normal shipping options', 'sets' => 'Charge a price per set' ) );
 				$text( 'ship_base', 'Price per set: base for the box', '', 'number', 'min="0" step="any"' );

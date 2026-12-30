@@ -20,6 +20,7 @@ define( 'WOP_URL', plugin_dir_url( __FILE__ ) );
 
 require WOP_DIR . 'includes/rules.php';
 require WOP_DIR . 'includes/settings.php';
+require WOP_DIR . 'includes/products.php';
 
 add_action(
 	'before_woocommerce_init',
@@ -41,6 +42,7 @@ add_action(
 		require WOP_DIR . 'includes/cart.php';
 		require WOP_DIR . 'includes/form.php';
 		require WOP_DIR . 'includes/admin.php';
+		require WOP_DIR . 'includes/product-tab.php';
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			require WOP_DIR . 'includes/cli.php';
 		}

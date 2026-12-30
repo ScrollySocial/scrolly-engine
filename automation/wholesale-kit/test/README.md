@@ -11,3 +11,15 @@ network, email caught in a file, a pretend card that can decline). It never touc
   `node test/run.mjs <shop>`. About a minute: four groups run side by side, each on its own copy of the shop.
 
 First passed 2026-12-30 on WordPress 7.1.5, WooCommerce 11.4.2, PHP 8.3 (85 checks).
+
+## The big shop
+
+`big.mjs` checks shop and category rules, mixed sets, minimums, stock kept back, wholesale-only products, accounts and the
+Wholesale tab on 300 products (60 shirts in sizes and colors).
+
+- First time: copy `shop/seed-big.php` into `<shop>`, copy a fresh `shop-8861.sqlite` to `shop-8866.sqlite`, run
+  `php -d memory_limit=1G seed-big.php` (about 5 minutes, and nothing else can use that copy meanwhile), then copy it to
+  `shop-8867.sqlite` and `shop-8868.sqlite`.
+- Each time: `bash test/start.sh <shop>`, then `node test/big.mjs <shop>` (about a minute and a half, three groups at once).
+
+Version in progress passed 2026-12-30: 85 checks in `run.mjs`, 60 in `big.mjs`.
