@@ -1,0 +1,32 @@
+/* Fonts and text color come from your theme. The two colors below are set in WooCommerce → Wholesale page. */
+.wop{--wop-accent:currentColor;--wop-line:color-mix(in srgb,currentColor 18%,transparent);--wop-soft:color-mix(in srgb,currentColor 6%,transparent);max-width:min(760px,var(--wp--style--global--content-size,760px));margin:0 auto}
+.wop *{box-sizing:border-box}
+.wop h2{margin:1.4em 0 .5em}
+.wop-list{list-style:none;margin:0 0 16px;padding:0}
+.wop-row{display:flex;align-items:center;gap:14px;margin:0;padding:12px 0;border-bottom:1px solid var(--wop-line)}
+.wop-row+.wop-addon,.wop-list .wop-row:first-child{border-top:1px solid var(--wop-line)}
+.wop-row::before,.wop-row::marker{content:none}
+.wop-img{flex:none;width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--wop-soft)}
+.wop-row label{flex:1;min-width:0;margin:0;font-weight:600;line-height:1.35}
+.wop-row small{display:block;font-size:max(.85em,15px);font-weight:400;margin-top:2px}
+.wop-qty{display:flex;align-items:center;gap:6px}
+.wop .wop-qty input{width:60px;height:44px;margin:0;padding:4px;text-align:center;font:inherit;font-weight:600;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:8px;-moz-appearance:textfield;appearance:textfield}
+.wop-qty input::-webkit-inner-spin-button,.wop-qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.wop .wop-step{flex:none;width:44px;height:44px;margin:0;padding:0;border:1.5px solid currentColor;border-radius:50%;background:transparent;color:inherit;font:600 22px/1 system-ui,sans-serif;cursor:pointer;box-shadow:none}
+.wop .wop-step:hover{background:var(--wop-soft)}
+.wop :is(button,input):focus-visible{outline:3px solid var(--wop-accent);outline-offset:2px}
+.wop-unit{width:34px;font-size:15px}
+.wop-total{margin:0 0 20px;padding:14px 18px;border-radius:10px;background:var(--wop-soft);font-weight:600}
+.wop-total:empty{display:none}
+.wop-cert{margin:0 0 20px}
+.wop-cert>label{font-weight:600}
+.wop-cert p{margin:4px 0 10px}
+.wop-cert input[type=file]{max-width:100%;font:inherit}
+.wop-ok{font-weight:600}
+.wop-check{margin-left:10px;font-weight:400}
+.wop-errors{margin:0 0 16px;padding:12px 18px;border:2px solid #b3261e;border-radius:10px;background:#fff;color:#8c1d18}
+.wop-errors p{margin:4px 0}
+.wop .wop-go{font-size:1.1em;padding:14px 32px;min-height:48px;cursor:pointer}
+.wop[style*="--wop-accent:"] .wop-go{background:var(--wop-accent);border-color:var(--wop-accent);color:var(--wop-accent-text,#fff)}
+.wop-how li{margin:0 0 .5em}
+@media (max-width:480px){.wop-row{flex-wrap:wrap;gap:8px 12px}.wop-row label{flex-basis:calc(100% - 70px)}.wop-qty{margin-left:68px}.wop-unit{width:auto}}

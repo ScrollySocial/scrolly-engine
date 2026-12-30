@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Start here: Copy my wholesale workflow</title><link rel="stylesheet" href="style.css"></head><body><div class="w"><nav><a href="start-here.html">Start here</a><a href="price-calculator.html">Price calculator</a><a href="terms-and-emails.html">Terms and emails</a></nav>
+<h1>Copy my wholesale workflow</h1>
+<p>By the end, your WooCommerce shop has a page where shops order in sets at your wholesale price and pay at your normal checkout. It's the same way my own soap shop takes wholesale orders.</p>
+<img src="img/page.png" alt="The wholesale page on an example candle shop: products with plus and minus buttons, a running total and a place to add a resale certificate">
+<h2>What you need</h2>
+<ul><li>A WordPress website with WooCommerce, already taking payments. (WordPress 6.2 and PHP 7.4 or newer.)</li>
+<li>Your admin login for it, with permission to add plugins.</li>
+<li>Claude on a paid plan, if you want Claude to set it up with you. You can also do everything by hand with this page.</li>
+<li>A backup. Most hosts have a "Backup" button. Press it before you add any plugin.</li></ul>
+<h2>Set it up with Claude</h2>
+<ol><li>Unzip the download and open the folder in Claude Code (the Code tab of the Claude desktop app).</li>
+<li>Type this:<p class="say">set up my wholesale page</p></li>
+<li>Claude asks about your products, prices and rules, checks that your prices leave you a profit, and fills in the settings. You sign in to your website yourself, and nothing goes public until you say so.</li></ol>
+<h2>Or set it up by hand</h2>
+<ol><li><b>Check your price</b> in the <a href="price-calculator.html">price calculator</a>.</li>
+<li><b>Add the plugin.</b> In WordPress: Plugins → Add New Plugin → Upload Plugin. Choose <code>wholesale-order-page.zip</code> from this folder (leave it zipped), then Install Now and Activate.</li>
+<li><b>Fill in your rules.</b> Go to WooCommerce → Wholesale page. Tick your products, type each wholesale price, then your set size, minimum and shipping. Press Save.
+<img src="img/settings.png" alt="The settings screen: a checklist at the top, then a list of products with a wholesale price and set size for each"></li>
+<li><b>Make the page.</b> Press "Make my wholesale page". It starts as a draft that only you can see.</li>
+<li><b>Work down the checklist</b> at the top of that screen until nothing says "Needs fixing".</li>
+<li><b>Test it</b> with the list below, then press "Edit or publish it" and publish.</li>
+<li><b>Add the link.</b> Put "Wholesale" in your footer menu (Appearance → Menus, or Appearance → Editor on newer themes).</li></ol>
+<h2 id="test">Test it before you share it</h2>
+<p>While the page is a draft, you can preview it and order from it yourself.</p>
+<ol><li>Order less than your minimum. The page should stop you and say what the minimum is.</li>
+<li>Order your minimum. At checkout, check the price, the shipping and the sales tax.</li>
+<li>Go back and add any PDF as a certificate. Sales tax should go to $0.</li>
+<li>Pay for one order. Use your payment company's test mode, or a real card that you refund afterwards.</li>
+<li>Check your email for the order, and for the certificate in a second email. Look in spam too.</li>
+<li>Add one normal product to your cart. It should still have its retail price.</li>
+<li>Do it once on your phone.</li></ol>
+<h2>Sales tax and resale certificates</h2>
+<ul><li>A shop that adds a certificate isn't charged sales tax on that order. The file is scrambled while it's on your website, emailed to you once the order is paid, then deleted from the site. <b>Keep that email:</b> it's your record.</li>
+<li>Read the certificate before you ship. If it isn't valid, open the order and tick "Charge sales tax on future wholesale orders" in the Wholesale order box.</li>
+<li>A certificate covers wholesale items only, so a cart with a certificate and a retail item has to be split into two orders.</li>
+<li>States have different rules about which certificates you can accept and how long to keep them. Ask your state's tax office or a tax professional about yours.</li></ul>
+<h2>Shipping</h2>
+<table><tr><th>Choice</th><th>Good for</th></tr>
+<tr><td>Your shop's normal options</td><td>Live carrier prices, or rates that already go up with weight. Give every product a weight. A flat $7.95 would lose you money on a heavy box.</td></tr>
+<tr><td>A price per set</td><td>Everyone else. Pack one real minimum order, weigh it, and look up the label to your farthest state. Set the base and the price per set so they cover it.</td></tr></table>
+<h2>When something looks wrong</h2>
+<table><tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>The page is empty</td><td>Pick products in WooCommerce → Wholesale page. If you use a page builder, put <code>[wholesale_order_form]</code> in its shortcode box.</td></tr>
+<tr><td>"This page was open for a long time"</td><td>Your cache plugin is saving the page. Add /wholesale/ to the pages it skips, then clear the cache.</td></tr>
+<tr><td>The old look or old prices</td><td>Clear your website's cache, then reload.</td></tr>
+<tr><td>No shipping option at checkout</td><td>WooCommerce → Settings → Shipping: the address needs a zone with a delivery option in it.</td></tr>
+<tr><td>The certificate email never came</td><td>Open the order. Its notes say whether the email failed. If it did, the file is safe and is tried again every hour. An email plugin for your host (search "SMTP") usually fixes it.</td></tr>
+<tr><td>A coupon is refused</td><td>That's on purpose: retail coupons don't work on wholesale orders.</td></tr></table>
+<h2>Changes and new versions</h2>
+<p>Ask Claude in plain words ("raise my wholesale price to $13", "add the new scent"), or change it yourself in WooCommerce → Wholesale page. New versions are in My Account → Downloads on theambitiondepartment.com. Upload the new plugin zip the same way and choose "Replace current with uploaded". Your settings stay.</p>
+<h2>Help</h2><p>Email customers@theambitiondepartment.com.</p>
+</div></body></html>

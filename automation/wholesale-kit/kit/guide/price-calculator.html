@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Price calculator: Copy my wholesale workflow</title><link rel="stylesheet" href="style.css"></head><body><div class="w"><nav><a href="start-here.html">Start here</a><a href="price-calculator.html">Price calculator</a><a href="terms-and-emails.html">Terms and emails</a></nav>
+<h1>What can you charge shops?</h1>
+<p>Type in your own numbers. The ones here are an example for a candle. Nothing you type leaves your computer.</p>
+<style>.g{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.g label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}@media(max-width:680px){.g{grid-template-columns:1fr}}td:last-child,th:last-child{text-align:right;white-space:nowrap}.big{font-size:1.25rem;font-weight:700}</style>
+<div class="card g" id="f">
+<label>Materials for one<input type="number" id="mat" value="4.20" min="0" step="any"></label>
+<label>Label and packaging for one<input type="number" id="pack" value="0.80" min="0" step="any"></label>
+<label>Minutes to make one<input type="number" id="min" value="6" min="0" step="any"></label>
+<label>What you pay yourself an hour<input type="number" id="pay" value="20" min="0" step="any"></label>
+<label>Your retail price<input type="number" id="retail" value="24" min="0" step="any"></label>
+<label>Your wholesale price<input type="number" id="whole" value="12" min="0" step="any"></label>
+<label>How many in a set<input type="number" id="set" value="12" min="1" step="1"></label>
+<label>Minimum sets in an order<input type="number" id="sets" value="2" min="1" step="1"></label>
+<label>Card fee, percent<input type="number" id="cp" value="2.9" min="0" step="any"></label>
+<label>Card fee, plus each order<input type="number" id="cf" value="0.30" min="0" step="any"></label>
+<label>Marketplace commission, percent<input type="number" id="mp" value="15" min="0" step="any"></label>
+<label>Marketplace fee, new shop<input type="number" id="mf" value="10" min="0" step="any"></label>
+</div>
+<div class="card" aria-live="polite"><p class="big" id="v"></p><p id="v2"></p></div>
+<h2>One at a time</h2><table id="t1"></table>
+<h2>Your smallest wholesale order</h2><table id="t2"></table>
+<h2>How it's worked out</h2>
+<ul><li><b>Cost of one:</b> materials, packaging, and your time at the hourly pay you typed.</li>
+<li><b>Lowest wholesale price:</b> the price where a minimum order pays for your materials, your time and the card fee, with nothing left over.</li>
+<li><b>Card fee:</b> 2.9% plus 30 cents is a common online rate in the US. Your payment company lists yours.</li>
+<li><b>Marketplace:</b> FAIRE charged brands in North America 15% on orders it brought in, plus $10 on a new shop's first order, when we checked in December 2026. Its own payment fee is extra and isn't counted here. Look up today's rate for the one you use.</li>
+<li><b>Shipping:</b> left out, because the shop pays it. If you offer free shipping, take the label cost off your profit.</li></ul>
+<script>
+var q=function(i){return Math.max(0,parseFloat(document.getElementById(i).value)||0)},m=function(n){return (n<0?'-':'')+'$'+Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')};
+function rows(id,r){document.getElementById(id).innerHTML=r.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>'}).join('')}
+function go(){
+ var time=q('min')/60*q('pay'),cost=q('mat')+q('pack')+time,n=Math.max(1,Math.round(q('set')))*Math.max(1,Math.round(q('sets'))),cp=Math.min(q('cp'),99)/100,w=q('whole'),r=q('retail');
+ var total=n*w,fee=total*cp+q('cf'),profit=total-fee-n*cost,low=(n*cost+q('cf'))/(n*(1-cp)),re=total*q('mp')/100,first=re+q('mf');
+ rows('t1',[['Cost of one, your time included',m(cost)],['Lowest wholesale price that covers it',m(Math.ceil(low*100)/100)],['Your wholesale price',m(w)+(r?' ('+Math.round(w/r*100)+'% of retail)':'')],['Profit on one, wholesale',m(profit/n)],['Profit on one, retail (one per order)',m(r-r*cp-q('cf')-cost)]]);
+ rows('t2',[['Order: '+n+' at '+m(w),m(total)],['Card fee','-'+m(fee)],['Materials and packaging','-'+m(n*(q('mat')+q('pack')))],['Your pay for '+(n*q('min')/60).toFixed(1).replace('.0','')+' hours of making','-'+m(n*time)],['<b>Profit on your own page</b>','<b>'+m(profit)+'</b>'],['Commission if a marketplace brought a new shop','-'+m(first)],['Commission when that shop reorders','-'+m(re)]]);
+ document.getElementById('v').textContent=profit>0?'At '+m(w)+', a minimum order pays you for your time and leaves '+m(profit)+'.':'At '+m(w)+', a minimum order comes up '+m(-profit)+' short.';
+ document.getElementById('v2').textContent=profit>0?(profit/total<.2?'That is under 20% of the order. One mistake or a price rise in materials could use it up, so see if you can raise the price or bring the cost down.':'That profit pays for the rest of the business: samples, tools, tax and slow months.'):'Charge at least '+m(Math.ceil(low*100)/100)+', or bring the cost of one down first. If shops expect half of retail, your retail price would need to be '+m(Math.ceil(low*2*100)/100)+' or more.';
+}
+document.getElementById('f').addEventListener('input',go);go();
+</script></div></body></html>
