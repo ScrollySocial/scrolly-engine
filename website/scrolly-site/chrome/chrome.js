@@ -95,27 +95,6 @@
     if(a.hasAttribute('aria-label'))a.setAttribute('aria-label',a.getAttribute('aria-label')+' (opens in a new tab)');
     else{var s=document.createElement('span');s.className='scxg-sr';s.textContent=' (opens in a new tab)';a.appendChild(s)}}
   document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(a)out(a)},true);
-  /* Coupons limited to an email list (Allowed emails) fail in the cart, which has no email box. Ask for the email right there, then apply the code (Mercedes 2026-12-31). WooCommerce still checks the list. */
-  function cpn(){var cart=document.querySelector('.wp-block-woocommerce-cart');if(!cart||!window.MutationObserver)return;
-    function look(){var c=cart.querySelector('.wc-block-components-totals-coupon__content'),e=c?c.querySelector('.wc-block-components-validation-error'):null,i=c?c.querySelector('input'):null;
-      if(!e||e.__done||!i||c.querySelector('.scxg-cpn')||!/valid email/i.test(e.textContent)||!window.wp||!wp.data)return;
-      var f=document.createElement('form');f.className='scxg-cpn';f.noValidate=true;
-      f.innerHTML='<label for="scxg-cpn-email">This code only works with the email it was sent to. What’s your email?</label><input id="scxg-cpn-email" type="email" autocomplete="email" aria-describedby="scxg-cpn-msg"><button type="submit">Use my code</button><p id="scxg-cpn-msg" role="alert"></p>';
-      c.classList.add('scxg-ask');c.appendChild(f);
-      var m=f.querySelector('input'),b=f.querySelector('button'),p=f.querySelector('p');setTimeout(function(){m.focus()},300);
-      f.addEventListener('submit',function(ev){ev.preventDefault();ev.stopPropagation();var v=m.value.trim(),k=i.value.trim(),d=wp.data.dispatch('wc/store/cart');
-        if(!k){p.textContent='Enter your code first.';return}
-        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){p.textContent='Check your email address and try again.';m.focus();return}
-        b.disabled=true;p.textContent='Checking…';
-        /* one request for both steps: the host blocks quick runs of requests */
-        var go=function(){return wp.apiFetch({path:'/wc/store/v1/batch',method:'POST',data:{requests:[
-          {path:'/wc/store/v1/cart/update-customer',method:'POST',cache:'no-store',body:{billing_address:{email:v}}},
-          {path:'/wc/store/v1/cart/apply-coupon',method:'POST',cache:'no-store',body:{code:k}}]}}).then(function(r){
-            var bad=r.responses.filter(function(x){return x.status>299})[0];if(bad)throw new Error(bad.body.message);d.receiveCart(r.responses[1].body)})};
-        /* the host sometimes answers a quick run of requests with a block page: wait and try once more */
-        go().catch(function(x){if(!/JSON/i.test(x?x.message:''))throw x;return new Promise(function(r){setTimeout(r,2500)}).then(go)}).then(function(){var pb=cart.querySelector('.wc-block-components-totals-coupon .wc-block-components-panel__button');wp.data.dispatch('wc/store/validation').clearValidationError('coupon');e.__done=1;f.remove();c.classList.remove('scxg-ask');if(pb){pb.click();pb.focus()}}).catch(function(x){b.disabled=false;var t=document.createElement('textarea');t.innerHTML=(x?x.message:'')||'';
-          p.textContent=/email/i.test(t.value)?'This code doesn’t work with that email. Use the email your code was sent to.':(/JSON/i.test(t.value)?'That didn’t go through. Wait a few seconds and try again.':t.value||'That didn’t go through. Try again.')})})}
-    new MutationObserver(look).observe(cart,{childList:true,subtree:true,characterData:true});look()}
-  function v3(){join();foot();soon();cpn();[].slice.call(document.querySelectorAll('a[href]')).forEach(out)}
+  function v3(){join();foot();soon();[].slice.call(document.querySelectorAll('a[href]')).forEach(out)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',v3);else v3();
 })();
