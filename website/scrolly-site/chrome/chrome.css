@@ -133,6 +133,16 @@ html body .wc-block-components-button.wc-block-components-totals-coupon__button:
 html body .wc-block-components-button.wc-block-components-totals-coupon__button:not(.is-link):not(:disabled):hover{background:#0a1930!important;border-color:#0a1930!important;color:#fff!important}
 html body .wc-block-components-button.wc-block-components-totals-coupon__button:not(.is-link):not(:disabled):hover *{color:#fff!important}
 html body:not(.scrolly-k1co) .wc-block-components-product-metadata__description{display:none!important}
+/* 2026-12-31: email question under the coupon box in the cart (chrome.js cpn) */
+html body .scxg-ask>.wc-block-components-validation-error{display:none!important}
+html body .scxg-cpn{display:grid;gap:10px;margin:14px 0 6px}
+html body .scxg-cpn label{font-size:15px!important;line-height:1.4;color:#0a1930}
+html body .scxg-cpn input{width:100%;min-height:50px;box-sizing:border-box;padding:0 12px;font-size:16px!important;color:#0a1930;background:#fff;border:1px solid #0a1930;border-radius:4px}
+html body .scxg-cpn button{min-height:50px;padding:0 24px;border:0!important;border-radius:999px!important;background:#4da3ff!important;color:#0a1930!important;font-size:16px!important;font-weight:700!important;cursor:pointer}
+html body .scxg-cpn button:hover{background:#0a1930!important;color:#fff!important}
+html body .scxg-cpn button:disabled{opacity:.6;cursor:default}
+html body .scxg-cpn p{margin:0;font-size:15px!important;line-height:1.4;color:#a3261b}
+html body .scxg-cpn p:empty{display:none}
 /* cart button + cart drawer (built by chrome.js from the WooCommerce Store API) */
 .scxg-cart{position:relative;width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#0a1930;padding:0;cursor:pointer}
 .scxg-cart svg{width:26px;height:26px}
