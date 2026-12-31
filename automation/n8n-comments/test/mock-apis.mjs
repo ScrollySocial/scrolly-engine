@@ -16,6 +16,10 @@ let ytKeyword = false;
 let noButtonsOnComments = false;
 const followers = new Set();
 const FAIL = Symbol('fail');
+// What Instagram answers when it refuses a DM, and when the account is over its hourly limit (POST /test/busy {on}).
+const NO_BUTTONS = { __code: 400, error: { message: 'Invalid parameter', code: 100 } };
+const BUSY = { __code: 400, error: { message: 'Too many calls', code: 80002 } };
+let busy = false;
 const hoursAgo = (h) => new Date(Date.now() - h * 3600e3).toISOString();
 
 function claudeAnswer(comment) {
@@ -27,8 +31,9 @@ function claudeAnswer(comment) {
 }
 
 const routes = [
-  ['POST', /^\/graph\/[^/]+\/messages$/, (req, url, body) => (noButtonsOnComments && body?.recipient?.comment_id && body?.message?.quick_replies ? FAIL : { recipient_id: 'r1', message_id: `mid-sent-${++sentCount}` })],
+  ['POST', /^\/graph\/[^/]+\/messages$/, (req, url, body) => (noButtonsOnComments && body?.recipient?.comment_id && body?.message?.quick_replies ? NO_BUTTONS : busy ? BUSY : { recipient_id: 'r1', message_id: `mid-sent-${++sentCount}` })],
   ['POST', /^\/test\/no-buttons-on-comments$/, () => ((noButtonsOnComments = true), { ok: true })],
+  ['POST', /^\/test\/busy$/, (req, url, body) => ((busy = !!body.on), { ok: true })],
   ['POST', /^\/graph\/[^/]+\/replies$/, () => ({ id: 'reply1' })],
   ['GET', /^\/graph\/refresh$/, () => ({ access_token: 'refreshed-token', token_type: 'bearer', expires_in: 5184000 })],
   // A media id answers with its permalink, a person id with a username.
@@ -127,7 +132,7 @@ http
         log.push({ method: req.method, path: url.pathname, query: Object.fromEntries(url.searchParams), auth: req.headers.authorization || req.headers['x-api-key'] || '', body });
       }
       const out = route ? route[2](req, url, body) : { error: 'no mock route' };
-      const code = out === FAIL ? 502 : route ? 200 : 404;
+      const code = out === FAIL ? 502 : out?.__code ? out.__code : route ? 200 : 404;
       res.writeHead(code, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify(out === FAIL ? { error: 'test failure' } : out));
     });

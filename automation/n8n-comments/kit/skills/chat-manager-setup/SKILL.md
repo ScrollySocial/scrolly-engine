@@ -450,6 +450,10 @@ paste a key into anything yourself. Ask the buyer first for anything that costs 
   duckdns.org or the token is wrong.
 - Meta "The callback URL or verify token couldn't be validated": the workflow isn't published yet (`check` → the
   "Instagram webhook check" line) or the verify token was pasted with a space.
+- **A DM says "waiting to send":** normal on a busy Reel. Instagram allows 750 automatic comment DMs an hour; the rest are
+  saved and sent by the "Every 5 min: waiting DMs" job, up to 7 days after the comment (24 hours for a reply inside a
+  DM). Don't resend them by hand. If Connections shows a reason other than Instagram's limit for more than an hour (an expired token,
+  for example), fix that and they go out by themselves.
 - **Comments work but DM replies never arrive (no error anywhere):** the Page isn't subscribed. Run
   `node scripts/instagram-setup.mjs --with-dms --check`; it names the missing piece (usually step 3.8, "0 fields").
   The dashboard also warns when Ask-first DMs go out but no replies come back.

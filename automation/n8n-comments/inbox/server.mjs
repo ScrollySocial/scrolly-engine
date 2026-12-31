@@ -780,6 +780,8 @@ async function health() {
     else if (keyAge != null && keyAge > 50) add('instagram', 'Instagram', 'bad', `The Instagram key was last renewed ${Math.round(keyAge)} days ago and runs out at 60.`, 'Ask Claude: "renew my Instagram key".');
     else if (sig.length) add('instagram', 'Instagram', 'bad', 'Instagram messages are being ignored: the app secret check failed.', 'Ask Claude: "check my Meta app secret".');
     else if (dms.length) add('instagram', 'Instagram', 'warn', `${dms.length} DM${dms.length === 1 ? '' : 's'} didn't send this week. Last reason: ${dms[0].error}`, 'Instagram only allows DMs within 24 hours of their last message; other reasons: ask Claude.');
+    else if (st.dmsWaitingWhy) add('instagram', 'Instagram', 'warn', `${st.dmsWaiting} DM${st.dmsWaiting === 1 ? ' is' : 's are'} waiting to go out. Chat Manager keeps trying. Last reason: ${redact(st.dmsWaitingWhy)}`, 'If this lasts more than an hour, ask Claude: "check my Chat Manager".');
+    else if (st.dmsWaiting) add('instagram', 'Instagram', 'ok', `Busy hour: ${st.dmsWaiting} DM${st.dmsWaiting === 1 ? ' is' : 's are'} waiting and will go out by themselves. Instagram allows 750 an hour.`);
     else add('instagram', 'Instagram', 'ok', lastDm ? `Working. Last keyword DM ${agoText(lastDm)}.` : 'Working. No keyword DMs yet.');
     // 2b. DM replies going quiet. Meta can stop passing on people's DMs with no error anywhere (a new app's
     // Facebook Page left subscribed to "0 fields", seen December 2026). Comments and our own DMs
@@ -967,7 +969,8 @@ async function handle(req, res) {
   if (api === '/me') return send(res, 200, { loggedIn: true, demo: DEMO, demoBuyUrl: DEMO ? DEMO_BUY_URL : '', passwordSet: !!db.auth, dmsEnabled: env('DMS_ENABLED') === 'true', list: listInfo(), profile: readProfile(), publicHost: PUBLIC_HOST, waitingSignups: db.subscribers.filter((x) => ['waiting', 'failed'].includes(x.status)).length });
   if (api === '/rows' && req.method === 'GET') {
     const status = url.searchParams.getAll('status');
-    const rows = status.length ? db.rows.filter((r) => status.includes(r.status)) : db.rows;
+    const commentId = url.searchParams.get('commentId');
+    const rows = db.rows.filter((r) => (!status.length || status.includes(r.status)) && (!commentId || r.commentId === commentId));
     return send(res, 200, { rows: [...rows].sort((a, b) => (b.receivedAt || '').localeCompare(a.receivedAt || '')) });
   }
   if (api === '/rows' && req.method === 'POST') return send(res, 200, addRow(body));

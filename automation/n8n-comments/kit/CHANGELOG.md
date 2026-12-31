@@ -1,5 +1,12 @@
 # Chat Manager changes
 
+## 1.3.4 (December 2026)
+- Busy Reels: Instagram allows 750 automatic comment DMs an hour. Past that, Chat Manager now saves the rest and sends them
+  by itself as soon as it can, up to 7 days after the comment.
+- The same goes for a DM that couldn't be sent because Instagram was down or your token had expired.
+- Connections on your dashboard shows how many DMs are waiting.
+- Sturdier: if the automation can't reach your dashboard for a moment, it tries again, so nobody loses their place.
+
 ## 1.3.3 (December 2026)
 - Busy Reels: the signup limit now counts tries per visitor, so a rush of real people no longer sees "Too many tries".
 - Fewer junk signups: a hidden box on the signup form catches simple bots. People never see it.

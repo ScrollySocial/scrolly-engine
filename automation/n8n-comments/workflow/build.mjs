@@ -29,8 +29,9 @@ const swap = (text) => {
 const lib = readFileSync(join(here, 'src', '_lib.js'), 'utf8');
 // Each node's own code runs inside an async function so the shared state is
 // saved after it returns, whichever return it took.
+const dmLib = readFileSync(join(here, 'src', '_dm.js'), 'utf8');
 const code = (file) =>
-  swap(`${lib}\nconst __result = await (async () => {\n${readFileSync(join(here, 'src', file), 'utf8')}\n})();\nsaveState();\nreturn __result;\n`);
+  swap(`${lib}\n${['send-keyword-dms.js', 'send-waiting-dms.js'].includes(file) ? dmLib : ''}\nconst __result = await (async () => {\n${readFileSync(join(here, 'src', file), 'utf8')}\n})();\nsaveState();\nreturn __result;\n`);
 const uuid = (seed) => {
   const h = createHash('sha256').update(`${B.seed}:${seed}`).digest('hex');
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
@@ -81,6 +82,8 @@ schedule('Daily 3am: YouTube cleanup', { field: 'days', daysInterval: 1, trigger
 codeNode('YouTube cleanup', 'youtube-cleanup.js', [220, 1200]);
 schedule('Every 15 min: freebie reminders', { field: 'minutes', minutesInterval: 15 }, [0, 1400]);
 codeNode('Send reminders', 'send-reminders.js', [220, 1400]);
+schedule('Every 5 min: waiting DMs', { field: 'minutes', minutesInterval: 5 }, [0, 1600]);
+codeNode('Send waiting DMs', 'send-waiting-dms.js', [220, 1600]);
 
 webhook('Run a job now', 'POST', 'comments-run', [-480, 700], 'onReceived');
 codeNode('Pick job', 'pick-job.js', [-260, 700]);
@@ -104,8 +107,9 @@ const connections = {
   'Weekly: Instagram token': link('Refresh Instagram token'),
   'Daily 3am: YouTube cleanup': link('YouTube cleanup'),
   'Every 15 min: freebie reminders': link('Send reminders'),
+  'Every 5 min: waiting DMs': link('Send waiting DMs'),
   'Run a job now': link('Pick job'),
-  'Pick job': link('Fetch YouTube comments', 'Fetch TikTok comments', 'Post approved replies', 'Refresh Instagram token', 'YouTube cleanup', 'Send reminders'),
+  'Pick job': link('Fetch YouTube comments', 'Fetch TikTok comments', 'Post approved replies', 'Refresh Instagram token', 'YouTube cleanup', 'Send reminders', 'Send waiting DMs'),
   'Status check': link('Status'),
 };
 

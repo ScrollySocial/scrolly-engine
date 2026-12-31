@@ -58,8 +58,17 @@ function logError(where, e) {
 // The Instagram token is refreshed weekly by the token job; the newest one lives
 // in the state file, the .env value is only the starting token.
 const igToken = () => state.igToken || cfg('IG_ACCESS_TOKEN');
-function inbox(method, path, body) {
-  return http({ method, url: `${INBOX}/inbox/api${path}`, headers: { 'x-inbox-secret': cfg('INBOX_API_SECRET') }, ...(body ? { body } : {}) });
+// The dashboard is on the same server, so an answer that takes over 10 seconds isn't coming. Reading and updating are
+// safe to repeat (a repeat writes the same thing), so a hung connection is tried again; adding something new isn't.
+async function inbox(method, path, body) {
+  const safe = method === 'GET' || method === 'PATCH';
+  for (let left = safe ? 2 : 0; ; left--) {
+    try {
+      return await http({ method, url: `${INBOX}/inbox/api${path}`, headers: { 'x-inbox-secret': cfg('INBOX_API_SECRET') }, ...(safe ? { timeout: 10000 } : {}), ...(body ? { body } : {}) });
+    } catch (e) {
+      if (!left || /status code \d/.test(errText(e))) throw e;
+    }
+  }
 }
 // Post links and DM senders' usernames, looked up once and remembered.
 // The freebie link for a DM, through the inbox's click counter (/inbox/go/<id>). In test mode, or if the

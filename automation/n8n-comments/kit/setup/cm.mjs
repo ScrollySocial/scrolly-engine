@@ -309,6 +309,8 @@ async function backup() {
   if (cfg.status === 0) writeFileSync(join(dir, 'config-and-env.tgz'), Buffer.from(cfg.stdout, 'base64'), { mode: 0o600 });
   get(`cd ${s.remoteDir} && docker compose exec -T inbox cat /data/inbox.json`, 'inbox.json');
   get(`cd ${s.remoteDir} && docker compose exec -T n8n cat /home/node/.n8n/scrolly-comments-state.json`, 'n8n-state.json');
+  // Keyword DMs still waiting to go out (no file until the first busy hour).
+  get(`cd ${s.remoteDir} && docker compose exec -T n8n sh -c 'cat /home/node/.n8n/scrolly-comments-state-waiting.json 2>/dev/null || echo []'`, 'n8n-waiting.json');
   const kept = readdirSync(dir);
   say(kept.length >= 2 ? 'OK' : 'FAILED', `Backup in .secrets/backups/${dir.split(/[\\/]/).pop()} (${kept.join(', ')})`);
   return dir;

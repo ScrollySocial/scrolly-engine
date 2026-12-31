@@ -18,6 +18,7 @@
 // Questions (optional, need "ask first"): after their first reply, each question goes out with its
 // answers as buttons; every answer is saved with them, and the freebie goes out after the last one.
 // Freebie links in DMs go through the inbox's click counter (trackedUrl in _lib.js).
+// A DM that can't go out now is saved and sent later (_dm.js, send-waiting-dms.js).
 // A comment can only get ONE private-reply DM (Meta's rule, within 7 days); a DM conversation
 // can get more, but only within 24 hours of their last message.
 let keywords = [];
@@ -26,33 +27,10 @@ try {
 } catch (e) {
   logError('keywords-file', e);
 }
-const ownId = cfg('IG_USER_ID');
 const PUBLIC = cfg('INBOX_PUBLIC_URL', `https://${cfg('N8N_HOST', 'localhost')}`);
 const wordsOf = (t) => String(t || '').toUpperCase().match(/[A-Z0-9$]+/g) || [];
 const FILLER = /^(PLEASE|PLS|PLZ|THANKS|THANK|YOU|TY|HI|HEY|YES|OK|OKAY)$/;
 
-async function sendDm(recipient, text, buttons) {
-  const send = (message) => http({
-    method: 'POST',
-    url: `${GRAPH}/${ownId || 'me'}/messages`,
-    headers: { Authorization: `Bearer ${igToken()}` },
-    body: { recipient, message },
-  });
-  let res;
-  if (buttons?.length) {
-    try {
-      res = await send({ text, quick_replies: buttons.map(([title, payload]) => ({ content_type: 'text', title, payload })) });
-    } catch (e) {
-      // Meta's docs don't promise buttons on a comment's private reply: if they're refused, the same
-      // message goes out as text, telling them which word to reply (both words work, see pickOf).
-      logError('instagram-buttons', e);
-      res = await send({ text: `${text}\n\nReply HERE or EMAIL.` });
-    }
-  } else {
-    res = await send({ text });
-  }
-  return res?.message_id || '';
-}
 // "Let them choose": which button they tapped (our payload), or the word they typed instead.
 // Their ask word (READY) counts as email, the keyword's usual way.
 const choiceButtons = (k) => [[k.choice.here || 'Send it here', `CM_HERE:${k.keyword}`], [k.choice.email || 'By email', `CM_EMAIL:${k.keyword}`]];
@@ -87,18 +65,6 @@ function pickOf(k, c, words) {
   if (title(c.text) === title(k.choice.email)) return 'email';
   return '';
 }
-async function publicReply(hit, c) {
-  const lines = String(hit.publicReply?.text || '').split('\n').map((l) => l.trim()).filter(Boolean);
-  if (!hit.publicReply?.on || !lines.length) return;
-  const n = state.publicReplyN || 0;
-  state.publicReplyN = n + 1;
-  try {
-    await http({ method: 'POST', url: `${GRAPH}/${c.id}/replies`, qs: { message: lines[n % lines.length] }, headers: { Authorization: `Bearer ${igToken()}` } });
-    c.note = `${c.note ? `${c.note} ` : ''}Replied under the comment.`;
-  } catch (e) {
-    logError('instagram-public-reply', e);
-  }
-}
 async function followsMe(igsid) {
   try {
     const p = await http({ method: 'GET', url: `${GRAPH}/${igsid}`, qs: { fields: 'is_user_follow_business', access_token: igToken() } });
@@ -108,14 +74,6 @@ async function followsMe(igsid) {
     return true;
   }
 }
-async function event(keyword, c, result) {
-  try {
-    await inbox('POST', '/events', { keyword, platform: c.platform, post: c.kind === 'dm' ? '' : await igPermalink(c.postId), result });
-  } catch (e) {
-    logError('inbox-event', e);
-  }
-}
-
 const out = [];
 for (const item of $input.all()) {
   const c = { ...item.json };
@@ -295,29 +253,42 @@ for (const item of $input.all()) {
   }
 
   let result = 'test';
-  if (!readyFlow && state.dm?.[c.id]) {
+  if (!readyFlow && (state.dm?.[c.id] || readWaiting().some((x) => x.id === c.id))) {
     c.dm = 'already sent';
     result = 'already';
   } else if (DRY_RUN) {
     c.dm = `test mode, would send: ${text}`;
   } else {
+    // Not following yet: the follow-first message carries the buttons again, to tap once they follow.
+    const send = gated ? (choosing ? choiceButtons(hit) : null) : buttons;
+    const moved = { step, dmPersonId: c.authorId, ...(step === 'question' ? { qIndex: nextQ } : {}), ...(pick ? { pick } : {}), ...(given ? { answer: given } : {}) };
+    // (a flow just made by a DM is at its step already)
+    const patch = !flow || !isDm ? null : gated ? { followGated: true, dmPersonId: c.authorId } : readyFlow ? moved : { ...moved, step: undefined };
+    const job = { id: c.id, recipient, text, buttons: send, keyword: hit.keyword, ready: !!readyFlow, flow: flow?.token || '', patch, postId: isDm ? '' : c.postId, at: c.createdAt };
+    // They answered again while an earlier answer was still waiting: this one replaces it.
+    if (readyFlow && readWaiting().some((x) => x.flow === readyFlow.token)) writeWaiting(readWaiting().filter((x) => x.flow !== readyFlow.token));
     try {
-      // Not following yet: the follow-first message carries the buttons again, to tap once they follow.
-      c.dmMid = await sendDm(recipient, text, gated ? (choosing ? choiceButtons(hit) : null) : buttons);
-      remember('dm', c.id);
+      c.dmMid = await sendDm(recipient, text, send);
       c.dm = `sent: ${text}`;
       result = 'sent';
-      const moved = { step, dmPersonId: c.authorId, lastInboundAt: true, ...(step === 'question' ? { qIndex: nextQ } : {}), ...(pick ? { pick } : {}), ...(given ? { answer: given } : {}) };
-      if (flow && readyFlow) await inbox('PATCH', `/flows/${flow.token}`, gated ? { followGated: true, dmPersonId: c.authorId, lastInboundAt: true } : moved);
-      else if (flow && isDm) await inbox('PATCH', `/flows/${flow.token}`, { ...moved, step: undefined }); // just made at this step
-      if (!isDm && !readyFlow) await publicReply(hit, c);
     } catch (e) {
-      logError('instagram-dm', e);
-      c.dm = `failed: ${errText(e)}`;
-      result = 'failed';
+      job.shown = `waiting to send, it goes out by itself (${e.message})`;
+      if (saveForLater({ ...job, unsure: !!e.unsure }, e)) {
+        c.dm = job.shown;
+        result = 'waiting';
+      } else {
+        logError('instagram-dm', e);
+        c.dm = `failed: ${errText(e)}`;
+        result = 'failed';
+      }
+    }
+    if (result === 'sent') {
+      const replied = await afterDm(hit, { ...job, patch: patch && { ...patch, lastInboundAt: true } });
+      if (replied) c.note = `${c.note ? `${c.note} ` : ''}${replied}`;
     }
   }
-  if (result !== 'already' && !readyFlow) await event(hit.keyword, c, result);
+  // A waiting DM is counted once it's sent (or can't be).
+  if (!['already', 'waiting'].includes(result) && !readyFlow) await event(hit.keyword, c.platform, isDm ? '' : await igPermalink(c.postId), result);
   out.push({ json: c });
 }
 return out;

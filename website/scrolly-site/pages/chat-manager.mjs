@@ -154,6 +154,7 @@ const FAQS = [
 // Limits to know before buying: the platforms' own rules, stated plainly.
 const LIMITS = [
   ['Instagram’s 24-hour rule', 'Follow-ups and reminders only reach people who messaged you in the last 24 hours. Each comment gets one private reply.'],
+  ['When a Reel takes off', 'Instagram allows 750 automatic comment DMs an hour. Chat Manager saves the rest and sends them as soon as Instagram allows it, up to 7 days after the comment.'],
   ['Professional accounts only', 'Instagram needs a Creator or Business account. Personal accounts can’t be automated.'],
   ['YouTube replies in public', 'YouTube has no DMs, so keyword comments get a public reply with the link.'],
   ['TikTok and Facebook', 'TikTok comments come into your inbox to answer by hand (copy/paste). Facebook Pages need Meta’s manual review (days, and not guaranteed), so they aren’t part of the setup included.'],

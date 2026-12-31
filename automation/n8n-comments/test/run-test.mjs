@@ -456,5 +456,29 @@ rmSync(settingsFile);
 r = await fetch(`${INBOX}/inbox/api/settings`, { method: 'PUT', headers: INBOX_KEY, body: JSON.stringify({ welcome: { on: true, approved: false, text: '' } }) });
 check('Dashboard refuses to switch the welcome on without a message', r.status === 400);
 
+// 17. Instagram over its hourly limit: the DM is saved, shown as waiting, and sent later by itself, once
+// (more cases, with a clock that can be wound forward: test/run-waiting-test.mjs)
+const { execFileSync } = await import('node:child_process');
+const toComment = async (id) => sentDms(await mockLog()).filter((x) => x.body?.recipient?.comment_id === id);
+await fetch(`${MOCK}/test/busy`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ on: true }) });
+await postIg(igEvent([{ id: 'c-busy', text: 'FREE', from: { id: '4242', username: 'late.lee' }, media: { id: 'media1' } }]));
+const busyRow = await waitFor(() => byComment('c-busy'));
+check('Over the limit: the DM waits instead of failing', (busyRow?.dm || '').startsWith('waiting to send'), JSON.stringify(busyRow));
+const waitingStatus = await (await fetch(`${N8N}/webhook/${HOOK}comments-status`, { headers: RUN })).json();
+check('The status says one DM is waiting', [waitingStatus].flat()[0]?.dmsWaiting === 1, JSON.stringify(waitingStatus));
+await fetch(`${MOCK}/test/busy`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ on: false }) });
+const triesBefore = (await toComment('c-busy')).length;
+await runJob('waiting');
+await sleep(4000);
+check('Not tried again before the wait is over', (await toComment('c-busy')).length === triesBefore);
+// Wind the wait forward in the test container.
+execFileSync('docker', ['exec', 'n8n-comments-test', 'node', '-e', `const fs=require('fs');for(const f of fs.readdirSync('/home/node/.n8n').filter((x)=>/comments-state.*json$/.test(x))){const p='/home/node/.n8n/'+f;const d=JSON.parse(fs.readFileSync(p));if(Array.isArray(d))d.forEach((x)=>{x.nextAt=0});else d.commentDmsPausedUntil=0;fs.writeFileSync(p,JSON.stringify(d));}`]);
+await runJob('waiting');
+const lateRow = await waitFor(async () => { const x = await byComment('c-busy'); return (x?.dm || '').startsWith('sent: ') && x; });
+check('Then it goes out by itself and the inbox shows it', !!lateRow && (await toComment('c-busy')).length === triesBefore + 1, JSON.stringify(await byComment('c-busy')));
+await runJob('waiting');
+await sleep(4000);
+check('And never a second time', (await toComment('c-busy')).length === triesBefore + 1);
+
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
 process.exit(failed ? 1 : 0);
