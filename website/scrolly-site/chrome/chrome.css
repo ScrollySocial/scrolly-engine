@@ -128,6 +128,11 @@ html body .wc-block-checkout .wc-block-components-button.wc-block-components-che
 html body .wc-block-checkout :is(input[type=checkbox],input[type=radio]){min-height:0!important;flex:none}
 html body .wc-block-checkout .wc-block-components-checkbox__input[type=checkbox]{width:22px!important;height:22px!important;border-radius:5px!important;border:1.5px solid #0a1930!important}
 html body .wc-block-checkout .wc-block-components-radio-control__input[type=radio]{width:20px!important;height:20px!important}
+/* 2026-12-31: same old orange on the coupon Apply button; and no product description in the cart or order summary (sizes and options still show) */
+html body .wc-block-components-button.wc-block-components-totals-coupon__button:not(.is-link){background:#4da3ff!important;border-color:#4da3ff!important;color:#0a1930!important}
+html body .wc-block-components-button.wc-block-components-totals-coupon__button:not(.is-link):not(:disabled):hover{background:#0a1930!important;border-color:#0a1930!important;color:#fff!important}
+html body .wc-block-components-button.wc-block-components-totals-coupon__button:not(.is-link):not(:disabled):hover *{color:#fff!important}
+html body:not(.scrolly-k1co) .wc-block-components-product-metadata__description{display:none!important}
 /* cart button + cart drawer (built by chrome.js from the WooCommerce Store API) */
 .scxg-cart{position:relative;width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#0a1930;padding:0;cursor:pointer}
 .scxg-cart svg{width:26px;height:26px}
