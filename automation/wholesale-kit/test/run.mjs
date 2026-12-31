@@ -52,7 +52,7 @@ await state('page&id=' + pageId);
 
 // ---- the page ----
 const p0 = await new Shopper().html('/wholesale/');
-ok('page shows the form, 7 products and the rules', /Place your order/.test(p0) && (p0.match(/class="wop-step" data-step="1"/g) || []).length === 7 && /Minimum order:<\/strong> 2 sets/.test(p0) && /3 to 4 weeks/.test(p0) && /\$13(\.00)? plus \$5(\.00)? a set/.test(p0), p0.match(/How it works[\s\S]{0,900}/)?.[0]);
+ok('page shows the form, 7 products and the rules', /Place your order/.test(p0) && (p0.match(/class="wop-step" data-step="1"/g) || []).length === 7 && /Minimum order<\/summary><p>2 sets/.test(p0) && /3 to 4 weeks/.test(p0) && /\$13(\.00)? plus \$5(\.00)? a set/.test(p0), p0.match(/How it works[\s\S]{0,900}/)?.[0]);
 
 // ---- rules ----
 let s = new Shopper(), r, c, o, T, m, files;

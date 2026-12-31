@@ -233,8 +233,8 @@ document.querySelectorAll('.wop').forEach(function (box) {
 	update();
 	filter();
 
-	// Order again: fills in the boxes from a past order, on top of anything already picked, and shows the order.
-	var past = JSON.parse(box.dataset.past || '[]'), again = box.querySelector('[data-again]');
+	// Order again, from My Account: fills in the boxes from a past order, on top of anything already picked, and shows the order.
+	var past = JSON.parse(box.dataset.past || 'null');
 	function repeat(o) {
 		var missing = o.gone.slice(), n = 0;
 		Object.keys(o.picks).forEach(function (id) { var i = form.querySelector('[id="wop-sets-' + id + '"]'); if (i) { i.value = Math.min(+i.max, o.picks[id]); n++; } });
@@ -242,13 +242,6 @@ document.querySelectorAll('.wop').forEach(function (box) {
 		note.hidden = false; kept.hidden = true; mine = n > 0;
 		update(); save(); filter(); note.scrollIntoView({ block: 'center' });
 	}
-	past.slice(0, 3).forEach(function (o) {
-		var b = document.createElement('button');
-		b.type = 'button'; b.className = 'wop-chip'; b.textContent = o.date + ' (' + o.size + ')';
-		b.addEventListener('click', function () { repeat(o); });
-		again.lastElementChild.appendChild(b); again.hidden = false;
-	});
-	var asked = (location.search.match(/[?&]wop_again=(\d+)/) || [])[1];
-	past.forEach(function (o) { if (String(o.id) === asked) repeat(o); });
-	if (asked) history.replaceState(null, '', location.pathname + location.search.replace(/([?&])wop_again=\d+&?/, '$1').replace(/[?&]$/, ''));
+	if (past) repeat(past);
+	if (/[?&]wop_again=/.test(location.search)) history.replaceState(null, '', location.pathname + location.search.replace(/([?&])wop_again=\d+&?/, '$1').replace(/[?&]$/, ''));
 });

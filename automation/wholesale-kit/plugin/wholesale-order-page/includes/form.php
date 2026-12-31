@@ -252,16 +252,13 @@ function wop_how_it_works() {
 	if ( 1 === count( $sizes ) ) {
 		$min .= ' (' . $s['min_sets'] * reset( $sizes ) . ' ' . $s['pieces'] . ')';
 	}
-	$rows[] = array( 'Minimum order', $min . ( $s['min_total'] > 0 ? ', and at least ' . wop_money( $s['min_total'] ) . ' before shipping' : '' ) . '. You can mix and match.' );
 	$cats = array();
 	foreach ( $items as $i ) {
 		if ( $i['cat_min'] ) {
-			$cats[ $i['cat_min']['id'] ] = $i['cat_min']['name'] . ': ' . $i['cat_min']['min'];
+			$cats[ $i['cat_min']['id'] ] = ' If you order from ' . $i['cat_min']['name'] . ', pick at least ' . $i['cat_min']['min'] . ' ' . $s['pieces'] . '.';
 		}
 	}
-	if ( $cats ) {
-		$rows[] = array( 'If you order from these', 'the fewest you can order is ' . implode( ', ', $cats ) . '.' );
-	}
+	$rows[] = array( 'Minimum order', $min . ( $s['min_total'] > 0 ? ', and at least ' . wop_money( $s['min_total'] ) . ' before shipping' : '' ) . '. You can mix and match.' . implode( '', $cats ) );
 	if ( count( $main ) < count( $items ) ) {
 		$rows[] = array( 'Add-ons', 'you can add these to any wholesale order. They don\'t count toward the minimum number of sets.' );
 	}
@@ -334,7 +331,7 @@ add_shortcode(
 		$style = ( $s['accent'] ? '--wop-accent:' . $s['accent'] . ';' : '' ) . ( $s['accent_text'] ? '--wop-accent-text:' . $s['accent_text'] . ';' : '' );
 		ob_start();
 		?>
-		<section id="wholesale-order" class="wop<?php echo 'photos' === $s['view'] ? ' wop-photos' : ''; ?>" data-look="<?php echo esc_url( add_query_arg( 'action', 'wop_look', admin_url( 'admin-ajax.php' ) ) ); ?>" data-past="<?php echo esc_attr( wp_json_encode( wop_past_orders() ) ); ?>" style="<?php echo esc_attr( $style ); ?>" data-rules="<?php echo esc_attr( wp_json_encode( $rules ) ); ?>">
+		<section id="wholesale-order" class="wop<?php echo 'photos' === $s['view'] ? ' wop-photos' : ''; ?>" data-look="<?php echo esc_url( add_query_arg( 'action', 'wop_look', admin_url( 'admin-ajax.php' ) ) ); ?>" data-past="<?php echo esc_attr( wp_json_encode( wop_asked_order() ) ); ?>" style="<?php echo esc_attr( $style ); ?>" data-rules="<?php echo esc_attr( wp_json_encode( $rules ) ); ?>">
 			<?php if ( $s['intro'] ) : ?>
 				<p class="wop-intro"><?php echo nl2br( esc_html( $s['intro'] ) ); ?></p>
 			<?php endif; ?>
@@ -344,19 +341,15 @@ add_shortcode(
 			<?php
 			$how = 'no' === $atts['how_it_works'] ? array() : wop_how_it_works();
 			if ( $how ) :
-				// The answers shops look for first stay in view. The rest open up.
-				$first = array_filter( $how, function ( $row ) { return in_array( $row[0], array( 'Price', 'Sets', 'Minimum order', 'Lead time', 'Shipping' ), true ); } );
-				$rest  = array_diff_key( $how, $first );
-				$line  = function ( $row ) { return '<li><strong>' . esc_html( $row[0] ) . ':</strong> ' . esc_html( $row[1] ) . '</li>'; };
 				?>
 				<h2>How it works</h2>
-				<ul class="wop-how"><?php echo implode( '', array_map( $line, $first ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></ul>
-				<?php if ( $rest ) : ?>
-					<details class="wop-more"><summary><?php echo esc_html( in_array( 'Sales tax', array_column( $rest, 0 ), true ) ? 'Sales tax and other details' : 'Other details' ); ?></summary><ul class="wop-how"><?php echo implode( '', array_map( $line, $rest ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></ul></details>
-				<?php endif; ?>
+				<div class="wop-how">
+					<?php foreach ( $how as $row ) : ?>
+						<details><summary><?php echo esc_html( $row[0] ); ?></summary><p><?php echo esc_html( ucfirst( $row[1] ) ); ?></p></details>
+					<?php endforeach; ?>
+				</div>
 			<?php endif; ?>
 			<h2>Place your order</h2>
-			<div class="wop-again" data-again hidden><p><strong>Order again</strong></p><div class="wop-chips"></div></div>
 			<p class="wop-note" role="status" data-note hidden></p>
 			<form method="post" action="#wholesale-order" enctype="multipart/form-data">
 				<input type="hidden" name="wop_order" value="1">

@@ -63,36 +63,20 @@ function wop_past_order( $order ) {
 		return null;
 	}
 	$date = $order->get_date_created();
-	$s    = wop_settings();
 	return array(
 		'id'    => $order->get_id(),
 		'date'  => $date ? wc_format_datetime( $date ) : '#' . $order->get_order_number(),
-		'size'  => $pieces . ' ' . ( 1 === $pieces ? $s['piece'] : $s['pieces'] ),
 		'picks' => $picks,
 		'gone'  => $gone,
 	);
 }
 
-/** The logged-in shop's last few wholesale orders, and the one they asked for, if it's theirs. */
-function wop_past_orders() {
-	$user = get_current_user_id();
-	if ( ! $user ) {
-		return array();
-	}
-	$asked  = absint( $_GET['wop_again'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification -- fills in a form, changes nothing.
-	$orders = wc_get_orders( array( 'customer_id' => $user, 'status' => array( 'processing', 'completed', 'on-hold' ), 'limit' => 20, 'orderby' => 'date', 'order' => 'DESC' ) );
-	$one    = $asked ? wc_get_order( $asked ) : null;
-	if ( $one instanceof WC_Order && (int) $one->get_customer_id() === $user && ! in_array( $asked, array_map( function ( $o ) { return $o->get_id(); }, $orders ), true ) ) {
-		array_unshift( $orders, $one );
-	}
-	$past = array();
-	foreach ( $orders as $order ) {
-		$p = $order instanceof WC_Order && ( count( $past ) < 3 || $order->get_id() === $asked ) ? wop_past_order( $order ) : null;
-		if ( $p ) {
-			$past[] = $p;
-		}
-	}
-	return $past;
+/** The past order a logged-in shop pressed "Order again" on in My Account, if it's theirs. */
+function wop_asked_order() {
+	$asked = absint( $_GET['wop_again'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification -- fills in a form, changes nothing.
+	$user  = get_current_user_id();
+	$order = $asked && $user ? wc_get_order( $asked ) : null;
+	return $order instanceof WC_Order && (int) $order->get_customer_id() === $user ? wop_past_order( $order ) : null;
 }
 
 /** The page's address with a past order filled in, or '' when this order isn't all wholesale or the page isn't live. */

@@ -74,14 +74,16 @@
 .wop-errors p{margin:4px 0}
 .wop .wop-go{font-size:1.1em;padding:14px 32px;min-height:48px;cursor:pointer}
 .wop[style*="--wop-accent:"] .wop-go{background:var(--wop-accent);border-color:var(--wop-accent);color:var(--wop-accent-text,#fff)}
-.wop-how{margin:0 0 12px;padding-left:1.2em}
-.wop-how li{margin:0 0 .4em}
-.wop-more summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.wop-how{margin:0 0 8px;border-top:1px solid var(--wop-line)}
+.wop-how details{border-bottom:1px solid var(--wop-line)}
+.wop-how summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-weight:600;cursor:pointer;list-style:none}
+.wop-how summary::-webkit-details-marker{display:none}
+.wop-how summary::after{content:"+";flex:none;width:24px;text-align:center;font-size:1.4em;font-weight:400;line-height:1}
+.wop-how [open] summary::after{content:"\2212"}
+.wop .wop-how p{margin:0;padding:0 36px 14px 0}
 .wop .wop-zoom{flex:none;display:block;margin:0;padding:0;border:0;border-radius:8px;background:none;color:inherit;line-height:0;box-shadow:none;cursor:default}
 .wop-can-zoom .wop-zoom{cursor:zoom-in}
-.wop-again p,.wop-note{margin:0 0 6px}
-.wop .wop-again .wop-chips{display:flex;margin:0 0 20px}
-.wop-note{padding:10px 14px;border-radius:8px;background:var(--wop-soft);font-weight:600}
+.wop-note{margin:0 0 6px;padding:10px 14px;border-radius:8px;background:var(--wop-soft);font-weight:600}
 /* Photos: products side by side. One with its options open takes the whole row. */
 .wop-photos .wop-cat>.wop-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:16px}
 .wop-photos .wop-list>.wop-product{display:flex;flex-direction:column;padding:0;border:0}

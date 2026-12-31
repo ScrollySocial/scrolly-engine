@@ -85,12 +85,12 @@ if (group === 'again') {
 const mail = `new${Date.now()}@example.test`; await load({ ...S, accounts: 'required' });
 { const s = new Shopper(); await s.order({ [id('Fig Card No. 1')]: 5 }); await s.pay(mail);
   const past = async (who, q = '') => JSON.parse((await who.html('/wholesale/' + q)).match(/data-past="([^"]*)"/)[1].replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, '&'));
-  await s.order({ [shirt('S', 'Navy')]: 5, [shirt('M', 'Cream')]: 7, [id('Mint Soap No. 1')]: 2, [id('Fig Card No. 1')]: 0 }); const o2 = await s.pay(mail), p = await past(s);
-  ok('order again: both past orders, newest first', p.length === 2 && p[0].id === o2.order_id && p[1].picks[id('Fig Card No. 1')] === 5, p);
+  await s.order({ [shirt('S', 'Navy')]: 5, [shirt('M', 'Cream')]: 7, [id('Mint Soap No. 1')]: 2, [id('Fig Card No. 1')]: 0 }); const o2 = await s.pay(mail), list0 = await s.html('/my-account/orders/'), p = await Promise.all([...new Set([...list0.matchAll(/wop_again=(\d+)/g)].map((m) => m[1]))].map((n) => past(s, '?wop_again=' + n)));
+  ok('order again: both past orders are in My Account, newest first', p.length === 2 && p[0].id === o2.order_id && p[1].picks[id('Fig Card No. 1')] === 5, p);
   ok('order again: pieces for mixed sets, sets for the rest', p[0].picks[shirt('S', 'Navy')] === 5 && p[0].picks[shirt('M', 'Cream')] === 7 && p[0].picks[id('Mint Soap No. 1')] === 2, p[0]);
-  ok('order again: My Account links to the page', new RegExp('wop_again=' + o2.order_id).test(await s.html('/my-account/orders/')));
-  const other = new Shopper(); await other.order({ [id('Fig Card No. 1')]: 3 }); await other.pay('b' + mail); const theirs = await past(other, '?wop_again=' + o2.order_id); ok('order again: another shop can\'t see it', theirs.length === 1 && theirs[0].id !== o2.order_id && !(await past(new Shopper(), '?wop_again=' + o2.order_id)).length, theirs);
-  await load({ ...S, accounts: 'required', products: [...S.products, { name: 'Mint Soap No. 1', include: 'no' }, { name: 'Fig Card No. 1', set: 2 }] }); const p2 = await past(s);
+  ok('order again: past orders aren\'t on the page itself', (await past(s)) === null && !/>Order again</.test(await s.html('/wholesale/')));
+  const other = new Shopper(); await other.order({ [id('Fig Card No. 1')]: 3 }); await other.pay('b' + mail); const theirs = await past(other, '?wop_again=' + o2.order_id); ok('order again: another shop can\'t see it', theirs === null && (await past(new Shopper(), '?wop_again=' + o2.order_id)) === null, theirs);
+  await load({ ...S, accounts: 'required', products: [...S.products, { name: 'Mint Soap No. 1', include: 'no' }, { name: 'Fig Card No. 1', set: 2 }] }); const p2 = [await past(s, '?wop_again=' + p[0].id), await past(s, '?wop_again=' + p[1].id)];
   ok('order again: says what\'s gone, uses today\'s set size', p2[0].gone[0] === 'Mint Soap No. 1' && !p2[0].picks[id('Mint Soap No. 1')] && p2[1].picks[id('Fig Card No. 1')] === 3, p2); await load({ ...S, accounts: 'required' });
 }
 }
