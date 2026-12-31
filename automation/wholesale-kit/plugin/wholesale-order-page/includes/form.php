@@ -342,12 +342,14 @@ add_shortcode(
 			$how = 'no' === $atts['how_it_works'] ? array() : wop_how_it_works();
 			if ( $how ) :
 				?>
-				<h2>How it works</h2>
-				<div class="wop-how">
-					<?php foreach ( $how as $row ) : ?>
-						<details><summary><?php echo esc_html( $row[0] ); ?></summary><p><?php echo esc_html( ucfirst( $row[1] ) ); ?></p></details>
-					<?php endforeach; ?>
-				</div>
+				<details class="wop-how">
+					<summary><h2>How it works</h2></summary>
+					<ul>
+						<?php foreach ( $how as $row ) : ?>
+							<li><strong><?php echo esc_html( $row[0] ); ?>:</strong> <?php echo esc_html( $row[1] ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				</details>
 			<?php endif; ?>
 			<h2>Place your order</h2>
 			<p class="wop-note" role="status" data-note hidden></p>
