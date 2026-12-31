@@ -27,6 +27,8 @@ function wop_defaults() {
 		'barcodes'          => '',      // yes, no, or '' to leave it off the page
 		'intro'             => '',
 		'notes'             => array(), // extra lines for "How it works": array( title, text )
+		'view'              => 'photos', // photos or list: how the products show first. Shops can switch.
+		'highlights'        => true,    // Bestsellers and New at the top of a long list
 		'accent'            => '',
 		'accent_text'       => '',
 		'page_id'           => 0,
@@ -111,7 +113,7 @@ function wop_clean_settings( $in ) {
 	if ( $s['discount'] >= 100 ) {
 		$errors[] = 'The discount should be less than 100 percent.';
 	}
-	foreach ( array( 'made_to_order', 'certificate', 'mix' ) as $k ) {
+	foreach ( array( 'made_to_order', 'certificate', 'mix', 'highlights' ) as $k ) {
 		if ( isset( $in[ $k ] ) ) {
 			$s[ $k ] = filter_var( $in[ $k ], FILTER_VALIDATE_BOOLEAN );
 		}
@@ -125,7 +127,7 @@ function wop_clean_settings( $in ) {
 	if ( isset( $in['intro'] ) && is_scalar( $in['intro'] ) ) {
 		$s['intro'] = sanitize_textarea_field( $in['intro'] );
 	}
-	foreach ( array( 'include' => array( 'chosen', 'all' ), 'accounts' => array( 'optional', 'required' ), 'shipping' => array( 'store', 'sets' ), 'barcodes' => array( 'yes', 'no', '' ) ) as $k => $ok ) {
+	foreach ( array( 'include' => array( 'chosen', 'all' ), 'accounts' => array( 'optional', 'required' ), 'view' => array( 'photos', 'list' ), 'shipping' => array( 'store', 'sets' ), 'barcodes' => array( 'yes', 'no', '' ) ) as $k => $ok ) {
 		if ( isset( $in[ $k ] ) ) {
 			if ( in_array( $in[ $k ], $ok, true ) ) {
 				$s[ $k ] = $in[ $k ];

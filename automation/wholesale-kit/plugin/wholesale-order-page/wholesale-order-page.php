@@ -41,6 +41,7 @@ add_action(
 		require WOP_DIR . 'includes/certificates.php';
 		require WOP_DIR . 'includes/cart.php';
 		require WOP_DIR . 'includes/form.php';
+		require WOP_DIR . 'includes/browse.php';
 		require WOP_DIR . 'includes/admin.php';
 		require WOP_DIR . 'includes/product-tab.php';
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {

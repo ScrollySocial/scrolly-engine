@@ -80,7 +80,7 @@ ok('no certificate email for an order without one', certMails().length === 0);
 
 // ---- reordering from My Account ----
 await state('finish&id=' + r.order_id); { const again = new Shopper(); again.jar = { ...owner.jar };
-const view = await again.html(`/my-account/view-order/${r.order_id}/`); const link = view.match(/href="([^"]*order_again=[^"]+)"/)?.[1]?.replace(/&#038;|&amp;/g, '&');
+const view = await again.html(`/my-account/view-order/${r.order_id}/`); const link = await (await again.go('/?t_state=again&id=' + r.order_id)).json(); ok('a past wholesale order links to the wholesale page, not straight to the cart', /\/wholesale\/\?wop_again=\d+/.test(view) && !/[?;]order_again=/.test(view), view.match(/class="order-again"[\s\S]{0,300}/)?.[0]);
 if (link) await again.go(link); const ac = await again.api('/cart');
 ok('"Order again" brings back the wholesale price', ac.totals?.total_items === '18300', { link, t: ac.totals }); }
 

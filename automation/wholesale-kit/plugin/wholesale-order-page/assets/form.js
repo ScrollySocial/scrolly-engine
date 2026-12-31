@@ -4,9 +4,9 @@ document.querySelectorAll('.wop').forEach(function (box) {
 	box.dataset.on = '1';
 	var r = JSON.parse(box.dataset.rules), out = box.querySelector('[data-total]'), form = box.querySelector('form'), tools = box.querySelector('.wop-tools');
 	var all = function (el, q) { return Array.prototype.slice.call(el.querySelectorAll(q)); };
-	var products = all(box, '.wop-product').map(function (li) {
+	var products = all(box, '.wop-product').map(function (li, at) {
 		var d = li.dataset;
-		return { li: li, set: +d.set, mix: +d.mix, min: +d.min, addon: +d.addon, cat: +d.cat, name: d.name, inputs: all(li, '.wop-qty input'), state: li.querySelector('[data-state]') };
+		return { li: li, at: at, home: li.closest('.wop-cat'), top: li.closest('.wop-cat').dataset.cat, sold: +d.sold, made: +d.made, low: +d.low, set: +d.set, mix: +d.mix, min: +d.min, addon: +d.addon, cat: +d.cat, name: d.name, inputs: all(li, '.wop-qty input'), state: li.querySelector('[data-state]') };
 	});
 	function money(n) {
 		var whole = Math.abs(n - Math.round(n)) < 0.005, p = n.toFixed(whole ? 0 : r.decimals).split('.');
@@ -45,7 +45,7 @@ document.querySelectorAll('.wop').forEach(function (box) {
 		else if (total < r.minTotal) need = need || 'the minimum is ' + money(r.minTotal);
 		if (need) parts.push(need);
 		out.textContent = parts.join(' · ');
-		if (tools && box.querySelector('[data-review]').textContent !== 'Keep shopping') box.querySelector('[data-review]').hidden = !(sets || extra || pieces);
+		if (box.querySelector('[data-review]').textContent !== 'Keep shopping') box.querySelector('[data-review]').hidden = !(sets || extra || pieces);
 	}
 	box.addEventListener('click', function (e) {
 		var b = e.target.closest('.wop-step');
@@ -61,29 +61,60 @@ document.querySelectorAll('.wop').forEach(function (box) {
 		empty.forEach(function (i) { i.disabled = true; });
 		setTimeout(function () { empty.forEach(function (i) { i.disabled = false; }); }, 1000);
 	});
-	// Big shops: a few products from each category first, then one category, a search, or the order so far.
-	var review = box.querySelector('[data-review]'), kept = box.querySelector('[data-kept]'), cats = all(box, '.wop-cat');
-	var find = tools && tools.querySelector('[data-find]'), found = tools && tools.querySelector('[data-found]');
-	var chips = tools ? all(tools, '[data-show]') : [], subs = tools ? all(tools, '[data-sub]') : [];
-	var pick = tools && tools.querySelector('[data-pick]');
-	var big = products.length > 30, show = '', sub = '', mine = false, room = 24;
+	// Big shops: Bestsellers, New and a few products from each category first. Then one category, a search, or the order so far.
+	var review = box.querySelector('[data-review]'), kept = box.querySelector('[data-kept]'), note = box.querySelector('[data-note]'), cats = all(box, '.wop-cat');
+	var q = function (s) { return tools && tools.querySelector(s); };
+	var find = q('[data-find]'), found = q('[data-found]'), pick = q('[data-pick]'), order = q('[data-sort]');
+	var chips = tools ? all(tools, '[data-show]') : [], subs = tools ? all(tools, '[data-sub]') : [], views = tools ? all(tools, '[data-view]') : [];
+	var big = products.length > 30, homes = cats.filter(function (c) { return c.dataset.cat !== undefined; }), show = '', sub = '', mine = false, room = 24;
+	var by = {
+		sold: function (a, b) { return b.sold - a.sold || a.at - b.at; }, made: function (a, b) { return b.made - a.made || a.at - b.at; },
+		low: function (a, b) { return a.low - b.low || a.at - b.at; }, high: function (a, b) { return b.low - a.low || a.at - b.at; },
+		name: function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true }) || a.at - b.at; }
+	};
+	// New means added in the last 90 days, unless most of the shop is that new (it was just set up).
+	var main = products.filter(function (p) { return !p.addon; });
+	var best = main.filter(function (p) { return p.sold > 0; }).sort(by.sold), fresh = main.filter(function (p) { return p.made > r.now - 90 * 86400; }).sort(by.made);
+	if (!r.tops || best.length < 3) best = [];
+	if (!r.tops || fresh.length < 3 || fresh.length > main.length / 2) fresh = [];
+	function extra(name) { return box.querySelector('[data-extra="' + name + '"]'); }
+	var shown = box.classList.contains('wop-photos') ? 'photos' : 'list';
 	function filter() {
-		var words = find ? find.value.toLowerCase().split(/\s+/).filter(Boolean) : [], n = 0;
-		var browsing = big && !show && !words.length && !mine;
-		cats.forEach(function (cat) {
-			var match = 0, shown = 0, more = cat.querySelector('[data-all]'), limit = !big || mine ? Infinity : browsing ? 6 : room;
-			all(cat, '.wop-product').forEach(function (li) {
-				var yes = mine ? li.classList.contains('wop-on') : (!show || cat.dataset.cat === show) && (!sub || li.dataset.sub === sub) && words.every(function (w) { return li.dataset.find.indexOf(w) > -1; });
-				match += yes ? 1 : 0;
-				li.hidden = !yes || match > limit;
-				shown += li.hidden ? 0 : 1;
-			});
-			var name = cat.querySelector('h3');
-			more.hidden = match <= shown;
-			more.textContent = browsing ? 'See all ' + match + (name ? ' in ' + name.textContent : '') : 'Show more (' + (match - shown) + ' left)';
-			cat.hidden = !match; n += match;
+		// The order so far is always a short list, whichever view they browse in.
+		box.classList.toggle('wop-photos', shown === 'photos' && !mine);
+		box.classList.toggle('wop-mine', mine);
+		var words = find ? find.value.toLowerCase().split(/\s+/).filter(Boolean) : [], sort = order ? order.value : '';
+		var browsing = big && homes.length > 1 && !show && !words.length && !mine && !sort, parts = [];
+		var match = products.filter(function (p) {
+			return mine ? p.li.classList.contains('wop-on') : (!show || p.top === show) && (!sub || p.li.dataset.sub === sub) && words.every(function (w) { return p.li.dataset.find.indexOf(w) > -1; });
 		});
-		if (found) found.textContent = mine ? (n ? 'Your order: ' + count(n, 'product', 'products') : 'Nothing in your order yet.') : !(words.length || show) ? '' : n ? count(n, 'product', 'products') : 'Nothing matches. Try a shorter word.';
+		if (sort && !mine) match.sort(by[sort]);
+		if (sort && !show && !mine) parts.push({ el: extra('flat'), list: match, most: big ? room : Infinity });
+		else {
+			var used = [];
+			if (browsing) [['best', best], ['new', fresh]].forEach(function (x) {
+				var list = x[1].filter(function (p) { return used.indexOf(p) < 0; }).slice(0, 6);
+				if (list.length) parts.push({ el: extra(x[0]), list: list, most: 6, all: x[1].length > list.length ? x[1].length : 0 });
+				used = used.concat(list);
+			});
+			homes.forEach(function (el) {
+				var list = match.filter(function (p) { return p.home === el; });
+				var left = list.filter(function (p) { return used.indexOf(p) < 0; });
+				parts.push({ el: el, list: left, most: !big || mine ? Infinity : browsing ? (box.classList.contains('wop-photos') && box.offsetWidth > 560 ? 3 : 4) : room, all: list.length });
+			});
+		}
+		cats.forEach(function (c) { c.hidden = true; });
+		products.forEach(function (p) { p.li.hidden = true; });
+		parts.forEach(function (part) {
+			var ul = part.el.querySelector('.wop-list'), more = part.el.querySelector('[data-all]'), name = part.el.querySelector('h3'), seen = part.list.slice(0, part.most);
+			seen.forEach(function (p) { p.li.hidden = false; ul.appendChild(p.li); });
+			part.el.hidden = !seen.length;
+			more.hidden = browsing ? !(part.all > seen.length) : part.list.length <= seen.length;
+			more.textContent = !browsing ? 'Show more (' + (part.list.length - seen.length) + ' left)' : part.el.dataset.extra === 'new' ? 'See everything new' : part.el.dataset.extra ? 'See more bestsellers' : 'See all ' + part.all + (name ? ' in ' + name.textContent : '');
+		});
+		// Hidden products go back to their own category, so the form always sends every number.
+		products.forEach(function (p) { if (p.li.hidden && !p.home.contains(p.li)) p.home.querySelector('.wop-list').appendChild(p.li); });
+		if (found) found.textContent = mine ? (match.length ? 'Your order: ' + count(match.length, 'product', 'products') : 'Nothing in your order yet.') : match.length ? count(match.length, 'product', 'products') : 'Nothing matches. Try a shorter word.';
 		chips.forEach(function (c) { c.setAttribute('aria-pressed', !mine && c.dataset.show === show ? 'true' : 'false'); });
 		if (pick) { pick.value = mine ? '|' : show + '|' + sub; if (pick.selectedIndex < 0) pick.value = show + '|'; }
 		var any = 0;
@@ -92,11 +123,18 @@ document.querySelectorAll('.wop').forEach(function (box) {
 		if (mine) all(box, '.wop-on details').forEach(function (d) { d.open = true; });
 		review.textContent = mine ? 'Keep shopping' : 'Review order';
 	}
-	function top() { (tools || form).scrollIntoView({ block: 'start' }); var y = form.getBoundingClientRect().top; if (y < 0) window.scrollBy(0, y - 40); }
+	function edge() { var bar = document.getElementById('wpadminbar'); return bar && getComputedStyle(bar).position === 'fixed' ? bar.offsetHeight : 0; }
+	function top() { var y = (q('[data-mark]') || form).getBoundingClientRect().top - edge() - 8; window.scrollBy(0, y); }
 	function go(cat, inside) { show = cat; sub = inside; mine = false; room = 24; filter(); top(); }
+	function look(view) {
+		shown = view;
+		views.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === view ? 'true' : 'false'); });
+		all(box, '.wop-img').forEach(function (i) { if (i.srcset) i.sizes = view === 'photos' ? '(max-width: 600px) 45vw, 240px' : '96px'; });
+	}
+	review.addEventListener('click', function () { mine = !mine; filter(); top(); });
 	if (tools) {
 		tools.hidden = false;
-		var most = 0, per = {};
+		var most = 0, per = {}, viewed = '';
 		subs.forEach(function (c) { per[c.dataset.in] = (per[c.dataset.in] || 0) + 1; most = Math.max(most, per[c.dataset.in]); });
 		tools.classList.toggle('wop-few', chips.length < 10 && most < 10);
 		// The bar stays on screen, so it needs the page's own background behind it.
@@ -104,24 +142,77 @@ document.querySelectorAll('.wop').forEach(function (box) {
 			var bg = getComputedStyle(el).backgroundColor;
 			if (bg && bg !== 'transparent' && !/, 0\)$/.test(bg)) { box.style.setProperty('--wop-page', bg); break; }
 		}
-		find.addEventListener('input', function () { mine = false; show = ''; sub = ''; room = 24; filter(); });
+		// Once the category buttons scroll away, the dropdown takes their place in the bar.
+		if (window.IntersectionObserver) new IntersectionObserver(function (e) { e = e[e.length - 1]; tools.classList.toggle('wop-stuck', !e.isIntersecting && e.boundingClientRect.top < 100); }, { rootMargin: '-' + (edge() + 1) + 'px 0px 0px 0px' }).observe(q('[data-mark]'));
+		find.addEventListener('input', function () { mine = false; show = ''; sub = ''; room = 24; filter(); if (tools.classList.contains('wop-stuck')) top(); });
 		find.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
+		order.addEventListener('change', function () { mine = false; room = 24; filter(); });
 		chips.forEach(function (c) { c.addEventListener('click', function () { find.value = ''; go(c.dataset.show, ''); }); });
-		if (pick) pick.addEventListener('change', function () { var to = pick.value.split('|'); find.value = ''; go(to[0], to[1]); });
 		subs.forEach(function (c) { c.addEventListener('click', function () { go(show, sub === c.dataset.sub ? '' : c.dataset.sub); }); });
+		if (pick) pick.addEventListener('change', function () { var to = pick.value.split('|'); find.value = ''; go(to[0], to[1]); });
 		cats.forEach(function (cat) {
 			cat.querySelector('[data-all]').addEventListener('click', function () {
-				if (!show && !find.value.trim()) { go(cat.dataset.cat, ''); return; }
-				var next = all(cat, '.wop-product').filter(function (li) { return !li.hidden; }).length;
+				if (this.textContent.indexOf('See') === 0) {
+					if (cat.dataset.extra) { order.value = cat.dataset.extra === 'best' ? 'sold' : 'made'; go('', ''); } else go(cat.dataset.cat, '');
+					return;
+				}
+				var next = all(cat, '.wop-product:not([hidden])').length;
 				room += 24; filter();
-				var li = all(cat, '.wop-product').filter(function (x) { return !x.hidden; })[next], to = li && li.querySelector('input,summary');
+				var li = all(cat, '.wop-product:not([hidden])')[next], to = li && li.querySelector('[data-zoom]');
 				if (to) to.focus({ preventScroll: true });
 			});
 		});
-		review.addEventListener('click', function () { mine = !mine; filter(); top(); });
+		try { viewed = localStorage.getItem('wholesale-view') || ''; } catch (e) {}
+		look(viewed === 'photos' || viewed === 'list' ? viewed : shown);
+		views.forEach(function (b) { b.addEventListener('click', function () { look(b.dataset.view); try { localStorage.setItem('wholesale-view', b.dataset.view); } catch (e) {} filter(); }); });
 	}
+
+	// A bigger look at one product: more photos and the description, without leaving the page.
+	var card = box.querySelector('[data-box]'), known = {};
+	function part(s) { return card.querySelector('[data-' + s + ']'); }
+	function photo(p) { var i = part('shot'); i.hidden = !p; if (p) { i.src = p.big; i.alt = p.alt; } }
+	function open(p) {
+		var id = p.li.dataset.group, small = p.li.querySelector('img.wop-img'), buy = part('buy'), button = document.createElement('button');
+		part('title').textContent = p.name;
+		part('facts').textContent = all(p.li, '.wop-row:first-child>.wop-name>small').map(function (s) { return s.textContent; }).join('. ');
+		part('text').textContent = ''; part('thumbs').textContent = ''; buy.textContent = '';
+		photo(small ? { big: small.currentSrc || small.src, alt: '' } : null);
+		button.type = 'button'; button.className = 'wop-chip';
+		if (p.li.querySelector('details')) {
+			button.textContent = 'Choose options'; buy.appendChild(button);
+			button.addEventListener('click', function () { card.close(); var d = p.li.querySelector('details'); d.open = true; p.li.scrollIntoView({ block: 'center' }); d.querySelector('input,summary').focus({ preventScroll: true }); });
+		} else if (p.inputs[0]) {
+			var real = p.inputs[0], say = document.createElement('span'), less = document.createElement('button');
+			var tell = function () { var n = parseInt(real.value, 10) || 0; say.textContent = n ? (p.set > 1 ? count(n, 'set', 'sets') : n) + ' in your order' : 'Not in your order yet'; less.hidden = !n; };
+			var step = function (by) { real.value = Math.max(0, Math.min(+real.max, (parseInt(real.value, 10) || 0) + by)); real.dispatchEvent(new Event('input', { bubbles: true })); tell(); if (less.hidden) button.focus(); };
+			less.type = 'button'; less.className = 'wop-chip'; less.textContent = 'Take one off'; say.setAttribute('role', 'status');
+			button.textContent = p.set > 1 ? 'Add a set of ' + p.set : 'Add one';
+			button.addEventListener('click', function () { step(1); }); less.addEventListener('click', function () { step(-1); });
+			buy.appendChild(button); buy.appendChild(less); buy.appendChild(say); tell();
+		}
+		card.dataset.id = id; card.showModal();
+		function fill(d) {
+			if (card.dataset.id !== id) return;
+			if (d.photos.length) photo(d.photos[0]);
+			part('text').innerHTML = d.text; // Cleaned by the server, the same way WordPress cleans a post.
+			if (d.photos.length > 1) d.photos.forEach(function (ph, n) {
+				var b = document.createElement('button'), i = document.createElement('img');
+				b.type = 'button'; b.setAttribute('aria-label', 'Photo ' + (n + 1)); i.src = ph.small; i.alt = ''; b.appendChild(i);
+				b.addEventListener('click', function () { photo(ph); }); part('thumbs').appendChild(b);
+			});
+		}
+		if (known[id]) fill(known[id]);
+		else fetch(box.dataset.look + '&id=' + id).then(function (a) { return a.json(); }).then(function (a) { if (a.success) { known[id] = a.data; fill(a.data); } }).catch(function () {});
+	}
+	if (card && card.showModal) {
+		box.classList.add('wop-can-zoom');
+		products.forEach(function (p) { p.li.querySelector('[data-zoom]').addEventListener('click', function () { open(p); }); });
+		part('shut').addEventListener('click', function () { card.close(); });
+		card.addEventListener('click', function (e) { if (e.target === card) card.close(); });
+	}
+
 	// An order that isn't checked out yet is kept in this browser, so a refresh or a closed tab doesn't lose it.
-	var KEY = 'wholesale-order', inputs = all(box, '.wop-qty input');
+	var KEY = 'wholesale-order', inputs = all(form, '.wop-qty input');
 	function store(what) { try { if (what) localStorage.setItem(KEY, what); else localStorage.removeItem(KEY); } catch (e) {} }
 	function picked() { var o = {}; inputs.forEach(function (i) { if (parseInt(i.value, 10) > 0) o[i.name] = i.value; }); return o; }
 	// What's saved is newer than the cart, because checking out clears it. After an error, keep what was just sent.
@@ -141,4 +232,23 @@ document.querySelectorAll('.wop').forEach(function (box) {
 	box.addEventListener('click', function (e) { if (e.target.closest('.wop-step,[data-clear]')) save(); });
 	update();
 	filter();
+
+	// Order again: fills in the boxes from a past order, on top of anything already picked, and shows the order.
+	var past = JSON.parse(box.dataset.past || '[]'), again = box.querySelector('[data-again]');
+	function repeat(o) {
+		var missing = o.gone.slice(), n = 0;
+		Object.keys(o.picks).forEach(function (id) { var i = form.querySelector('[id="wop-sets-' + id + '"]'); if (i) { i.value = Math.min(+i.max, o.picks[id]); n++; } });
+		note.textContent = (n ? 'We filled in your order from ' + o.date + ', at today\'s prices. Change anything you like.' : 'Nothing from that order is available right now.') + (n && missing.length ? ' Not available right now: ' + missing.join(', ') + '.' : '');
+		note.hidden = false; kept.hidden = true; mine = n > 0;
+		update(); save(); filter(); note.scrollIntoView({ block: 'center' });
+	}
+	past.slice(0, 3).forEach(function (o) {
+		var b = document.createElement('button');
+		b.type = 'button'; b.className = 'wop-chip'; b.textContent = o.date + ' (' + o.size + ')';
+		b.addEventListener('click', function () { repeat(o); });
+		again.lastElementChild.appendChild(b); again.hidden = false;
+	});
+	var asked = (location.search.match(/[?&]wop_again=(\d+)/) || [])[1];
+	past.forEach(function (o) { if (String(o.id) === asked) repeat(o); });
+	if (asked) history.replaceState(null, '', location.pathname + location.search.replace(/([?&])wop_again=\d+&?/, '$1').replace(/[?&]$/, ''));
 });

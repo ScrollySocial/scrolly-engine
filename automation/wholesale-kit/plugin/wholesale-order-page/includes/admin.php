@@ -293,6 +293,8 @@ function wop_admin_page() {
 				$pick( 'certificate', 'Resale certificates', array( '1' => 'Let shops add one, and take off sales tax', '0' => 'Don\'t offer it' ) );
 				$text( 'certificate_email', 'Send certificates to', 'Empty means ' . get_option( 'admin_email' ), 'email' );
 				$pick( 'barcodes', 'Barcodes on your packaging', array( '' => 'Don\'t mention it', 'yes' => 'Yes', 'no' => 'No' ) );
+				$pick( 'view', 'How products show first', array( 'photos' => 'Photos side by side', 'list' => 'A quick list with small photos' ) );
+				$pick( 'highlights', 'Bestsellers and New', array( '1' => 'Show them first when there are more than 30 products', '0' => 'Don\'t show them' ) );
 				$text( 'accent', 'Button color', 'Like #1a2b3c. Empty uses your theme\'s button.' );
 				$text( 'accent_text', 'Button text color', 'Like #ffffff' );
 				?>

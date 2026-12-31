@@ -1,11 +1,11 @@
 // The big shop (300 products, 60 of them shirts in sizes and colors): rules, mixing, minimums, stock, accounts.
-//   node test/big.mjs <shop folder>            all three groups side by side, each on its own copy (ports 8866 to 8868)
-//   node test/big.mjs <shop folder> <group>    one group (prices, orders, owner). Needs the big shop, see README.md
+//   node test/big.mjs <shop folder>            all four groups side by side, each on its own copy (ports 8866 to 8869)
+//   node test/big.mjs <shop folder> <group>    one group (prices, orders, owner, again). Needs the big shop, see README.md
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 import { shopOn } from './lib.mjs';
-const GROUPS = { prices: 8866, orders: 8867, owner: 8868 }, shop = process.argv[2], group = process.argv[3];
+const GROUPS = { prices: 8866, orders: 8867, owner: 8868, again: 8869 }, shop = process.argv[2], group = process.argv[3];
 if (!group) {
   const codes = await Promise.all(Object.keys(GROUPS).map((g) => new Promise((done) => {
     const c = spawn(process.execPath, [process.argv[1], shop, g]); let out = '';
@@ -81,6 +81,19 @@ await load({ ...S, accounts: 'required' });
   const s3 = new Shopper(); await s3.order({ [id('Fig Card No. 1')]: 5 }); const c = await s3.payClassic('classic' + mail); ok('required: works on the classic checkout too', c.result === 'success', c);
   const s4 = new Shopper(); await s4.api('/cart'); await s4.api('/cart/add-item', { id: id('Fig Card No. 1'), quantity: 1 }); const o4 = await s4.pay('r' + mail); ok('regular customers still don\'t need an account', o4.payment_result?.payment_status === 'success' && !o4.customer_id, o4); }
 }
+if (group === 'again') {
+const mail = `new${Date.now()}@example.test`; await load({ ...S, accounts: 'required' });
+{ const s = new Shopper(); await s.order({ [id('Fig Card No. 1')]: 5 }); await s.pay(mail);
+  const past = async (who, q = '') => JSON.parse((await who.html('/wholesale/' + q)).match(/data-past="([^"]*)"/)[1].replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, '&'));
+  await s.order({ [shirt('S', 'Navy')]: 5, [shirt('M', 'Cream')]: 7, [id('Mint Soap No. 1')]: 2, [id('Fig Card No. 1')]: 0 }); const o2 = await s.pay(mail), p = await past(s);
+  ok('order again: both past orders, newest first', p.length === 2 && p[0].id === o2.order_id && p[1].picks[id('Fig Card No. 1')] === 5, p);
+  ok('order again: pieces for mixed sets, sets for the rest', p[0].picks[shirt('S', 'Navy')] === 5 && p[0].picks[shirt('M', 'Cream')] === 7 && p[0].picks[id('Mint Soap No. 1')] === 2, p[0]);
+  ok('order again: My Account links to the page', new RegExp('wop_again=' + o2.order_id).test(await s.html('/my-account/orders/')));
+  const other = new Shopper(); await other.order({ [id('Fig Card No. 1')]: 3 }); await other.pay('b' + mail); const theirs = await past(other, '?wop_again=' + o2.order_id); ok('order again: another shop can\'t see it', theirs.length === 1 && theirs[0].id !== o2.order_id && !(await past(new Shopper(), '?wop_again=' + o2.order_id)).length, theirs);
+  await load({ ...S, accounts: 'required', products: [...S.products, { name: 'Mint Soap No. 1', include: 'no' }, { name: 'Fig Card No. 1', set: 2 }] }); const p2 = await past(s);
+  ok('order again: says what\'s gone, uses today\'s set size', p2[0].gone[0] === 'Mint Soap No. 1' && !p2[0].picks[id('Mint Soap No. 1')] && p2[1].picks[id('Fig Card No. 1')] === 3, p2); await load({ ...S, accounts: 'required' });
+}
+}
 if (group === 'owner') {
 // ---- wholesale only ----
 const only = id('Lemon Soap No. 1');
@@ -88,6 +101,13 @@ ok('wholesale-only product is on the page', /Lemon Soap No\. 1/.test(page));
 { const s = new Shopper(), u = await s.go(`/?p=${only}&post_type=product`), u2 = u.status < 400 && u.headers.get('location') ? await s.go(u.headers.get('location')) : u; ok('its own page sends people to the wholesale page', /\/wholesale\//.test(u2.headers.get('location') || u.headers.get('location') || ''), [u.status, u.headers.get('location'), u2.status, u2.headers.get('location')]);
   const list = await s.api('/products?search=Lemon%20Soap&catalog_visibility=visible'); ok('it is not in the regular shop', !Object.values(list).some((p) => p?.id === only) && Object.values(list).some((p) => /Lemon Soap/.test(p?.name)), Object.values(list).map((p) => p?.name));
   await s.api('/cart'); await s.api('/cart/add-item', { id: only, quantity: 1 }); const p = await s.pay('retail@example.test'); ok('nobody can buy one at retail', p.status >= 400 && /only sold wholesale/.test(JSON.stringify(p)), p); }
+// ---- a bigger look, how products show first ----
+{ const s = new Shopper(), mint0 = id('Mint Soap No. 1'), look = async (n) => { const x = await s.go('/wp-admin/admin-ajax.php?action=wop_look&id=' + n); return { status: x.status, ...(await x.json().catch(() => ({}))) }; };
+  await state('shelf', { text: { [mint0]: '<p onclick="x()">Mint <b>oil</b></p><script>alert(1)</script><img src=x onerror="y()">' } });
+  const a = await look(mint0); ok('a bigger look shows the description, cleaned', a.status === 200 && /Mint <b>oil<\/b>/.test(a.data.text) && !/onclick|<script|onerror/.test(a.data.text), a);
+  ok('...works for a product with sizes', (await look(main('Fig Shirt No. 1'))).status === 200); ok('...not for one that isn\'t wholesale', (await look(id('Rose Soap No. 1'))).status === 404 && (await look(0)).status === 404);
+  ok('photos show first', /class="wop wop-photos"/.test(page)); await load({ ...S, view: 'list', highlights: false }); const h = await s.html('/wholesale/');
+  ok('the owner can start with the list, without Bestsellers', /class="wop"/.test(h) && !/value="sold"/.test(h) && /&quot;tops&quot;:0/.test(h)); await load(S); }
 // ---- the Wholesale tab ----
 const edit = async (pid, change) => { const h = await owner.html(`/wp-admin/post.php?post=${pid}&action=edit`), f = new URLSearchParams(); const from = h.indexOf('<form name="post"'), form = h.slice(from);
   // WooCommerce prints a stray </form> in a template, so read on and keep the first of each name.

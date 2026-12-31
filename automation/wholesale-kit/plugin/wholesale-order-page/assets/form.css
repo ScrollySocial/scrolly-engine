@@ -35,29 +35,35 @@
 .wop .wop-grid :is(th,td){padding:5px 6px;border:0;text-align:center;font-size:16px;background:transparent;color:inherit}
 .wop .wop-grid th:first-child{text-align:left;padding-left:0;padding-right:12px}
 .wop-grid .wop-qty{justify-content:center}
-.wop-tools{position:sticky;top:0;z-index:3;margin:0 0 8px;padding:10px 0;background:var(--wop-page,#fff)}
-.admin-bar .wop-tools{top:32px}
+.wop-tools{display:contents}
+.wop-look{position:sticky;top:0;z-index:3;display:flex;gap:10px;padding:8px 0;background:var(--wop-page,#fff)}
+.admin-bar .wop-look{top:32px}
+.wop .wop-look>*{flex:1 1 0;min-width:0}
+.wop-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 0}
+.wop-line .wop-found{flex:1 1 auto}
+.wop .wop-line select{width:auto;max-width:100%;height:44px}
+.wop-views{display:inline-flex;border:1.5px solid currentColor;border-radius:8px;overflow:hidden}
+.wop .wop-views button{min-height:41px;margin:0;padding:4px 14px;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;box-shadow:none}
+.wop .wop-views button:focus-visible{outline-offset:-4px}
+.wop .wop-views [aria-pressed=true]{background:#1f1f1f;color:#fff}
 .wop-subs{margin-top:8px}
 .wop .wop-subs .wop-chip{border-style:dashed}
 .wop .wop-all{margin:0 0 8px}
-.wop-tools label{display:block;font-weight:600;margin:0 0 4px}
-.wop .wop-tools input{width:100%;height:48px;margin:0;padding:8px 14px;font:inherit;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:8px}
-.wop-look{display:flex;gap:12px}
-.wop .wop-look p{flex:1 1 0;min-width:0;margin:0}
-.wop .wop-tools select{width:100%;height:48px;margin:0;padding:8px 10px;font:inherit;color:inherit;background:var(--wop-page,#fff);border:1.5px solid currentColor;border-radius:8px}
+.wop .wop-look input,.wop .wop-tools select{height:48px;margin:0;padding:8px 12px;font:inherit;color:inherit;background:var(--wop-page,#fff);border:1.5px solid currentColor;border-radius:8px}
+.wop .wop-look input::placeholder{color:inherit;opacity:.75}
 /* A few categories are buttons. Many categories, or a phone, get the dropdown instead. */
 .wop-chips{display:none;flex-wrap:wrap;gap:8px;margin:10px 0 0}
-@media (min-width:600px){.wop-few .wop-chips{display:flex}.wop-few .wop-pick{display:none}}
+@media (min-width:600px){.wop-few .wop-chips{display:flex}.wop-few:not(.wop-stuck) .wop-pick{display:none}}
 .wop .wop-chip{min-height:44px;margin:0;padding:8px 16px;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;box-shadow:none}
 .wop .wop-chip[aria-pressed=true]{background:#1f1f1f;border-color:#1f1f1f;color:#fff}
-.wop-found{margin:10px 0 0;font-weight:600}
+.wop-found{margin:0;font-weight:600}
 .wop-found:empty{display:none}
 .wop-total{display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;bottom:10px;z-index:2;margin:20px 0;padding:14px 18px;border-radius:10px;background:#1f1f1f;color:#fff;font-weight:600;line-height:1.4}
 .wop .wop-total button{flex:none;min-height:44px;margin:0;padding:8px 18px;border:0;border-radius:999px;background:#fff;color:#1f1f1f;font:inherit;font-weight:700;cursor:pointer;box-shadow:none}
 .wop .wop-total button:focus-visible{outline-color:#fff}
 .wop-kept{margin:16px 0 0}
 .wop .wop-kept button{min-height:44px;padding:4px 8px;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;box-shadow:none}
-.wop[style*="--wop-accent:"] :is(.wop-total,.wop-chip[aria-pressed=true]){background:var(--wop-accent);border-color:var(--wop-accent);color:var(--wop-accent-text,#fff)}
+.wop[style*="--wop-accent:"] :is(.wop-total,.wop-chip[aria-pressed=true],.wop-views [aria-pressed=true]){background:var(--wop-accent);border-color:var(--wop-accent);color:var(--wop-accent-text,#fff)}
 .wop-cert{margin:0 0 20px}
 .wop-cert>label{font-weight:600}
 .wop-cert p{margin:4px 0 10px}
@@ -71,5 +77,35 @@
 .wop-how{margin:0 0 12px;padding-left:1.2em}
 .wop-how li{margin:0 0 .4em}
 .wop-more summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:782px){.admin-bar .wop-tools{top:0}}
-@media (max-width:480px){.wop-img{width:72px;height:72px}.wop-row{flex-wrap:wrap;gap:8px 12px}.wop .wop-name{flex-basis:calc(100% - 90px)}.wop-product>.wop-row .wop-qty{margin-left:84px}.wop-options .wop-row{flex-wrap:nowrap}.wop-options .wop-row .wop-name{flex-basis:auto}.wop-unit{width:auto}.wop-options{margin-left:0}.wop-state{margin-left:84px}.wop-total{font-size:16px;padding:10px 14px}}
+.wop .wop-zoom{flex:none;display:block;margin:0;padding:0;border:0;border-radius:8px;background:none;color:inherit;line-height:0;box-shadow:none;cursor:default}
+.wop-can-zoom .wop-zoom{cursor:zoom-in}
+.wop-again p,.wop-note{margin:0 0 6px}
+.wop .wop-again .wop-chips{display:flex;margin:0 0 20px}
+.wop-note{padding:10px 14px;border-radius:8px;background:var(--wop-soft);font-weight:600}
+/* Photos: products side by side. One with its options open takes the whole row. */
+.wop-photos .wop-cat>.wop-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:16px}
+.wop-photos .wop-list>.wop-product{display:flex;flex-direction:column;padding:0;border:0}
+.wop-photos .wop-product:not(:has(.wop-options[open]))>.wop-row{flex:1;flex-direction:column;align-items:stretch;gap:8px}
+.wop-photos .wop-product:not(:has(.wop-options[open])) .wop-img{width:100%;height:auto;aspect-ratio:1}
+.wop-photos .wop-product:has(.wop-options[open]){grid-column:1/-1;padding:14px;border:1.5px solid var(--wop-line);border-radius:12px}
+.wop-photos .wop-product>.wop-row>.wop-qty{flex-wrap:wrap;margin:0}
+.wop-photos .wop-product>.wop-row>.wop-unit{display:none}
+.wop-photos .wop-product>.wop-state{display:block;min-height:1.5em;margin:4px 0 0}
+.wop-mine .wop-line :is(select,.wop-views){display:none}
+.wop-photos .wop-options{margin:0}
+.wop-photos .wop-options:not([open]) .wop-many{display:none}
+.wop-photos .wop-all{margin:18px 0 0}
+.wop-photos .wop-list>[hidden]{display:none!important}
+.wop-box{width:min(860px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:20px;border:0;border-radius:14px;background:var(--wop-page,#fff);color:inherit;overflow:auto}
+.wop-box[open]{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.wop-box::backdrop{background:rgba(0,0,0,.55)}
+.wop-shots img[data-shot]{display:block;width:100%;height:auto;max-height:60vh;object-fit:contain;border-radius:8px}
+.wop-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.wop .wop-thumbs button{width:56px;height:56px;margin:0;padding:0;border:1.5px solid var(--wop-line);border-radius:8px;overflow:hidden;background:none;cursor:pointer}
+.wop-thumbs img{width:100%;height:100%;object-fit:cover}
+.wop .wop-about h3{margin:0 44px 8px 0}
+.wop-buy{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;font-weight:600}
+.wop .wop-shut{position:absolute;top:10px;right:10px;z-index:1;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:var(--wop-page,#fff);color:inherit;font:400 30px/1 system-ui,sans-serif;cursor:pointer;box-shadow:none}
+@media (max-width:600px){.wop-photos .wop-cat>.wop-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.wop-box[open]{grid-template-columns:1fr}.wop-shots img[data-shot]{max-height:45vh}}
+@media (max-width:782px){.admin-bar .wop-look{top:0}}
+@media (max-width:480px){.wop-img{width:72px;height:72px}.wop-row{flex-wrap:wrap;gap:8px 12px}.wop-photos .wop-product:not(:has(.wop-options[open]))>.wop-row{flex-wrap:nowrap}.wop.wop-photos .wop-product:not(:has(.wop-options[open]))>.wop-row>.wop-name{flex-basis:auto}.wop-photos .wop-qty{gap:4px}.wop.wop-photos .wop-product>.wop-row>.wop-qty input{width:48px}.wop .wop-name{flex-basis:calc(100% - 90px)}.wop:not(.wop-photos) .wop-product>.wop-row .wop-qty{margin-left:84px}.wop-options .wop-row{flex-wrap:nowrap}.wop-options .wop-row .wop-name{flex-basis:auto}.wop-unit{width:auto}.wop-options{margin-left:0}.wop-state{margin-left:84px}.wop-total{font-size:16px;padding:10px 14px}}

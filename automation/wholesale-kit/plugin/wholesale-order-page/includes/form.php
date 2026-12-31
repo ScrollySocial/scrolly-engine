@@ -195,21 +195,22 @@ function wop_product_html( array $options, array $sets ) {
 		$facts[] = 'Barcode ' . $one['barcode'];
 	}
 	$image = $one['image'];
+	$view  = wop_settings()['view'];
 	$find  = strtolower( implode( ' ', array_merge( array( $one['group_name'], $sku ), array_column( $options, 'name' ), array_column( $options, 'sku' ), array_column( $options, 'barcode' ) ) ) );
-	$data  = array( 'set' => $one['set'], 'mix' => $one['mix'] ? 1 : 0, 'min' => $one['min'], 'addon' => $one['addon'] ? 1 : 0, 'cat' => $one['cat_min']['id'] ?? 0, 'name' => $one['group_name'], 'sub' => $one['sub'], 'find' => $find );
+	$data  = array( 'set' => $one['set'], 'mix' => $one['mix'] ? 1 : 0, 'min' => $one['min'], 'addon' => $one['addon'] ? 1 : 0, 'cat' => $one['cat_min']['id'] ?? 0, 'name' => $one['group_name'], 'sub' => $one['sub'], 'sold' => $one['sold'], 'made' => $one['made'], 'low' => $low, 'group' => $one['group'], 'find' => $find );
 	$html  = '<li class="wop-product' . ( $one['addon'] ? ' wop-addon' : '' ) . '"';
 	foreach ( $data as $k => $v ) {
 		$html .= ' data-' . $k . '="' . esc_attr( $v ) . '"';
 	}
-	$html .= '><div class="wop-row">' . ( $image ? wp_get_attachment_image( $image, 'woocommerce_thumbnail', false, array( 'alt' => '', 'class' => 'wop-img', 'loading' => 'lazy', 'sizes' => '96px' ) ) : '<span class="wop-img" aria-hidden="true"></span>' );
+	$html .= '><div class="wop-row"><button type="button" class="wop-zoom" data-zoom aria-label="' . esc_attr( 'See more of ' . $one['group_name'] ) . '">' . ( $image ? wp_get_attachment_image( $image, 'woocommerce_thumbnail', false, array( 'alt' => '', 'class' => 'wop-img', 'loading' => 'lazy', 'sizes' => 'photos' === $view ? '(max-width: 600px) 45vw, 240px' : '96px' ) ) : '<span class="wop-img" aria-hidden="true"></span>' ) . '</button>';
 	$text  = esc_html( $one['group_name'] ) . '<small>' . esc_html( ( $one['addon'] ? 'Add-on. ' : '' ) . $price ) . '</small><small>' . esc_html( implode( ' · ', $facts ) ) . '</small>';
 	if ( ! $many ) {
 		$id = key( $options );
 		return $html . '<label class="wop-name" for="wop-sets-' . (int) $id . '">' . $text . '</label>' . wop_box( $id, $one, $sets[ $id ] ?? 0 ) . '<span class="wop-unit" aria-hidden="true">' . ( $one['set'] > 1 ? 'sets' : '' ) . '</span></div><p class="wop-state" data-state></p></li>';
 	}
 	$grid  = 2 === count( $one['options'] );
-	$open  = count( $options ) <= 3 || array_intersect_key( $sets, $options );
-	$html .= '<div class="wop-name">' . $text . '</div></div><details class="wop-options"' . ( $open ? ' open' : '' ) . '><summary>' . esc_html( 'Choose options (' . count( $options ) . ')' ) . '</summary><p class="wop-hint">' . esc_html( $one['mix'] || 1 === $one['set'] ? 'Type how many pieces you want of each.' : 'Type how many sets of ' . $one['set'] . ' you want of each.' ) . '</p>';
+	$open  = ( 'list' === $view && count( $options ) <= 3 ) || array_intersect_key( $sets, $options );
+	$html .= '<div class="wop-name">' . $text . '</div></div><details class="wop-options"' . ( $open ? ' open' : '' ) . '><summary>' . 'Choose options<span class="wop-many"> (' . count( $options ) . ')</span>' . '</summary><p class="wop-hint">' . esc_html( $one['mix'] || 1 === $one['set'] ? 'Type how many pieces you want of each.' : 'Type how many sets of ' . $one['set'] . ' you want of each.' ) . '</p>';
 	if ( $grid ) {
 		$html .= wop_grid( $options, $sets );
 	} else {
@@ -318,6 +319,8 @@ add_shortcode(
 		}
 		$rules = array(
 			'catMins'  => array_values( $cats ),
+			'tops'     => $s['highlights'] ? 1 : 0,
+			'now'      => time(),
 			'minSets'  => (int) $s['min_sets'],
 			'minTotal' => (float) $s['min_total'],
 			'piece'    => $s['piece'],
@@ -331,7 +334,7 @@ add_shortcode(
 		$style = ( $s['accent'] ? '--wop-accent:' . $s['accent'] . ';' : '' ) . ( $s['accent_text'] ? '--wop-accent-text:' . $s['accent_text'] . ';' : '' );
 		ob_start();
 		?>
-		<section id="wholesale-order" class="wop" style="<?php echo esc_attr( $style ); ?>" data-rules="<?php echo esc_attr( wp_json_encode( $rules ) ); ?>">
+		<section id="wholesale-order" class="wop<?php echo 'photos' === $s['view'] ? ' wop-photos' : ''; ?>" data-look="<?php echo esc_url( add_query_arg( 'action', 'wop_look', admin_url( 'admin-ajax.php' ) ) ); ?>" data-past="<?php echo esc_attr( wp_json_encode( wop_past_orders() ) ); ?>" style="<?php echo esc_attr( $style ); ?>" data-rules="<?php echo esc_attr( wp_json_encode( $rules ) ); ?>">
 			<?php if ( $s['intro'] ) : ?>
 				<p class="wop-intro"><?php echo nl2br( esc_html( $s['intro'] ) ); ?></p>
 			<?php endif; ?>
@@ -353,6 +356,8 @@ add_shortcode(
 				<?php endif; ?>
 			<?php endif; ?>
 			<h2>Place your order</h2>
+			<div class="wop-again" data-again hidden><p><strong>Order again</strong></p><div class="wop-chips"></div></div>
+			<p class="wop-note" role="status" data-note hidden></p>
 			<form method="post" action="#wholesale-order" enctype="multipart/form-data">
 				<input type="hidden" name="wop_order" value="1">
 				<?php wp_nonce_field( 'wop_order', '_wop_order', false ); ?>
@@ -387,11 +392,12 @@ add_shortcode(
 				if ( $count > 8 ) :
 					?>
 					<div class="wop-tools" hidden>
+						<div data-mark></div>
 						<div class="wop-look">
-							<p><label for="wop-find">Find a product</label><input id="wop-find" type="search" autocomplete="off" data-find></p>
+							<input type="search" autocomplete="off" aria-label="Find a product" placeholder="Search" data-find>
 							<?php if ( count( $order ) > 1 ) : ?>
-								<p class="wop-pick"><label for="wop-cat">Category</label><select id="wop-cat" data-pick>
-									<option value="|">Everything</option>
+								<select class="wop-pick" aria-label="Category" data-pick>
+									<option value="|">All categories</option>
 									<?php
 									foreach ( array_keys( $order ) as $cat ) {
 										echo '<option value="' . esc_attr( $cat ) . '|">' . esc_html( $names[ $cat ] ) . '</option>';
@@ -401,7 +407,7 @@ add_shortcode(
 										}
 									}
 									?>
-								</select></p>
+								</select>
 							<?php endif; ?>
 						</div>
 						<?php if ( count( $order ) > 1 ) : ?>
@@ -419,8 +425,32 @@ add_shortcode(
 								</div>
 							<?php endif; ?>
 						<?php endif; ?>
-						<p class="wop-found" role="status" data-found></p>
+						<div class="wop-line">
+							<p class="wop-found" role="status" data-found></p>
+							<select aria-label="Sort" data-sort>
+								<option value="">Sort: <?php echo count( $order ) > 1 ? 'by category' : 'our order'; ?></option>
+								<?php if ( $s['highlights'] && max( array_column( $items, 'sold' ) ) > 0 ) : ?>
+									<option value="sold">Bestsellers</option>
+								<?php endif; ?>
+								<option value="made">Newest</option>
+								<option value="low">Price: low to high</option>
+								<option value="high">Price: high to low</option>
+								<option value="name">Name: A to Z</option>
+							</select>
+							<span class="wop-views" role="group" aria-label="How to show products">
+								<button type="button" data-view="photos" aria-pressed="false">Photos</button><button type="button" data-view="list" aria-pressed="false">List</button>
+							</span>
+						</div>
 					</div>
+					<?php foreach ( array( 'best' => 'Bestsellers', 'new' => 'New', 'flat' => '' ) as $k => $title ) : ?>
+						<div class="wop-cat" data-extra="<?php echo esc_attr( $k ); ?>" hidden>
+							<?php if ( $title ) : ?>
+								<h3><?php echo esc_html( $title ); ?></h3>
+							<?php endif; ?>
+							<ul class="wop-list"></ul>
+							<button type="button" class="wop-chip wop-all" data-all hidden></button>
+						</div>
+					<?php endforeach; ?>
 				<?php endif; ?>
 				<?php foreach ( array_keys( $order ) as $cat ) : ?>
 					<div class="wop-cat" data-cat="<?php echo esc_attr( $cat ); ?>">
@@ -452,6 +482,16 @@ add_shortcode(
 				<input type="hidden" name="wop_end" value="1">
 				<p><button class="button alt wp-element-button wop-go" type="submit">Check out</button></p>
 			</form>
+			<dialog class="wop-box" data-box aria-label="Product">
+				<button type="button" class="wop-shut" data-shut aria-label="Close">&times;</button>
+				<div class="wop-shots"><img alt="" data-shot hidden><div class="wop-thumbs" data-thumbs></div></div>
+				<div class="wop-about">
+					<h3 data-title></h3>
+					<p data-facts></p>
+					<div data-text></div>
+					<div class="wop-buy" data-buy></div>
+				</div>
+			</dialog>
 		</section>
 		<?php
 		return ob_get_clean();

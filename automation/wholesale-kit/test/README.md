@@ -3,6 +3,8 @@
 `run.mjs` places real orders on a blank WordPress + WooCommerce shop that runs on this computer only (SQLite, no
 network, email caught in a file, a pretend card that can decline). It never touches a live shop.
 
+- The shop lives in `test-shop/` next to this folder (not in git). Don't keep it in Windows' temporary folder: a clean-up
+  there deleted thousands of its files on 2026-12-31.
 - Shop folder needed: `<shop>/wordpress` with WordPress core, WooCommerce and the "SQLite Database Integration" plugin
   (with its `db.php` drop-in, folder path set to `__DIR__ . '/plugins/sqlite-database-integration'`).
 - First time: copy `shop/seed.php`, `seed2.php`, `act.php` into `<shop>`, run `bash start.sh <shop>`, then
@@ -19,7 +21,8 @@ Wholesale tab on 300 products (60 shirts in sizes and colors).
 
 - First time: copy `shop/seed-big.php` into `<shop>`, copy a fresh `shop-8861.sqlite` to `shop-8866.sqlite`, run
   `php -d memory_limit=1G seed-big.php` (about 5 minutes, and nothing else can use that copy meanwhile), then copy it to
-  `shop-8867.sqlite` and `shop-8868.sqlite`.
-- Each time: `bash test/start.sh <shop>`, then `node test/big.mjs <shop>` (about a minute and a half, three groups at once).
+  `shop-8867.sqlite`, `shop-8868.sqlite` and `shop-8869.sqlite`.
+- Each time: `bash test/start.sh <shop>`, then `node test/big.mjs <shop>` (about a minute and a half, four groups at once).
 
-Version in progress passed 2026-12-30: 85 checks in `run.mjs`, 60 in `big.mjs`.
+Version in progress passed 2026-12-31: 86 checks in `run.mjs`, 77 in `big.mjs`. The page's buttons (views, sorting, bigger
+look, order again, review) were clicked through by hand in a browser at desktop and phone size.

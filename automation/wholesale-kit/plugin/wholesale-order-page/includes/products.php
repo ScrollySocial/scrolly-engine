@@ -152,6 +152,8 @@ function wop_work_out( $id ) {
 		'sub'        => count( $path ) > 1 ? (int) $path[ count( $path ) - 2 ] : 0,
 		'image'      => (int) $main->get_image_id(),
 		'code'       => (string) $main->get_sku(),
+		'sold'       => (int) $main->get_total_sales(),
+		'made'       => $main->get_date_created() ? $main->get_date_created()->getTimestamp() : 0,
 		'weighs'     => (bool) $product->get_weight(),
 		'retail'     => $retail,
 		'sku'        => (string) $product->get_sku(),
