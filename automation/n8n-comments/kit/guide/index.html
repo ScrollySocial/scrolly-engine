@@ -69,6 +69,13 @@
 
 <h3>What you'll need</h3>
 <p>A card for DigitalOcean ($6 a month), your Instagram login, your website's domain login if you have a website, a Facebook login for Meta's developer site, a Facebook Page linked to your Instagram (a quiet one is fine), and for YouTube the Google account that owns your channel. Plan on about an hour.</p>
+<h3 id="node">Node.js, a free program setup needs</h3>
+<p>Claude checks whether your computer has it. If it doesn't:</p>
+<ol>
+  <li>Go to <a href="https://nodejs.org/en/download">nodejs.org/en/download</a> and download the installer for Windows or Mac. Pick the version marked <strong>LTS</strong>.</li>
+  <li>Open the file and click through it. The choices it starts with are fine. Your computer may ask for its password.</li>
+  <li>Quit Claude completely, open it again, open your Chat Manager folder and say <code>set up my Chat Manager</code>.</li>
+</ol>
 
 <h2 id="digitalocean">2. Your server (DigitalOcean)</h2>
 <ol class="steps">
@@ -351,6 +358,7 @@
 <p>First, say <code>check my Chat Manager</code> to Claude. It tests every part and tells you what needs fixing. If you'd rather look it up yourself, find what you're seeing and click through to the step that fixes it.</p>
 <div class="table-wrap"><table>
   <tr><th>What you see</th><th>What to do</th></tr>
+  <tr><td>"node" isn't found or isn't recognized</td><td><a href="#node">Install Node.js</a>, then quit Claude and open it again</td></tr>
   <tr><td>Comments show up but nothing happens after someone replies READY</td><td><a href="#connect-page">Subscribe your Page to the app</a></td></tr>
   <tr><td>Nothing arrives from Instagram at all</td><td>Check that the app is <a href="#publish">published</a> and only <a href="#webhook-fields">comments and messages</a> are ticked</td></tr>
   <tr><td>The bot worked, then stopped after about 2 months</td><td>Your Meta token expired: <a href="#token">make a new one set to Never</a></td></tr>

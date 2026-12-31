@@ -16,6 +16,8 @@ opens on your own computer and press the approve buttons; Claude does the rest. 
 ## What you need
 
 - Claude Code on a paid Claude plan.
+- A Windows or Mac computer with Node.js, a free program (nodejs.org, the version marked LTS). Not sure if you have it?
+  Claude checks first and helps you install it.
 - A DigitalOcean account with a card: the server is $6 a month.
 - An Instagram Professional account (Creator or Business), a Facebook Page linked to it (a quiet one is fine; Meta
   passes DMs on through it) and a Facebook login for Meta's developer site.

@@ -1,5 +1,9 @@
 # Chat Manager changes
 
+## 1.3.2 (December 2026)
+- Setup now checks first that your computer has Node.js, a free program the setup needs, and walks you through installing
+  it if it's missing. (Already set up? Nothing changes for you.)
+
 ## 1.3.1 (December 2026)
 - Setup now asks if you have your own website and uses it for your Chat Manager's address (with steps for GoDaddy,
   Namecheap, Squarespace, Wix, Bluehost and Cloudflare). No website: you get a free address.

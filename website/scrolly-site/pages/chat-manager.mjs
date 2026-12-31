@@ -101,7 +101,7 @@ const SETUP = [
 const BRING = [
   ['spark', 'A paid Claude plan', 'Pro or higher, for setup and any changes you ask for. Day to day, Chat Manager runs on its own, with no Claude costs.'],
   ['server', 'About $6 a month for hosting', 'Chat Manager needs a spot online that’s always on, like a tiny rented computer. Claude creates it for you at DigitalOcean, in your name. You only add a card.'],
-  ['camera', 'An Instagram Professional account', 'Creator or Business. It’s free to switch.'],
+  ['camera', 'An Instagram Professional account', 'Creator or Business, linked to a Facebook Page (a quiet one is fine). Both are free.'],
   ['clock', 'About an hour, once', 'Claude does most of the clicking, in a browser next to the chat. You make a few free accounts (Meta for developers, your server, and Google Cloud if you add YouTube), sign in, paste your keys and press approve. Stay nearby: Claude stops and waits at each sign-in.'],
 ];
 

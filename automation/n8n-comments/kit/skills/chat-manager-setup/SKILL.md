@@ -31,6 +31,18 @@ the network, `ssh`, `tar` and `ssh-keygen`, all built into Windows 10+, macOS an
 
 ## 0. Where are we?
 
+**First, check Node:** run `node --version`. The helpers need Node.js 20 or newer, and neither Windows nor macOS comes
+with it. If the version is fine, say nothing and go on. If it's missing or older:
+
+1. Look for a copy this session can't see yet: `C:\Program Files\nodejs\node.exe` on Windows; `/usr/local/bin/node`,
+   `/opt/homebrew/bin/node` or `~/.nvm/versions/node/*/bin/node` on a Mac. If one is there and new enough, use its
+   full path in place of `node` and go on.
+2. Otherwise explain it in a sentence: "Setup needs Node.js, a free program your computer doesn't have yet. It takes a
+   few minutes." The buyer downloads the installer marked **LTS** from https://nodejs.org/en/download, opens it and
+   clicks through with the choices it starts with. They type their computer's password themselves if it asks.
+3. Check again, step 1's paths included. Still not found: they quit Claude completely (Windows: also from the icons by
+   the clock; Mac: Claude menu → Quit), open it again, open this folder and say "set up my Chat Manager".
+
 Run `node setup/cm.mjs check` if `.secrets/server.json` exists. If everything says OK, it's set up: offer the
 "Using it" section or an update. Otherwise pick up at the first step that isn't done (each step below says how to
 tell). If the buyer said "update my Chat Manager", jump to **Update**.
@@ -413,11 +425,11 @@ paste a key into anything yourself. Ask the buyer first for anything that costs 
 ### Quirks we already know
 
 - **Windows: "tar (child): Cannot execute remote shell".** Git's own `tar` came first on the PATH. The kit uses
-  Windows' tar (`C:\Windows\System32	ar.exe`) since 2026-12-07; an older copy needs that change in `setup/cm.mjs`.
+  Windows' tar (`C:\Windows\System32\tar.exe`) since 2026-12-07; an older copy needs that change in `setup/cm.mjs`.
 - **Files named like `setup\cm.mjs` after unzipping on a Mac**: an old zip packed on Windows. Download the kit again.
 - **`ssh` or `ssh-keygen` not found (Windows):** Settings → System → Optional features → add **OpenSSH Client**,
   then open a new terminal. Macs have it.
-- **`fetch is not defined` or odd syntax errors:** Node is too old. Node 20 or newer (nodejs.org, LTS).
+- **`fetch is not defined` or odd syntax errors:** Node is too old: see "First, check Node" in step 0.
 - **Odd "file in use" or missing-file errors:** the kit sits in a OneDrive, Dropbox or iCloud folder that's syncing.
   Move the kit folder somewhere that doesn't sync (for example `Documents\Chat Manager` outside OneDrive).
 - **DigitalOcean "droplet limit" or account not active:** new accounts must finish sign-up (card, sometimes an ID
