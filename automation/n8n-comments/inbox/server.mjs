@@ -389,6 +389,7 @@ function signupPage(k, action, state = {}) {
        <form method="post" action="${esc(action)}">
          <label for="email">Your email</label>
          <input id="email" name="email" type="email" required autocomplete="email" value="${esc(state.email || '')}">
+         <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this empty <input name="cm_extra" type="text" tabindex="-1" autocomplete="off"></label></div>
          <label class="consent"><input type="checkbox" name="consent" value="yes" required> ${esc(pr.signup.consent)}</label>
          ${state.error ? `<p class="error" role="alert">${esc(state.error)}</p>` : ''}
          <button type="submit">${esc(pr.signup.submitButton || 'Get it now')}</button>
@@ -427,7 +428,25 @@ function readForm(req) {
 }
 // Link-preview robots (Instagram/Facebook fetch every link in a DM) aren't people opening it.
 const isRobot = (req) => /facebookexternalhit|meta-externalagent|facebot|bot\b|crawler|spider|preview|whatsapp/i.test(String(req.headers['user-agent'] || ''));
+// Signup tries in the last minute, per visitor and in total. Counted per visitor so a Reel that takes off doesn't lock
+// real people out; 30 is generous because phones on one mobile network can share an address. The total is a backstop
+// against a bot with many addresses. Addresses stay in memory for a minute and are never saved.
+const SIGNUPS_PER_VISITOR = 30;
+const SIGNUPS_TOTAL = 600;
 const signupTries = [];
+// Caddy sets X-Forwarded-For to the real visitor (it drops one the visitor sends). IPv6: one home or phone has a whole /64.
+function visitorOf(req) {
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() || req.socket.remoteAddress || '';
+  return ip.includes(':') && !ip.includes('.') ? ip.split(':').slice(0, 4).join(':') : ip;
+}
+function tooManySignups(req) {
+  const cutoff = Date.now() - 60e3;
+  while (signupTries.length && signupTries[0].at < cutoff) signupTries.shift();
+  const who = visitorOf(req);
+  if (signupTries.length >= SIGNUPS_TOTAL || signupTries.filter((x) => x.who === who).length >= SIGNUPS_PER_VISITOR) return true;
+  signupTries.push({ at: Date.now(), who });
+  return false;
+}
 async function handleSignup(req, res, token) {
   const f = db.flows.find((x) => x.token === token);
   const k = f && readKeywords().find((x) => x.keyword === f.keyword);
@@ -441,12 +460,12 @@ async function handleSignup(req, res, token) {
     return send(res, 200, signupPage(k, action, f.step === 'signedUp' ? { done: true, email: f.email, url: f.freebieUrl } : {}), 'text/html; charset=utf-8');
   }
   // POST: a few tries a minute is plenty for a person; bots get slowed down.
-  const cutoff = Date.now() - 60e3;
-  while (signupTries.length && signupTries[0] < cutoff) signupTries.shift();
-  signupTries.push(Date.now());
-  if (signupTries.length > 30) return send(res, 429, signupPage(k, action, { error: 'Too many tries right now. Wait a minute and try again.' }), 'text/html; charset=utf-8');
+  if (tooManySignups(req)) return send(res, 429, signupPage(k, action, { error: 'Too many tries right now. Wait a minute and try again.' }), 'text/html; charset=utf-8');
   const form = await readForm(req);
   const email = str(form.email).toLowerCase();
+  // The hidden box is filled in: a bot. Nothing is saved or sent on. It still sees the freebie, so if a browser ever
+  // filled the box in for a real person, they aren't stuck.
+  if (str(form.cm_extra)) return send(res, 200, signupPage(k, action, { done: true, email, url: f.freebieUrl }), 'text/html; charset=utf-8');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200) return send(res, 400, signupPage(k, action, { email, error: "That email doesn't look right." }), 'text/html; charset=utf-8');
   if (form.consent !== 'yes') return send(res, 400, signupPage(k, action, { email, error: 'Tick the box so I can email it to you.' }), 'text/html; charset=utf-8');
   // Kept here first, then sent on to the email tool; if the tool fails, retrySignups tries again.

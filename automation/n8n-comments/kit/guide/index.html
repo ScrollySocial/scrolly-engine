@@ -76,6 +76,17 @@
   <li>Open the file and click through it. The choices it starts with are fine. Your computer may ask for its password.</li>
   <li>Quit Claude completely, open it again, open your Chat Manager folder and say <code>set up my Chat Manager</code>.</li>
 </ol>
+<h3 id="installed">What gets installed</h3>
+<p>You only install Node.js. Setup puts everything else on your server, not on your computer.</p>
+<div class="table-wrap"><table>
+  <tr><th>Where</th><th>What</th><th>What it's for</th></tr>
+  <tr><td>Your computer</td><td>Node.js</td><td>Runs the setup</td></tr>
+  <tr><td>Your server</td><td>Ubuntu and Docker</td><td>The system your server runs on</td></tr>
+  <tr><td>Your server</td><td>n8n</td><td>Runs the automation in the background</td></tr>
+  <tr><td>Your server</td><td>Your dashboard (with its own Node.js)</td><td>Your inbox, keywords and signup pages</td></tr>
+  <tr><td>Your server</td><td>Caddy</td><td>Gives your address its secure <code>https://</code></td></tr>
+</table></div>
+<p>n8n, Docker, Caddy, Ubuntu and Node.js are made by other companies and projects, and each has its own license.</p>
 
 <h2 id="digitalocean">2. Your server (DigitalOcean)</h2>
 <ol class="steps">

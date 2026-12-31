@@ -1,5 +1,10 @@
 # Chat Manager changes
 
+## 1.3.3 (December 2026)
+- Busy Reels: the signup limit now counts tries per visitor, so a rush of real people no longer sees "Too many tries".
+- Fewer junk signups: a hidden box on the signup form catches simple bots. People never see it.
+- Guide: a "What gets installed" list.
+
 ## 1.3.2 (December 2026)
 - Setup now checks first that your computer has Node.js, a free program the setup needs, and walks you through installing
   it if it's missing. (Already set up? Nothing changes for you.)

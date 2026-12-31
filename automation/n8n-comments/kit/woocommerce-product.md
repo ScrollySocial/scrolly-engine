@@ -1,6 +1,6 @@
 # Chat Manager: WooCommerce product 1764 (live)
 
-Live since 2026-10-26. Current downloads (2026-12-31), in this order: "Start here: Welcome (3 min video)" (media 2394, from `automation/customer-videos/welcome`), "Chat Manager 1.3.2" (media 2465) and "Video: You can just ask (1 min)" (media 2392, from `automation/customer-videos/video-2`). Earlier zips: 1.3.1 = media 2395; 1.3.0 = media 2391; 1.2.1 = media 2333 (client-setup instructions); 1.2.0 = media 2330, five more email tools; 1.1.0 was media 2267; download id
+Live since 2026-10-26. Current downloads (2026-12-31), in this order: "Start here: Welcome (3 min video)" (media 2394, from `automation/customer-videos/welcome`), "Chat Manager 1.3.3" (media 2467) and "Video: You can just ask (1 min)" (media 2392, from `automation/customer-videos/video-2`). Earlier zips: 1.3.2 = media 2465; 1.3.1 = media 2395; 1.3.0 = media 2391; 1.2.1 = media 2333 (client-setup instructions); 1.2.0 = media 2330, five more email tools; 1.1.0 was media 2267; download id
 c3d8ad20-d51e-4154-938c-5379c7b680f0 never changes, so past buyers get each new zip). Same pattern as the Reel Engine: a downloadable
 product, no shipping, no setup calls.
 

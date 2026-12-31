@@ -188,6 +188,25 @@ const csvText = csvBytes.toString("utf8");
 check('CSV download: header, one line per signup, attachment name, opens in Excel (BOM)', csv.headers.get('content-disposition')?.includes('email-list-') && csvBytes.subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf])) && csvText.split('\r\n').filter(Boolean).length === 3 && csvText.includes('email,keyword,freebie') && csvText.includes('ana@example.com,FREE,Free guide'), csvText);
 const del = await api(`/subscribers/${subs.subscribers[0].id}`, { method: 'DELETE' });
 check('Deleting a subscriber (deletion request) removes them', del.deleted === 1 && (await api('/subscribers')).subscribers.length === 1);
+// Bots: the hidden box, and the limit per visitor (Caddy passes the visitor's address in X-Forwarded-For)
+const newFlow = async (personId) => (await api('/flows', { method: 'POST', body: { keyword: 'FREE', personId, author: personId } })).token;
+const post = (token, body, ip) => fetch(`${I}/inbox/f/${token}`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-Forwarded-For': ip }, body });
+const emails = async () => (await api('/subscribers')).subscribers.map((s) => s.email);
+check('Signup form has the hidden box: out of sight, skipped by Tab and screen readers', /aria-hidden="true"[^>]*left:-9999px/.test(form) && /name="cm_extra"[^>]*tabindex="-1"/.test(form));
+const trap = await post(await newFlow('p-bot'), 'email=bot%40example.com&consent=yes&cm_extra=hi', '203.0.113.5');
+check('Hidden box filled in: nothing saved', trap.status === 200 && !(await emails()).includes('bot@example.com'));
+const busy = await newFlow('p-busy');
+const tries = [];
+for (let i = 0; i < 31; i++) tries.push((await post(busy, 'email=nope&consent=yes', '203.0.113.9')).status);
+check('One visitor: 30 tries a minute, then a pause', tries.slice(0, 30).every((s) => s === 400) && tries[30] === 429, tries.join(' '));
+const other = await post(await newFlow('p-real'), 'email=real%40example.com&consent=yes&cm_extra=', '203.0.113.10');
+check('Someone else can still sign up meanwhile', other.status === 200 && (await emails()).includes('real@example.com'));
+const crowd = [];
+for (let i = 0; i < 60; i++) crowd.push((await post(await newFlow(`p-crowd${i}`), `email=c${i}%40example.com&consent=yes`, `198.51.100.${i}`)).status);
+check('A busy minute: 60 different people all get in', crowd.every((s) => s === 200), crowd.join(' '));
+const flood = [];
+for (let i = 0; i < 560; i++) flood.push((await post(busy, 'email=nope', `2001:db8:${i.toString(16)}:1::1`)).status);
+check('A flood from many addresses stops at 600 a minute in total', flood[0] === 400 && flood.at(-1) === 429, `${flood.filter((s) => s === 400).length} let in`);
 const anon = await fetch(`${I}/inbox/api/subscribers.csv`);
 check('The list needs the login (no secret, no cookie: refused)', anon.status === 401);
 
