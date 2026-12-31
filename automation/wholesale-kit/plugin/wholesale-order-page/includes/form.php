@@ -196,12 +196,12 @@ function wop_product_html( array $options, array $sets ) {
 	}
 	$image = $one['image'];
 	$find  = strtolower( implode( ' ', array_merge( array( $one['group_name'], $sku ), array_column( $options, 'name' ), array_column( $options, 'sku' ), array_column( $options, 'barcode' ) ) ) );
-	$data  = array( 'set' => $one['set'], 'mix' => $one['mix'] ? 1 : 0, 'min' => $one['min'], 'addon' => $one['addon'] ? 1 : 0, 'cat' => $one['cat_min']['id'] ?? 0, 'name' => $one['group_name'], 'find' => $find );
+	$data  = array( 'set' => $one['set'], 'mix' => $one['mix'] ? 1 : 0, 'min' => $one['min'], 'addon' => $one['addon'] ? 1 : 0, 'cat' => $one['cat_min']['id'] ?? 0, 'name' => $one['group_name'], 'sub' => $one['sub'], 'find' => $find );
 	$html  = '<li class="wop-product' . ( $one['addon'] ? ' wop-addon' : '' ) . '"';
 	foreach ( $data as $k => $v ) {
 		$html .= ' data-' . $k . '="' . esc_attr( $v ) . '"';
 	}
-	$html .= '><div class="wop-row">' . ( $image ? wp_get_attachment_image( $image, 'thumbnail', false, array( 'alt' => '', 'class' => 'wop-img', 'loading' => 'lazy' ) ) : '<span class="wop-img" aria-hidden="true"></span>' );
+	$html .= '><div class="wop-row">' . ( $image ? wp_get_attachment_image( $image, 'woocommerce_thumbnail', false, array( 'alt' => '', 'class' => 'wop-img', 'loading' => 'lazy', 'sizes' => '96px' ) ) : '<span class="wop-img" aria-hidden="true"></span>' );
 	$text  = esc_html( $one['group_name'] ) . '<small>' . esc_html( ( $one['addon'] ? 'Add-on. ' : '' ) . $price ) . '</small><small>' . esc_html( implode( ' · ', $facts ) ) . '</small>';
 	if ( ! $many ) {
 		$id = key( $options );
@@ -335,10 +335,24 @@ add_shortcode(
 			<?php if ( $s['intro'] ) : ?>
 				<p class="wop-intro"><?php echo nl2br( esc_html( $s['intro'] ) ); ?></p>
 			<?php endif; ?>
-			<h2>Place your order</h2>
 			<?php if ( $errors ) : ?>
 				<div class="wop-errors" role="alert"><?php foreach ( $errors as $e ) : ?><p><?php echo esc_html( $e ); ?></p><?php endforeach; ?></div>
 			<?php endif; ?>
+			<?php
+			$how = 'no' === $atts['how_it_works'] ? array() : wop_how_it_works();
+			if ( $how ) :
+				// The answers shops look for first stay in view. The rest open up.
+				$first = array_filter( $how, function ( $row ) { return in_array( $row[0], array( 'Price', 'Sets', 'Minimum order', 'Lead time', 'Shipping' ), true ); } );
+				$rest  = array_diff_key( $how, $first );
+				$line  = function ( $row ) { return '<li><strong>' . esc_html( $row[0] ) . ':</strong> ' . esc_html( $row[1] ) . '</li>'; };
+				?>
+				<h2>How it works</h2>
+				<ul class="wop-how"><?php echo implode( '', array_map( $line, $first ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></ul>
+				<?php if ( $rest ) : ?>
+					<details class="wop-more"><summary><?php echo esc_html( in_array( 'Sales tax', array_column( $rest, 0 ), true ) ? 'Sales tax and other details' : 'Other details' ); ?></summary><ul class="wop-how"><?php echo implode( '', array_map( $line, $rest ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></ul></details>
+				<?php endif; ?>
+			<?php endif; ?>
+			<h2>Place your order</h2>
 			<form method="post" action="#wholesale-order" enctype="multipart/form-data">
 				<input type="hidden" name="wop_order" value="1">
 				<?php wp_nonce_field( 'wop_order', '_wop_order', false ); ?>
@@ -361,11 +375,35 @@ add_shortcode(
 				}
 				asort( $order );
 				$count = array_sum( array_map( 'count', $groups ) );
+				$subs  = array();
+				foreach ( $items as $item ) {
+					if ( $item['sub'] && ! $item['addon'] && ! isset( $subs[ $item['sub'] ] ) ) {
+						$term = get_term( $item['sub'], 'product_cat' );
+						if ( $term instanceof WP_Term ) {
+							$subs[ $item['sub'] ] = array( 'in' => $item['cat'], 'name' => wp_specialchars_decode( $term->name ) );
+						}
+					}
+				}
 				if ( $count > 8 ) :
 					?>
 					<div class="wop-tools" hidden>
-						<label for="wop-find">Find a product</label>
-						<input id="wop-find" type="search" autocomplete="off" data-find>
+						<div class="wop-look">
+							<p><label for="wop-find">Find a product</label><input id="wop-find" type="search" autocomplete="off" data-find></p>
+							<?php if ( count( $order ) > 1 ) : ?>
+								<p class="wop-pick"><label for="wop-cat">Category</label><select id="wop-cat" data-pick>
+									<option value="|">Everything</option>
+									<?php
+									foreach ( array_keys( $order ) as $cat ) {
+										echo '<option value="' . esc_attr( $cat ) . '|">' . esc_html( $names[ $cat ] ) . '</option>';
+										$in = array_filter( $subs, function ( $x ) use ( $cat ) { return $x['in'] === $cat; } );
+										foreach ( count( $in ) > 1 ? $in : array() as $id => $x ) {
+											echo '<option value="' . esc_attr( $cat . '|' . $id ) . '">' . esc_html( $names[ $cat ] . ': ' . $x['name'] ) . '</option>';
+										}
+									}
+									?>
+								</select></p>
+							<?php endif; ?>
+						</div>
 						<?php if ( count( $order ) > 1 ) : ?>
 							<div class="wop-chips" role="group" aria-label="Categories">
 								<button type="button" class="wop-chip" data-show="" aria-pressed="true">Everything</button>
@@ -373,6 +411,13 @@ add_shortcode(
 									<button type="button" class="wop-chip" data-show="<?php echo esc_attr( $cat ); ?>" aria-pressed="false"><?php echo esc_html( $names[ $cat ] ); ?></button>
 								<?php endforeach; ?>
 							</div>
+							<?php if ( $subs ) : ?>
+								<div class="wop-chips wop-subs" role="group" aria-label="Inside this category" hidden>
+									<?php foreach ( $subs as $id => $s2 ) : ?>
+										<button type="button" class="wop-chip" data-in="<?php echo esc_attr( $s2['in'] ); ?>" data-sub="<?php echo esc_attr( $id ); ?>" aria-pressed="false"><?php echo esc_html( $s2['name'] ); ?></button>
+									<?php endforeach; ?>
+								</div>
+							<?php endif; ?>
 						<?php endif; ?>
 						<p class="wop-found" role="status" data-found></p>
 					</div>
@@ -389,9 +434,11 @@ add_shortcode(
 							}
 							?>
 						</ul>
+						<button type="button" class="wop-chip wop-all" data-all hidden></button>
 					</div>
 				<?php endforeach; ?>
-				<p class="wop-total" aria-live="polite" data-total></p>
+				<p class="wop-kept" data-kept hidden>We kept the order you started. <button type="button" data-clear>Start over</button></p>
+				<div class="wop-total"><span aria-live="polite" data-total></span><button type="button" data-review hidden>Review order</button></div>
 				<?php if ( $s['certificate'] && wc_tax_enabled() ) : ?>
 					<div class="wop-cert">
 						<label for="wop-cert">Resale certificate (optional)</label>
@@ -405,13 +452,6 @@ add_shortcode(
 				<input type="hidden" name="wop_end" value="1">
 				<p><button class="button alt wp-element-button wop-go" type="submit">Check out</button></p>
 			</form>
-			<?php
-			$how = 'no' === $atts['how_it_works'] ? array() : wop_how_it_works();
-			if ( $how ) :
-				?>
-				<h2>How it works</h2>
-				<ul class="wop-how"><?php foreach ( $how as $row ) : ?><li><strong><?php echo esc_html( $row[0] ); ?>:</strong> <?php echo esc_html( $row[1] ); ?></li><?php endforeach; ?></ul>
-			<?php endif; ?>
 		</section>
 		<?php
 		return ob_get_clean();

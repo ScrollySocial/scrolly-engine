@@ -9,7 +9,7 @@
 .wop-list>.wop-product:first-child{border-top:1px solid var(--wop-line)}
 .wop-product::before,.wop-product::marker,.wop-row::before,.wop-row::marker{content:none}
 .wop-row{display:flex;align-items:center;gap:14px;margin:0;padding:0}
-.wop-img{flex:none;width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--wop-soft)}
+.wop-img{flex:none;width:88px;height:88px;object-fit:cover;border-radius:8px;background:var(--wop-soft)}
 .wop .wop-name{flex:1;min-width:0;margin:0;font-weight:600;line-height:1.35}
 .wop-row small,.wop-grid small{display:block;font-size:max(.85em,15px);font-weight:400;margin-top:2px}
 .wop-qty{display:flex;align-items:center;gap:6px}
@@ -17,13 +17,13 @@
 .wop-qty input::-webkit-inner-spin-button,.wop-qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .wop .wop-step{flex:none;width:44px;height:44px;margin:0;padding:0;border:1.5px solid currentColor;border-radius:50%;background:transparent;color:inherit;font:600 22px/1 system-ui,sans-serif;cursor:pointer;box-shadow:none}
 .wop .wop-step:hover,.wop .wop-chip:hover{background:var(--wop-soft)}
-.wop :is(button,input,summary,.wop-scroll):focus-visible{outline:3px solid var(--wop-accent);outline-offset:2px}
+.wop :is(button,input,select,summary,.wop-scroll):focus-visible{outline:3px solid var(--wop-accent);outline-offset:2px}
 .wop-unit{width:34px;font-size:15px}
 .wop-out{font-size:15px}
-.wop-state{margin:6px 0 0 70px;font-size:max(.9em,15px);font-weight:600}
+.wop-state{margin:6px 0 0 102px;font-size:max(.9em,15px);font-weight:600}
 .wop-state:empty{display:none}
 .wop-state.wop-need{color:#b3261e}
-.wop-options{margin:8px 0 0 70px}
+.wop-options{margin:8px 0 0 102px}
 .wop-options summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:none}
 .wop-options summary::-webkit-details-marker{display:none}
 .wop-options summary::before{content:"+";font-size:1.3em;line-height:1}
@@ -35,16 +35,28 @@
 .wop .wop-grid :is(th,td){padding:5px 6px;border:0;text-align:center;font-size:16px;background:transparent;color:inherit}
 .wop .wop-grid th:first-child{text-align:left;padding-left:0;padding-right:12px}
 .wop-grid .wop-qty{justify-content:center}
-.wop-tools{margin:0 0 8px}
+.wop-tools{position:sticky;top:0;z-index:3;margin:0 0 8px;padding:10px 0;background:var(--wop-page,#fff)}
+.admin-bar .wop-tools{top:32px}
+.wop-subs{margin-top:8px}
+.wop .wop-subs .wop-chip{border-style:dashed}
+.wop .wop-all{margin:0 0 8px}
 .wop-tools label{display:block;font-weight:600;margin:0 0 4px}
 .wop .wop-tools input{width:100%;height:48px;margin:0;padding:8px 14px;font:inherit;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:8px}
-.wop-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.wop-look{display:flex;gap:12px}
+.wop .wop-look p{flex:1 1 0;min-width:0;margin:0}
+.wop .wop-tools select{width:100%;height:48px;margin:0;padding:8px 10px;font:inherit;color:inherit;background:var(--wop-page,#fff);border:1.5px solid currentColor;border-radius:8px}
+/* A few categories are buttons. Many categories, or a phone, get the dropdown instead. */
+.wop-chips{display:none;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+@media (min-width:600px){.wop-few .wop-chips{display:flex}.wop-few .wop-pick{display:none}}
 .wop .wop-chip{min-height:44px;margin:0;padding:8px 16px;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;box-shadow:none}
 .wop .wop-chip[aria-pressed=true]{background:#1f1f1f;border-color:#1f1f1f;color:#fff}
 .wop-found{margin:10px 0 0;font-weight:600}
 .wop-found:empty{display:none}
-.wop-total{position:sticky;bottom:10px;z-index:2;margin:20px 0;padding:14px 18px;border-radius:10px;background:#1f1f1f;color:#fff;font-weight:600;line-height:1.4}
-.wop-total:empty{display:none}
+.wop-total{display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;bottom:10px;z-index:2;margin:20px 0;padding:14px 18px;border-radius:10px;background:#1f1f1f;color:#fff;font-weight:600;line-height:1.4}
+.wop .wop-total button{flex:none;min-height:44px;margin:0;padding:8px 18px;border:0;border-radius:999px;background:#fff;color:#1f1f1f;font:inherit;font-weight:700;cursor:pointer;box-shadow:none}
+.wop .wop-total button:focus-visible{outline-color:#fff}
+.wop-kept{margin:16px 0 0}
+.wop .wop-kept button{min-height:44px;padding:4px 8px;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;box-shadow:none}
 .wop[style*="--wop-accent:"] :is(.wop-total,.wop-chip[aria-pressed=true]){background:var(--wop-accent);border-color:var(--wop-accent);color:var(--wop-accent-text,#fff)}
 .wop-cert{margin:0 0 20px}
 .wop-cert>label{font-weight:600}
@@ -56,5 +68,8 @@
 .wop-errors p{margin:4px 0}
 .wop .wop-go{font-size:1.1em;padding:14px 32px;min-height:48px;cursor:pointer}
 .wop[style*="--wop-accent:"] .wop-go{background:var(--wop-accent);border-color:var(--wop-accent);color:var(--wop-accent-text,#fff)}
-.wop-how li{margin:0 0 .5em}
-@media (max-width:480px){.wop-row{flex-wrap:wrap;gap:8px 12px}.wop .wop-name{flex-basis:calc(100% - 70px)}.wop-product>.wop-row .wop-qty{margin-left:68px}.wop-options .wop-row{flex-wrap:nowrap}.wop-options .wop-row .wop-name{flex-basis:auto}.wop-unit{width:auto}.wop-options{margin-left:0}.wop-state{margin-left:68px}}
+.wop-how{margin:0 0 12px;padding-left:1.2em}
+.wop-how li{margin:0 0 .4em}
+.wop-more summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:782px){.admin-bar .wop-tools{top:0}}
+@media (max-width:480px){.wop-img{width:72px;height:72px}.wop-row{flex-wrap:wrap;gap:8px 12px}.wop .wop-name{flex-basis:calc(100% - 90px)}.wop-product>.wop-row .wop-qty{margin-left:84px}.wop-options .wop-row{flex-wrap:nowrap}.wop-options .wop-row .wop-name{flex-basis:auto}.wop-unit{width:auto}.wop-options{margin-left:0}.wop-state{margin-left:84px}.wop-total{font-size:16px;padding:10px 14px}}

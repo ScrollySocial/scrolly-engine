@@ -149,6 +149,7 @@ function wop_work_out( $id ) {
 		'group_name' => wp_strip_all_tags( $main->get_name() ),
 		'options'    => $parent ? $product->get_variation_attributes( false ) : array(),
 		'cat'        => $path ? (int) end( $path ) : 0,
+		'sub'        => count( $path ) > 1 ? (int) $path[ count( $path ) - 2 ] : 0,
 		'image'      => (int) $main->get_image_id(),
 		'code'       => (string) $main->get_sku(),
 		'weighs'     => (bool) $product->get_weight(),
@@ -219,7 +220,7 @@ function wop_items() {
 	// Working this out reads every size and color, so it's kept until a product or a setting changes (an hour at most).
 	// Only the page uses it. The cart always looks up today's price and stock.
 	$s     = wop_settings();
-	$key   = md5( wp_json_encode( $s ) . WC_Cache_Helper::get_transient_version( 'product' ) . WOP_VERSION );
+	$key   = md5( wp_json_encode( $s ) . WC_Cache_Helper::get_transient_version( 'product' ) . WOP_VERSION . filemtime( __FILE__ ) );
 	$saved = get_transient( 'wop_items' );
 	if ( is_array( $saved ) && $key === $saved['key'] ) {
 		$all                         = $saved['items'];
