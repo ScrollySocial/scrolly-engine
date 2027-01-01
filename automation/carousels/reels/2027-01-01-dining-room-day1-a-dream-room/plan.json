@@ -1,0 +1,91 @@
+{
+ "_note": "Day 1 intro, 500 Sales to a Dream Dining Room. Rough cut 1, not approved yet. in/out are final cut points (air already included, so pad is 0). Raw takes are still in Downloads: move to the footage folder before prep-footage.",
+ "pad": {
+  "before": 0,
+  "after": 0
+ },
+ "maxPause": 9,
+ "broll": {
+  "wallpaper": "C:/Users/merce/Downloads/PRKT1685.MP4 from 2.6s, crop 1040:1030:60:760"
+ },
+ "segments": [
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2697.MOV",
+   "in": 21.6,
+   "out": 29.23,
+   "transcript": "audio/Dining_Room__IMG_2697.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2697.MOV",
+   "in": 35.63,
+   "out": 42.12,
+   "transcript": "audio/Dining_Room__IMG_2697.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2697.MOV",
+   "in": 52.87,
+   "out": 79.19,
+   "transcript": "audio/Dining_Room__IMG_2697.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2697.MOV",
+   "in": 98.42,
+   "out": 103.9,
+   "transcript": "audio/Dining_Room__IMG_2697.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2697.MOV",
+   "in": 119.31,
+   "out": 128.77,
+   "transcript": "audio/Dining_Room__IMG_2697.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2697.MOV",
+   "in": 137.53,
+   "out": 146.4,
+   "transcript": "audio/Dining_Room__IMG_2697.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2697.MOV",
+   "in": 152.78,
+   "out": 158.88,
+   "transcript": "audio/Dining_Room__IMG_2697.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2697.MOV",
+   "in": 163.83,
+   "out": 190.42,
+   "transcript": "audio/Dining_Room__IMG_2697.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2697.MOV",
+   "in": 190.62,
+   "out": 190.92,
+   "transcript": "audio/Dining_Room__IMG_2697.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2698.MOV",
+   "in": 3.7,
+   "out": 7.47,
+   "transcript": "audio/Dining_Room__IMG_2698.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2698.MOV",
+   "in": 19.95,
+   "out": 28.15,
+   "transcript": "audio/Dining_Room__IMG_2698.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2698.MOV",
+   "in": 32.03,
+   "out": 37.78,
+   "transcript": "audio/Dining_Room__IMG_2698.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2698.MOV",
+   "in": 53.6,
+   "out": 57.66,
+   "transcript": "audio/Dining_Room__IMG_2698.json"
+  }
+ ]
+}

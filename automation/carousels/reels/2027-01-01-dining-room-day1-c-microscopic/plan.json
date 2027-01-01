@@ -1,0 +1,121 @@
+{
+ "_note": "Day 1 intro, 500 Sales to a Dream Dining Room. Rough cut 1, not approved yet. in/out are final cut points (air already included, so pad is 0). Raw takes are still in Downloads: move to the footage folder before prep-footage.",
+ "pad": {
+  "before": 0,
+  "after": 0
+ },
+ "maxPause": 9,
+ "broll": {
+  "wallpaper": "C:/Users/merce/Downloads/PRKT1685.MP4 from 2.6s, crop 1040:1030:60:760"
+ },
+ "segments": [
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 8.44,
+   "out": 15.54,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 26.12,
+   "out": 30.59,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 30.99,
+   "out": 34.89,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 76.65,
+   "out": 89.17,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 104.53,
+   "out": 111.6,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 114.19,
+   "out": 121.35,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 127.82,
+   "out": 132.86,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 134.79,
+   "out": 140.92,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 147.46,
+   "out": 150.36,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 154.76,
+   "out": 162.06,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 191.52,
+   "out": 196.44,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 213.22,
+   "out": 217.27,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 219.5,
+   "out": 221.15,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 221.63,
+   "out": 223.9,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 225.78,
+   "out": 229.6,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 231.8,
+   "out": 238.64,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 238.85,
+   "out": 246.0,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 246.26,
+   "out": 247.36,
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  }
+ ]
+}
