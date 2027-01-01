@@ -91,7 +91,7 @@
 .wop-can-zoom .wop-zoom{cursor:zoom-in}
 .wop-note{margin:0 0 6px;padding:10px 14px;border-radius:8px;background:var(--wop-soft);font-weight:600}
 /* Photos: products side by side. One with its options open takes the whole row. */
-.wop-photos .wop-cat>.wop-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:16px}
+.wop-photos .wop-cat>.wop-list{display:grid;grid-template-columns:repeat(var(--wop-across,3),minmax(0,1fr));grid-auto-flow:dense;gap:16px}
 .wop-photos .wop-list>.wop-product{display:flex;flex-direction:column;padding:0;border:0}
 .wop-photos .wop-product:not(:has(.wop-options[open]))>.wop-row{flex:1;flex-direction:column;align-items:stretch;gap:8px}
 .wop-photos .wop-product:not(:has(.wop-options[open])) .wop-img{width:100%;height:auto;aspect-ratio:1}

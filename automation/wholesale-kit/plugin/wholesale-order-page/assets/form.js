@@ -79,7 +79,11 @@ document.querySelectorAll('.wop').forEach(function (box) {
 	if (!r.tops || fresh.length < 3 || fresh.length > main.length / 2) fresh = [];
 	function extra(name) { return box.querySelector('[data-extra="' + name + '"]'); }
 	var shown = box.classList.contains('wop-photos') ? 'photos' : 'list';
+	// Photos side by side: three, or more on a page with a wide layout.
+	function across() { return Math.min(6, Math.max(3, Math.floor((box.offsetWidth + 16) / 206))); }
 	function filter() {
+		var wide = across();
+		box.style.setProperty('--wop-across', wide);
 		// The order so far is always a short list, whichever view they browse in.
 		box.classList.toggle('wop-photos', shown === 'photos' && !mine);
 		box.classList.toggle('wop-mine', mine);
@@ -93,14 +97,14 @@ document.querySelectorAll('.wop').forEach(function (box) {
 		else {
 			var used = [];
 			if (browsing) [['best', best], ['new', fresh]].forEach(function (x) {
-				var list = x[1].filter(function (p) { return used.indexOf(p) < 0; }).slice(0, 6);
+				var list = x[1].filter(function (p) { return used.indexOf(p) < 0; }).slice(0, wide > 3 ? wide : 6);
 				if (list.length) parts.push({ el: extra(x[0]), list: list, most: 6, all: x[1].length > list.length ? x[1].length : 0 });
 				used = used.concat(list);
 			});
 			homes.forEach(function (el) {
 				var list = match.filter(function (p) { return p.home === el; });
 				var left = list.filter(function (p) { return used.indexOf(p) < 0; });
-				parts.push({ el: el, list: left, most: !big || mine ? Infinity : browsing ? (box.classList.contains('wop-photos') && box.offsetWidth > 560 ? 3 : 4) : room, all: list.length });
+				parts.push({ el: el, list: left, most: !big || mine ? Infinity : browsing ? (box.classList.contains('wop-photos') && box.offsetWidth > 560 ? wide : 4) : room, all: list.length });
 			});
 		}
 		cats.forEach(function (c) { c.hidden = true; });
@@ -163,6 +167,8 @@ document.querySelectorAll('.wop').forEach(function (box) {
 	function soon() { if (!later) later = setTimeout(pin, 120); }
 	['scroll', 'resize', 'load'].forEach(function (on) { window.addEventListener(on, soon, { passive: true }); });
 	pin();
+	var turned = 0;
+	window.addEventListener('resize', function () { clearTimeout(turned); turned = setTimeout(function () { if (+box.style.getPropertyValue('--wop-across') !== across()) filter(); }, 200); });
 	function edge() { return pins.top; }
 	function top() { var y = (q('[data-mark]') || form).getBoundingClientRect().top - edge() - 8; window.scrollBy(0, y); }
 	function go(cat, inside) { show = cat; sub = inside; mine = false; room = 24; filter(); top(); }

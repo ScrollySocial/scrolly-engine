@@ -803,7 +803,7 @@ span.mce_woocommerce_shortcodes_button::before { font-family: WooCommerce; font-
 #wpadminbar .quicklinks #wp-admin-bar-woocommerce-site-visibility-badge a.ab-item:focus { outline: var(--wp-admin-border-width-focus) solid var(--wp-admin-theme-color-darker-20); }
 #wpadminbar .quicklinks #wp-admin-bar-woocommerce-site-visibility-badge.woocommerce-site-status-badge-live a.ab-item:hover, #wpadminbar .quicklinks #wp-admin-bar-woocommerce-site-visibility-badge.woocommerce-site-status-badge-live a.ab-item:focus { background-color: rgb(184, 230, 191); }
 ._6defc79820e382c6__button { box-sizing: var(--_gcd-button-box-sizing,border-box); font-family: var(--_gcd-button-font-family,inherit); font-size: var(--_gcd-button-font-size,inherit); font-weight: var(--_gcd-button-font-weight,inherit); }
-</style><meta name="robots" content="noindex"><style>/* Only for the sales page demo: hides the rest of WordPress and adds the demo's own bar and boxes. */
+</style><meta name="robots" content="noindex"><style></style><style>/* Only for the sales page demo: hides the rest of WordPress and adds the demo's own bar and boxes. */
 #wpadminbar,#adminmenumain,#wpfooter,#screen-meta,#screen-meta-links,.woocommerce-layout,#woocommerce-embedded-root,.woocommerce-layout__header,#wpbody-content>.notice,.row-actions{display:none!important}
 html.wp-toolbar{padding-top:0!important}
 body.wp-admin #wpcontent,body.wp-admin #wpfooter{margin-left:0!important;padding-left:0!important}
@@ -842,6 +842,8 @@ body.wsd-shop .wop{margin-bottom:60px}
 @media(max-width:782px){.wsd-nav{padding:8px 12px;gap:4px;font-size:15px}.wsd-nav a{padding:0 12px}body.wp-admin #wpbody-content{padding:0 12px 90px!important}.wsd-save{padding:10px 12px}}
 @media(max-width:782px){body.wp-admin .form-table select,body.wp-admin .form-table input[type=text],body.wp-admin .form-table input[type=email],body.wp-admin input[type=file]{max-width:100%;box-sizing:border-box}}
 @media(max-width:782px){#the-list tr.is-expanded td.column-wop,#the-list tr.is-expanded td.column-order_date,#the-list tr.is-expanded td.column-order_status,#the-list tr.is-expanded td.column-order_total{display:block!important;position:relative;width:auto!important;padding:6px 12px 6px 35%!important;text-align:left!important;overflow:visible}#the-list tr.is-expanded td[data-colname]::before{content:attr(data-colname);position:absolute;left:12px;color:#50575e}}
+@media(min-width:783px){body.wsd-shop main .wop,body.wsd-shop main .wp-block-post-title{max-width:1290px!important}}
+@media(max-width:960px){body.wp-admin .wc-orders-list-table .column-origin{display:none}}
 </style></head>
 <body class="wp-admin wp-core-ui js theme-twentytwentyfive wc-wp-version-gte-53 wc-wp-version-gte-55 wc-wp-version-gte-70 woocommerce_page_wholesale-order-page auto-fold admin-bar branch-7-1 version-7-1-5 admin-color-modern locale-en-us svg wp-theme-twentytwentyfive customize-support sticky-menu" data-demo="settings">
 
@@ -864,7 +866,7 @@ body.wsd-shop .wop{margin-bottom:60px}
 		<h1>Wholesale page</h1>
 				<h2>Checklist</h2>
 		<ul id="wop-checklist">
-		<li style="color:#1e6b34;font-size:14px"><strong>✓ OK:</strong> 6 products on the wholesale page.</li><li style="color:#1e6b34;font-size:14px"><strong>✓ OK:</strong> The page is live: soapshop.example/wholesale/</li><li style="color:#1e6b34;font-size:14px"><strong>✓ OK:</strong> Payment is on: Test card.</li><li style="color:#1e6b34;font-size:14px"><strong>✓ OK:</strong> Your shop has a delivery option.</li><li style="color:#1e6b34;font-size:14px"><strong>✓ OK:</strong> Certificates can be uploaded and go to you@soapshop.example.</li>		</ul>
+		<li style="color:#1e6b34;font-size:14px"><strong>✓ OK:</strong> 56 products on the wholesale page.</li><li style="color:#1e6b34;font-size:14px"><strong>✓ OK:</strong> The page is live: soapshop.example/wholesale/</li><li style="color:#1e6b34;font-size:14px"><strong>✓ OK:</strong> Payment is on: Test card.</li><li style="color:#1e6b34;font-size:14px"><strong>✓ OK:</strong> Your shop has a delivery option.</li><li style="color:#1e6b34;font-size:14px"><strong>✓ OK:</strong> Certificates can be uploaded and go to you@soapshop.example.</li>		</ul>
 		<p>
 					<a class="button" href="#">Open my wholesale page</a>
 			<a class="button" href="#">Edit or publish it</a>
@@ -894,7 +896,39 @@ body.wsd-shop .wop{margin-bottom:60px}
 				<thead><tr><th scope="col">Category</th><th scope="col">Wholesale</th><th scope="col">Percent off retail</th><th scope="col">In a set</th><th scope="col">Minimum pieces</th><th scope="col">Mix options</th></tr></thead>
 				<tbody>
 									<tr>
-						<th scope="row">Soap (6)</th>
+						<th scope="row">Bath bombs (8)</th>
+						<td><select name="wop[cats][18][include]" aria-label="Wholesale: Bath bombs"><option value="" selected="selected">Same as my shop</option><option value="yes">Yes</option><option value="no">No</option></select></td>
+						<td><input type="number" min="0" step="any" class="small-text" name="wop[cats][18][discount]" value="" aria-label="Percent off retail: Bath bombs"></td>
+						<td><input type="number" min="0" step="1" class="small-text" name="wop[cats][18][set]" value="12" aria-label="In a set: Bath bombs"></td>
+						<td><input type="number" min="0" step="1" class="small-text" name="wop[cats][18][min]" value="" aria-label="Minimum pieces: Bath bombs"></td>
+						<td><select name="wop[cats][18][mix]" aria-label="Mix options: Bath bombs"><option value="" selected="selected">Same as my shop</option><option value="yes">Yes</option><option value="no">No</option></select></td>
+					</tr>
+									<tr>
+						<th scope="row">Candles (10)</th>
+						<td><select name="wop[cats][17][include]" aria-label="Wholesale: Candles"><option value="" selected="selected">Same as my shop</option><option value="yes">Yes</option><option value="no">No</option></select></td>
+						<td><input type="number" min="0" step="any" class="small-text" name="wop[cats][17][discount]" value="" aria-label="Percent off retail: Candles"></td>
+						<td><input type="number" min="0" step="1" class="small-text" name="wop[cats][17][set]" value="6" aria-label="In a set: Candles"></td>
+						<td><input type="number" min="0" step="1" class="small-text" name="wop[cats][17][min]" value="" aria-label="Minimum pieces: Candles"></td>
+						<td><select name="wop[cats][17][mix]" aria-label="Mix options: Candles"><option value="" selected="selected">Same as my shop</option><option value="yes">Yes</option><option value="no">No</option></select></td>
+					</tr>
+									<tr>
+						<th scope="row">Greeting cards (12)</th>
+						<td><select name="wop[cats][21][include]" aria-label="Wholesale: Greeting cards"><option value="" selected="selected">Same as my shop</option><option value="yes">Yes</option><option value="no">No</option></select></td>
+						<td><input type="number" min="0" step="any" class="small-text" name="wop[cats][21][discount]" value="" aria-label="Percent off retail: Greeting cards"></td>
+						<td><input type="number" min="0" step="1" class="small-text" name="wop[cats][21][set]" value="6" aria-label="In a set: Greeting cards"></td>
+						<td><input type="number" min="0" step="1" class="small-text" name="wop[cats][21][min]" value="12" aria-label="Minimum pieces: Greeting cards"></td>
+						<td><select name="wop[cats][21][mix]" aria-label="Mix options: Greeting cards"><option value="" selected="selected">Same as my shop</option><option value="yes">Yes</option><option value="no">No</option></select></td>
+					</tr>
+									<tr>
+						<th scope="row">Mugs (4)</th>
+						<td><select name="wop[cats][20][include]" aria-label="Wholesale: Mugs"><option value="" selected="selected">Same as my shop</option><option value="yes">Yes</option><option value="no">No</option></select></td>
+						<td><input type="number" min="0" step="any" class="small-text" name="wop[cats][20][discount]" value="" aria-label="Percent off retail: Mugs"></td>
+						<td><input type="number" min="0" step="1" class="small-text" name="wop[cats][20][set]" value="4" aria-label="In a set: Mugs"></td>
+						<td><input type="number" min="0" step="1" class="small-text" name="wop[cats][20][min]" value="" aria-label="Minimum pieces: Mugs"></td>
+						<td><select name="wop[cats][20][mix]" aria-label="Mix options: Mugs"><option value="">Same as my shop</option><option value="yes" selected="selected">Yes</option><option value="no">No</option></select></td>
+					</tr>
+									<tr>
+						<th scope="row">Soap (12)</th>
 						<td><select name="wop[cats][16][include]" aria-label="Wholesale: Soap"><option value="" selected="selected">Same as my shop</option><option value="yes">Yes</option><option value="no">No</option></select></td>
 						<td><input type="number" min="0" step="any" class="small-text" name="wop[cats][16][discount]" value="" aria-label="Percent off retail: Soap"></td>
 						<td><input type="number" min="0" step="1" class="small-text" name="wop[cats][16][set]" value="" aria-label="In a set: Soap"></td>
@@ -902,20 +936,29 @@ body.wsd-shop .wop{margin-bottom:60px}
 						<td><select name="wop[cats][16][mix]" aria-label="Mix options: Soap"><option value="" selected="selected">Same as my shop</option><option value="yes">Yes</option><option value="no">No</option></select></td>
 					</tr>
 									<tr>
-						<th scope="row">Uncategorized (0)</th>
-						<td><select name="wop[cats][15][include]" aria-label="Wholesale: Uncategorized"><option value="" selected="selected">Same as my shop</option><option value="yes">Yes</option><option value="no">No</option></select></td>
-						<td><input type="number" min="0" step="any" class="small-text" name="wop[cats][15][discount]" value="" aria-label="Percent off retail: Uncategorized"></td>
-						<td><input type="number" min="0" step="1" class="small-text" name="wop[cats][15][set]" value="" aria-label="In a set: Uncategorized"></td>
-						<td><input type="number" min="0" step="1" class="small-text" name="wop[cats][15][min]" value="" aria-label="Minimum pieces: Uncategorized"></td>
-						<td><select name="wop[cats][15][mix]" aria-label="Mix options: Uncategorized"><option value="" selected="selected">Same as my shop</option><option value="yes">Yes</option><option value="no">No</option></select></td>
+						<th scope="row">Sugar scrubs (6)</th>
+						<td><select name="wop[cats][19][include]" aria-label="Wholesale: Sugar scrubs"><option value="" selected="selected">Same as my shop</option><option value="yes">Yes</option><option value="no">No</option></select></td>
+						<td><input type="number" min="0" step="any" class="small-text" name="wop[cats][19][discount]" value="" aria-label="Percent off retail: Sugar scrubs"></td>
+						<td><input type="number" min="0" step="1" class="small-text" name="wop[cats][19][set]" value="6" aria-label="In a set: Sugar scrubs"></td>
+						<td><input type="number" min="0" step="1" class="small-text" name="wop[cats][19][min]" value="" aria-label="Minimum pieces: Sugar scrubs"></td>
+						<td><select name="wop[cats][19][mix]" aria-label="Mix options: Sugar scrubs"><option value="" selected="selected">Same as my shop</option><option value="yes">Yes</option><option value="no">No</option></select></td>
 					</tr>
+									<tr>
+						<th scope="row">T-shirts (4)</th>
+						<td><select name="wop[cats][22][include]" aria-label="Wholesale: T-shirts"><option value="" selected="selected">Same as my shop</option><option value="yes">Yes</option><option value="no">No</option></select></td>
+						<td><input type="number" min="0" step="any" class="small-text" name="wop[cats][22][discount]" value="" aria-label="Percent off retail: T-shirts"></td>
+						<td><input type="number" min="0" step="1" class="small-text" name="wop[cats][22][set]" value="6" aria-label="In a set: T-shirts"></td>
+						<td><input type="number" min="0" step="1" class="small-text" name="wop[cats][22][min]" value="" aria-label="Minimum pieces: T-shirts"></td>
+						<td><select name="wop[cats][22][mix]" aria-label="Mix options: T-shirts"><option value="">Same as my shop</option><option value="yes" selected="selected">Yes</option><option value="no">No</option></select></td>
+					</tr>
+									
 								</tbody>
 			</table>
 			<h3>One product</h3>
 			<p>Open the product and use its <strong>Wholesale</strong> tab. What you set there wins over the rules here. <a href="#">Your products list</a> shows what shops pay for each one. To change a few at once, tick them there and pick Edit under Bulk actions.</p>
 			<h3>Orders</h3>
 			<table class="form-table" role="presentation">
-				<tbody><tr><th scope="row"><label for="wop-min_sets">Minimum sets in an order</label></th><td><input id="wop-min_sets" name="wop[min_sets]" type="number" value="1" class="small-text" min="1"></td></tr><tr><th scope="row"><label for="wop-min_total">Minimum order total</label></th><td><input id="wop-min_total" name="wop[min_total]" type="number" value="150" class="small-text" min="0" step="any"><p class="description">Before shipping. 0 means no minimum total.</p></td></tr><tr><th scope="row"><label for="wop-max_sets">Most sets of one product</label></th><td><input id="wop-max_sets" name="wop[max_sets]" type="number" value="50" class="small-text" min="1"></td></tr><tr><th scope="row"><label for="wop-piece">One of them is called a</label></th><td><input id="wop-piece" name="wop[piece]" type="text" value="bar" class="regular-text"><p class="description">candle, bar, card, print</p></td></tr><tr><th scope="row"><label for="wop-pieces">More than one are called</label></th><td><input id="wop-pieces" name="wop[pieces]" type="text" value="bars" class="regular-text"><p class="description">candles, bars, cards, prints</p></td></tr><tr><th scope="row"><label for="wop-made_to_order">Stock</label></th><td><select id="wop-made_to_order" name="wop[made_to_order]"><option value="0">Shops can only order what I have in stock</option><option value="1" selected="selected">I make wholesale to order, so my stock count doesn't limit it</option></select></td></tr><tr><th scope="row"><label for="wop-keep_back">Keep back for my regular shop</label></th><td><input id="wop-keep_back" name="wop[keep_back]" type="number" value="0" class="small-text" min="0"><p class="description">Of each product with a stock count. Shops can't order the last ones. Not used when you make to order.</p></td></tr><tr><th scope="row"><label for="wop-accounts">Accounts</label></th><td><select id="wop-accounts" name="wop[accounts]"><option value="optional" selected="selected">Shops can order without one, or make one at checkout</option><option value="required">Shops need one. They make it at checkout</option></select></td></tr><tr><th scope="row"><label for="wop-lead_time">Lead time</label></th><td><input id="wop-lead_time" name="wop[lead_time]" type="text" value="2 to 3 weeks" class="regular-text"><p class="description">For example: 3 to 4 weeks</p></td></tr><tr><th scope="row"><label for="wop-shipping">Shipping</label></th><td><select id="wop-shipping" name="wop[shipping]"><option value="store">Use my shop's normal shipping options</option><option value="sets" selected="selected">Charge a price per set</option></select></td></tr><tr><th scope="row"><label for="wop-ship_base">Price per set: base for the box</label></th><td><input id="wop-ship_base" name="wop[ship_base]" type="number" value="13" class="small-text" min="0" step="any"></td></tr><tr><th scope="row"><label for="wop-ship_per_set">Price per set: plus this for every set</label></th><td><input id="wop-ship_per_set" name="wop[ship_per_set]" type="number" value="5" class="small-text" min="0" step="any"></td></tr><tr><th scope="row"><label for="wop-certificate">Resale certificates</label></th><td><select id="wop-certificate" name="wop[certificate]"><option value="1" selected="selected">Let shops add one, and take off sales tax</option><option value="0">Don't offer it</option></select></td></tr><tr><th scope="row"><label for="wop-certificate_keep">Ask shops for their certificate</label></th><td><select id="wop-certificate_keep" name="wop[certificate_keep]"><option value="0">With every order</option><option value="12" selected="selected">Once a year, if they have an account</option><option value="24">Every 2 years, if they have an account</option><option value="36">Every 3 years, if they have an account</option></select></td></tr><tr><th scope="row"><label for="wop-certificate_email">Send certificates to</label></th><td><input id="wop-certificate_email" name="wop[certificate_email]" type="email" value="" class="regular-text"><p class="description">Empty means you@soapshop.example</p></td></tr><tr><th scope="row"><label for="wop-barcodes">Barcodes on your packaging</label></th><td><select id="wop-barcodes" name="wop[barcodes]"><option value="" selected="selected">Don't mention it</option><option value="yes">Yes</option><option value="no">No</option></select></td></tr><tr><th scope="row"><label for="wop-view">How products show first</label></th><td><select id="wop-view" name="wop[view]"><option value="photos" selected="selected">Photos side by side</option><option value="list">A quick list with small photos</option></select></td></tr><tr><th scope="row"><label for="wop-highlights">Bestsellers and New</label></th><td><select id="wop-highlights" name="wop[highlights]"><option value="1" selected="selected">Show them first when there are more than 30 products</option><option value="0">Don't show them</option></select></td></tr><tr><th scope="row"><label for="wop-accent">Button color</label></th><td><input id="wop-accent" name="wop[accent]" type="text" value="" class="regular-text"><p class="description">Like #1a2b3c. Empty uses your theme's button.</p></td></tr><tr><th scope="row"><label for="wop-accent_text">Button text color</label></th><td><input id="wop-accent_text" name="wop[accent_text]" type="text" value="" class="regular-text"><p class="description">Like #ffffff</p></td></tr>				<tr><th scope="row"><label for="wop-intro">Text above the form</label></th><td><textarea id="wop-intro" name="wop[intro]" rows="3" class="large-text"></textarea></td></tr>
+				<tbody><tr><th scope="row"><label for="wop-min_sets">Minimum sets in an order</label></th><td><input id="wop-min_sets" name="wop[min_sets]" type="number" value="1" class="small-text" min="1"></td></tr><tr><th scope="row"><label for="wop-min_total">Minimum order total</label></th><td><input id="wop-min_total" name="wop[min_total]" type="number" value="150" class="small-text" min="0" step="any"><p class="description">Before shipping. 0 means no minimum total.</p></td></tr><tr><th scope="row"><label for="wop-max_sets">Most sets of one product</label></th><td><input id="wop-max_sets" name="wop[max_sets]" type="number" value="50" class="small-text" min="1"></td></tr><tr><th scope="row"><label for="wop-piece">One of them is called a</label></th><td><input id="wop-piece" name="wop[piece]" type="text" value="piece" class="regular-text"><p class="description">candle, bar, card, print</p></td></tr><tr><th scope="row"><label for="wop-pieces">More than one are called</label></th><td><input id="wop-pieces" name="wop[pieces]" type="text" value="pieces" class="regular-text"><p class="description">candles, bars, cards, prints</p></td></tr><tr><th scope="row"><label for="wop-made_to_order">Stock</label></th><td><select id="wop-made_to_order" name="wop[made_to_order]"><option value="0">Shops can only order what I have in stock</option><option value="1" selected="selected">I make wholesale to order, so my stock count doesn't limit it</option></select></td></tr><tr><th scope="row"><label for="wop-keep_back">Keep back for my regular shop</label></th><td><input id="wop-keep_back" name="wop[keep_back]" type="number" value="0" class="small-text" min="0"><p class="description">Of each product with a stock count. Shops can't order the last ones. Not used when you make to order.</p></td></tr><tr><th scope="row"><label for="wop-accounts">Accounts</label></th><td><select id="wop-accounts" name="wop[accounts]"><option value="optional" selected="selected">Shops can order without one, or make one at checkout</option><option value="required">Shops need one. They make it at checkout</option></select></td></tr><tr><th scope="row"><label for="wop-lead_time">Lead time</label></th><td><input id="wop-lead_time" name="wop[lead_time]" type="text" value="2 to 3 weeks" class="regular-text"><p class="description">For example: 3 to 4 weeks</p></td></tr><tr><th scope="row"><label for="wop-shipping">Shipping</label></th><td><select id="wop-shipping" name="wop[shipping]"><option value="store">Use my shop's normal shipping options</option><option value="sets" selected="selected">Charge a price per set</option></select></td></tr><tr><th scope="row"><label for="wop-ship_base">Price per set: base for the box</label></th><td><input id="wop-ship_base" name="wop[ship_base]" type="number" value="13" class="small-text" min="0" step="any"></td></tr><tr><th scope="row"><label for="wop-ship_per_set">Price per set: plus this for every set</label></th><td><input id="wop-ship_per_set" name="wop[ship_per_set]" type="number" value="5" class="small-text" min="0" step="any"></td></tr><tr><th scope="row"><label for="wop-certificate">Resale certificates</label></th><td><select id="wop-certificate" name="wop[certificate]"><option value="1" selected="selected">Let shops add one, and take off sales tax</option><option value="0">Don't offer it</option></select></td></tr><tr><th scope="row"><label for="wop-certificate_keep">Ask shops for their certificate</label></th><td><select id="wop-certificate_keep" name="wop[certificate_keep]"><option value="0">With every order</option><option value="12" selected="selected">Once a year, if they have an account</option><option value="24">Every 2 years, if they have an account</option><option value="36">Every 3 years, if they have an account</option></select></td></tr><tr><th scope="row"><label for="wop-certificate_email">Send certificates to</label></th><td><input id="wop-certificate_email" name="wop[certificate_email]" type="email" value="" class="regular-text"><p class="description">Empty means you@soapshop.example</p></td></tr><tr><th scope="row"><label for="wop-barcodes">Barcodes on your packaging</label></th><td><select id="wop-barcodes" name="wop[barcodes]"><option value="" selected="selected">Don't mention it</option><option value="yes">Yes</option><option value="no">No</option></select></td></tr><tr><th scope="row"><label for="wop-view">How products show first</label></th><td><select id="wop-view" name="wop[view]"><option value="photos" selected="selected">Photos side by side</option><option value="list">A quick list with small photos</option></select></td></tr><tr><th scope="row"><label for="wop-highlights">Bestsellers and New</label></th><td><select id="wop-highlights" name="wop[highlights]"><option value="1" selected="selected">Show them first when there are more than 30 products</option><option value="0">Don't show them</option></select></td></tr><tr><th scope="row"><label for="wop-accent">Button color</label></th><td><input id="wop-accent" name="wop[accent]" type="text" value="" class="regular-text"><p class="description">Like #1a2b3c. Empty uses your theme's button.</p></td></tr><tr><th scope="row"><label for="wop-accent_text">Button text color</label></th><td><input id="wop-accent_text" name="wop[accent_text]" type="text" value="" class="regular-text"><p class="description">Like #ffffff</p></td></tr>				<tr><th scope="row"><label for="wop-intro">Text above the form</label></th><td><textarea id="wop-intro" name="wop[intro]" rows="3" class="large-text"></textarea></td></tr>
 				<tr><th scope="row"><label for="wop-notes">Extra lines for "How it works"</label></th><td><textarea id="wop-notes" name="wop[notes]" rows="4" class="large-text"></textarea><p class="description">One per line, title first. For example: Damaged in the mail: send a photo within 7 days and we'll replace it.</p></td></tr>
 			</tbody></table>
 			<p><button class="button button-primary">Save</button></p>
@@ -1042,37 +1085,43 @@ body.wsd-shop .wop{margin-bottom:60px}
 
 
 
-<script>/* The sales page demo. Two sides, one made-up shop: rules and orders are kept in this browser only, and nothing is sent anywhere.
+<script>window.wsdShop={"cats":{"16":{"name":"Soap","include":"","discount":"","set":"","min":"","mix":""},"17":{"name":"Candles","include":"","discount":"","set":"6","min":"","mix":""},"18":{"name":"Bath bombs","include":"","discount":"","set":"12","min":"","mix":""},"19":{"name":"Sugar scrubs","include":"","discount":"","set":"6","min":"","mix":""},"20":{"name":"Mugs","include":"","discount":"","set":"4","min":"","mix":"yes"},"21":{"name":"Greeting cards","include":"","discount":"","set":"6","min":"12","mix":""},"22":{"name":"T-shirts","include":"","discount":"","set":"6","min":"","mix":"yes"}},"star":16};
+/* The sales page demo. Two sides, one made-up shop: rules and orders are kept in this browser only, and nothing is sent anywhere.
    The minimum messages are word for word what includes/rules.php says. */
 (function () {
+	var SHOP = window.wsdShop; // categories and their rules, put in by build.mjs from the real settings screen
 	var page = document.body.dataset.demo, mem = {};
-	function get(k, d) { try { return JSON.parse(localStorage.getItem('wsd-' + k)) || d; } catch (e) { return mem[k] || d; } }
-	function put(k, v) { mem[k] = v; try { localStorage.setItem('wsd-' + k, JSON.stringify(v)); } catch (e) {} }
+	function get(k, d) { try { return JSON.parse(localStorage.getItem('wsd2-' + k)) || d; } catch (e) { return mem[k] || d; } }
+	function put(k, v) { mem[k] = v; try { localStorage.setItem('wsd2-' + k, JSON.stringify(v)); } catch (e) {} }
 	if (window.parent !== window) document.documentElement.classList.add('wsd-in');
-	var R = Object.assign({ set: 12, off: 50, minSets: 1, minTotal: 150, one: { price: '', set: '', min: 24 } }, get('rules', {}));
+	var R = Object.assign({ set: 12, off: 50, minSets: 1, minTotal: 150, mix: false, cats: JSON.parse(JSON.stringify(SHOP.cats)), one: { price: '', set: '', min: 24 } }, get('rules', {}));
 	var usd = function (n) { return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
 	var short = function (n) { return usd(n).replace('.00', ''); };
 	var one = function (s, el) { return (el || document).querySelector(s); }, all = function (s, el) { return [].slice.call((el || document).querySelectorAll(s)); };
 	function el(tag, text, cls) { var x = document.createElement(tag); if (text) x.textContent = text; if (cls) x.className = cls; return x; }
-	var RETAIL = 9, STAR = 'Crimson Cinnamon';
-	function rule(name) {
-		var own = name === STAR ? R.one : {}, price = RETAIL * (100 - R.off) / 100, typed = String(own.price || '').trim();
-		if (/^\d+(\.\d+)?%$/.test(typed)) price = RETAIL * (100 - parseFloat(typed)) / 100; else if (/^\$?\d+(\.\d+)?$/.test(typed)) price = parseFloat(typed.replace('$', ''));
-		return { price: Math.round(price * 100) / 100, set: Math.max(1, parseInt(own.set, 10) || R.set), min: Math.max(0, parseInt(own.min, 10) || 0) };
+	var STAR = 'Crimson Cinnamon';
+	// The same order the plugin uses: the product's own rule, then its category's, then the shop's.
+	function rule(name, retail, cat) {
+		var own = name === STAR ? R.one : {}, c = R.cats[cat] || {}, off = c.discount === '' || c.discount === undefined ? R.off : +c.discount, price = retail * (100 - off) / 100, typed = String(own.price || '').trim();
+		if (/^\d+(\.\d+)?%$/.test(typed)) price = retail * (100 - parseFloat(typed)) / 100; else if (/^\$?\d+(\.\d+)?$/.test(typed)) price = parseFloat(typed.replace('$', ''));
+		return { price: Math.round(price * 100) / 100, set: Math.max(1, parseInt(own.set, 10) || parseInt(c.set, 10) || R.set), min: Math.max(0, parseInt(own.min, 10) || 0), mix: c.mix ? c.mix === 'yes' : R.mix };
 	}
+	function picture(name) { return 'img/' + name.split(' - ')[0].toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.webp'; }
+	// Sets are counted by product, so the colors of one mug fill a set together.
+	function groups(lines) { var g = {}; lines.forEach(function (l) { var k = l.name.split(' - ')[0]; g[k] = g[k] || { name: k, set: l.set, mix: l.mix, min: l.min || 0, qty: 0 }; g[k].qty += l.qty; }); return Object.keys(g).map(function (k) { return g[k]; }); }
 	function swap(side) { if (window.parent !== window) window.parent.postMessage('wsd-' + side, '*'); else location.href = side === 'shop' ? 'shop.html' : 'orders.html'; }
 	var toastAt;
 	function toast(t) { var x = one('.wsd-toast') || document.body.appendChild(el('div', '', 'wsd-toast')); x.setAttribute('role', 'status'); x.textContent = t; clearTimeout(toastAt); toastAt = setTimeout(function () { x.remove(); }, 2600); }
 	function box(title) { var d = el('dialog', '', 'wsd'), h = el('h2', title); d.setAttribute('aria-label', title); d.appendChild(h); document.body.appendChild(d); d.addEventListener('close', function () { d.remove(); }); return d; }
 	function go(d, list) { var p = el('div', '', 'go'); list.forEach(function (b) { var x = el('button', b[0], b[2] || ''); x.type = 'button'; x.addEventListener('click', b[1]); p.appendChild(x); }); d.appendChild(p); }
 	function sums(o) { var t = el('table'); [['Products', o.items], ['Shipping', o.ship], [o.cert ? 'Sales tax (certificate added)' : 'Sales tax (8% in this demo)', o.tax], ['Total', o.total]].forEach(function (r) { var tr = el('tr'); tr.appendChild(el('td', r[0])); tr.appendChild(el('td', usd(r[1]))); t.appendChild(tr); }); return t; }
-	function total(o) { o.items = o.lines.reduce(function (s, l) { return s + l.qty * l.price; }, 0); if (o.ship === undefined) o.ship = 13 + 5 * o.lines.reduce(function (s, l) { return s + l.qty / l.set; }, 0); o.tax = o.cert || o.retail ? 0 : Math.round(o.items * 8) / 100; o.total = o.items + o.ship + o.tax; return o; }
-	var L = function (name, sets) { return { name: name, qty: sets * 12, price: 4.5, set: 12 }; };
+	function total(o) { o.items = o.lines.reduce(function (s, l) { return s + l.qty * l.price; }, 0); if (o.ship === undefined) o.ship = 13 + 5 * groups(o.lines).reduce(function (s, g) { return s + Math.ceil(g.qty / g.set); }, 0); o.tax = o.cert || o.retail ? 0 : Math.round(o.items * 8) / 100; o.total = o.items + o.ship + o.tax; return o; }
+	var L = function (name, qty, price, set, mix) { return { name: name, qty: qty, price: price || 4.5, set: set || 12, mix: !!mix }; };
 	var SEED = [
 		{ id: 100, who: 'Ann Moss', when: '2 hours ago', retail: true, ship: 10.1, lines: [{ name: 'Unscented', qty: 2, price: 9, set: 1 }] },
-		{ id: 99, who: 'Pat Ellis', biz: 'Juniper & Co', po: 'J-88', cert: true, when: '1 day ago', lines: [L('Unscented', 1), L(STAR, 2), L('Amber Glow', 1), L('Indigo Tide', 1)] },
-		{ id: 98, who: 'Chris Lowe', biz: 'The Blue Door Inn', po: '', cert: false, when: '2 days ago', lines: [L(STAR, 2), L('Amber Glow', 2)] },
-		{ id: 97, who: 'Dana Reed', biz: 'Maple Street Gifts', po: '1042', cert: true, when: '3 days ago', lines: [L('Unscented', 2), L('Amber Glow', 1), L('Sunshine Splash', 1)] }
+		{ id: 99, who: 'Pat Ellis', biz: 'Juniper & Co', po: 'J-88', cert: true, when: '1 day ago', lines: [L(STAR, 24), L('Fireside - 8 oz', 12, 12, 6), L('Everyday Mug - Navy', 5, 9, 4, true), L('Everyday Mug - Sage', 3, 9, 4, true), L('Happy Birthday', 12, 2.5, 6)] },
+		{ id: 98, who: 'Chris Lowe', biz: 'The Blue Door Inn', po: '', cert: false, when: '2 days ago', lines: [L('Brown Sugar Vanilla', 6, 8, 6), L('Coffee Bean', 12, 8, 6), L('Lavender Fields', 24, 3)] },
+		{ id: 97, who: 'Dana Reed', biz: 'Maple Street Gifts', po: '1042', cert: true, when: '3 days ago', lines: [L('Shop Small Tee - S, Cream', 2, 14, 6, true), L('Shop Small Tee - M, Cream', 2, 14, 6, true), L('Shop Small Tee - L, Navy', 2, 14, 6, true), L('Vanilla Bean - 4 oz', 12, 7, 6), L('Thank You', 12, 2.5, 6)] }
 	].map(total);
 	var orders = function () { return get('orders', []).concat(SEED); };
 
@@ -1081,24 +1130,38 @@ body.wsd-shop .wop{margin-bottom:60px}
 		document.body.classList.add('wsd-shop');
 		var wop = one('.wop'), form = one('form', wop), rules = JSON.parse(wop.dataset.rules), cert = one('#wop-cert'), added = false;
 		rules.minSets = R.minSets; rules.minTotal = R.minTotal; wop.dataset.rules = JSON.stringify(rules); wop.dataset.look = '';
-		window.fetch = function () { return Promise.reject(new Error('demo')); };
+		var ABOUT = { Soap: 'Cold process soap, cut by hand. About 4.5 oz a bar.', Candles: 'Soy wax and a cotton wick, in a ceramic jar.', 'Bath bombs': 'Fizzes for about three minutes.', 'Sugar scrubs': 'Cane sugar and sweet almond oil. 8 oz jar.', Mugs: 'Stoneware. Dishwasher safe.', 'Greeting cards': 'Blank inside, with a kraft envelope.', 'T-shirts': 'Soft cotton, printed by hand.' };
+		// The bigger look asks the website for a description. Here it's answered on the spot.
+		window.fetch = function (u) { var li = one('.wop-product[data-group="' + String(u).split('id=').pop() + '"]'), pic = picture(li.dataset.name); return Promise.resolve({ json: function () { return { success: true, data: { photos: [{ big: pic, small: pic, alt: li.dataset.name }], text: '<p>' + ABOUT[SHOP.cats[li.dataset.home].name] + ' A made-up product.</p>' } }; } }); };
+		var span = function (a) { var lo = Math.min.apply(null, a), hi = Math.max.apply(null, a); return usd(lo) + (hi > lo ? ' to ' + usd(hi) : ''); };
+		Object.keys(R.cats).forEach(function (id) { if (R.cats[id].include !== 'no') return; all('.wop-cat[data-cat="' + id + '"],[data-show="' + id + '"],[data-pick] option[value^="' + id + '|"]').forEach(function (x) { x.remove(); }); });
+		rules.catMins = Object.keys(R.cats).filter(function (id) { return R.cats[id].min > 0 && one('.wop-cat[data-cat="' + id + '"]'); }).map(function (id) { return { id: +id, name: SHOP.cats[id].name, min: +R.cats[id].min }; }); wop.dataset.rules = JSON.stringify(rules);
+		var prices = [], sizes = [], mixes = false;
 		all('.wop-product').forEach(function (li) {
-			var r = rule(li.dataset.name), s = all('.wop-name small', li), item = s[1].textContent.match(/Item \S+/)[0];
-			li.dataset.set = r.set; li.dataset.min = r.min; li.dataset.low = r.price; one('.wop-qty input', li).dataset.price = r.price;
-			s[0].textContent = r.set > 1 ? 'Set of ' + r.set + ' for ' + usd(r.set * r.price) + ' (' + usd(r.price) + ' each)' : usd(r.price) + ' each';
-			s[1].textContent = 'Suggested retail ' + usd(RETAIL) + (r.min > 1 ? ' · Minimum ' + r.min : '') + ' · ' + item;
+			var cat = li.closest('.wop-cat').dataset.cat, boxes = all('.wop-qty input', li), many = !!one('details', li), retail = boxes.map(function (i) { return i.dataset.price * 2; }), r = rule(li.dataset.name, retail[0], cat), mix = many && r.mix, s = all('.wop-row:first-child>.wop-name>small', li), item = s[1].textContent.match(/Item \S+/)[0];
+			var cost = boxes.map(function (i, n) { var p = rule(li.dataset.name, retail[n], cat).price, small = (i.closest('td') || i.closest('.wop-row')).querySelector('small'); i.dataset.price = p; if (many && small) small.textContent = i.closest('td') ? usd(p) : usd(p) + ' each'; i.max = mix ? 50 * r.set : 50; return p; });
+			li.dataset.home = cat; li.dataset.set = r.set; li.dataset.min = r.min; li.dataset.mix = mix ? 1 : 0; li.dataset.low = Math.min.apply(null, cost); li.dataset.cat = R.cats[cat] && R.cats[cat].min > 0 ? cat : 0;
+			s[0].textContent = r.set > 1 ? (mix ? 'Mixed set of ' : 'Set of ') + r.set + ' for ' + span(cost.map(function (p) { return p * r.set; })) + ' (' + span(cost) + ' each)' : span(cost) + ' each';
+			s[1].textContent = 'Suggested retail ' + span(retail) + (r.min > 1 ? ' · Minimum ' + r.min : '') + ' · ' + item;
+			if (many) { one('.wop-hint', li).textContent = mix || r.set === 1 ? 'Type how many pieces you want of each.' : 'Type how many sets of ' + r.set + ' you want of each.'; }
+			all('.wop-unit', li).forEach(function (u) { u.textContent = r.set > 1 && !mix ? 'sets' : ''; });
+			prices = prices.concat(cost); sizes.push(r.set); mixes = mixes || mix;
 		});
+		var same = sizes.every(function (x) { return x === sizes[0]; });
 		all('.wop-how li').forEach(function (li) {
-			var b = one('strong', li), k = b.textContent, say = { 'Price:': usd(rule('').price) + ' a bar. Retail is ' + usd(RETAIL) + '.', 'Sets:': 'each set is ' + R.set + ' of the same bar.', 'Minimum order:': R.minSets + (R.minSets === 1 ? ' set' : ' sets') + ' (' + R.minSets * R.set + ' bars)' + (R.minTotal > 0 ? ', and at least ' + usd(R.minTotal) + ' before shipping' : '') + '. You can mix and match.' }[k];
+			var b = one('strong', li), say = { 'Price:': 'from ' + usd(Math.min.apply(null, prices)) + ' to ' + usd(Math.max.apply(null, prices)) + ' each, shown next to each product.', 'Sets:': same && !mixes ? 'each set is ' + sizes[0] + ' of the same piece.' : 'the number in a set is shown next to each product' + (mixes ? ', and whether you can mix the options.' : '.'), 'Minimum order:': R.minSets + (R.minSets === 1 ? ' set' : ' sets') + (R.minTotal > 0 ? ', and at least ' + usd(R.minTotal) + ' before shipping' : '') + '. You can mix and match.' + rules.catMins.map(function (c) { return ' If you order from ' + c.name + ', pick at least ' + c.min + ' pieces.'; }).join('') }[b.textContent];
 			if (say) { li.textContent = ' ' + say; li.insertBefore(b, li.firstChild); }
 		});
+		if (window.parent !== window) window.addEventListener('load', function () { var x = one('[data-find]'); if (x && !window.scrollY) window.scrollTo(0, x.getBoundingClientRect().top - 16); });
 		var tag = el('span', '', 'wsd-file'); cert.after(tag);
 		// Nobody's own file is ever picked: the button adds a pretend one.
 		cert.addEventListener('click', function (e) { e.preventDefault(); added = !added; tag.textContent = added ? 'example-certificate.pdf added' : ''; });
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();
-			var lines = [], bad = [], sets = 0, sum = 0;
-			all('.wop-product').forEach(function (li) { var r = rule(li.dataset.name), n = Math.max(0, parseInt(one('.wop-qty input', li).value, 10) || 0), q = n * r.set; if (!n) return; lines.push({ name: li.dataset.name, qty: q, price: r.price, set: r.set }); sets += n; sum += q * r.price; if (q < r.min) bad.push('The minimum for ' + li.dataset.name + ' is ' + r.min + '. You picked ' + q + '.'); });
+			var lines = [], bad = [], sets = 0, sum = 0, inCat = {};
+			all('.wop-product').forEach(function (li) { var d = li.dataset, set = +d.set, mix = d.mix === '1'; all('.wop-qty input', li).forEach(function (i) { var n = Math.max(0, parseInt(i.value, 10) || 0), q = mix ? n : n * set; if (!n) return; lines.push({ name: one('details', li) ? i.getAttribute('aria-label').replace(/^How many (sets of )?/, '') : d.name, qty: q, price: +i.dataset.price, set: set, mix: mix, min: +d.min }); sum += q * i.dataset.price; inCat[d.cat] = (inCat[d.cat] || 0) + q; }); });
+			groups(lines).forEach(function (g) { sets += Math.floor(g.qty / g.set); if (g.mix && g.qty % g.set) bad.push(g.name + ' comes in sets of ' + g.set + ', and you can mix the options. You picked ' + g.qty + ', so please add ' + (g.set - g.qty % g.set) + ' more.'); if (g.qty < g.min) bad.push('The minimum for ' + g.name + ' is ' + g.min + '. You picked ' + g.qty + '.'); });
+			rules.catMins.forEach(function (c) { if (inCat[c.id] && inCat[c.id] < c.min) bad.push('The minimum for ' + c.name + ' is ' + c.min + '. You picked ' + inCat[c.id] + '.'); });
 			if (sets < R.minSets) bad.push('The wholesale minimum is ' + R.minSets + (R.minSets === 1 ? ' set' : ' sets') + '. Please add ' + (R.minSets - sets) + ' more.');
 			if (R.minTotal > 0 && Math.round(sum * 100) / 100 < R.minTotal) bad.push('The wholesale minimum is ' + usd(R.minTotal) + ' before shipping. Your order is ' + usd(sum) + '.');
 			var old = one('.wop-errors'); if (old) old.remove();
@@ -1110,7 +1173,7 @@ body.wsd-shop .wop{margin-bottom:60px}
 			var d = box('Your normal checkout'); d.appendChild(el('p', 'On your website, shops pay here the same way your other customers do.')); d.appendChild(sums(o));
 			go(d, [['Place the demo order', function () {
 				put('orders', [o].concat(get('orders', [])).slice(0, 5)); d.close();
-				all('.wop-qty input').forEach(function (i) { i.disabled = false; i.value = 0; }); one('.wop-qty input').dispatchEvent(new Event('input', { bubbles: true })); added = false; tag.textContent = '';
+				all('.wop-qty input').forEach(function (i) { i.disabled = false; }); one('[data-clear]').click(); added = false; tag.textContent = '';
 				var t = box('Order placed'); t.appendChild(el('p', 'Nothing was charged. Now see it the way the shop owner does.')); go(t, [['See the back end', function () { t.close(); swap('owner'); }], ['Order again', function () { t.close(); window.scrollTo(0, 0); }, 'two']]); t.showModal();
 			}], ['Back', function () { d.close(); }, 'two']]); d.showModal();
 		});
@@ -1147,8 +1210,8 @@ body.wsd-shop .wop{margin-bottom:60px}
 		all('form').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); draw(); }); });
 	}
 	if (page === 'order') {
-		var o = orders().filter(function (x) { return String(x.id) === at; })[0] || SEED[3], rows = one('#order_line_items'), items = all('tr.item', rows), shots = JSON.parse(one('#wsd-shots').textContent), line = items[0].cloneNode(true);
-		rows.textContent = ''; o.lines.forEach(function (l) { var tr = line.cloneNode(true); one('.thumb img', tr).src = shots[l.name]; one('.wc-order-item-name', tr).textContent = l.name; var k = one('.wc-order-item-sku', tr); if (k) k.remove(); var m = one('.name .view', tr); if (m) { if (o.retail) m.remove(); else { all('tr', m).slice(1).forEach(function (x) { x.remove(); }); one('td', m).textContent = l.set > 1 ? 'sets of ' + l.set : 'yes'; } }
+		var o = orders().filter(function (x) { return String(x.id) === at; })[0] || SEED[3], rows = one('#order_line_items'), items = all('tr.item', rows), line = items[0].cloneNode(true);
+		rows.textContent = ''; o.lines.forEach(function (l) { var tr = line.cloneNode(true); one('.thumb img', tr).src = picture(l.name); one('.wc-order-item-name', tr).textContent = l.name; var k = one('.wc-order-item-sku', tr); if (k) k.remove(); var m = one('.name .view', tr); if (m) { if (o.retail) m.remove(); else { all('tr', m).slice(1).forEach(function (x) { x.remove(); }); one('td', m).textContent = l.set > 1 ? (l.mix ? 'mixed sets of ' : 'sets of ') + l.set : 'yes'; } }
 			one('.item_cost .view', tr).textContent = usd(l.price); one('.quantity .view', tr).textContent = '× ' + l.qty; one('.line_cost .view', tr).textContent = usd(l.qty * l.price); var tx = one('.line_tax', tr); if (tx) tx.textContent = o.tax ? usd(Math.round(l.qty * l.price * 8) / 100) : '–'; rows.appendChild(tr); });
 		var ship = one('#order_shipping_line_items'); all('.line_cost .view', ship).forEach(function (x) { x.textContent = usd(o.ship); }); all('.line_tax', ship).forEach(function (x) { x.textContent = '–'; });
 		var sum = { 'Items Subtotal:': o.items, 'Shipping:': o.ship, 'Sales tax:': o.tax, 'Order Total:': o.total, 'Paid:': o.total };
@@ -1165,16 +1228,18 @@ body.wsd-shop .wop{margin-bottom:60px}
 		}
 	}
 	if (page === 'settings') {
-		one('#wop-discount').value = R.off; one('#wop-set_size').value = R.set; one('#wop-min_sets').value = R.minSets; one('#wop-min_total').value = R.minTotal;
-		save = function () { R.off = Math.min(99, num('#wop-discount', 50)); R.set = Math.max(1, Math.floor(num('#wop-set_size', 12))); R.minSets = Math.max(1, Math.floor(num('#wop-min_sets', 1))); R.minTotal = num('#wop-min_total', 0); put('rules', R); };
+		one('#wop-discount').value = R.off; one('#wop-set_size').value = R.set; one('#wop-min_sets').value = R.minSets; one('#wop-min_total').value = R.minTotal; one('#wop-mix').value = R.mix ? '1' : '0';
+		var cell = function (id, k) { return one('[name="wop[cats][' + id + '][' + k + ']"]'); }, KEYS = ['include', 'discount', 'set', 'min', 'mix'];
+		Object.keys(R.cats).forEach(function (id) { KEYS.forEach(function (k) { cell(id, k).value = R.cats[id][k] || ''; }); });
+		save = function () { R.off = Math.min(99, num('#wop-discount', 50)); R.set = Math.max(1, Math.floor(num('#wop-set_size', 12))); R.minSets = Math.max(1, Math.floor(num('#wop-min_sets', 1))); R.minTotal = num('#wop-min_total', 0); R.mix = one('#wop-mix').value === '1'; Object.keys(R.cats).forEach(function (id) { KEYS.forEach(function (k) { R.cats[id][k] = cell(id, k).value; }); }); put('rules', R); };
 		saved('Save'); var hits = at === 'certificates' ? ['certificate', 'certificate_keep', 'certificate_email'] : ['min_sets', 'min_total'], first;
 		hits.forEach(function (k) { var tr = one('#wop-' + k).closest('tr'); tr.classList.add('wsd-hit'); first = first || tr; });
 		show(first);
 	}
 	if (page === 'product') {
 		var f = { price: one('#_wop_price'), set: one('#_wop_set'), min: one('#_wop_min') }, now = one('#wsd-now');
-		var tell = function () { var r = rule(STAR); now.textContent = usd(r.price) + ' each' + (r.set > 1 ? ', sets of ' + r.set : '') + (r.min > 1 ? ', minimum ' + r.min : ''); };
-		f.price.value = R.one.price; f.set.value = R.one.set; f.min.value = R.one.min; f.price.placeholder = R.off + '% off retail'; f.set.placeholder = R.set; tell(); f.min.closest('p').classList.add('wsd-hit');
+		var tell = function () { var r = rule(STAR, 9, SHOP.star); now.textContent = usd(r.price) + ' each' + (r.set > 1 ? ', sets of ' + r.set : '') + (r.min > 1 ? ', minimum ' + r.min : ''); };
+		f.price.value = R.one.price; f.set.value = R.one.set; f.min.value = R.one.min; var mine = R.cats[SHOP.star]; f.price.placeholder = (mine.discount || R.off) + '% off retail'; f.set.placeholder = mine.set || R.set; tell(); f.min.closest('p').classList.add('wsd-hit');
 		save = function () { R.one = { price: f.price.value, set: f.set.value, min: f.min.value }; put('rules', R); tell(); }; saved('Update'); show(f.price.closest('p'));
 	}
 	all('form').forEach(function (x) { x.addEventListener('submit', function (e) { e.preventDefault(); }); });

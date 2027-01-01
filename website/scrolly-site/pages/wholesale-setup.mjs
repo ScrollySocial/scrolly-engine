@@ -13,7 +13,10 @@
 // The demos are the plugin's real screens, captured from a practice shop (automation/wholesale-kit/demo: capture.mjs, then build.mjs), in
 //   website/scrolly-site/demo-wholesale/. They keep their state in the visitor's browser and send nothing. WordPress won't host .html files, so
 //   before publishing put that folder on the demo server (like demo.scrollyseo.com) and set DEMO to its address.
-// Savings: Wholesale for WooCommerce, $129 a year, woocommerce.com/products/wholesale-for-woocommerce, read 2027-01-01.
+// Other plugins, first year, all read 2027-01-01 on their own pages; recheck before publishing:
+//   Wholesale Suite bundle $299, renews at full price, struck $598 (wholesalesuiteplugin.com/bundle); B2BKing 1 site $199, struck $299.50, renews at full
+//   price (kingsplugins.com); Barn2 Wholesale Pro 1 site $199 (barn2.com, a sale banner was up); B2B for WooCommerce $179 and Wholesale for WooCommerce $129
+//   (woocommerce.com). Wholesale Suite and B2BKing also have free versions without an order form or minimums, so never say "no free option".
 // Certificates: plugin includes/certificates.php (encrypted on upload, emailed once the order is paid, then deleted or kept 1 to 3 years).
 // Mercedes's real page (linked) is her own earlier version, not this kit.
 // Hero: assets/ws-box.webp, her own soap photos in a CC0 box photo (OneDrive/Scrolly Media/stock/objects/credits.json).
@@ -50,17 +53,18 @@ const hero = `
 </div>`;
 
 const MINS = [
-  ['Each product', 'Set product minimum', 'Like 24 Crimson Cinnamon bars.'],
+  ['Each product', 'Set product minimum', 'Like 24 of one soap.'],
   ['The whole order', 'Set order minimum', 'Like $150, or 3 sets.'],
 ];
-const SAVE = [['faire', 'Faire', '15% of every order, plus $10 for each new shop'], ['plug', 'Wholesale for WooCommerce', 'A plugin that costs $129 a year'], ['mine', 'This kit', '$29, one time']];
+// [id, name, first-year price, after the price]. Faire's price follows the slider.
+const SAVE = [['faire', 'Faire', 800, 'a year'], ['suite', 'Wholesale Suite', 299, 'a year'], ['king', 'B2BKing', 199, 'a year'], ['barn', 'Wholesale Pro', 199, 'a year'], ['b2b', 'B2B for WooCommerce', 179, 'a year'], ['plug', 'Wholesale for WooCommerce', 129, 'a year'], ['mine', 'This kit', 29, 'once']];
 const LIVES = [
-  ['box', 'The plugin', 'On your WordPress site. You upload it like any other plugin.'],
-  ['form', 'Resale certificates', 'Encrypted when a shop adds one, emailed to you once the order is paid, then deleted from your site.'],
-  ['again', 'Repeat shops', 'You can keep an encrypted copy for 1 to 3 years, so shops with an account don’t send it every time.'],
-  ['list', 'Orders', 'In WooCommerce with the rest of your orders, marked wholesale.'],
-  ['card', 'Payments', 'Through the checkout you already use.'],
-  ['tag', 'Prices and minimums', 'In your WordPress settings. Change them any time.'],
+  ['The plugin', 'On your WordPress site. You upload it like any other plugin.'],
+  ['Resale certificates', 'Encrypted when a shop adds one, emailed to you once the order is paid, then deleted from your site.'],
+  ['Repeat shops', 'You can keep an encrypted copy for 1 to 3 years, so shops with an account don’t send it every time.'],
+  ['Orders', 'In WooCommerce with the rest of your orders, marked wholesale.'],
+  ['Payments', 'Through the checkout you already use.'],
+  ['Prices and minimums', 'In your WordPress settings. Change them any time.'],
 ];
 const demo = `
 <div class="ws-demo">
@@ -98,6 +102,7 @@ const FAQS = [
   ['Will it work with my theme?', 'It’s tested with Astra, Kadence, Storefront and Twenty Twenty-Five, and it’s made to fit others. The page is a draft first, so you can look before shops do.'],
   ['How many products can it handle?', 'It’s tested with 1,200.'],
   ['What happens if I remove the plugin?', 'Your orders and products stay. The wholesale page stops working.'],
+  ['Do I need one of the bigger plugins instead?', 'If you want price levels for different kinds of customers, or quotes, yes. This one does one job: a wholesale order page with your prices and minimums.'],
   ['Do shops need an account?', 'Your choice. They can order as a guest, or you can require an account.'],
   ['Does it find shops for me?', 'No. It gives them a place to order. The kit includes emails to send to shops you’d love to be in.'],
   ['How do updates work?', 'New versions show up in WordPress with an update button.'],
@@ -159,16 +164,23 @@ html body .s3 .ws-art{position:relative;width:min(100%,calc((100vh - 190px)*1.02
 .s3 .ws-save input{display:block;width:100%;height:44px;margin:4px 0 8px;accent-color:#2f7fd6;cursor:pointer}
 .s3 .ws-save .keep{margin-top:16px;padding:16px 20px;border-radius:14px;background:#8fd14f;font-weight:700}
 .s3 .ws-save .keep b{display:block;font:400 clamp(2.2rem,3.6vw,3.2rem)/1.1 var(--s3-serif)}
-.s3 .ws-bars{display:grid;gap:20px}
-.s3 .ws-bars>div>div{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
-.s3 .ws-bars b{font-weight:700}
-.s3 .ws-bars strong{font:400 1.8rem/1.1 var(--s3-serif)}
-.s3 .ws-bars i{display:block;height:22px;margin:6px 0;border-radius:11px;background:var(--s3-mist);overflow:hidden}
-.s3 .ws-bars i::before{content:"";display:block;width:var(--w);min-width:8px;height:100%;border-radius:11px;background:var(--s3-navy)}
+.s3 .ws-bars{display:grid;gap:14px}
+.s3 .ws-bars>div{display:grid;grid-template-columns:minmax(0,13.5em) minmax(60px,1fr) 7.6em;align-items:center;gap:16px}
+.s3 .ws-bars b{font-weight:700;line-height:1.25}
+.s3 .ws-bars i{display:block;height:20px;border-radius:10px;background:var(--s3-mist);overflow:hidden}
+.s3 .ws-bars i::before{content:"";display:block;width:var(--w);min-width:8px;height:100%;border-radius:10px;background:var(--s3-navy)}
 .s3 .ws-bars .mine i::before{background:#8fd14f}
-.s3 .ws-bars span{font-size:var(--s3-fs-label)}
+.s3 .ws-bars .mine{margin:4px -14px -6px;padding:8px 14px;border-radius:12px;background:#dff0cb}
+.s3 .ws-bars .mine i{background:#fff}
+.s3 .ws-bars span{white-space:nowrap;font-size:var(--s3-fs-label)}
+.s3 .ws-bars strong{font:400 1.5rem/1.1 var(--s3-serif)}
 .s3 .ws-note{margin:16px auto 0;max-width:68em;text-align:center}
-.s3 .ws-does.six{grid-template-columns:repeat(3,1fr)}
+.s3 .ws-where{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(20px,5vw,90px);align-items:start}
+.s3 .ws-where dl{margin:0}
+.s3 .ws-where dl>div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 24px;padding:15px 0;border-top:1px solid #c5cbd9}
+.s3 .ws-where dl>div:last-child{border-bottom:1px solid #c5cbd9}
+.s3 .ws-where dt{font-weight:700}
+.s3 .ws-where dd{margin:0}
 .s3 .ws-does{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.5vw,22px);margin:clamp(24px,2.6vw,40px) 0 0;padding:0;list-style:none}
 .s3 .ws-does li{padding:20px 22px;border-radius:18px;background:#fff}
 .s3 .ws-claude{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,72px);align-items:center}
@@ -189,8 +201,8 @@ html body .s3 .ws-art{position:relative;width:min(100%,calc((100vh - 190px)*1.02
 .s3 .ws-end .s3-lede{margin:16px auto 26px}
 .s3 .ws-plain+.ws-plain{padding-top:0}
 @media(max-width:900px){
- .s3 :is(.ws-hero .s3-wrap,.ws-mins,.ws-save,.ws-claude,.ws-box,.ws-faq .s3-faq){grid-template-columns:minmax(0,1fr)}
- .s3 :is(.ws-flow,.ws-does,.ws-does.six){grid-template-columns:1fr 1fr;row-gap:28px}
+ .s3 :is(.ws-hero .s3-wrap,.ws-mins,.ws-save,.ws-where,.ws-claude,.ws-box,.ws-faq .s3-faq){grid-template-columns:minmax(0,1fr)}
+ .s3 :is(.ws-flow,.ws-does){grid-template-columns:1fr 1fr;row-gap:28px}
  .s3 .ws-does{row-gap:12px}
  .s3 .ws-art{width:min(100%,440px)}
  .s3 .ws-flow::before{display:none}
@@ -199,6 +211,11 @@ html body .s3 .ws-art{position:relative;width:min(100%,calc((100vh - 190px)*1.02
 @media(max-width:700px){
  .s3 .ws-sides{width:100%}.s3 .ws-sides button{flex:1;padding:0 10px}
  .s3 .ws-win iframe{height:600px}
+}
+@media(max-width:560px){
+ .s3 .ws-bars>div{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+ .s3 .ws-bars i{grid-row:2;grid-column:1/-1;height:14px}
+ .s3 .ws-where dl>div{grid-template-columns:1fr}
 }
 @media(max-width:460px){
  .s3 .ws-does li{padding:16px 14px}
@@ -215,8 +232,9 @@ full.href='${DEMO}'+(s==='shop'?'shop':'orders')+'.html'}
 all('.ws-sides button').forEach(function(b){b.addEventListener('click',function(){side(b.getAttribute('data-go'),true)})});
 window.addEventListener('message',function(e){var mine=all('iframe').some(function(f){return f.contentWindow===e.source});if(!mine)return;if(e.data==='wsd-shop')side('shop',true);if(e.data==='wsd-owner')side('owner',true)});
 var r=document.getElementById('ws-sales'),usd=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
-function save(){var v=Number(r.value),faire=v*.15+50,put={faire:faire,plug:129,mine:29},top=Math.max(faire,129);document.getElementById('ws-sold').textContent=usd(v);document.getElementById('ws-kept').textContent=usd(faire-29);
-Object.keys(put).forEach(function(k){var x=document.querySelector('.ws-bars .'+k);x.querySelector('strong').textContent=usd(put[k]);x.querySelector('i').style.setProperty('--w',put[k]/top*100+'%')})}
+var PAY=${JSON.stringify(Object.fromEntries(SAVE.map((x) => [x[0], x[2]])))};
+function save(){var v=Number(r.value);PAY.faire=v*.15+50;var top=Math.max.apply(null,Object.keys(PAY).map(function(k){return PAY[k]}));document.getElementById('ws-sold').textContent=usd(v);document.getElementById('ws-kept').textContent=usd(PAY.faire-PAY.mine);
+Object.keys(PAY).forEach(function(k){var x=document.querySelector('.ws-bars .'+k);x.querySelector('strong').textContent=usd(PAY[k]);x.querySelector('i').style.setProperty('--w',PAY[k]/top*100+'%')})}
 r.addEventListener('input',save);save()})();`;
 
 export function build() {
@@ -235,9 +253,9 @@ export function build() {
  <div class="ws-save">
   <div><label for="ws-sales">Your wholesale sales in a year <output id="ws-sold" for="ws-sales">$5,000</output></label><input id="ws-sales" type="range" min="1000" max="20000" step="500" value="5000">
    <div class="keep" aria-live="polite">You save<b id="ws-kept">$771</b>in your first year, compared with Faire</div></div>
-  <div class="ws-bars">${SAVE.map(([k, n, d]) => `<div class="${k}"><div><b>${n}</b><strong></strong></div><i></i><span>${d}</span></div>`).join('')}</div>
+  <div class="ws-bars">${SAVE.map(([k, n, p, d]) => `<div class="${k}"><b>${n}</b><i style="--w:${p / 8}%"></i><span><strong>$${p}</strong> ${d}</span></div>`).join('')}</div>
  </div>
- <p class="s3-fine ws-note">First-year cost with 5 new shops. Faire’s rate for North American brands, January 2027. Shops you bring to Faire yourself are 0%. Card fees not included.</p>
+ <p class="s3-fine ws-note">First-year prices, January 2027. Some plugins cost more after that. Faire: 15% plus $10 for each of 5 new shops, or 0% for shops you bring yourself. Card fees not included.</p>
 </div></section>
 <section class="s3-sec ws-plain" id="demo"><div class="s3-wrap">
  <h2 class="s3-h2">Try both sides</h2>
@@ -252,9 +270,9 @@ export function build() {
  <h2 class="s3-h2">No invoices. No back and forth.</h2>
  <ol class="ws-flow">${steps(FLOW)}</ol>
 </div></section>
-<section class="s3-sec"><div class="s3-wrap ws-mid">
+<section class="s3-sec"><div class="s3-wrap ws-where">
  <h2 class="s3-h2">It’s a plugin on your own website</h2>
- <ul class="ws-does six">${steps(LIVES)}</ul>
+ <dl>${LIVES.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
 </div></section>
 <section class="s3-sec ws-plain"><div class="s3-wrap ws-mid">
  <h2 class="s3-h2">Made for your shop, not just mine</h2>

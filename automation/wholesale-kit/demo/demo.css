@@ -37,3 +37,5 @@ body.wsd-shop .wop{margin-bottom:60px}
 @media(max-width:782px){.wsd-nav{padding:8px 12px;gap:4px;font-size:15px}.wsd-nav a{padding:0 12px}body.wp-admin #wpbody-content{padding:0 12px 90px!important}.wsd-save{padding:10px 12px}}
 @media(max-width:782px){body.wp-admin .form-table select,body.wp-admin .form-table input[type=text],body.wp-admin .form-table input[type=email],body.wp-admin input[type=file]{max-width:100%;box-sizing:border-box}}
 @media(max-width:782px){#the-list tr.is-expanded td.column-wop,#the-list tr.is-expanded td.column-order_date,#the-list tr.is-expanded td.column-order_status,#the-list tr.is-expanded td.column-order_total{display:block!important;position:relative;width:auto!important;padding:6px 12px 6px 35%!important;text-align:left!important;overflow:visible}#the-list tr.is-expanded td[data-colname]::before{content:attr(data-colname);position:absolute;left:12px;color:#50575e}}
+@media(min-width:783px){body.wsd-shop main .wop,body.wsd-shop main .wp-block-post-title{max-width:1290px!important}}
+@media(max-width:960px){body.wp-admin .wc-orders-list-table .column-origin{display:none}}
