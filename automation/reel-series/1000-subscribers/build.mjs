@@ -1,11 +1,12 @@
 // "1,000 email subscribers in 30 days": Day 1 short Reels, her clips + words on screen, silent (she adds the sound).
 //   node build.mjs still <id>    one frame per line of text, side by side (<out>/.work/<id>/still.jpg)
 //   node build.mjs render <id>   <exports>/2027-01-01-1000-subscribers/<id>.mp4
-import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { mkdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { P, tool, launch } from '../../reel-hf/lib/settings.mjs';
+import { googleImport, siteFonts } from '../../../website/scrolly-site/site-fonts.mjs'; // The Ambition Department's fonts
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const HOME = process.env.USERPROFILE;
@@ -16,21 +17,21 @@ const FILL = `scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H
 // line: [class, top px, font px, html, appears at, leaves at]. Text stays in her safe box (x 66-1014, y 270-1245).
 const REELS = {
   '06-can-i-get-1000': {
-    look: { fill: '#fff8e7', line: '#14264a', pop: '#ffd23f' },
+    look: { fill: '#f7f3ec', line: '#0a1930', pop: '#4da3ff' },
     segs: [{ f: path.join(P.footage, 'broll/couch-writing-01.mp4'), from: 4.2, s: 3.4, vf: FILL, plain: true },
       { f: path.join(P.footage, 'broll/couch-lookup-smile-01.mp4'), from: 0.1, s: 2.8, vf: FILL, plain: true }],
     lines: [['t', 812, 104, 'Can I get', 0, 3.4], ['n', 905, 236, '1,000', 0, 3.4], ['t', 1133, 82, 'email subscribers', 0, 3.4],
       ['n', 830, 190, 'in 30 days', 3.4, 9], ['t', 1000, 116, 'with no ads?', 3.4, 9], ['h', 1135, 100, "today's day one", 4.3, 9]],
   },
   '07-by-january-30': {
-    look: { fill: '#fff8e7', line: '#14264a', pop: '#ffd23f' },
+    look: { fill: '#f7f3ec', line: '#0a1930', pop: '#4da3ff' },
     segs: [{ f: path.join(DL, 'IMG_2695.MOV'), from: 2.7, s: 2.7, hdr: true, plain: true, vf: `scale=1242:2208:force_original_aspect_ratio=increase,crop=${W}:${H}:(iw-ow)/2:ih-oh` },
-      { f: path.join(P.footage, 'broll/wall-coffee-sip-01.mp4'), from: 1.9, s: 4.4, vf: FILL }],
-    lines: [['t', 845, 100, 'I need', 0, 2.7], ['n', 950, 168, '1,000 people', 0, 2.7], ['t', 1118, 96, 'on my email list', 0, 2.7],
-      ['t', 850, 108, 'by January 30', 2.7, 9], ['n', 965, 158, "and I'm at 0", 3.5, 9], ['h', 1140, 84, 'follow to see if I make it', 4.6, 9]],
+{ f: path.join(DL, 'IMG_2696.MOV'), from: 24.5, s: 4.4, hdr: true, plain: true, vf: FILL }],
+    lines: [['t', 950, 92, 'I need', 0, 2.7], ['n', 1035, 150, '1,000 people', 0, 2.7], ['t', 1172, 72, 'on my email list', 0, 2.7],
+      ['t', 945, 96, 'by January 30', 2.7, 9], ['n', 1035, 146, "and I'm at 0", 3.5, 9], ['h', 1182, 74, 'follow to see if I make it', 4.6, 9]],
   },
   '08-secret-product': {
-    look: { fill: '#fff8e7', line: '#5b0f1c', pop: '#ffd23f' },
+    look: { fill: '#f7f3ec', line: '#0a1930', pop: '#4da3ff' },
     segs: [{ f: path.join(SOAP, 'Red (Crimson Cinnamon), orange and purple - cutting loaves, cutting bars - IMG_0072.MP4'), from: 84.2, s: 4.6, vf: FILL },
       { f: path.join(SOAP, 'Red (Crimson Cinnamon), orange and purple - cutting loaves, cutting bars - IMG_0072.MP4'), from: 92.4, s: 3.2, vf: FILL }],
     lines: [['t', 800, 104, 'I have a', 0, 2.1], ['n', 905, 136, 'secret product', 0, 2.1], ['t', 1070, 84, "and I can't make it", 0.7, 2.1],
@@ -38,18 +39,18 @@ const REELS = {
       ['t', 285, 116, 'I have 30 days', 4.6, 9], ['h', 420, 110, 'wish me luck', 5.2, 9]],
   },
   '09-zero-orders': {
-    look: { fill: '#fff8e7', line: '#14264a', pop: '#ffd23f' },
+    look: { fill: '#f7f3ec', line: '#0a1930', pop: '#4da3ff' },
     segs: [[2.0, 1.3], [7.6, 1.3], [17.8, 1.3], [26.0, 1.4], [29.9, 1.3]].map(([from, s]) => ({ f: path.join(HOME, 'iCloudPhotos/Photos/IMG_0074.MOV'), from, s, hdr: true, vf: FILL })),
     lines: [['t', 290, 88, 'I sent free soap', 0, 2.6], ['t', 388, 88, 'to over 50 people', 0, 2.6], ['n', 500, 150, '0 orders', 1.3, 2.6],
       ['t', 290, 84, "now I'm trying to get", 2.6, 9], ['n', 370, 214, '1,000', 2.6, 9], ['t', 590, 86, 'subscribers for free', 2.6, 9], ['h', 700, 88, 'follow to see what works', 4.6, 9]],
   },
   // her own test of SPLASH, recorded 2026-12-17; the personal signup link is cropped out
   '10-the-tool': {
-    look: { fill: '#fff8e7', line: '#14264a', pop: '#ffd23f' },
-    segs: [[63.9, 3.2, 1.5, 850], [80.4, 3.0, 1.5, 700], [84.6, 1.6, 1, 700], [87.7, 1.1, 1, 720], [102.2, 2.6, 1, 400]].map(([from, s, sp, y]) => ({ f: path.join(DL, 'OUQB7092.MP4'), from, s: +(s / sp).toFixed(2), take: s, sp, vf: `crop=1284:1821:0:${y},scale=860:1220,pad=${W}:${H}:110:700`, plain: true })),
+    look: { fill: '#0a1930', line: '#f7f3ec', pop: '#4da3ff', popLine: '#0a1930' },
+    segs: [[63.9, 3.2, 1.5, 850], [80.4, 3.0, 1.5, 700], [84.6, 1.6, 1, 700], [88.55, 1.1, 1, 800], [102.2, 2.6, 1, 400]].map(([from, s, sp, y]) => ({ f: path.join(DL, 'OUQB7092.MP4'), from, s: +(s / sp).toFixed(2), take: s, sp, vf: `crop=1284:1821:0:${y},scale=860:1220,pad=${W}:${H}:110:700`, plain: true })),
     lines: [['f', 0, 10, '', 0, 99], ['t', 285, 92, "I'm trying to get", 0, 3.4], ['n', 372, 190, '1,000', 0, 3.4], ['t', 568, 80, 'email subscribers', 0, 3.4],
       ['n', 285, 150, 'in 30 days', 3.4, 6.83], ['t', 455, 82, 'and this is the tool', 3.4, 6.83], ['t', 548, 82, "I'm using", 3.4, 6.83],
-      ['n', 340, 122, 'comment CHATTY', 6.83, 99], ['h', 490, 110, 'if you want it', 6.83, 99]],
+      ['n', 340, 122, 'comment <b>CHATTY</b>', 6.83, 99], ['h', 490, 110, 'if you want it', 6.83, 99]],
   },
 };
 const [, , mode, id] = process.argv, r = REELS[id];
@@ -60,22 +61,24 @@ const total = r.segs.reduce((a, s) => a + s.s, 0);
 const ff = (a) => execFileSync(tool('ffmpeg'), ['-v', 'error', '-y', ...a], { stdio: ['ignore', 'inherit', 'inherit'] });
 const SDR = 'zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,';
 const WARM = "curves=master='0/0.02 0.3/0.36 0.6/0.68 1/1',vibrance=intensity=0.1"; // brighter, her pick for indoor clips
-const b64 = (f) => readFileSync(f).toString('base64');
 const b = await launch(process.env.HOOK_BROWSER ? { executablePath: process.env.HOOK_BROWSER } : {}), page = await b.newPage();
 await page.setViewport({ width: W, height: H });
 const { fill, line, pop } = r.look;
 for (const [i, [c, top, size, html]] of r.lines.entries()) {
   // each line is drawn twice: thick outline behind, solid colour in front (she couldn't read polka dots, 2027-01-01)
   if (c === 'f') { // phone frame: sky ground with a rounded window for the recording
-    await page.setContent(`<style>html,body{margin:0;background:transparent;overflow:hidden}div{position:absolute;box-sizing:border-box;left:98px;top:688px;width:884px;height:1400px;border:14px solid #14264a;border-radius:72px;box-shadow:0 0 0 2000px #cfe6fb}</style><div></div>`);
+    await page.setContent(`<style>html,body{margin:0;background:transparent;overflow:hidden}div{position:absolute;box-sizing:border-box;left:98px;top:688px;width:884px;height:1400px;border:14px solid #0a1930;border-radius:72px;box-shadow:0 0 0 2000px #f7f3ec}</style><div></div>`);
     await page.screenshot({ path: path.join(TMP, `${i}.png`), omitBackground: true }); continue;
   }
-  await page.setContent(`<style>@font-face{font-family:Snig;src:url(data:font/ttf;base64,${b64(path.join(HERE, 'fonts/Sniglet-ExtraBold.ttf'))})}
-   @font-face{font-family:Hand;src:url(data:font/woff2;base64,${b64(path.join(HERE, '../../reel-hf/lib/assets/fonts/covered-by-your-grace.woff2'))})}
-   html,body{margin:0;background:transparent}div{position:absolute;left:0;width:${W}px;top:${top}px;text-align:center;white-space:nowrap;letter-spacing:${c === 'h' ? 0 : 0.035}em;font:${size}px/1.05 ${c === 'h' ? 'Hand' : 'Snig'};${c === 'h' ? 'text-transform:uppercase;' : ''}}
-   .o{color:${line};-webkit-text-stroke:${{ n: Math.min(34, Math.round(size * 0.16)), t: 22, h: 15 }[c]}px ${line};stroke-linejoin:round}
-   .i span{color:transparent;background:${c === 'n' ? pop : fill};-webkit-background-clip:text;background-clip:text}</style>
-   <div class=o><span>${html}</span></div><div class=i><span>${html}</span></div>`);
+  const edge = c === 'n' ? r.look.popLine || line : line;
+  await page.setContent(`<style>${googleImport}${siteFonts.split('\n')[0]}
+   html,body{margin:0;background:transparent}div{position:absolute;left:0;width:${W}px;top:${top}px;text-align:center;white-space:nowrap;letter-spacing:.01em;font:${c === 'h' ? `700 ${Math.round(size * 0.68)}px/1.25 Quicksand` : `${size}px/1.05 'Site Digits','Berkshire Swash'`}}
+   .o{color:${edge};-webkit-text-stroke:${{ n: 24, t: 18, h: 14 }[c]}px ${edge};stroke-linejoin:round}
+   b{font:700 .9em/1 Quicksand} /* swash capitals are hard to read */
+   .i{color:${c === 'n' ? pop : fill}}</style>
+   <div class=o><span>${html}</span></div><div class=i><span>${html}</span></div>`, { waitUntil: 'load', timeout: 15000 });
+  const missing = await page.evaluate(async () => (await Promise.all([['700 60px Quicksand', 'a'], ["60px 'Berkshire Swash'", 'a'], ["60px 'Site Digits'", '1']].map(([f, t]) => document.fonts.load(f, t)))).some((x) => !x.length));
+  if (missing) throw new Error('fonts did not load, check the internet connection');
   await page.evaluate(async (max) => { await document.fonts.ready; // shrink a line that is too wide for the safe box
     const wide = document.querySelector('.i span').getBoundingClientRect().width;
     if (wide > max) for (const d of document.querySelectorAll('div')) d.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(d).fontSize) * max / wide)}px`; }, 920);
