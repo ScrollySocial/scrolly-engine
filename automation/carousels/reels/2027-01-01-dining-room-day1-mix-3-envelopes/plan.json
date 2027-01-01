@@ -1,0 +1,101 @@
+{
+ "_note": "Day 1 best-of mix (best line from any take, Mercedes's idea 2027-01-01). Preview 1, not approved yet. in/out are final cut points. zoom (4K source crop): w = full, m = 1662:2954:250:886, c = 1350:2400:450:1300; after the reveal never wide, because the Day 1 card is back on the wall. Wallpaper clip sits lower right over the empty chair during the reveal.",
+ "pad": {
+  "before": 0,
+  "after": 0
+ },
+ "maxPause": 9,
+ "segments": [
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2701.MOV",
+   "in": 4.77,
+   "out": 12.27,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2701.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2701.MOV",
+   "in": 20.52,
+   "out": 25.853,
+   "zoom": "m",
+   "transcript": "audio/Dining_Room__IMG_2701.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2701.MOV",
+   "in": 32.55,
+   "out": 34.883,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2701.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2701.MOV",
+   "in": 61.55,
+   "out": 70.15,
+   "zoom": "c",
+   "transcript": "audio/Dining_Room__IMG_2701.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2701.MOV",
+   "in": 72.72,
+   "out": 78.22,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2701.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2701.MOV",
+   "in": 94.52,
+   "out": 100.42,
+   "zoom": "m",
+   "transcript": "audio/Dining_Room__IMG_2701.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2699.MOV",
+   "in": 297.57,
+   "out": 303.103,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2699.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2697.MOV",
+   "in": 181.68,
+   "out": 183.847,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2697.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2699.MOV",
+   "in": 326.27,
+   "out": 332.37,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2699.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2699.MOV",
+   "in": 362.94,
+   "out": 370.44,
+   "zoom": "c",
+   "transcript": "audio/Dining_Room__IMG_2699.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2699.MOV",
+   "in": 444.82,
+   "out": 451.22,
+   "zoom": "m",
+   "transcript": "audio/Dining_Room__IMG_2699.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2701.MOV",
+   "in": 204.21,
+   "out": 210.443,
+   "zoom": "c",
+   "transcript": "audio/Dining_Room__IMG_2701.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2701.MOV",
+   "in": 233.07,
+   "out": 234.637,
+   "zoom": "m",
+   "transcript": "audio/Dining_Room__IMG_2701.json"
+  }
+ ]
+}
