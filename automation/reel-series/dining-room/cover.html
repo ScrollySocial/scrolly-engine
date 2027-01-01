@@ -4,7 +4,10 @@
 .w span{display:block}.y{color:#ffe27a}</style><body><script>
 const o=new URLSearchParams(location.search).get('o')||'a';const fit=(s,t,c,max)=>`<span class="${c}" data-m="${max}">${t}</span>`;
 const L={a:{bg:'cover_bg.png',her:[0,275,1080],top:262,l:[['Day 1','',330],['500 sales','y',820],['to a dream','',720],['dining room','',800]]},
-b:{bg:'cover_teal.png',her:[0,250,1080],top:280,l:[['500 sales','y',860],['to a dream','',860],['dining room','',900]]}}[o];
+b:{bg:'cover_teal.png',her:[0,250,1080],top:280,l:[['500 sales','y',860],['to a dream','',860],['dining room','',900]]},
+// no makeover mentioned (her parents can't know yet)
+s7:{bg:'cover_bg.png',her:[0,275,1080],top:262,l:[['500 sales','y',860],['in 30 days with a','',780],['microscopic','',860],['following','',640]]},
+s9:{bg:'cover_bg.png',her:[0,275,1080],top:262,l:[['I need to sell','',700],['500 digital','y',860],['products','y',760],['in 30 days','',720]]}}[o];
 document.body.innerHTML=`<img id=bg src="${L.bg}"><img id=her src="cover_cut.png" style="left:${L.her[0]}px;top:${L.her[1]}px;width:${L.her[2]}px"><div class=w style="top:${L.top}px">${L.l.map(x=>fit(0,x[0],x[1],x[2])).join('')}</div>`;
 document.fonts.load('100px CG').then(()=>document.querySelectorAll('.w span').forEach(s=>{s.style.display='table';s.style.margin='0 auto';let f=230;s.style.fontSize=f+'px';while(s.offsetWidth>+s.dataset.m&&f>80){f-=3;s.style.fontSize=f+'px'}s.style.lineHeight=Math.round(f*.93)+'px'}))
 </script>
