@@ -121,3 +121,12 @@ function wop_order_search( $keys ) {
 }
 add_filter( 'woocommerce_order_table_search_query_meta_keys', 'wop_order_search' );
 add_filter( 'woocommerce_shop_order_search_fields', 'wop_order_search' );
+
+/** Our own marker on an order line isn't for the shop owner to read. */
+add_filter(
+	'woocommerce_hidden_order_itemmeta',
+	function ( $keys ) {
+		$keys[] = '_wop';
+		return $keys;
+	}
+);

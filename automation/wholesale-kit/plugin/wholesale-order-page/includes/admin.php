@@ -274,7 +274,7 @@ function wop_admin_page() {
 			</table>
 			<h3>Categories</h3>
 			<p>Fill in a category only if it's different from your whole shop.</p>
-			<table class="widefat striped" style="max-width:980px">
+			<table class="widefat striped" style="max-width:980px;display:block;overflow-x:auto;width:fit-content;max-width:100%">
 				<thead><tr><th scope="col">Category</th><th scope="col">Wholesale</th><th scope="col">Percent off retail</th><th scope="col">In a set</th><th scope="col">Minimum pieces</th><th scope="col">Mix options</th></tr></thead>
 				<tbody>
 				<?php

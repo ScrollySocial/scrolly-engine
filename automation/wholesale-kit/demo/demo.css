@@ -1,0 +1,39 @@
+/* Only for the sales page demo: hides the rest of WordPress and adds the demo's own bar and boxes. */
+#wpadminbar,#adminmenumain,#wpfooter,#screen-meta,#screen-meta-links,.woocommerce-layout,#woocommerce-embedded-root,.woocommerce-layout__header,#wpbody-content>.notice,.row-actions{display:none!important}
+html.wp-toolbar{padding-top:0!important}
+body.wp-admin #wpcontent,body.wp-admin #wpfooter{margin-left:0!important;padding-left:0!important}
+body.wp-admin #wpbody{padding-top:0!important;margin-top:0!important}
+body.wp-admin #wpbody-content{padding:0 24px 90px!important;box-sizing:border-box;float:none!important;width:auto!important}
+.wsd-nav{position:fixed;top:0;left:0;right:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 24px;background:#0a1930;font:600 16px/1.2 system-ui,sans-serif}
+.wsd-nav a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;color:#fff;text-decoration:none}
+.wsd-nav a[aria-current]{background:#fff;color:#0a1930}
+.wsd-nav a:focus-visible,.wsd button:focus-visible{outline:3px solid #8fd14f;outline-offset:2px}
+.wsd-hit>th,.wsd-hit>td,p.wsd-hit{background:#fdf1b0!important}
+.wsd-save{position:fixed;left:0;right:0;bottom:0;z-index:98;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #c3c4c7;font:500 16px/1.4 system-ui,sans-serif}
+.wsd-save a,.wsd a{color:#0a4b9e;font-weight:700}
+.wsd-toast{position:fixed;left:50%;bottom:84px;z-index:120;transform:translateX(-50%);padding:12px 20px;border-radius:12px;background:#0a1930;color:#fff;font:600 16px/1.4 system-ui,sans-serif}
+.wsd{box-sizing:border-box;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:26px;border:0;border-radius:18px;background:#fff;color:#0a1930;font:500 16px/1.55 system-ui,sans-serif;box-shadow:0 20px 60px rgba(10,25,48,.35)}
+.wsd::backdrop{background:rgba(10,25,48,.55)}
+.wsd h2{margin:0 0 12px;padding:0;font:700 24px/1.25 system-ui,sans-serif;color:#0a1930}
+.wsd p{margin:0 0 12px;font-size:16px}
+.wsd table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:16px}
+.wsd td{padding:8px 0;border:0;border-bottom:1px solid #dfe4f0}.wsd td:last-child{text-align:right}
+.wsd tr:last-child td{font-weight:700;border:0}
+.wsd .go{display:flex;flex-wrap:wrap;gap:10px}
+.wsd button{min-height:48px;padding:0 22px;border:0;border-radius:99px;background:#4da3ff;color:#0a1930;font:700 16px/1.2 system-ui,sans-serif;cursor:pointer}
+.wsd button.two{background:#dfe4f0}
+.wsd .mail{padding:16px;border-radius:12px;background:#f3f5fa}
+.wsd .pin{display:inline-block;padding:8px 14px;border-radius:8px;background:#fff;border:1px solid #8c8f94;font-weight:600;overflow-wrap:anywhere}
+.wsd-peek{display:inline-block;margin:6px 0;min-height:40px;padding:0 14px!important;border:1px solid #3858e9;border-radius:4px;background:#fff;color:#1d35b4;font:600 14px/1.2 system-ui,sans-serif;cursor:pointer}
+/* customer side */
+@media(min-width:783px){html.wsd-in body.wsd-shop{zoom:.8}}
+html.wsd-in body.wsd-shop .wp-site-blocks>header{display:none}
+body.wsd-shop main>*:first-child,body.wsd-shop main .wp-block-post-title{margin-top:0!important;padding-top:0!important}
+body.wsd-shop main{margin-top:0!important;padding-top:18px!important}
+body.wsd-shop .wp-site-blocks{padding-top:0!important}
+body.wsd-shop .wop-cert input[type=file]{cursor:pointer}
+body.wsd-shop .wsd-file{display:inline-block;margin-left:10px;font-weight:600}
+body.wsd-shop .wop{margin-bottom:60px}
+@media(max-width:782px){.wsd-nav{padding:8px 12px;gap:4px;font-size:15px}.wsd-nav a{padding:0 12px}body.wp-admin #wpbody-content{padding:0 12px 90px!important}.wsd-save{padding:10px 12px}}
+@media(max-width:782px){body.wp-admin .form-table select,body.wp-admin .form-table input[type=text],body.wp-admin .form-table input[type=email],body.wp-admin input[type=file]{max-width:100%;box-sizing:border-box}}
+@media(max-width:782px){#the-list tr.is-expanded td.column-wop,#the-list tr.is-expanded td.column-order_date,#the-list tr.is-expanded td.column-order_status,#the-list tr.is-expanded td.column-order_total{display:block!important;position:relative;width:auto!important;padding:6px 12px 6px 35%!important;text-align:left!important;overflow:visible}#the-list tr.is-expanded td[data-colname]::before{content:attr(data-colname);position:absolute;left:12px;color:#50575e}}
