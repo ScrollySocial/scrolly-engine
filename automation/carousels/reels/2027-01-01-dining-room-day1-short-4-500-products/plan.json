@@ -1,5 +1,5 @@
 {
- "_note": "Day 1 trial Reel. Preview, not approved yet. in/out are final cut points; zoom codes as in mix-1. Needs the Day 1, 0 / 500 sales label above her head; font waiting on her pick (Instrument Serif rejected 2027-01-01, too Claude-looking).",
+ "_note": "Day 1 short trial Reel. Preview 2, not approved yet. Medium crop throughout (envelopes: wide for the first segment), blurred + darkened wall, words from reel-series/dining-room/words.html. Built with reel-series/dining-room/comp.py.",
  "pad": {
   "before": 0,
   "after": 0
@@ -17,7 +17,7 @@
    "src": "C:/Users/merce/Downloads/IMG_2701.MOV",
    "in": 23.62,
    "out": 25.853,
-   "zoom": "c",
+   "zoom": "m",
    "transcript": "audio/Dining_Room__IMG_2701.json"
   }
  ]
