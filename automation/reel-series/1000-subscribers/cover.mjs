@@ -1,51 +1,53 @@
-// Covers for the "1,000 email subscribers" Reels: flat Ambition colour, one cut-out or graphic, series fonts, taped handwritten note.
+// Covers for the "1,000 email subscribers" Reels: a moment from the Reel's own footage with the Reel's own lettering.
+// She rejected flat-colour graphic covers ("static canva stuff", 2027-01-01): covers must look like the Reels.
 //   node cover.mjs [id]   -> <exports>/2027-01-01-1000-subscribers/<id>-cover.png   (words stay inside the 3:4 grid band, y 240-1680)
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
-import { P, launch } from '../../reel-hf/lib/settings.mjs';
+import { P, tool, launch } from '../../reel-hf/lib/settings.mjs';
 import { googleImport, siteFonts } from '../../../website/scrolly-site/site-fonts.mjs';
 
-const HERE = import.meta.dirname, b64 = (f) => readFileSync(f).toString('base64');
-const OUT = path.join(P.exports, '2027-01-01-1000-subscribers'), PH = path.join(P.exports, '../../photos');
-const SKY = '#4da3ff', NAVY = '#0a1930', CREAM = '#f7f3ec', MIST = '#cfe3f7';
-const img = (f, css) => `<img src="data:image/png;base64,${b64(f)}" style="${css}">`;
-const cutEdge = [[7, 0], [-7, 0], [0, 7], [0, -7]].map(([x, y]) => `drop-shadow(${x}px ${y}px 0 ${CREAM})`).join(' '); // paper cut-out edge
-// lines: [text, top px, font px, 'n' = big outlined]. note: [html, left, top]
+const HERE = import.meta.dirname, HOME = process.env.USERPROFILE, SOAP = path.join(HOME, 'OneDrive/Sudsy Day/Videos - Making Soap');
+const OUT = path.join(P.exports, '2027-01-01-1000-subscribers'), TMP = path.join(OUT, '.work');
+mkdirSync(TMP, { recursive: true });
+const b64 = (f) => readFileSync(f).toString('base64');
+const FILL = 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920';
+const WARM = ",curves=master='0/0.02 0.3/0.36 0.6/0.68 1/1',vibrance=intensity=0.1"; // same as build.mjs
+const SDR = 'zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,';
+// lines as in build.mjs: [class t|n|h, top px, font px, text]; n = the blue line
 const COVERS = {
-  '06-can-i-get-1000': { bg: SKY, ink: NAVY, pop: CREAM, note: ["today's<br>day 1", 765, 950],
-    art: () => img(path.join(PH, 'cutouts/couch-lookup-smile-01-clean.png'), `left:-8px;top:940px;width:1000px;filter:${cutEdge}`),
-    lines: [['Can I get', 285, 120], ['1,000', 395, 270, 'n'], ['email subscribers', 690, 104], ['in 30 days?', 795, 104]] },
-  '07-by-january-30': { bg: CREAM, ink: NAVY, pop: SKY, note: ["I'm<br>at 0", 745, 1425],
-    art: () => img(path.join(PH, 'products/sudsy-all-bars-lineup-5.png'), 'left:30px;top:640px;width:1020px;mix-blend-mode:multiply'),
-    lines: [['I need', 280, 116], ['1,000', 395, 270, 'n'], ['people on my email list', 722, 84], ['by January 30', 822, 104]] },
-  '08-secret-product': { bg: NAVY, ink: CREAM, pop: SKY, note: ['wish<br>me luck', 735, 1380],
-    art: () => `<div class="t" style="top:640px;font-size:960px;color:${SKY}">?</div>`,
-    lines: [['I have a', 290, 116], ['secret product', 405, 134], ["and I can't make it yet", 560, 84]] },
-  '09-zero-orders': { bg: MIST, ink: NAVY, pop: SKY,
-    art: () => img(path.join(PH, 'products/sudsy-all-bars-circle-black.png'), 'left:150px;top:590px;width:780px'),
-    lines: [['I sent free soap', 290, 112], ['to over 50 people', 410, 104], ['0', 815, 310, 'n'], ['orders', 1400, 190]] },
-  '10-the-tool': { bg: SKY, ink: NAVY, pop: CREAM, note: ['comment<br>CHATTY', 735, 1390, 74],
-    // her DM recording, from the chat header down: no links or other people on it
-    art: () => `<div style="position:absolute;left:130px;top:850px;width:820px;height:1300px;box-sizing:border-box;border:16px solid ${NAVY};border-radius:80px;overflow:hidden;background:#fff">${img(path.join(OUT, '.work/10-phone.png'), 'left:0;top:-82px;width:788px')}</div>`,
-    lines: [["The tool I'm using", 290, 106], ['to get', 398, 90], ['1,000', 492, 200, 'n'], ['subscribers', 722, 90]] },
+  '06-can-i-get-1000': { f: path.join(P.footage, 'broll/couch-lookup-smile-01.mp4'), at: 1.6, vf: FILL, note: ["today's<br>day 1", 290],
+    lines: [['t', 745, 116, 'Can I get'], ['n', 865, 260, '1,000'], ['t', 1160, 104, 'email subscribers'], ['t', 1275, 116, 'in 30 days?']] },
+  '07-by-january-30': { f: path.join(SOAP, 'Orange (Amber Glow) - stick blending, adding colorant, pouring into slab mold, texturing - IMG_0073.MP4'), at: 455.3, vf: `scale=1350:2400:force_original_aspect_ratio=increase,crop=1080:1920:iw-ow:ih-oh${WARM}`,
+    lines: [['t', 1010, 112, 'I need'], ['n', 1125, 250, '1,000'], ['t', 1410, 96, 'email subscribers'], ['t', 1520, 104, 'by January 30']] },
+  '08-secret-product': { f: path.join(SOAP, 'Red (Crimson Cinnamon), orange and purple - cutting loaves, cutting bars - IMG_0072.MP4'), at: 88.5, vf: FILL + WARM,
+    lines: [['t', 1000, 130, 'I have a'], ['n', 1145, 148, 'secret product'], ['t', 1345, 100, "and I can't"], ['t', 1458, 100, 'make it yet']] },
+  '09-zero-orders': { f: path.join(HOME, 'iCloudPhotos/Photos/IMG_0074.MOV'), at: 26.2, vf: SDR + FILL + WARM,
+    lines: [['t', 290, 116, 'I sent free soap'], ['t', 415, 116, 'to over 50 people'], ['n', 560, 220, '0 orders']] },
+  // her finished bars, with the real DMs cut out of her recording (no links) popped on top
+  '10-the-tool': { f: path.join(SOAP, 'All colors - panning finished bars 1 - IMG_9931.MOV'), at: 5.6, vf: FILL + WARM, dms: true,
+    lines: [['t', 860, 116, 'This is the tool'], ['t', 985, 116, "I'm using to get"], ['n', 1115, 260, '1,000'], ['t', 1412, 104, 'email subscribers']] },
 };
+const shot = path.join(TMP, '10-phone.png'); // one frame of Downloads/OUQB7092.MP4 at 82.2 s, 1284 x 2778
+const bubble = ([x, y, w, h], left, top, k, r) => `<div style="position:absolute;left:${left}px;top:${top}px;width:${w * k}px;height:${h * k}px;border-radius:${r}px;overflow:hidden;box-shadow:0 12px 30px #0a193066"><img src="data:image/png;base64,${b64(shot)}" style="left:${-x * k}px;top:${-y * k}px;width:${1284 * k}px;height:auto"></div>`;
 const ids = process.argv[2] ? [process.argv[2]] : Object.keys(COVERS);
 const b = await launch({}), page = await b.newPage();
 await page.setViewport({ width: 1080, height: 1920 });
 for (const id of ids) {
-  const c = COVERS[id];
+  const c = COVERS[id], bg = path.join(TMP, `${id}-bg.png`);
+  if (c.dms) execFileSync(tool('ffmpeg'), ['-v', 'error', '-y', '-ss', '82.2', '-i', path.join(HOME, 'Downloads/OUQB7092.MP4'), '-frames:v', '1', '-update', '1', shot]);
+  execFileSync(tool('ffmpeg'), ['-v', 'error', '-y', '-ss', `${c.at}`, '-i', c.f, '-vf', `${c.vf},setsar=1`, '-frames:v', '1', '-update', '1', bg]);
   await page.setContent(`<style>${googleImport}${siteFonts.split('\n')[0]}
 @font-face{font-family:Hand;src:url(data:font/woff2;base64,${b64(path.join(HERE, '../../reel-hf/lib/assets/fonts/covered-by-your-grace.woff2'))})}
-html,body{margin:0;background:${c.bg};overflow:hidden}
-.t{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;color:${c.ink};font-family:'Site Digits','Berkshire Swash';line-height:1.05}
-.n{color:${c.pop};-webkit-text-stroke:26px ${NAVY};paint-order:stroke fill;stroke-linejoin:round}
-img{position:absolute}
-.note{position:absolute;width:262px;height:240px;box-sizing:border-box;padding-top:34px;background:#fffdf7;color:${NAVY};font:94px/.95 Hand;text-align:center;transform:rotate(4deg);box-shadow:0 10px 24px #0a193055}
-.note i{position:absolute;left:82px;top:-20px;width:98px;height:38px;background:#a9cffbcc;transform:rotate(-5deg)}</style>
-${c.art()}${c.lines.map(([t, y, s, k]) => `<div class="t w ${k || ''}" style="top:${y}px;font-size:${s}px"><span>${t}</span></div>`).join('')}
-${c.note ? `<div class=note style="left:${c.note[1]}px;top:${c.note[2]}px;${c.note[3] ? `font-size:${c.note[3]}px;padding-top:48px` : ''}"><i></i>${c.note[0]}</div>` : ''}`, { waitUntil: 'load', timeout: 15000 });
+html,body{margin:0;overflow:hidden}img{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.w{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;letter-spacing:.01em;font-family:'Site Digits','Berkshire Swash';line-height:1.05;color:#f7f3ec;-webkit-text-stroke:22px #0a1930;paint-order:stroke fill;stroke-linejoin:round}
+.n{color:#4da3ff;-webkit-text-stroke-width:30px}
+.note{position:absolute;left:716px;width:284px;height:264px;box-sizing:border-box;padding-top:38px;background:#fffdf7;color:#0a1930;font:104px/.95 Hand;text-align:center;transform:rotate(4deg);box-shadow:0 10px 24px #0a193055}
+.note i{position:absolute;left:92px;top:-22px;width:100px;height:40px;background:#a9cffbcc;transform:rotate(-5deg)}</style>
+<img src="data:image/png;base64,${b64(bg)}">${c.dms ? bubble([169, 592, 865, 177], 70, 350, 0.98, 58) + bubble([1112, 808, 147, 117], 810, 560, 1.25, 72) : ''}${c.lines.map(([k, y, s, t]) => `<div class="w ${k}" style="top:${y}px;font-size:${s}px"><span>${t}</span></div>`).join('')}
+${c.note ? `<div class=note style="top:${c.note[1]}px"><i></i>${c.note[0]}</div>` : ''}`, { waitUntil: 'load', timeout: 15000 });
   const ok = await page.evaluate(async () => { const f = await Promise.all([["60px 'Berkshire Swash'", 'a'], ["60px 'Site Digits'", '1'], ['60px Hand', 'a']].map(([x, t]) => document.fonts.load(x, t)));
-    return f.every((x) => x.length) && [...document.images].every((i) => i.naturalWidth); });
+    return f.every((x) => x.length) && document.images[0].naturalWidth === 1080; });
   if (!ok) throw new Error(`${id}: a font or picture did not load`);
   const wide = await page.evaluate(() => [...document.querySelectorAll('.w span')].map((s) => [s.textContent, s.getBoundingClientRect()]).filter(([, r]) => r.left < 66 || r.right > 1014).map(([t]) => t));
   if (wide.length) console.log('TOO WIDE', id, wide);
