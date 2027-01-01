@@ -1,0 +1,24 @@
+{
+ "_note": "Day 1 trial Reel. Preview, not approved yet. in/out are final cut points; zoom codes as in mix-1. Needs the Day 1, 0 / 500 sales label above her head; font waiting on her pick (Instrument Serif rejected 2027-01-01, too Claude-looking).",
+ "pad": {
+  "before": 0,
+  "after": 0
+ },
+ "maxPause": 9,
+ "segments": [
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2697.MOV",
+   "in": 21.6,
+   "out": 25.5,
+   "zoom": "m",
+   "transcript": "audio/Dining_Room__IMG_2697.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2697.MOV",
+   "in": 25.5,
+   "out": 29.2,
+   "zoom": "c",
+   "transcript": "audio/Dining_Room__IMG_2697.json"
+  }
+ ]
+}

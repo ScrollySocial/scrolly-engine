@@ -1,0 +1,101 @@
+{
+ "_note": "Day 1 trial Reel. Preview, not approved yet. in/out are final cut points; zoom codes as in mix-1.",
+ "pad": {
+  "before": 0,
+  "after": 0
+ },
+ "maxPause": 9,
+ "segments": [
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 128.77,
+   "out": 132.637,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2699.MOV",
+   "in": 26.34,
+   "out": 29.707,
+   "zoom": "m",
+   "transcript": "audio/Dining_Room__IMG_2699.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2699.MOV",
+   "in": 40.16,
+   "out": 45.393,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2699.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2699.MOV",
+   "in": 45.77,
+   "out": 52.437,
+   "zoom": "c",
+   "transcript": "audio/Dining_Room__IMG_2699.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 134.79,
+   "out": 140.89,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 30.99,
+   "out": 34.89,
+   "zoom": "m",
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2699.MOV",
+   "in": 297.57,
+   "out": 303.103,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2699.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2697.MOV",
+   "in": 181.68,
+   "out": 183.847,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2697.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2699.MOV",
+   "in": 326.27,
+   "out": 332.37,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2699.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2698.MOV",
+   "in": 3.7,
+   "out": 7.467,
+   "zoom": "c",
+   "transcript": "audio/Dining_Room__IMG_2698.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2699.MOV",
+   "in": 444.82,
+   "out": 451.22,
+   "zoom": "m",
+   "transcript": "audio/Dining_Room__IMG_2699.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2699.MOV",
+   "in": 373.11,
+   "out": 381.777,
+   "zoom": "c",
+   "transcript": "audio/Dining_Room__IMG_2699.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2698.MOV",
+   "in": 53.6,
+   "out": 57.633,
+   "zoom": "m",
+   "transcript": "audio/Dining_Room__IMG_2698.json"
+  }
+ ]
+}

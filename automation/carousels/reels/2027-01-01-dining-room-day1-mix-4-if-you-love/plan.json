@@ -1,0 +1,87 @@
+{
+ "_note": "Day 1 trial Reel. Preview, not approved yet. in/out are final cut points; zoom codes as in mix-1.",
+ "pad": {
+  "before": 0,
+  "after": 0
+ },
+ "maxPause": 9,
+ "segments": [
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2701.MOV",
+   "in": 113.54,
+   "out": 119.173,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2701.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2697.MOV",
+   "in": 35.63,
+   "out": 42.097,
+   "zoom": "m",
+   "transcript": "audio/Dining_Room__IMG_2697.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 30.99,
+   "out": 34.89,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2700.MOV",
+   "in": 76.65,
+   "out": 89.15,
+   "zoom": "c",
+   "transcript": "audio/Dining_Room__IMG_2700.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2699.MOV",
+   "in": 297.57,
+   "out": 303.103,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2699.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2697.MOV",
+   "in": 181.68,
+   "out": 183.847,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2697.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2699.MOV",
+   "in": 326.27,
+   "out": 332.37,
+   "zoom": "w",
+   "transcript": "audio/Dining_Room__IMG_2699.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2701.MOV",
+   "in": 160.96,
+   "out": 167.427,
+   "zoom": "c",
+   "transcript": "audio/Dining_Room__IMG_2701.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2701.MOV",
+   "in": 174.8,
+   "out": 185.267,
+   "zoom": "m",
+   "transcript": "audio/Dining_Room__IMG_2701.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2701.MOV",
+   "in": 204.21,
+   "out": 210.443,
+   "zoom": "c",
+   "transcript": "audio/Dining_Room__IMG_2701.json"
+  },
+  {
+   "src": "C:/Users/merce/Downloads/IMG_2701.MOV",
+   "in": 233.07,
+   "out": 234.637,
+   "zoom": "m",
+   "transcript": "audio/Dining_Room__IMG_2701.json"
+  }
+ ]
+}
