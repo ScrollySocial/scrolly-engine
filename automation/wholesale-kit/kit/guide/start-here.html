@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Start here: Copy my wholesale workflow</title><link rel="stylesheet" href="style.css"></head><body><div class="w"><nav><a href="start-here.html">Start here</a><a href="price-calculator.html">Price calculator</a><a href="terms-and-emails.html">Terms and emails</a></nav>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Start here: Copy my wholesale workflow</title><link rel="stylesheet" href="style.css"></head><body><div class="w"><nav><a href="start-here.html">Start here</a><a href="questions.html">Questions</a><a href="price-calculator.html">Price calculator</a><a href="terms-and-emails.html">Terms and emails</a></nav>
 <h1>Copy my wholesale workflow</h1>
 <p>By the end, your WooCommerce shop has a page where shops order in sets at your wholesale price and pay at your normal checkout. It's the same way my own soap shop takes wholesale orders.</p>
 <img src="img/page.png" alt="The wholesale page on an example candle shop: products with plus and minus buttons, a running total and a place to add a resale certificate">
@@ -9,13 +9,15 @@
 <li>A backup. Most hosts have a "Backup" button. Press it before you add any plugin.</li></ul>
 <h2>Set it up with Claude</h2>
 <ol><li>Unzip the download and open the folder in Claude Code (the Code tab of the Claude desktop app).</li>
+<li>If you like, answer the <a href="questions.html">questions</a> first. Claude asks about anything you skip.</li>
 <li>Type this:<p class="say">set up my wholesale page</p></li>
 <li>Claude asks about your products, prices and rules, checks that your prices leave you a profit, and fills in the settings. You sign in to your website yourself, and nothing goes public until you say so.</li></ol>
 <h2>Or set it up by hand</h2>
 <ol><li><b>Check your price</b> in the <a href="price-calculator.html">price calculator</a>.</li>
 <li><b>Add the plugin.</b> In WordPress: Plugins → Add New Plugin → Upload Plugin. Choose <code>wholesale-order-page.zip</code> from this folder (leave it zipped), then Install Now and Activate.</li>
-<li><b>Fill in your rules.</b> Go to WooCommerce → Wholesale page. Tick your products, type each wholesale price, then your set size, minimum and shipping. Press Save.
-<img src="img/settings.png" alt="The settings screen: a checklist at the top, then a list of products with a wholesale price and set size for each"></li>
+<li><b>Fill in your rules.</b> Go to WooCommerce → Wholesale page. Under "Or fill it in yourself", choose everything in your shop or only the ones you pick, then your percent off retail, set size, minimum and shipping. Press Save. A category can have its own answers in the table there.
+<img src="img/settings.png" alt="The settings screen: a checklist at the top, then the rules for the whole shop and for each category"></li>
+<li><b>Give a product its own answers</b> if it's different. Open the product and use its Wholesale tab. For many at once, see <a href="#many">Change many products</a>.</li>
 <li><b>Make the page.</b> Press "Make my wholesale page". It starts as a draft that only you can see.</li>
 <li><b>Work down the checklist</b> at the top of that screen until nothing says "Needs fixing".</li>
 <li><b>Test it</b> with the list below, then press "Edit or publish it" and publish.</li>
@@ -23,14 +25,23 @@
 <h2 id="test">Test it before you share it</h2>
 <p>While the page is a draft, you can preview it and order from it yourself.</p>
 <ol><li>Order less than your minimum. The page should stop you and say what the minimum is.</li>
-<li>Order your minimum. At checkout, check the price, the shipping and the sales tax.</li>
+<li>Order your minimum, with a business name and a made-up PO number. At checkout, check the price, the shipping and the sales tax.</li>
 <li>Go back and add any PDF as a certificate. Sales tax should go to $0.</li>
 <li>Pay for one order. Use your payment company's test mode, or a real card that you refund afterwards.</li>
-<li>Check your email for the order, and for the certificate in a second email. Look in spam too.</li>
+<li>Check your email for the order, with the PO number in it, and for the certificate in a second email. Look in spam too.</li>
 <li>Add one normal product to your cart. It should still have its retail price.</li>
 <li>Do it once on your phone.</li></ol>
+<h2 id="many">Change many products</h2>
+<ul><li><b>A few:</b> in your products list, tick them, choose Edit under Bulk actions, and press Apply. The Wholesale part is at the bottom.</li>
+<li><b>A lot:</b> go to WooCommerce → Wholesale page → Many products at once. Download the spreadsheet, change the wholesale columns, save it as CSV and upload it. If anything in it is wrong, every problem is listed by line and nothing changes.</li>
+<li>Keep a copy of the spreadsheet you downloaded. Uploading it again puts everything back.</li></ul>
+<h2>Your wholesale orders</h2>
+<ul><li>In WooCommerce → Orders, a Wholesale column shows the business name and PO number. Use the "Wholesale and retail" menu above the list to see only wholesale orders. The search box finds PO numbers too.</li>
+<li>Shops with an account can press "Order again" in My Account. Your wholesale page opens with that order filled in, at today's prices.</li></ul>
 <h2>Sales tax and resale certificates</h2>
 <ul><li>A shop that adds a certificate isn't charged sales tax on that order. The file is scrambled while it's on your website, emailed to you once the order is paid, then deleted from the site. <b>Keep that email:</b> it's your record.</li>
+<li>To save repeat customers the trouble, choose "Once a year" (or every 2 or 3 years) under "Ask shops for their certificate". An encrypted copy then stays on your website for shops with an account.</li>
+<li>Suggested wording for your privacy policy is in Settings → Privacy → Policy Guide, under Wholesale Order Page.</li>
 <li>Read the certificate before you ship. If it isn't valid, open the order and tick "Charge sales tax on future wholesale orders" in the Wholesale order box.</li>
 <li>A certificate covers wholesale items only, so a cart with a certificate and a retail item has to be split into two orders.</li>
 <li>States have different rules about which certificates you can accept and how long to keep them. Ask your state's tax office or a tax professional about yours.</li></ul>
@@ -47,6 +58,8 @@
 <tr><td>The certificate email never came</td><td>Open the order. Its notes say whether the email failed. If it did, the file is safe and is tried again every hour. An email plugin for your host (search "SMTP") usually fixes it.</td></tr>
 <tr><td>A coupon is refused</td><td>That's on purpose: retail coupons don't work on wholesale orders.</td></tr></table>
 <h2>Changes and new versions</h2>
-<p>Ask Claude in plain words ("raise my wholesale price to $13", "add the new scent"), or change it yourself in WooCommerce → Wholesale page. New versions are in My Account → Downloads on theambitiondepartment.com. Upload the new plugin zip the same way and choose "Replace current with uploaded". Your settings stay.</p>
+<p>Ask Claude in plain words ("raise my wholesale price to $13", "add the new scent"), or change it yourself in WooCommerce → Wholesale page. Your settings stay when you update.</p>
+<ul><li><b>Update inside WordPress:</b> in WooCommerce → Wholesale page → New versions, add the order number and email from your receipt. New versions then show on your Plugins screen with an update button.</li>
+<li><b>Or by hand:</b> download it from My Account → Downloads on theambitiondepartment.com, upload the new plugin zip under Plugins, and choose "Replace current with uploaded".</li></ul>
 <h2>Help</h2><p>Email customers@theambitiondepartment.com.</p>
 </div></body></html>

@@ -35,10 +35,13 @@ function wop_cart_sets() {
 	return $sets;
 }
 
-/** The certificate added in this visit: its stored name, or ''. */
+/** The certificate for this order: the one added in this visit, or the one kept for the shop's account. Its stored name, or ''. */
 function wop_session_cert() {
+	if ( ! wop_settings()['certificate'] ) {
+		return '';
+	}
 	$name = WC()->session ? (string) WC()->session->get( 'wop_cert' ) : '';
-	return wop_settings()['certificate'] && wop_cert_path( $name ) ? $name : '';
+	return wop_cert_path( $name ) ? $name : wop_kept_cert( WC()->customer ? WC()->customer->get_id() : 0 );
 }
 
 /**
@@ -234,6 +237,9 @@ function wop_cart_problems() {
 	if ( $problems ) {
 		return $problems;
 	}
+	if ( '' === wop_business() ) {
+		return array( 'Please add your business name on the wholesale page, then press Check out again.' );
+	}
 	$s        = wop_settings();
 	$problems = array_merge( wop_problems( $lines, $s['min_sets'], $s['min_total'], 'wop_money' ), wop_stock_problems( $lines ) );
 	if ( wop_session_cert() && wop_cart_has_retail() ) {
@@ -360,12 +366,20 @@ function wop_order_placed( $order ) {
 		return;
 	}
 	$cert = wop_session_cert();
-	if ( $cert ) {
+	if ( wop_is_kept( $cert ) ) {
+		$order->update_meta_data( '_wop_cert_date', wop_kept_date( $cert ) );
+		$cert = 'kept';
+	} elseif ( $cert ) {
 		$cert = wop_cert_rename( $cert, 'hold-' );
 		WC()->session->set( 'wop_cert', $cert );
 	}
 	$order->update_meta_data( '_wop_order', 1 );
 	$order->update_meta_data( '_wop_cert', $cert );
+	$order->update_meta_data( '_wop_business', wop_business() );
+	$order->update_meta_data( '_wop_po', wop_po() );
+	if ( '' === (string) $order->get_billing_company() ) {
+		$order->set_billing_company( wop_business() );
+	}
 	$order->save();
 }
 add_action( 'woocommerce_checkout_order_processed', 'wop_order_placed' );
@@ -382,7 +396,7 @@ function wop_order_confirmed( $order_id ) {
 	if ( ! $cert ) {
 		$note = 'Wholesale order without a resale certificate, so your normal sales tax settings applied.';
 	} elseif ( $exempt ) {
-		$note = 'Wholesale order with a resale certificate, so no sales tax was charged. Check the certificate before you ship.';
+		$note = 'kept' === $cert ? 'Wholesale order with the resale certificate you got from this shop on ' . $order->get_meta( '_wop_cert_date' ) . ', so no sales tax was charged.' : 'Wholesale order with a resale certificate, so no sales tax was charged. Check the certificate before you ship.';
 	} elseif ( wop_blocked( $order->get_billing_email() ) ) {
 		$note = 'Wholesale order with a resale certificate, but you turned down an earlier certificate from this email, so your normal sales tax settings applied.';
 	} else {
@@ -394,7 +408,7 @@ function wop_order_confirmed( $order_id ) {
 		update_user_meta( $order->get_customer_id(), '_wop_shop', 1 );
 	}
 	$order->add_order_note( $note );
-	if ( $cert ) {
+	if ( $cert && 'kept' !== $cert ) {
 		wop_cert_send( $order, $note );
 	}
 }

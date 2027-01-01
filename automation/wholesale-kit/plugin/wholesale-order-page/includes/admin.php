@@ -111,6 +111,31 @@ add_action(
 			header( 'Content-Disposition: attachment; filename="my-shop-details.json"' );
 			echo wp_json_encode( wop_shop_details(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 			exit;
+		} elseif ( 'sheet' === $do ) {
+			wop_sheet_download();
+		} elseif ( 'sheet_load' === $do ) {
+			$file = ! empty( $_FILES['wop_sheet']['tmp_name'] ) && is_uploaded_file( $_FILES['wop_sheet']['tmp_name'] ) ? (string) file_get_contents( $_FILES['wop_sheet']['tmp_name'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			$read = '' === $file ? array( 'errors' => array( 'Choose your spreadsheet first.' ), 'changes' => array() ) : wop_sheet_read( $file );
+			if ( ! $read['errors'] && $read['changes'] ) {
+				update_option( 'wop_sheet_job', array( 'todo' => $read['changes'], 'total' => count( $read['changes'] ) ), false );
+				wp_safe_redirect( add_query_arg( array( 'wop_do' => 'sheet_next', '_wpnonce' => wp_create_nonce( 'wop_admin' ) ), wop_admin_url() ) );
+				exit;
+			}
+			$say['errors'] = $read['errors'];
+			$say['saved']  = $read['errors'] ? '' : 'Your spreadsheet matches what\'s saved, so nothing needed changing.';
+		} elseif ( 'sheet_next' === $do ) {
+			$total = (int) ( ( (array) get_option( 'wop_sheet_job' ) )['total'] ?? 0 );
+			$left  = wop_sheet_work();
+			if ( $left ) {
+				nocache_headers();
+				header( 'Content-Type: text/html; charset=utf-8' );
+				echo '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0"><title>Saving</title></head><body style="font:18px sans-serif;padding:40px"><p>Saving ' . (int) ( $total - $left ) . ' of ' . (int) $total . ' products. Keep this page open.</p></body></html>';
+				exit;
+			}
+			$say['saved'] = $total ? 'Saved. ' . $total . ( 1 === $total ? ' product was' : ' products, sizes or colors were' ) . ' changed from your spreadsheet.' : '';
+		} elseif ( 'updates' === $do ) {
+			$r = wop_update_save( wp_unslash( $_POST['wop_update_order'] ?? '' ), wp_unslash( $_POST['wop_update_email'] ?? '' ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- cleaned inside.
+			$say[ $r[0] ? 'saved' : 'notes' ] = $r[0] ? $r[1] : array( $r[1] );
 		} elseif ( 'load' === $do ) {
 			$text = trim( (string) wp_unslash( $_POST['wop_json'] ?? '' ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 			if ( ! empty( $_FILES['wop_file']['tmp_name'] ) && is_uploaded_file( $_FILES['wop_file']['tmp_name'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
@@ -166,6 +191,12 @@ function wop_admin_page() {
 		return wp_nonce_url( add_query_arg( 'wop_do', $what, wop_admin_url() ), 'wop_admin' );
 	};
 	$cats    = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) );
+	$path    = function ( $t ) { // Subcategories go under their parent.
+		$up = array_reverse( get_ancestors( $t->term_id, 'product_cat', 'taxonomy' ) );
+		return strtolower( implode( "\x01", array_map( function ( $id ) { $x = get_term( $id, 'product_cat' ); return $x instanceof WP_Term ? $x->name . $id : ''; }, array_merge( $up, array( $t->term_id ) ) ) ) );
+	};
+	$sorted  = array_combine( array_map( $path, $cats ), $cats );
+	ksort( $sorted, SORT_NATURAL );
 	$notes   = implode( "\n", array_map( function ( $n ) { return $n['title'] . ': ' . $n['text']; }, $s['notes'] ) );
 	$text    = function ( $key, $label, $hint = '', $type = 'text', $extra = '' ) use ( $s ) {
 		echo '<tr><th scope="row"><label for="wop-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label></th><td><input id="wop-' . esc_attr( $key ) . '" name="wop[' . esc_attr( $key ) . ']" type="' . esc_attr( $type ) . '" value="' . esc_attr( $s[ $key ] ) . '" class="' . ( 'number' === $type ? 'small-text' : 'regular-text' ) . '" ' . $extra . '>' . ( $hint ? '<p class="description">' . esc_html( $hint ) . '</p>' : '' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -247,7 +278,7 @@ function wop_admin_page() {
 				<thead><tr><th scope="col">Category</th><th scope="col">Wholesale</th><th scope="col">Percent off retail</th><th scope="col">In a set</th><th scope="col">Minimum pieces</th><th scope="col">Mix options</th></tr></thead>
 				<tbody>
 				<?php
-				foreach ( $cats as $t ) :
+				foreach ( $sorted as $t ) :
 					$row  = $s['categories'][ $t->term_id ] ?? array();
 					$n    = 'wop[cats][' . $t->term_id . ']';
 					$name = wp_specialchars_decode( $t->name );
@@ -274,7 +305,7 @@ function wop_admin_page() {
 				</tbody>
 			</table>
 			<h3>One product</h3>
-			<p>Open the product and use its <strong>Wholesale</strong> tab. What you set there wins over the rules here. <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=product' ) ); ?>">Your products list</a> shows what shops pay for each one.</p>
+			<p>Open the product and use its <strong>Wholesale</strong> tab. What you set there wins over the rules here. <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=product' ) ); ?>">Your products list</a> shows what shops pay for each one. To change a few at once, tick them there and pick Edit under Bulk actions.</p>
 			<h3>Orders</h3>
 			<table class="form-table" role="presentation">
 				<?php
@@ -291,6 +322,7 @@ function wop_admin_page() {
 				$text( 'ship_base', 'Price per set: base for the box', '', 'number', 'min="0" step="any"' );
 				$text( 'ship_per_set', 'Price per set: plus this for every set', '', 'number', 'min="0" step="any"' );
 				$pick( 'certificate', 'Resale certificates', array( '1' => 'Let shops add one, and take off sales tax', '0' => 'Don\'t offer it' ) );
+				$pick( 'certificate_keep', 'Ask shops for their certificate', array( '0' => 'With every order', '12' => 'Once a year, if they have an account', '24' => 'Every 2 years, if they have an account', '36' => 'Every 3 years, if they have an account' ) );
 				$text( 'certificate_email', 'Send certificates to', 'Empty means ' . get_option( 'admin_email' ), 'email' );
 				$pick( 'barcodes', 'Barcodes on your packaging', array( '' => 'Don\'t mention it', 'yes' => 'Yes', 'no' => 'No' ) );
 				$pick( 'view', 'How products show first', array( 'photos' => 'Photos side by side', 'list' => 'A quick list with small photos' ) );
@@ -302,6 +334,28 @@ function wop_admin_page() {
 				<tr><th scope="row"><label for="wop-notes">Extra lines for "How it works"</label></th><td><textarea id="wop-notes" name="wop[notes]" rows="4" class="large-text"><?php echo esc_textarea( $notes ); ?></textarea><p class="description">One per line, title first. For example: Damaged in the mail: send a photo within 7 days and we'll replace it.</p></td></tr>
 			</table>
 			<p><button class="button button-primary">Save</button></p>
+		</form>
+		<h2 id="wop-sheet">Many products at once</h2>
+		<ol>
+			<li><a class="button" href="<?php echo esc_url( $do( 'sheet' ) ); ?>">Download the spreadsheet</a> and open it in Excel or Google Sheets. Keep a copy: uploading it again puts everything back.</li>
+			<li>Change any of these columns: Sell wholesale (yes, no, or only), Wholesale price (12.50 or 40%), In a set, Minimum, Mix options and Add-on. An empty cell follows your rules. Delete the lines you don't want to change, or leave them as they are.</li>
+			<li>Save it as CSV and upload it here:</li>
+		</ol>
+		<form method="post" enctype="multipart/form-data" action="<?php echo esc_url( wop_admin_url() ); ?>">
+			<?php wp_nonce_field( 'wop_admin' ); ?>
+			<input type="hidden" name="wop_do" value="sheet_load">
+			<p><label for="wop-sheet-file">Spreadsheet (CSV)</label> <input id="wop-sheet-file" type="file" name="wop_sheet" accept=".csv,text/csv"></p>
+			<p><button class="button button-primary">Upload changes</button></p>
+		</form>
+		<?php $who = wop_update_who(); ?>
+		<h2 id="wop-updates">New versions</h2>
+		<p>Add the order number and email from your receipt for this kit, and new versions show up on your Plugins screen with an update button. Your order number and email go to theambitiondepartment.com to check your order. Nothing else is sent.</p>
+		<form method="post" action="<?php echo esc_url( wop_admin_url() ); ?>">
+			<?php wp_nonce_field( 'wop_admin' ); ?>
+			<input type="hidden" name="wop_do" value="updates">
+			<p><label for="wop-update-order">Order number</label> <input id="wop-update-order" name="wop_update_order" type="text" inputmode="numeric" style="width:8em" value="<?php echo esc_attr( $who['order'] ); ?>">
+			<label for="wop-update-email">Email</label> <input id="wop-update-email" name="wop_update_email" type="email" class="regular-text" value="<?php echo esc_attr( $who['email'] ); ?>">
+			<button class="button">Save</button></p>
 		</form>
 		<?php if ( wop_blocked_list() ) : ?>
 			<h2>Certificates you turned down</h2>
@@ -330,7 +384,13 @@ add_action(
 			function () use ( $order ) {
 				$cert  = (string) $order->get_meta( '_wop_cert' );
 				$email = $order->get_billing_email();
-				if ( 'sent' === $cert ) {
+				$who   = array_filter( array( 'Business' => (string) $order->get_meta( '_wop_business' ), 'PO number' => (string) $order->get_meta( '_wop_po' ) ), 'strlen' );
+				foreach ( $who as $label => $value ) {
+					echo '<p><strong>' . esc_html( $label ) . ':</strong> ' . esc_html( $value ) . '</p>';
+				}
+				if ( 'kept' === $cert ) {
+					$line = 'This order used the resale certificate you got from this shop on ' . $order->get_meta( '_wop_cert_date' ) . '.';
+				} elseif ( 'sent' === $cert ) {
 					$line = 'They added a resale certificate. It was emailed to you.';
 				} elseif ( 0 === strpos( $cert, 'keep-' ) ) {
 					$line = 'They added a resale certificate, but the email to ' . wop_cert_email() . ' failed. It\'s being tried again every hour.';
@@ -361,6 +421,9 @@ add_action(
 		$block = ! empty( $_POST['wop_block'] );
 		if ( $order && $block !== wop_blocked( $order->get_billing_email() ) ) {
 			wop_block( $order->get_billing_email(), $block );
+			if ( $block ) {
+				wop_kept_drop( $order->get_customer_id() );
+			}
 			$order->add_order_note( $block ? 'Certificate turned down: future wholesale orders from this email are charged sales tax.' : 'Certificates from this email are accepted again.' );
 		}
 	}

@@ -24,5 +24,14 @@ Wholesale tab on 300 products (60 shirts in sizes and colors).
   `shop-8867.sqlite`, `shop-8868.sqlite` and `shop-8869.sqlite`.
 - Each time: `bash test/start.sh <shop>`, then `node test/big.mjs <shop>` (about a minute and a half, four groups at once).
 
-Version in progress passed 2026-12-31: 86 checks in `run.mjs`, 77 in `big.mjs`. The page's buttons (views, sorting, bigger
-look, order again, review) were clicked through by hand in a browser at desktop and phone size.
+## 1,200 products, and the update button
+
+- `huge.mjs`: first time, copy `shop-8868.sqlite` to `shop-8872.sqlite` and `shop/seed-huge.php` into `<shop>`, run it, then
+  `node test/huge.mjs`. Prints how long the slow things take.
+- `update.mjs`: run it alone. One test shop sells the kit with `server/wholesale-updates.php`, another updates itself from it.
+  It replaces the plugin in the test shop and puts it back.
+
+Passed 2026-12-31: 86 checks in `run.mjs`, 137 in `big.mjs` (six groups), 13 in `update.mjs`, 5 in `huge.mjs`. At 1,205 products
+the order page took 0.7 to 1.4 seconds on this computer, 107 KB zipped; search and sorting under 0.1 second.
+Not tested: a live host, Stripe, popular themes. The test shop lacks 2,543 WordPress core files (some admin screens), so the
+update button and privacy text are tested through WordPress's inner functions, not their screens.

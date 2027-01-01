@@ -10,9 +10,12 @@ add_action('plugins_loaded',function(){ if(!class_exists('WC_Payment_Gateway'))r
   function process_payment($id){ if(get_option('t_decline')){wc_add_notice('Your card was declined.','error');return['result'=>'failure'];}
    $o=wc_get_order($id);$o->payment_complete('t1');WC()->cart->empty_cart();return['result'=>'success','redirect'=>$this->get_return_url($o)];}}
  add_filter('woocommerce_payment_gateways',function($g){$g[]='T_Gateway';return $g;});});
+// a shop still on WooCommerce's older order list
+add_filter('pre_option_woocommerce_custom_orders_table_enabled',fn($v)=>get_option('t_old_orders')?'no':$v);
+add_filter('wop_sheet_seconds',fn($s)=>(float)get_option('t_sheet')?:$s);
 add_action('wp_loaded',function(){ if(!isset($_GET['t_state']))return; $q=$_GET['t_state'];$d=json_decode(file_get_contents('php://input'),true);
  if($q==='opt'){foreach($d as $k=>$v)update_option($k,$v);$r='ok';}
- elseif($q==='order'){$o=wc_get_order((int)$_GET['id']);$r=['status'=>$o->get_status(),'total'=>$o->get_total(),'tax'=>$o->get_total_tax(),'ship'=>$o->get_shipping_total(),'items'=>array_values(array_map(fn($i)=>[$i->get_name(),$i->get_quantity(),(float)$i->get_total(),$i->get_meta('Wholesale')],$o->get_items())),'cert'=>$o->get_meta('_wop_cert'),'exempt'=>$o->get_meta('is_vat_exempt'),'notes'=>array_map(fn($n)=>$n->content,wc_get_order_notes(['order_id'=>$o->get_id()]))];}
+ elseif($q==='order'){$o=wc_get_order((int)$_GET['id']);$r=['status'=>$o->get_status(),'total'=>$o->get_total(),'tax'=>$o->get_total_tax(),'ship'=>$o->get_shipping_total(),'items'=>array_values(array_map(fn($i)=>[$i->get_name(),$i->get_quantity(),(float)$i->get_total(),$i->get_meta('Wholesale')],$o->get_items())),'cert'=>$o->get_meta('_wop_cert'),'business'=>$o->get_meta('_wop_business'),'po'=>$o->get_meta('_wop_po'),'exempt'=>$o->get_meta('is_vat_exempt'),'notes'=>array_map(fn($n)=>$n->content,wc_get_order_notes(['order_id'=>$o->get_id()]))];}
  elseif($q==='reset'){foreach(wop_ids_with_answers() as $x){$y=wc_get_product($x);wop_save_product($y,[]);$y->save();}foreach(get_posts(['post_type'=>'page','post_status'=>'any','title'=>'Wholesale','numberposts'=>-1]) as $x)wp_delete_post($x->ID,true);foreach(glob(wop_cert_dir().'/*.bin') as $f)unlink($f);wc_update_product_stock(wc_get_product_id_by_sku('ROSE'),5);$r='ok';}
  elseif($q==='finish'){$o=wc_get_order((int)$_GET['id']);$o->set_customer_id(1);$o->set_status('completed');$o->save();$r='ok';}
  // sales, dates, descriptions and extra photos, so Bestsellers, New and the bigger look have something to show
@@ -25,6 +28,11 @@ add_action('wp_loaded',function(){ if(!isset($_GET['t_state']))return; $q=$_GET[
  elseif($q==='do'){do_action_ref_array($d[0],$d[1]);$r='ok';}
  elseif($q==='age'){foreach(glob(wop_cert_dir().'/*.bin') as $f)touch($f,time()-(int)$_GET['days']*86400);$r='ok';}
  elseif($q==='block'){wop_block($_GET['email'],(bool)$_GET['on']);$r='ok';}
+ // WordPress's own update check, one-click update and suggested privacy text, without the admin screens
+ elseif(in_array($q,['updates','upgrade','privacy'],true)){foreach(['class-wp-screen','screen','list-table','file','misc','plugin','update','class-wp-upgrader','plugin-install','class-wp-privacy-policy-content','template','user'] as $x)if(is_file(ABSPATH."wp-admin/includes/$x.php"))require_once ABSPATH."wp-admin/includes/$x.php";wp_set_current_user(1);$pl='wholesale-order-page/wholesale-order-page.php';
+  if($q==='privacy'){$r=[];foreach($GLOBALS['wp_filter']['admin_init']->callbacks as $cb)foreach($cb as $c)if($c['function'] instanceof Closure&&str_contains((new ReflectionFunction($c['function']))->getFileName(),'privacy.php')){$GLOBALS['wp_current_filter'][]='admin_init';set_current_screen('dashboard');$c['function']();array_pop($GLOBALS['wp_current_filter']);}$r=array_column(WP_Privacy_Policy_Content::get_suggested_policy_text(),'policy_text','plugin_name');}
+  elseif($q==='updates'){delete_site_transient('update_plugins');wp_update_plugins();$t=get_site_transient('update_plugins');ob_start();if(isset($t->response[$pl]))do_action('in_plugin_update_message-'.$pl,[],$t->response[$pl]);$row=ob_get_clean();$info=apply_filters('plugins_api',false,'plugin_information',(object)['slug'=>'wholesale-order-page']);$r=['found'=>$t->response[$pl]??null,'same'=>$t->no_update[$pl]??null,'row'=>$row,'info'=>is_wp_error($info)?$info->get_error_message():$info];}
+  else{$sk=new Automatic_Upgrader_Skin();$ok=(new Plugin_Upgrader($sk))->bulk_upgrade([$pl])[$pl]??null;$r=['ok'=>is_wp_error($ok)?$ok->get_error_message():!empty($ok),'say'=>$sk->get_upgrade_messages(),'active'=>is_plugin_active($pl)];}}
  elseif($q==='lastorder'){$o=wc_get_orders(['limit'=>1,'orderby'=>'id','order'=>'DESC','status'=>'any']);$r=$o?$o[0]->get_id():0;}
  elseif($q==='page'){wp_update_post(['ID'=>(int)$_GET['id'],'post_status'=>'publish']);$r=get_permalink((int)$_GET['id']);}
  wp_send_json($r);},99);

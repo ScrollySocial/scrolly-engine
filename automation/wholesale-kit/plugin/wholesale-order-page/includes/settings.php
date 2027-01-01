@@ -24,6 +24,7 @@ function wop_defaults() {
 		'ship_per_set'      => 0,
 		'certificate'       => true,
 		'certificate_email' => '',
+		'certificate_keep'  => 0,       // months a shop's certificate is kept for its next orders: 0, 12, 24 or 36
 		'barcodes'          => '',      // yes, no, or '' to leave it off the page
 		'intro'             => '',
 		'notes'             => array(), // extra lines for "How it works": array( title, text )
@@ -112,6 +113,13 @@ function wop_clean_settings( $in ) {
 	}
 	if ( $s['discount'] >= 100 ) {
 		$errors[] = 'The discount should be less than 100 percent.';
+	}
+	if ( isset( $in['certificate_keep'] ) ) {
+		if ( in_array( (string) $in['certificate_keep'], array( '0', '12', '24', '36' ), true ) ) {
+			$s['certificate_keep'] = (int) $in['certificate_keep'];
+		} else {
+			$errors[] = '"certificate_keep" should be 0, 12, 24 or 36 months.';
+		}
 	}
 	foreach ( array( 'made_to_order', 'certificate', 'mix', 'highlights' ) as $k ) {
 		if ( isset( $in[ $k ] ) ) {

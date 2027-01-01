@@ -64,6 +64,10 @@
 .wop-kept{margin:16px 0 0}
 .wop .wop-kept button{min-height:44px;padding:4px 8px;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;box-shadow:none}
 .wop[style*="--wop-accent:"] :is(.wop-total,.wop-chip[aria-pressed=true],.wop-views [aria-pressed=true]){background:var(--wop-accent);border-color:var(--wop-accent);color:var(--wop-accent-text,#fff)}
+.wop-who{display:flex;flex-wrap:wrap;gap:0 16px;margin:0 0 4px}
+.wop-who p{flex:1 1 240px;margin:0 0 16px}
+.wop-who label{display:block;margin:0 0 4px;font-weight:600}
+.wop .wop-who input{width:100%;height:48px;margin:0;padding:8px 12px;box-sizing:border-box;font:inherit;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:8px}
 .wop-cert{margin:0 0 20px}
 .wop-cert>label{font-weight:600}
 .wop-cert p{margin:4px 0 10px}

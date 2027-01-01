@@ -69,6 +69,10 @@ add_action(
 			}
 			$errors = array_merge( wop_problems( $lines, $s['min_sets'], $s['min_total'], 'wop_money' ), wop_stock_problems( $lines ) );
 		}
+		$who = wop_keep_who( wp_unslash( $_POST['wop_business'] ?? '' ), wp_unslash( $_POST['wop_po'] ?? '' ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- cleaned inside.
+		if ( $who ) {
+			$errors[] = $who;
+		}
 		$cert = $s['certificate'] ? wop_cert_save( $_FILES['wop_cert'] ?? null ) : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		if ( is_array( $cert ) ) {
 			$errors[] = $cert['error'];
@@ -77,8 +81,11 @@ add_action(
 		WC()->session->set_customer_session_cookie( true );
 		// A good certificate is kept even if the sets need fixing, so nobody has to upload it twice.
 		if ( $cert || ! empty( $_POST['wop_cert_remove'] ) ) {
-			wop_cert_delete( wop_session_cert() );
+			wop_cert_delete( (string) WC()->session->get( 'wop_cert' ) );
 			WC()->session->set( 'wop_cert', $cert );
+			if ( ! $cert ) {
+				wop_kept_drop( get_current_user_id() );
+			}
 		}
 		if ( $errors ) {
 			$form['errors'] = $errors;
@@ -464,11 +471,15 @@ add_shortcode(
 				<?php endforeach; ?>
 				<p class="wop-kept" data-kept hidden>We kept the order you started. <button type="button" data-clear>Start over</button></p>
 				<div class="wop-total"><span aria-live="polite" data-total></span><button type="button" data-review hidden>Review order</button></div>
+				<div class="wop-who">
+					<p><label for="wop-business">Business name</label><input id="wop-business" name="wop_business" type="text" maxlength="100" autocomplete="organization" required value="<?php echo esc_attr( wop_business() ); ?>"></p>
+					<p><label for="wop-po">PO number (optional)</label><input id="wop-po" name="wop_po" type="text" maxlength="50" autocomplete="off" value="<?php echo esc_attr( wop_po() ); ?>"></p>
+				</div>
 				<?php if ( $s['certificate'] && wc_tax_enabled() ) : ?>
 					<div class="wop-cert">
 						<label for="wop-cert">Resale certificate (optional)</label>
 						<?php if ( $cert ) : ?>
-							<p class="wop-ok">✓ We have your certificate. <label class="wop-check"><input type="checkbox" name="wop_cert_remove" value="1"> Remove it</label></p>
+							<p class="wop-ok">✓ We have your certificate<?php echo esc_html( wop_is_kept( $cert ) ? ' from ' . wop_kept_date( $cert ) . ', so you don\'t need to add it again' : '' ); ?>. <label class="wop-check"><input type="checkbox" name="wop_cert_remove" value="1"> Remove it</label></p>
 						<?php endif; ?>
 						<p id="wop-cert-hint">Add it here and we won't charge sales tax on your wholesale order. A PDF or a photo is fine, up to 8 MB.</p>
 						<input id="wop-cert" name="wop_cert" type="file" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.webp,application/pdf,image/*" aria-describedby="wop-cert-hint">

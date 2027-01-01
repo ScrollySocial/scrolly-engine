@@ -5,7 +5,8 @@
  * declined card), and deleted from the site only after the email has been sent.
  *
  * File names: <random>.bin = added, no order yet (deleted after 3 days); hold-<random>.bin = order placed, not paid yet
- * (deleted after 30 days); keep-<random>.bin = the email failed, so it's kept and tried again every hour.
+ * (deleted after 30 days); keep-<random>.bin = the email failed, so it's kept and tried again every hour;
+ * shop-<random>.bin = emailed, and kept for the shop's next orders because the owner chose that (certificate_keep months).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -75,7 +76,7 @@ function wop_cert_delete( $name ) {
 }
 
 function wop_cert_rename( $name, $prefix ) {
-	$to = $prefix . preg_replace( '/^(hold|keep)-/', '', basename( $name ) );
+	$to = $prefix . preg_replace( '/^(hold|keep|shop)-/', '', basename( $name ) );
 	return $to === $name || rename( wop_cert_path( $name ), wop_cert_dir() . '/' . $to ) ? $to : $name;
 }
 
@@ -84,6 +85,12 @@ add_action(
 	function () {
 		foreach ( (array) glob( wop_cert_dir() . '/*.bin' ) as $path ) {
 			$name = basename( $path );
+			if ( wop_is_kept( $name ) ) {
+				if ( ! wop_kept_fresh( $name ) ) {
+					unlink( $path );
+				}
+				continue;
+			}
 			$days = 0 === strpos( $name, 'keep-' ) ? 0 : ( 0 === strpos( $name, 'hold-' ) ? 30 : 3 );
 			if ( $days && filemtime( $path ) < time() - $days * DAY_IN_SECONDS ) {
 				unlink( $path );
@@ -100,6 +107,7 @@ function wop_cert_send( $order, $note ) {
 		return false;
 	}
 	$to    = wop_cert_email();
+	$keep  = wop_settings()['certificate_keep'] && $order->get_customer_id() && ! wop_blocked( $order->get_billing_email() );
 	$plain = wop_cert_unlock( (string) file_get_contents( $path ) );
 	$sent  = false;
 	if ( false !== $plain ) {
@@ -116,7 +124,7 @@ function wop_cert_send( $order, $note ) {
 					. 'Their resale certificate is attached. ' . $note . "\n\n"
 					. 'Open the order: ' . $order->get_edit_order_url() . "\n\n"
 					. "If the certificate isn't valid, open the order and tick \"Charge sales tax on future wholesale orders from this email\".\n\n"
-					. 'Keep this email. The file is now deleted from your website, so this is your record of the certificate.',
+					. 'Keep this email: it\'s your record of the certificate. ' . ( $keep ? 'An encrypted copy stays on your website for this shop\'s next orders.' : 'The file is now deleted from your website.' ),
 				array( 'Reply-To: ' . $order->get_billing_email() ),
 				array( $file )
 			);
@@ -125,7 +133,14 @@ function wop_cert_send( $order, $note ) {
 		rmdir( $folder );
 	}
 	if ( $sent ) {
-		unlink( $path );
+		if ( $keep ) {
+			wop_kept_drop( $order->get_customer_id() );
+			$kept = wop_cert_rename( $name, 'shop-' );
+			touch( wop_cert_path( $kept ) );
+			update_user_meta( $order->get_customer_id(), '_wop_cert_kept', $kept );
+		} else {
+			unlink( $path );
+		}
 		$order->update_meta_data( '_wop_cert', 'sent' );
 		$order->save();
 		$order->add_order_note( 'The resale certificate was emailed to ' . $to . '.' );
@@ -153,6 +168,36 @@ add_action(
 	}
 );
 
+/* ---------- certificates kept for a shop's next orders, when the owner wants that ---------- */
+
+function wop_is_kept( $name ) {
+	return 0 === strpos( (string) $name, 'shop-' );
+}
+
+function wop_kept_fresh( $name ) {
+	$path = wop_cert_path( $name );
+	return $path && filemtime( $path ) > time() - wop_settings()['certificate_keep'] * MONTH_IN_SECONDS;
+}
+
+/** The certificate kept for this account: its stored name, or ''. */
+function wop_kept_cert( $user_id ) {
+	$name = $user_id && wop_settings()['certificate_keep'] ? (string) get_user_meta( $user_id, '_wop_cert_kept', true ) : '';
+	return wop_is_kept( $name ) && wop_kept_fresh( $name ) ? $name : '';
+}
+
+function wop_kept_date( $name ) {
+	return wp_date( get_option( 'date_format' ), filemtime( wop_cert_path( $name ) ) );
+}
+
+/** Deletes an account's kept certificate. Returns true when there was one. */
+function wop_kept_drop( $user_id ) {
+	$name = $user_id ? (string) get_user_meta( $user_id, '_wop_cert_kept', true ) : '';
+	if ( wop_is_kept( $name ) ) {
+		wop_cert_delete( $name );
+	}
+	return $user_id && delete_user_meta( $user_id, '_wop_cert_kept' );
+}
+
 /* ---------- certificates the shop turned down ---------- */
 
 function wop_blocked_list() {
@@ -169,6 +214,8 @@ function wop_block( $email, $block ) {
 	$list  = array_diff( wop_blocked_list(), array( $email ) );
 	if ( $block && '' !== $email ) {
 		$list[] = $email;
+		$user   = get_user_by( 'email', $email );
+		wop_kept_drop( $user ? $user->ID : 0 );
 	}
 	update_option( 'wop_tax_blocked', array_values( $list ), false );
 }

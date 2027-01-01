@@ -1,6 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Set up your wholesale page: questions</title>
-<!-- DRAFT, not in the download yet. Options marked new:1 don't work in the plugin yet. Move to kit/guide/ once none are left. -->
-<link rel="stylesheet" href="../kit/guide/style.css">
+<link rel="stylesheet" href="style.css">
 <style>
 fieldset{border:1px solid var(--line);background:#fff;border-radius:14px;padding:20px 24px;margin:16px 0;min-width:0}
 legend{font-weight:700;font-size:1.2rem;padding:0;float:left;width:100%;margin-bottom:4px}legend+*{clear:both}
@@ -10,7 +9,7 @@ legend{font-weight:700;font-size:1.2rem;padding:0;float:left;width:100%;margin-b
 .t{display:block;margin:10px 0}.t input,.t textarea{display:block;width:100%;margin-top:4px;font:500 1.05rem/1.5 Quicksand,Arial,sans-serif;padding:9px 12px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy)}
 .t input[type=number]{width:140px}textarea{min-height:90px}textarea:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .out{white-space:pre-wrap;overflow-wrap:anywhere}.b{display:flex;flex-wrap:wrap;gap:12px}[hidden]{display:none!important}
-</style></head><body><div class="w">
+</style></head><body><div class="w"><nav><a href="start-here.html">Start here</a><a href="questions.html">Questions</a><a href="price-calculator.html">Price calculator</a><a href="terms-and-emails.html">Terms and emails</a></nav>
 <h1>Set up your wholesale page</h1>
 <p>Answer what you can. We've picked a starting answer for most questions, so you only change what's different for your shop. Your answers stay on this computer.</p>
 <form id="f"></form>
@@ -33,46 +32,46 @@ var Q=[
 {id:'wholesale_only',q:'Do you have any products only shops can buy?',hint:'For example a display box, a tester or a bulk size. They show on the wholesale page and stay hidden from your regular shop.',type:'radio',def:'no',options:[['no','No'],['yes','Yes']]},
 {id:'wholesale_only_list',q:'Which products are only for shops?',hint:'One per line. If one isn\'t in WooCommerce yet, write "new" next to it.',type:'area',need:1,show:function(a){return a.wholesale_only=='yes'}},
 {id:'addons',q:'Is there anything shops can add that shouldn\'t count toward the minimum?',hint:'For example gift bags or shelf signs. Leave it empty if not.',type:'area'},
-{id:'price_rule',q:'How do you want to set wholesale prices?',type:'radio',def:'help',options:[['help','Help me work them out','Claude asks what each product costs you to make and checks that the price leaves a profit.',{rec:1}],['half','Half of my retail price','A common starting point. Claude still checks that it leaves a profit.'],['own','I already have my prices']]},
+{id:'price_rule',q:'How do you want to set wholesale prices?',type:'radio',def:'help',options:[['help','Help me work them out','Claude asks what each product costs you to make and checks that the price leaves a profit.',{rec:1}],['percent','A percent off my retail prices','One rule for the whole shop, or for each category. New products follow it too.'],['half','Half of my retail price','A common starting point. Claude still checks that it leaves a profit.'],['own','I already have my prices']]},
+{id:'percent_list',q:'How much off?',hint:'Like: 50% off everything. Or one category per line, like: Soap, 40%',type:'area',need:1,show:function(a){return a.price_rule=='percent'}},
 {id:'price_list',q:'What are your wholesale prices?',hint:'One product per line, like: Lavender candle, 12.00',type:'area',need:1,show:function(a){return a.price_rule=='own'}},
-{id:'set_size',q:'How many come in a set?',hint:'Shops order in sets of the same product. The number you usually make at once works well.',type:'number',def:12,need:1},
+{id:'set_size',q:'How many come in a set?',hint:'The number you usually make at once works well. 1 means shops can order any number.',type:'number',def:12,need:1},
 {id:'set_size_other',q:'Do any products need a different set size?',hint:'One per line, like: Wax melts, 6. Leave it empty if not.',type:'area'},
+{id:'mix',q:'Can shops mix sizes, colors or scents in one set?',type:'radio',def:'no',options:[['no','No, each set is all the same'],['yes','Yes','For example, a set of 12 shirts with 3 small, 5 medium and 4 large.']]},
 ['Minimum order'],
-{id:'minimum',q:'What should the minimum order be based on?',type:'radio',def:'sets',options:[['sets','The whole order, counted in sets','Shops can mix and match products to reach it.',{rec:1}],['total','The whole order, by price','Shops can mix and match until they reach the amount.'],['both','The whole order, by sets and price'],['product','Each product has its own minimum','For example, at least 2 sets of any candle they pick.',{new:1}],['category','Each category has its own minimum','For example, 2 sets of soap or 1 set of candles.',{new:1}]]},
+{id:'minimum',q:'What should the minimum order be based on?',type:'radio',def:'sets',options:[['sets','The whole order, counted in sets','Shops can mix and match products to reach it.',{rec:1}],['total','The whole order, by price','Shops can mix and match until they reach the amount.'],['both','The whole order, by sets and price'],['product','Each product has its own minimum','For example, at least 24 of any candle they pick.'],['category','Each category has its own minimum','For example, 24 soaps in any mix.']]},
 {id:'min_sets',q:'How many sets is the minimum?',type:'number',def:2,need:1,show:function(a){return a.minimum=='sets'||a.minimum=='both'}},
 {id:'min_total',q:'What is the smallest order total?',hint:'In your shop\'s currency, before shipping and tax.',type:'number',need:1,show:function(a){return a.minimum=='total'||a.minimum=='both'}},
-{id:'min_list',q:'What is the minimum for each one?',hint:'One product or category per line, like: Soap, 2 sets. The minimum only applies to the ones a shop orders.',type:'area',need:1,show:function(a){return a.minimum=='product'||a.minimum=='category'}},
+{id:'min_list',q:'What is the minimum for each one?',hint:'One product or category per line, in pieces, like: Soap, 24. The minimum only applies to the ones a shop orders.',type:'area',need:1,show:function(a){return a.minimum=='product'||a.minimum=='category'}},
 ['Accounts'],
-{id:'accounts',q:'Do shops need an account to order?',type:'radio',def:'optional',options:[['optional','No, but they can make one','They order like any other customer. With an account they can see past orders and order again.',{rec:1}],['required','Yes, a regular customer account','They make one at checkout. Nobody has to approve it.',{new:1}],['approved','Yes, a wholesale account I approve','Shops apply, you say yes or no, and only approved shops can order.',{new:1}]]},
-{id:'see_prices',q:'Who can see your wholesale prices?',type:'radio',def:'approved',options:[['approved','Only shops I approve','',{new:1}],['everyone','Everyone, but only approved shops can order','',{new:1}]],show:function(a){return a.accounts=='approved'}},
+{id:'accounts',q:'Do shops need an account to order?',type:'radio',def:'optional',options:[['optional','No, but they can make one','They order like any other customer. With an account they can see past orders and order again.',{rec:1}],['required','Yes, a regular customer account','They make one at checkout. Nobody has to approve it.']]},
 ['Sales tax'],
-{id:'tax',q:'How do you want to handle sales tax?',hint:'The rules depend on where you sell. Your state or a tax professional can tell you which forms you can accept and how long to keep them.',type:'radio',def:'certificate',options:[['certificate','Take tax off when a shop adds its resale certificate','They add it to the order form and tax comes off that order. You check it before you ship.',{rec:1}],['approve','Take tax off only after I check the certificate','Shops pay tax until you approve their form.',{new:1}],['everyone','Charge tax the same way as my regular shop'],['none','My shop doesn\'t charge sales tax']]},
-{id:'tax_forms',q:'Where do you want to keep the tax forms?',type:'radio',def:'email',options:[['email','In my email','Each form is emailed to you with its order, then deleted from your website. There are no tax forms left on your site if it\'s ever hacked.',{rec:1}],['website','On my website, with the shop\'s account','Locked so only you can open them. Shops don\'t have to send the form again, but you have to keep your site secure and backed up.',{new:1}]],show:function(a){return a.tax=='certificate'||a.tax=='approve'}},
-{id:'tax_email',q:'Which email should get the tax forms?',hint:'Pick one you\'ll keep. Make a folder there called Resale certificates.',type:'email',need:1,show:function(a){return a.tax_forms=='email'&&(a.tax=='certificate'||a.tax=='approve')}},
+{id:'tax',q:'How do you want to handle sales tax?',hint:'The rules depend on where you sell. Your state or a tax professional can tell you which forms you can accept and how long to keep them.',type:'radio',def:'certificate',options:[['certificate','Take tax off when a shop adds its resale certificate','They add it to the order form and tax comes off that order. You check it before you ship.',{rec:1}],['everyone','Charge tax the same way as my regular shop'],['none','My shop doesn\'t charge sales tax']]},
+{id:'tax_forms',q:'How often should shops add their certificate?',type:'radio',def:'0',options:[['0','With every order','It\'s emailed to you, then deleted from your website, so no tax forms are left on your site.',{rec:1}],['12','Once a year','It\'s emailed to you, and an encrypted copy stays on your website for their next orders. Only for shops with an account.'],['24','Every 2 years','The same, for 2 years.'],['36','Every 3 years','The same, for 3 years.']],show:function(a){return a.tax=='certificate'}},
+{id:'tax_email',q:'Which email should get the tax forms?',hint:'Pick one you\'ll keep. Make a folder there called Resale certificates.',type:'email',need:1,show:function(a){return a.tax=='certificate'}},
 ['Making and shipping'],
 {id:'stock',q:'Do you make wholesale orders after they\'re placed?',type:'radio',options:[['made','Yes, I make them to order','Shops can order more than you have in stock.'],['stock','No, they come from my stock','Shops can only order what you have.']],need:1},
 {id:'lead_time',q:'How long until an order ships?',hint:'For example: 2 to 3 weeks',type:'text',need:1},
 {id:'shipping',q:'How should wholesale shipping be priced?',type:'radio',def:'help',options:[['help','Help me decide','Claude looks at your shipping setup and the weight of a packed order.',{rec:1}],['store','The same as my regular shop','Works well if your rates go up with weight.'],['sets','A box price plus a price for each set']]},
 {id:'ship_base',q:'What is the box price?',type:'number',need:1,show:function(a){return a.shipping=='sets'}},
 {id:'ship_per_set',q:'What is the price for each set?',type:'number',need:1,show:function(a){return a.shipping=='sets'}},
-{id:'line_sheet',q:'Do you want a line sheet PDF?',hint:'A catalogue shops can download, with your photos, prices, set sizes and minimum.',type:'radio',def:'yes',options:[['yes','Yes','',{new:1}],['no','No']]},
 {id:'policies',q:'Is there anything else shops should know?',hint:'For example damaged items, returns, or how to cancel.',type:'area'}
 ];
-var qs=Q.filter(function(q){return q.id}),f=document.getElementById('f'),KEY='wholesale-questions',$=function(i){return document.getElementById(i)};
+var qs=Q.filter(function(q){return q.id}),f=document.getElementById('f'),KEY='wholesale-questions-2',$=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 f.innerHTML=Q.map(function(q){
  if(!q.id)return '<h2>'+q[0]+'</h2>';
  var hint=q.hint?'<p class="hint" id="h-'+q.id+'">'+q.hint+'</p>':'',d=q.hint?' aria-describedby="h-'+q.id+'"':'';
- if(q.type=='radio')return '<fieldset id="q-'+q.id+'"'+d+'><legend>'+q.q+'</legend>'+hint+q.options.map(function(o){var x=o[3]||{};return '<label class="o"><input type="radio" name="'+q.id+'" value="'+o[0]+'"><span><b>'+o[1]+'</b>'+(x.rec?'<span class="tag">Recommended</span>':'')+(x.new?'<span class="tag">Not built yet</span>':'')+(o[2]?'<small>'+o[2]+'</small>':'')+'</span></label>'}).join('')+'</fieldset>';
+ if(q.type=='radio')return '<fieldset id="q-'+q.id+'"'+d+'><legend>'+q.q+'</legend>'+hint+q.options.map(function(o){var x=o[3]||{};return '<label class="o"><input type="radio" name="'+q.id+'" value="'+o[0]+'"><span><b>'+o[1]+'</b>'+(x.rec?'<span class="tag">Recommended</span>':'')+(o[2]?'<small>'+o[2]+'</small>':'')+'</span></label>'}).join('')+'</fieldset>';
  var at=' id="i-'+q.id+'" name="'+q.id+'"'+d;
  return '<fieldset id="q-'+q.id+'"><legend><label for="i-'+q.id+'">'+q.q+'</label></legend>'+hint+'<div class="t">'+(q.type=='area'?'<textarea'+at+'></textarea>':'<input type="'+q.type+'"'+at+(q.type=='number'?' min="0" step="'+(/^(set_size|min_sets)$/.test(q.id)?1:'any')+'"':'')+'>')+'</div></fieldset>'}).join('');
 function read(){var a={};qs.forEach(function(q){var e=f.elements[q.id];a[q.id]=String(e.value||'').trim()});return a}
 function fill(a){qs.forEach(function(q){var v=a[q.id];f.elements[q.id].value=v==null?'':v})}
 function defs(){var a={};qs.forEach(function(q){a[q.id]=q.def==null?'':q.def});return a}
 function bad(q,v){if(!v)return !!q.need;if(q.type=='number'){var n=+v,whole=/^(set_size|min_sets)$/.test(q.id);return !(n>=0)||(whole&&(n<1||n%1!==0))||(q.id=='min_total'&&n<=0)}if(q.type=='email')return !/^\S+@\S+\.\S+$/.test(v);return false}
-function result(){var a=read(),r={answers:{},todo:[],new:[],lines:[]};qs.forEach(function(q){
+function result(){var a=read(),r={answers:{},todo:[],lines:[]};qs.forEach(function(q){
  if(q.show&&!q.show(a))return;var v=a[q.id],o=(q.options||[]).filter(function(o){return o[0]==v})[0];
- if(bad(q,v)){r.todo.push(q.q);return}if(!v)return;r.answers[q.id]=q.type=='number'?+v:v;if(o&&o[3]&&o[3].new)r.new.push(q.id);r.lines.push(q.q+'\n'+(o?o[1]:v))});return r}
+ if(bad(q,v)){r.todo.push(q.q);return}if(!v)return;r.answers[q.id]=q.type=='number'?+v:v;r.lines.push(q.q+'\n'+(o?o[1]:v))});return r}
 function text(r){return 'My wholesale page answers\n\n'+r.lines.join('\n\n')+(r.todo.length?'\n\nStill to decide:\n'+r.todo.join('\n'):'')}
 function go(){var a=read();qs.forEach(function(q){if(q.show)$('q-'+q.id).hidden=!q.show(a)});var r=result();$('out').textContent=r.lines.join('\n\n');$('todo').innerHTML=r.todo.length?'<b>Still to answer:</b><br>'+r.todo.map(esc).join('<br>'):'<b>All done.</b>';try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
 var old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}

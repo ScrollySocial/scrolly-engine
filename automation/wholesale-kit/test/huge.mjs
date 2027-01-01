@@ -1,0 +1,22 @@
+// 1,200 products (1,443 more sizes and colors): how long the slow things take. node test/huge.mjs   (port 8872, see README.md)
+import { gzipSync } from 'node:zlib';
+import { shopOn } from './lib.mjs';
+const { Shopper, state } = shopOn('http://localhost:8872'), A = '/wp-admin/admin.php?page=wholesale-order-page';
+let fail = 0; const ok = (n, g, e) => { if (!g) fail++; console.log(`${g ? 'PASS' : 'FAIL'}  ${n}${g ? '' : '   got: ' + JSON.stringify(e)?.slice(0, 500)}`); };
+const time = async (n, f) => { const t = Date.now(), r = await f(); console.log(`      ${n}: ${((Date.now() - t) / 1000).toFixed(1)}s`); return r; };
+await state('opt', { t_decline: 0, wop_settings: {} }); await state('reset');
+const o = new Shopper(); await o.go('/wp-login.php'); await o.go('/wp-login.php', { method: 'POST', body: new URLSearchParams({ log: 'admin', pwd: 'test-only-pass', testcookie: '1' }) });
+const nonce = (await time('settings screen', () => o.html(A))).match(/name="_wpnonce" value="([^"]+)"/)[1];
+await o.go(A, { method: 'POST', body: new URLSearchParams({ wop_do: 'load', _wpnonce: nonce, wop_json: JSON.stringify({ include: 'all', discount: 50, set_size: 6, min_sets: 1, categories: [{ name: 'Shirts', set: 12, mix: 'yes' }] }) }) });
+await o.go(`${A}&wop_do=page&_wpnonce=${nonce}`); const scr = await time('settings screen after a change', () => o.html(A)); await state('page&id=' + scr.match(/post=(\d+)&(?:amp;|#038;)?action=edit/)[1]);
+ok('every product counted', /1,?2\d\d products on the wholesale page/.test(scr), scr.match(/[\d,]+ products on the wholesale page/)?.[0]); console.log('      ' + scr.match(/[\d,]+ products on the wholesale page/)?.[0]);
+const d = await time('details for Claude', async () => (await o.go(`${A}&wop_do=details&_wpnonce=${nonce}`)).json());
+await time('spreadsheet', () => o.html(`${A}&wop_do=sheet&_wpnonce=${nonce}`));
+await state('setstock&id=' + d.products.find((p) => p.name === 'Fig Mug No. 1').id + '&n=20');
+const s = new Shopper(); await time('order page right after a product changed', () => s.html('/wholesale/'));
+let h; for (let i = 0; i < 3; i++) h = await time('order page', () => s.html('/wholesale/'));
+console.log(`      page: ${Math.round(h.length / 1024)} KB, ${Math.round(gzipSync(h).length / 1024)} KB zipped, ${(h.match(/name="sets\[/g) || []).length} boxes`);
+ok('the last product is on the page', /Birch Vase No\. 5/.test(h)); const pick = d.products.filter((p) => /No\. 5$/.test(p.name)).slice(0, 40);
+const r = await time('send an order of 40 products', () => s.order(Object.fromEntries(pick.map((p) => [p.id, 1])))); ok('40 products go to checkout', /checkout/.test(r.to), r.errors);
+const c = await s.cart(); ok('all 40 are in the cart', c.items?.length === 40, c.items?.length); const p = await time('pay', () => s.pay('big@example.test')); ok('and it can be paid', p.payment_result?.payment_status === 'success', p);
+process.exit(fail ? 1 : 0);

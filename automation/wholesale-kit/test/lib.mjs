@@ -12,11 +12,12 @@ class Shopper {
   }
   async html(path) { return (await this.go(path)).text(); }
   // Fill in the wholesale page and press "Check out"
-  async order(sets, { cert, certName = 'cert.pdf', remove, nonce } = {}) {
+  async order(sets, { cert, certName = 'cert.pdf', remove, nonce, business = 'Corner Shop', po = '' } = {}) {
     const page = await this.html('/wholesale/');
     const f = new FormData();
     f.set('wop_order', '1'); f.set('wop_end', '1'); f.set('_wop_order', nonce ?? page.match(/name="_wop_order" value="([^"]+)"/)[1]);
     for (const [id, n] of Object.entries(sets)) f.set(`sets[${id}]`, String(n));
+    f.set('wop_business', business); f.set('wop_po', po);
     if (cert) f.set('wop_cert', cert, certName);
     if (remove) f.set('wop_cert_remove', '1');
     const r = await this.go('/wholesale/', { method: 'POST', body: f });

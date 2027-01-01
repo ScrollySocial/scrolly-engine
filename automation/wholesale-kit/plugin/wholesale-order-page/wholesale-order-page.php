@@ -9,6 +9,8 @@
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Update URI: https://theambitiondepartment.com/wholesale-order-page
  * Text Domain: wholesale-order-page
  */
 
@@ -39,11 +41,15 @@ add_action(
 			return;
 		}
 		require WOP_DIR . 'includes/certificates.php';
+		require WOP_DIR . 'includes/orders.php';
 		require WOP_DIR . 'includes/cart.php';
 		require WOP_DIR . 'includes/form.php';
 		require WOP_DIR . 'includes/browse.php';
 		require WOP_DIR . 'includes/admin.php';
 		require WOP_DIR . 'includes/product-tab.php';
+		require WOP_DIR . 'includes/sheet.php';
+		require WOP_DIR . 'includes/updates.php';
+		require WOP_DIR . 'includes/privacy.php';
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			require WOP_DIR . 'includes/cli.php';
 		}

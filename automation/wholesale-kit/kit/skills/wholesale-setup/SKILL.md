@@ -24,7 +24,9 @@ file, the install and the tests. They may not be technical: plain words, a few q
 ## 0. Where are we?
 
 Look in this folder. `wholesale-settings.json` exists: it's been set up before, so ask what they want to change and go to
-**Changes**. Otherwise start at 1.
+**Changes**. `my-wholesale-answers.json` exists, or they paste "My wholesale page answers": they've done the questions in
+`guide/questions.html`. Read the answers back in plain words, then ask only about what's missing or under `still_to_decide`.
+Otherwise start at 1.
 
 ## 1. Can this shop use it?
 
@@ -57,22 +59,29 @@ with ids, retail prices, weights and stock, the currency, shipping zones, and wh
 
 Use their real product names. Skip what the details file already answers.
 
-1. **Which products, and which are add-ons?** An add-on (a soap bag, a wick trimmer) can go in any order but doesn't count
-   toward the minimum. Drafts can be offered too: they stay hidden from retail.
+1. **Which products?** Everything in the shop (new products join by themselves), everything except a few, only some, or whole
+   categories. Any that only shops can buy? They're hidden from the regular shop (`"include": "only"`). Any add-ons? An add-on (a soap bag, a wick trimmer) can go in any order but doesn't count
+   toward the minimum.
 2. **What does one cost to make?** Materials, packaging, minutes, and what they pay themselves an hour.
-3. **Wholesale price.** Half of retail is common. Before you agree to one, work it out (section 5).
-4. **How many in a set?** Suggest the number they already make at once. A product can have its own set size.
-5. **Minimum order:** a number of sets, and a dollar minimum too if they want one.
+3. **Wholesale price.** A percent off retail for the whole shop or a category is the least work, and a product can still have
+   its own price. Rules use the regular price, so a retail sale doesn't lower wholesale. Half of retail is common. Before you agree to one, work it out (section 5).
+4. **How many in a set?** Suggest the number they already make at once. A product or category can have its
+   own. 1 means any number. Can sizes, colors or scents be mixed in a set (`mix`)?
+5. **Minimum order:** a number of sets, and a dollar minimum too if they want one. A product or category can also have a
+   minimum in pieces.
 6. **Made to order, or limited to stock?** Made to order: the retail stock count doesn't limit wholesale, and wholesale
-   doesn't lower it.
+   doesn't lower it. Limited to stock: they can keep some of each product back for the regular shop (`keep_back`).
 7. **Lead time.**
 8. **Shipping.** Look at their zones. Rates that grow with weight, or live carrier prices: `store`, and every product needs a
    weight. One flat price for any order: suggest `sets`, because a heavy box at a flat retail rate loses money. Help them
    set it: weigh one packed minimum order, look up the label to their farthest state, and pick a base and a price per set
    that cover it. Do the same for a bigger order.
-9. **Resale certificates** (only if the shop charges tax): offer the upload? Which email should get them?
-10. **Barcodes** on the packaging: yes, no, or don't mention it. Shops ask.
-11. **Damage, returns and changes:** these go in `notes` and in their terms.
+9. **Resale certificates** (only if the shop charges tax): offer the upload? Which email should get them? Ask for one with
+   every order (nothing is left on their website), or once every 1, 2 or 3 years (an encrypted copy stays on their website, for
+   shops with an account)?
+10. **Accounts:** optional, or required for wholesale. Shops make one at checkout; nobody has to approve it.
+11. **Barcodes** on the packaging: yes, no, or don't mention it. Shops ask.
+12. **Damage, returns and changes:** these go in `notes` and in their terms.
 
 ## 5. Check the price
 
@@ -92,25 +101,41 @@ Write `wholesale-settings.json`. Leave out anything they didn't answer.
 
 ```json
 {
+  "include": "all", "discount": 50, "set_size": 12, "mix": false,
+  "categories": [
+    { "name": "Soap", "discount": 40, "min": 24 },
+    { "name": "Shirts", "set": 12, "mix": "yes" },
+    { "name": "Gift cards", "include": "no" }
+  ],
   "products": [
     { "id": 10, "price": 12 },
-    { "sku": "MELTS", "price": 4.5, "set": 6 },
-    { "name": "Wick Trimmer", "price": 4, "addon": true }
+    { "sku": "MELTS", "price": "45%", "set": 6, "min": 12 },
+    { "name": "Tester Box", "include": "only", "price": 30 },
+    { "name": "Wick Trimmer", "price": 4, "addon": true },
+    { "name": "Birthday Candle", "include": "no" }
   ],
-  "set_size": 12, "min_sets": 2, "min_total": 0, "max_sets": 50,
-  "made_to_order": true, "piece": "candle", "pieces": "candles",
-  "lead_time": "2 to 3 weeks",
+  "min_sets": 2, "min_total": 0, "max_sets": 50,
+  "made_to_order": true, "keep_back": 0, "accounts": "optional",
+  "piece": "candle", "pieces": "candles", "lead_time": "2 to 3 weeks",
   "shipping": "sets", "ship_base": 13, "ship_per_set": 5,
-  "certificate": true, "certificate_email": "orders@example.com",
-  "barcodes": "no",
+  "certificate": true, "certificate_email": "orders@example.com", "certificate_keep": 0,
+  "barcodes": "no", "view": "photos", "highlights": true,
   "intro": "Stock our candles in your shop, Airbnb or wedding baskets.",
   "notes": [ { "title": "Damaged in the mail", "text": "email a photo within 7 days and we replace it." } ],
   "accent": "#0a1930", "accent_text": "#ffffff"
 }
 ```
 
-- `products`: `id` is safest; `sku` or the exact `name` work too. A product with options adds every option; use an option's
-  own id for one. This list **replaces** the saved one, so always include every wholesale product.
+- `include`: `all` (everything, new products too) or `chosen` (only products and categories you list). `discount` is the percent
+  off retail for anything without its own price. The closest answer wins: a size or color, then the product, then its
+  category, then the shop.
+- `categories`: `include` (`yes`, `no`), `discount`, `set`, `min` (pieces), `mix`. This list **replaces** the saved one.
+- `products`: `id` is safest; `sku` or the exact `name` work too. `include` is `yes` (the default), `no`, or `only`. `price` is an
+  amount or a percent off retail like `"40%"`. Use a size's or color's own id to give it its own price or leave it out. This list
+  **replaces** every product's own answers, so include each product that has any. Products that only follow the rules don't
+  need a line.
+- `certificate_keep`: 0 (with every order), 12, 24 or 36 months. `accounts`: `optional` or `required`.
+- `view`: `photos` or `list`, whichever shows first. `highlights`: Bestsellers and New at the top of shops with more than 30 products.
 - `shipping`: `store` or `sets`. `barcodes`: `yes`, `no` or empty. `max_sets` is per product.
 - `accent`: their button color. Take it from their site, and keep the text readable on it (contrast 4.5 to 1 or better).
 - The page writes "How it works" from these settings, so don't repeat price, minimum or shipping in `intro` or `notes`.
@@ -123,12 +148,13 @@ settings** (or paste it under "Or paste it"). If anything is wrong, every proble
 1. Press **Make my wholesale page**. It's a draft. Open it from the same screen and look at it on a computer and at phone
    width. Compare fonts and buttons with the rest of their site.
 2. Work through the **Checklist** on that screen until nothing says "Needs fixing", and explain each "Look at this".
-3. Go through "Test it before you share it" in `guide/start-here.html`. Do steps 1 to 3 and 6 yourself where you can. **The
+3. Read them the suggested privacy wording in Settings → Privacy → Policy Guide (Wholesale Order Page) and offer to add it.
+4. Go through "Test it before you share it" in `guide/start-here.html`. Do steps 1 to 3 and 6 yourself where you can. **The
    buyer pays** for the test order, in their payment company's test mode or with a card that they refund afterwards. Never
    type card details.
-4. Tell them what passed and what didn't. Don't call it done until an order has gone through and, if they take certificates,
+5. Tell them what passed and what didn't. Don't call it done until an order has gone through and, if they take certificates,
    the certificate email has arrived.
-5. If their site has a cache plugin or a host cache, have `/wholesale/` skipped and the cache cleared.
+6. If their site has a cache plugin or a host cache, have `/wholesale/` skipped and the cache cleared.
 
 Then ask: "Ready to publish it?" On a yes: publish, add "Wholesale" to the footer menu, clear the cache, and open the live
 page once while signed out.
@@ -142,13 +168,17 @@ shop and what caught their eye there, and write that one for them.
 
 ## Changes
 
+- **Many products at once:** change a rule if one fits. Otherwise use the spreadsheet (WooCommerce → Wholesale page → Many
+  products at once): download it, keep the original, change only the wholesale columns, save as CSV, upload. Problems are listed
+  by line and nothing changes until they're fixed.
 - **Price, product, minimum, shipping:** download the shop details again (`settings_now` holds what's live, which may differ
   from the file here), change only what they asked, check the price again if it moved, then load the new file. Orders already
   placed don't change.
-- **"Check my wholesale page":** read the Checklist, open the live page signed out, put a minimum order in the cart, and
+- **"Check my wholesale page":** read the Checklist, open the live page signed out, fill in a business name, put a minimum order in the cart, and
   compare price, shipping and tax with the settings. Stop before payment.
-- **New version:** they download it from My Account → Downloads on theambitiondepartment.com. Upload the new plugin zip and
-  choose "Replace current with uploaded". Settings stay.
+- **New version:** once they've added their order number and email (WooCommerce → Wholesale page → New versions), new versions
+  show on the Plugins screen with an update button. Or they download it from My Account → Downloads on
+  theambitiondepartment.com; upload the plugin zip and choose "Replace current with uploaded". Settings stay either way.
 - **A certificate that isn't valid:** on the order, tick "Charge sales tax on future wholesale orders from this email" and
   update. To accept them again: WooCommerce → Wholesale page, at the bottom.
 - **Something is broken:** use the table at the end of `guide/start-here.html` first. If their theme or another plugin is the

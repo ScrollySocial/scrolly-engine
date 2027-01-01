@@ -1,24 +1,26 @@
 // The big shop (300 products, 60 of them shirts in sizes and colors): rules, mixing, minimums, stock, accounts.
-//   node test/big.mjs <shop folder>            all four groups side by side, each on its own copy (ports 8866 to 8869)
-//   node test/big.mjs <shop folder> <group>    one group (prices, orders, owner, again). Needs the big shop, see README.md
+//   node test/big.mjs <shop folder>            all six groups, four at a time, each on its own copy (ports 8866 to 8871)
+//   node test/big.mjs <shop folder> <group>    one group (prices, orders, owner, again, who, many). Needs the big shop, see README.md
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 import { shopOn } from './lib.mjs';
-const GROUPS = { prices: 8866, orders: 8867, owner: 8868, again: 8869 }, shop = process.argv[2], group = process.argv[3];
+const GROUPS = { prices: 8866, orders: 8867, owner: 8868, again: 8869, who: 8870, many: 8871 }, shop = process.argv[2], group = process.argv[3];
 if (!group) {
-  const codes = await Promise.all(Object.keys(GROUPS).map((g) => new Promise((done) => {
+  const run = (g) => new Promise((done) => {
     const c = spawn(process.execPath, [process.argv[1], shop, g]); let out = '';
     c.stdout.on('data', (d) => (out += d)); c.stderr.on('data', (d) => (out += d));
     c.on('close', (code) => { console.log(`== ${g}\n${out}`); done(code); });
-  })));
+  });
+  const codes = [], left = Object.keys(GROUPS);
+  await Promise.all([1, 2, 3, 4].map(async () => { while (left.length) codes.push(await run(left.shift())); }));
   process.exit(codes.some(Boolean) ? 1 : 0);
 }
 const B = `http://localhost:${GROUPS[group]}`, { Shopper, state } = shopOn(B);
 let pass = 0, fail = 0;
 const ok = (name, good, extra) => { good ? pass++ : fail++; console.log(`${good ? 'PASS' : 'FAIL'}  ${name}${good ? '' : '   got: ' + JSON.stringify(extra)?.slice(0, 700)}`); };
 const ADMIN = '/wp-admin/admin.php?page=wholesale-order-page';
-await state('opt', { t_decline: 0, wop_tax_blocked: [], wop_settings: {} }); await state('reset');
+await state('opt', { t_decline: 0, t_old_orders: 0, t_sheet: 0, wop_tax_blocked: [], wop_settings: {} }); await state('reset');
 const owner = new Shopper(); await owner.go('/wp-login.php'); await owner.go('/wp-login.php', { method: 'POST', body: new URLSearchParams({ log: 'admin', pwd: 'test-only-pass', testcookie: '1' }) });
 const nonce = (await owner.html(ADMIN)).match(/name="_wpnonce" value="([^"]+)"/)[1];
 const load = async (json) => { await owner.go(ADMIN, { method: 'POST', body: new URLSearchParams({ wop_do: 'load', _wpnonce: nonce, wop_json: JSON.stringify(json) }) }); return owner.html(ADMIN); };
@@ -59,7 +61,7 @@ r = await price({ [shirt('S', 'Navy')]: 3, [shirt('M', 'Cream')]: 4, [shirt('2XL
 r = await price({ [shirt('S', 'Navy')]: 3, [shirt('M', 'Cream')]: 8 }); ok('11 mixed shirts: told to add 1 more', /add 1 more/.test(r.r[0]), r.r);
 r = await price({ [shirt('S', 'Navy')]: 6, [shirt('S', 'Navy', 'Rose Shirt No. 1')]: 6 }); ok('two different shirts can\'t share a set', r.r.length >= 2, r.r);
 r = await price({ [id('Rose Soap No. 1')]: 1 }); ok('a left-out product sent by hand is refused', /isn't sold wholesale any more/.test(r.r[0]), r.r);
-{ const f = new Shopper(), h = await f.html('/wholesale/'), b = new FormData(); b.set('wop_order', '1'); b.set('_wop_order', h.match(/name="_wop_order" value="([^"]+)"/)[1]); b.set(`sets[${id('Fig Card No. 1')}]`, '5'); const res = await f.go('/wholesale/', { method: 'POST', body: b }); ok('a form cut short by the server is refused, not half ordered', res.status === 200 && /too long for our website/.test(await res.text())); }
+{ const f = new Shopper(), h = await f.html('/wholesale/'), b = new FormData(); b.set('wop_order', '1'); b.set('wop_business', 'Corner Shop'); b.set('_wop_order', h.match(/name="_wop_order" value="([^"]+)"/)[1]); b.set(`sets[${id('Fig Card No. 1')}]`, '5'); const res = await f.go('/wholesale/', { method: 'POST', body: b }); ok('a form cut short by the server is refused, not half ordered', res.status === 200 && /too long for our website/.test(await res.text())); }
 }
 if (group === 'orders') {
 { const s = new Shopper(); await s.order({ [shirt('S', 'Navy')]: 3, [shirt('M', 'Cream')]: 9 }); const c = await s.cart(); ok('mixed set ships as 1 set: $10 + $2', c.totals.total_shipping === '1200', c.totals);
@@ -123,6 +125,83 @@ const listp = await owner.html('/wp-admin/edit.php?post_type=product&s=Fig+Soap'
 await load({ ...S, include: 'chosen', categories: [{ name: 'Cards', include: 'yes', set: 1 }], products: [] }); const few = await new Shopper().html('/wholesale/');
 ok('"only the ones I pick", by category: just the cards', (few.match(/class="wop-product"/g) || []).length === 40, (few.match(/class="wop-product"/g) || []).length);
 { const v = await new Shopper().api('/products?search=Lemon%20Soap'); ok('no longer wholesale only: back in the regular shop', Object.values(v).some((p) => p?.id === only)); }
+}
+if (group === 'who') {
+const P = new Blob(['%PDF-1.4 test certificate'], { type: 'application/pdf' }), card = id('Fig Card No. 1'), mail = `who${Date.now()}@example.test`;
+const mails = () => readFileSync(join(shop, 'mail', 'mail-8870.log'), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const meta = (n) => state('order&id=' + n);
+// ---- business name and PO number ----
+let s = new Shopper(), r = await s.order({ [card]: 5 }, { business: '  ' }); ok('no business name: stopped, and told why', /add your business name/.test(r.errors[0]) && !r.to, r.errors);
+r = await s.order({ [card]: 5 }, { business: 'Hill & <b>Co</b>', po: 'PO-77 <script>' }); ok('with one: on to checkout', /checkout/.test(r.to), r);
+ok('both are filled in when they come back', /name="wop_business"[^>]*value="Hill &amp; Co"/.test(await s.html('/wholesale/')) && /name="wop_po"[^>]*value="PO-77"/.test(await s.html('/wholesale/')));
+let o = await s.pay(mail); const first = o.order_id, m = await meta(first); ok('both are saved on the order', m.business === 'Hill & Co' && m.po === 'PO-77', m);
+ok('the PO number is in the order email', mails().some((x) => /PO-77/.test(x.message)), mails().slice(-2));
+ok('the PO number is not reused for the next order', /name="wop_po"[^>]*value=""/.test(await s.html('/wholesale/')));
+s = new Shopper(); await s.order({ [card]: 5 }, { business: 'Blank Company' }); const cart = await s.api('/cart'); ok('the company is filled in at checkout', cart.billing_address.company === 'Blank Company', cart.billing_address);
+await s.order({ [card]: 5 }, { business: 'Classic Shop', po: '9001' }); const cl = await s.payClassic('c' + mail); const cid = await state('lastorder'); ok('works on the classic checkout', cl.result === 'success' && (await meta(cid)).po === '9001', cl);
+// ---- the owner's order list ----
+const rs = new Shopper(); await rs.api('/cart'); await rs.api('/cart/add-item', { id: card, quantity: 1 }); const ret = (await rs.pay('retail' + mail)).order_id;
+ok('a retail order asks for none of this', ret > 0 && !(await meta(ret)).business);
+for (const [kind, hpos, url] of [['newer', 'yes', '/wp-admin/admin.php?page=wc-orders'], ['older', 'no', '/wp-admin/edit.php?post_type=shop_order']]) {
+  await state('opt', { t_old_orders: hpos === 'no' ? 1 : 0 });
+  let w = first, x = ret; if (hpos === 'no') { const a = new Shopper(); await a.order({ [card]: 5 }, { business: 'Old List Shop', po: 'OLD-1' }); w = (await a.pay('o' + mail)).order_id; const b = new Shopper(); await b.api('/cart'); await b.api('/cart/add-item', { id: card, quantity: 1 }); x = (await b.pay('p' + mail)).order_id; }
+  const po = hpos === 'no' ? 'OLD-1' : 'PO-77', row = (h, n) => new RegExp(`id="(post|order)-${n}"`).test(h);
+  let h = await owner.html(url); ok(`${kind} order list: wholesale orders are marked, with PO`, row(h, w) && row(h, x) && h.includes('PO ' + po) && /Wholesale and retail/.test(h), [w, x, h.match(/id="(post|order)-\d+"/g)]);
+  h = await owner.html(url + '&wop_orders=wholesale'); const h2 = await owner.html(url + '&wop_orders=retail'); ok(`${kind} order list: filter shows one kind or the other`, row(h, w) && !row(h, x) && !row(h2, w) && row(h2, x), [w, x, h.match(/id="(post|order)-\d+"/g), h2.match(/id="(post|order)-\d+"/g)]);
+  h = await owner.html(url + '&s=' + po); ok(`${kind} order list: search finds a PO number`, row(h, w) && !row(h, x), h.match(/id="(post|order)-\d+"/g));
+}
+await state('opt', { t_old_orders: 0 });
+// ---- certificates kept for repeat orders ----
+await load({ ...S, accounts: 'required', certificate: true, certificate_keep: 0 });
+s = new Shopper(); await s.order({ [card]: 5 }, { cert: P }); o = await s.pay('k' + mail); const o1 = await meta(o.order_id);
+ok('"with every order": nothing is kept', (await state('certs')).length === 0 && o1.cert === 'sent' && !/We have your certificate/.test(await s.html('/wholesale/')), o1);
+await load({ ...S, accounts: 'required', certificate_keep: 12 }); await s.order({ [card]: 5 }, { cert: P }); o = await s.pay('k' + mail); let files = await state('certs');
+ok('"once a year": kept, still scrambled', o.order_id && files.length === 1 && /^shop-/.test(files[0].name) && !files[0].pdf, [o, files]);
+ok('the page says it has it', /We have your certificate from [^<]+ so you don&#0?39;t need to add it again/.test(await s.html('/wholesale/')), (await s.html('/wholesale/')).match(/We have your[^<]*/)?.[0]);
+const sent = mails().filter((x) => /resale certificate/.test(x.subject)).length; await s.order({ [card]: 5 }); let c = await s.cart('k' + mail); o = await s.pay('k' + mail); let o2 = await meta(o.order_id);
+ok('next order: no tax, without adding it again', c.totals.total_tax === '0' && +o2.tax === 0 && o2.exempt === 'yes' && o2.cert === 'kept' && o2.notes.some((n) => /you got from this shop on/.test(n)), [c.totals, o2]);
+ok('...and no second certificate email', mails().filter((x) => /resale certificate/.test(x.subject)).length === sent && (await state('certs')).length === 1);
+{ const g = new Shopper(); await g.order({ [card]: 5 }); const gc = await g.cart('x' + mail); ok('another shop still pays tax', +gc.totals.total_tax > 0, gc.totals); }
+await s.api('/cart'); await s.order({ [card]: 0 }); { const t = await s.api('/cart'); for (const i of t.items) await s.api('/cart/remove-item', { key: i.key }); await s.api('/cart/add-item', { id: card, quantity: 1 }); const rc = await s.cart('k' + mail); ok('their retail orders are still taxed', +rc.totals.total_tax > 0, rc.totals); await s.api('/cart/remove-item', { key: rc.items[0].key }); }
+await state('age&days=300'); await state('do', ['wop_clean_up', []]); ok('still there after 300 days', (await state('certs')).length === 1);
+await state('age&days=370'); await s.order({ [card]: 5 }); c = await s.cart('k' + mail); ok('after a year they\'re asked again', +c.totals.total_tax > 0 && !/We have your certificate/.test(await s.html('/wholesale/')), c.totals);
+await state('do', ['wop_clean_up', []]); ok('...and the old one is deleted', (await state('certs')).length === 0);
+await s.order({ [card]: 5 }, { cert: P }); await s.pay('k' + mail); await s.order({ [card]: 5 }, { remove: true }); c = await s.cart('k' + mail); ok('a shop can remove theirs', (await state('certs')).length === 0 && +c.totals.total_tax > 0, c.totals);
+await s.order({ [card]: 5 }, { cert: P }); await s.pay('k' + mail); const had = (await state('certs')).length; await state(`block&email=k${mail}&on=1`); await s.order({ [card]: 5 }); c = await s.cart('k' + mail); ok('turning a shop down deletes theirs and charges tax', had === 1 && (await state('certs')).length === 0 && +c.totals.total_tax > 0, [had, c.totals]);
+await state('opt', { wop_tax_blocked: [] }); await s.order({ [card]: 5 }, { cert: P }); await s.pay('k' + mail); await load({ ...S, accounts: 'required', certificate_keep: 0 }); await state('do', ['wop_clean_up', []]); ok('switching back to "every order" deletes the kept ones', (await state('certs')).length === 0);
+ok('other numbers of months are refused', /should be 0, 12, 24 or 36/.test(await load({ ...S, certificate_keep: 7 })));
+ok('privacy wording is offered', /purchase order number/.test((await state('privacy'))['Wholesale Order Page'] ?? ''));
+await load(S);
+}
+if (group === 'many') {
+const A = '/wp-admin/admin.php?page=wholesale-order-page', get = async () => (await owner.go(`${A}&wop_do=sheet&_wpnonce=${nonce}`)).text();
+const put = async (text, name = 'x.csv') => { const f = new FormData(); f.set('wop_do', 'sheet_load'); f.set('_wpnonce', nonce); f.set('wop_sheet', new Blob([text]), name); let r = await owner.go(A, { method: 'POST', body: f }), steps = 0;
+  for (;;) { const to = r.headers.get('location'); if (to) { r = await owner.go(to); continue; } const t = await r.text(); if (/http-equiv="refresh"/.test(t)) { steps++; r = await owner.go(nextUrl(steps)); continue; } return { text: t, steps }; } };
+let nextN = ''; const nextUrl = () => `${A}&wop_do=sheet_next&_wpnonce=${nonce}`;
+const cells = (l) => [...l.matchAll(/("(?:[^"]|"")*"|[^,]*)(,|$)/g)].map((m) => m[1].replace(/^"|"$/g, '').replace(/""/g, '"'));
+const t1 = Date.now(), sheet = await get(), lines = sheet.trim().split('\n'), line = (n) => lines.find((l) => l.startsWith(n + ','));
+console.log(`      spreadsheet: ${lines.length} lines in ${Date.now() - t1} ms`);
+ok('spreadsheet has every product, size and color', lines.length === d.products.length + 60 + 1 && sheet.charCodeAt(0) === 0xFEFF || lines.length >= d.products.length + 60, lines.length);
+ok('it shows what\'s saved and what shops pay', cells(line(id('Fig Soap No. 1'))).slice(3).join('|').startsWith('8|$3.25 each, sets of 6, minimum 18|') && /3\.25,/.test(line(id('Fig Soap No. 1'))), line(id('Fig Soap No. 1')));
+let r = await put(sheet); ok('uploading it unchanged changes nothing', /nothing needed changing/.test(r.text), r.text.match(/notice-[\s\S]{0,300}/)?.[0]);
+const H = 'ID,Product,Item number,Sell wholesale,Wholesale price,In a set,Minimum,Mix options,Add-on\n', fig = id('Fig Soap No. 1'), mint = id('Mint Soap No. 1'), big = shirt('2XL', 'Black'), shirtId = main('Fig Shirt No. 1');
+r = await put(H + `${fig},x,,yes,cheap,,,,\n999999,x,,yes,5,,,,\n${big},x,,,20,12,,,\n${mint},x,,maybe,,1.5,,,\n${mint},x,,,,,,,`);
+ok('mistakes are named by line, and nothing is saved', ['Line 2: &quot;cheap&quot;', 'Line 3: there&#039;s no product', 'Line 4: In a set goes on', 'Line 5: &quot;maybe&quot;', 'Line 5: &quot;1.5&quot;', 'Line 6 is the same product'].every((x) => r.text.includes(x)) && /Nothing was changed/.test(r.text), r.text.match(/notice-error[\s\S]{0,1500}/)?.[0]);
+const pay = async (n) => cells((await get()).split('\n').find((l) => l.startsWith(n + ','))), before = await pay(fig);
+r = await put(H + `${fig},x,,yes,$4.50,4,,,\n,x,SOA-109,,40%,,,,\n${big},x,,,20,,,,\n${shirtId},x,,,,24,,no,\n`); ok('a good one saves: by ID, by item number, one size', /4 products, sizes or colors were changed/.test(r.text), r.text.match(/notice-[\s\S]{0,300}/)?.[0]);
+ok('...and shops pay the new prices', (await pay(fig))[4] === '$4.50 each, sets of 4' && /\$10\.20 each/.test((await pay(mint))[4]) && (await pay(big))[4] === '$20.00 each' && /sets of 24/.test((await pay(shirtId))[4]), [await pay(fig), await pay(mint), await pay(big), await pay(shirtId)]);
+r = await put(`\uFEFFID;Wholesale price\n${fig};"5,25"\n`.replace('"5,25"', '5.25')); ok('only the columns in the file change; semicolons are fine', (await pay(fig))[4] === '$5.25 each, sets of 4', await pay(fig));
+ok('an Excel file is explained', /save or download it as CSV/.test((await put('PK\u0003\u0004xx', 'x.xlsx')).text)); ok('another kind of file is explained', /doesn&#039;t look like the wholesale spreadsheet/.test((await put('a,b\n1,2')).text));
+await state('opt', { t_sheet: 0.01 }); const t2 = Date.now(); r = await put(H + d.products.filter((p) => / Soap | Mug /.test(p.name)).map((p) => `${p.id},x,,yes,6,,,,`).join('\n')); await state('opt', { t_sheet: 0 });
+ok('a long one is saved in parts, all of it', r.steps > 5 && /80 products, sizes or colors were changed/.test(r.text), [r.steps, Date.now() - t2, r.text.match(/notice-[\s\S]{0,300}/)?.[0]]);
+r = await put(sheet); const after = await get(); ok('uploading the first copy puts everything back', after === sheet, [r.text.match(/notice-[\s\S]{0,300}/)?.[0], after.length, sheet.length]);
+ok('nobody else can get or send it', (await (await new Shopper().go(`${A}&wop_do=sheet&_wpnonce=${nonce}`)).text()).indexOf('Wholesale price') < 0);
+// ---- bulk edit in the products list ----
+const listed = await owner.html('/wp-admin/edit.php?post_type=product&s=Fig+Soap'); ok('bulk edit has wholesale fields', /name="_wop_bulk\[price\]"/.test(listed));
+const bulk = async (ids, w) => { const q = new URLSearchParams({ post_type: 'product', action: 'edit', action2: '-1', bulk_edit: 'Update', _status: '-1', _wpnonce: listed.match(/name="_wpnonce" value="([^"]+)"/)[1], woocommerce_bulk_edit: '1', woocommerce_quick_edit_nonce: listed.match(/name="woocommerce_quick_edit_nonce" value="([^"]+)"/)[1], change_regular_price: '', change_sale_price: '', _tax_status: '', _tax_class: '', change_weight: '', change_dimensions: '', _shipping_class: '', _visibility: '', _featured: '', _stock_status: '', _manage_stock: '', change_stock: '', _backorders: '', _sold_individually: '' }); ids.forEach((i) => q.append('post[]', i)); for (const [k, v] of Object.entries(w)) q.set(`_wop_bulk[${k}]`, v); const x = await owner.go('/wp-admin/edit.php?' + q); return x.status; };
+const two = [id('Rose Mug No. 1'), id('Sage Mug No. 1')]; let st = await bulk(two, { include: 'yes', price: '30%', set: '3' }); ok('bulk edit changes every ticked product', (await pay(two[0]))[4].endsWith('sets of 3') && (await pay(two[1]))[6] === '30%', [st, await pay(two[0]), await pay(two[1])]);
+await bulk(two, { min: '9' }); ok('empty fields are left alone', (await pay(two[0]))[6] === '30%' && (await pay(two[0]))[8] === '9', await pay(two[0]));
+await bulk(two, { price: 'rule', set: 'rule', min: 'rule', include: 'rule' }); ok('"rule" goes back to the rules', (await pay(two[0])).slice(5).join('') === '', await pay(two[0]));
 }
 const ours = readFileSync(join(shop, 'wordpress/wp-content/debug.log'), 'utf8').split('\n').filter((l) => /wholesale-order-page/.test(l) && !/textdomain/.test(l));
 ok('no PHP errors or warnings from the plugin', !ours.length, ours.slice(0, 3));
