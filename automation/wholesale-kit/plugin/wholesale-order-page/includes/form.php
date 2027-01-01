@@ -217,7 +217,7 @@ function wop_product_html( array $options, array $sets ) {
 	}
 	$grid  = 2 === count( $one['options'] );
 	$open  = ( 'list' === $view && count( $options ) <= 3 ) || array_intersect_key( $sets, $options );
-	$html .= '<div class="wop-name">' . $text . '</div></div><details class="wop-options"' . ( $open ? ' open' : '' ) . '><summary>' . 'Choose options<span class="wop-many"> (' . count( $options ) . ')</span>' . '</summary><p class="wop-hint">' . esc_html( $one['mix'] || 1 === $one['set'] ? 'Type how many pieces you want of each.' : 'Type how many sets of ' . $one['set'] . ' you want of each.' ) . '</p>';
+	$html .= '<div class="wop-name">' . $text . '</div></div><details class="wop-options"' . ( $open ? ' open' : '' ) . '><summary><span class="wop-link">Choose options<span class="wop-many"> (' . count( $options ) . ')</span></span></summary><p class="wop-hint">' . esc_html( $one['mix'] || 1 === $one['set'] ? 'Type how many pieces you want of each.' : 'Type how many sets of ' . $one['set'] . ' you want of each.' ) . '</p>';
 	if ( $grid ) {
 		$html .= wop_grid( $options, $sets );
 	} else {

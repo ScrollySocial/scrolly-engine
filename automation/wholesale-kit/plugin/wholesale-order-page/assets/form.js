@@ -123,7 +123,47 @@ document.querySelectorAll('.wop').forEach(function (box) {
 		if (mine) all(box, '.wop-on details').forEach(function (d) { d.open = true; });
 		review.textContent = mine ? 'Keep shopping' : 'Review order';
 	}
-	function edge() { var bar = document.getElementById('wpadminbar'); return bar && getComputedStyle(bar).position === 'fixed' ? bar.offsetHeight : 0; }
+	// Some themes hide sideways overflow on a wrapper, which stops the search and total from staying on screen. "clip" hides it too, without that.
+	if (window.CSS && CSS.supports('overflow-x', 'clip')) for (var up = box.parentElement; up && up !== document.body; up = up.parentElement) {
+		var over = getComputedStyle(up);
+		if (over.overflowX === 'hidden' && (over.overflowY === 'auto' || over.overflowY === 'hidden') && up.scrollHeight <= up.clientHeight + 1) { up.style.overflowX = 'clip'; up.style.overflowY = over.overflowY === 'auto' ? 'visible' : 'clip'; }
+	}
+	// Themes, cookie notices and WordPress's own bar can pin things to the top or bottom of the screen. Ours go next to them, not under.
+	var pins = { top: 0, bottom: 0 }, settle = function () {}, later = 0;
+	function pinned(bottom) {
+		var used = 0, x = window.innerWidth / 2, high = window.innerHeight;
+		for (var tries = 0; tries < 4; tries++) {
+			var bar = null;
+			document.elementsFromPoint(x, bottom ? high - used - 2 : used + 2).forEach(function (el) {
+				for (; el && el !== document.body && !bar; el = el.parentElement) {
+					if (box.contains(el) || el.contains(box)) return;
+					var how = getComputedStyle(el).position, b = el.getBoundingClientRect();
+					if ((how === 'fixed' || how === 'sticky') && b.width > window.innerWidth / 2 && b.height < high * 0.3) bar = b;
+				}
+			});
+			if (!bar) break;
+			var next = Math.ceil(bottom ? high - bar.top : bar.bottom);
+			if (next <= used || next > high * 0.4) break;
+			used = next;
+		}
+		return used;
+	}
+	function pin() {
+		later = 0;
+		if (!document.elementsFromPoint || document.querySelector('dialog[open]')) return;
+		var top = pinned(false), bottom = pinned(true);
+		if (top !== pins.top || bottom !== pins.bottom) {
+			var moved = top !== pins.top;
+			pins = { top: top, bottom: bottom };
+			box.style.setProperty('--wop-top', top + 'px');
+			box.style.setProperty('--wop-bottom', bottom + 'px');
+			if (moved) settle();
+		}
+	}
+	function soon() { if (!later) later = setTimeout(pin, 120); }
+	['scroll', 'resize', 'load'].forEach(function (on) { window.addEventListener(on, soon, { passive: true }); });
+	pin();
+	function edge() { return pins.top; }
 	function top() { var y = (q('[data-mark]') || form).getBoundingClientRect().top - edge() - 8; window.scrollBy(0, y); }
 	function go(cat, inside) { show = cat; sub = inside; mine = false; room = 24; filter(); top(); }
 	function look(view) {
@@ -143,7 +183,14 @@ document.querySelectorAll('.wop').forEach(function (box) {
 			if (bg && bg !== 'transparent' && !/, 0\)$/.test(bg)) { box.style.setProperty('--wop-page', bg); break; }
 		}
 		// Once the category buttons scroll away, the dropdown takes their place in the bar.
-		if (window.IntersectionObserver) new IntersectionObserver(function (e) { e = e[e.length - 1]; tools.classList.toggle('wop-stuck', !e.isIntersecting && e.boundingClientRect.top < 100); }, { rootMargin: '-' + (edge() + 1) + 'px 0px 0px 0px' }).observe(q('[data-mark]'));
+		var watch = null;
+		settle = function () {
+			if (watch) watch.disconnect();
+			if (!window.IntersectionObserver) return;
+			watch = new IntersectionObserver(function (e) { e = e[e.length - 1]; tools.classList.toggle('wop-stuck', !e.isIntersecting && e.boundingClientRect.top < pins.top + 100); }, { rootMargin: '-' + (pins.top + 1) + 'px 0px 0px 0px' });
+			watch.observe(q('[data-mark]'));
+		};
+		settle();
 		find.addEventListener('input', function () { mine = false; show = ''; sub = ''; room = 24; filter(); if (tools.classList.contains('wop-stuck')) top(); });
 		find.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
 		order.addEventListener('change', function () { mine = false; room = 24; filter(); });

@@ -31,7 +31,19 @@ Wholesale tab on 300 products (60 shirts in sizes and colors).
 - `update.mjs`: run it alone. One test shop sells the kit with `server/wholesale-updates.php`, another updates itself from it.
   It replaces the plugin in the test shop and puts it back.
 
-Passed 2026-12-31: 86 checks in `run.mjs`, 137 in `big.mjs` (six groups), 13 in `update.mjs`, 5 in `huge.mjs`. At 1,205 products
-the order page took 0.7 to 1.4 seconds on this computer, 107 KB zipped; search and sorting under 0.1 second.
-Not tested: a live host, Stripe, popular themes. The test shop lacks 2,543 WordPress core files (some admin screens), so the
-update button and privacy text are tested through WordPress's inner functions, not their screens.
+  Add a folder as the last word to save pictures of the real Plugins and Privacy screens.
+
+## Themes
+
+`node test/themes.mjs <shop> <folder for pictures> [theme ...]` (about 2 minutes) opens the page in Astra, Kadence, Storefront and
+Twenty Twenty-Five, at computer and phone size: layout, contrast, text and button sizes, search and total staying on screen, and an
+order from first click to paid. Look at the pictures too. Uses ports 8881 to 8884 and puppeteer from `automation/hyperframes-test`.
+
+Theme zips come from wordpress.org and go in `<shop>/wordpress/wp-content/themes`. Tested 2027-01-01: Astra 4.14.7, Kadence 1.6.0.2,
+Storefront 4.6.2. The free versions with their starting settings, no page builder.
+
+Passed 2027-01-01: 86 checks in `run.mjs`, 137 in `big.mjs` (six groups), 15 in `update.mjs` (with clicks on the real Plugins
+screen), 68 in `themes.mjs`, and `huge.mjs`. At 1,205 products the order page took 0.7 to 1.4 seconds on this computer, 107 KB
+zipped; search and sorting under 0.1 second. Not tested: a live host, Stripe, page builders, paid theme add-ons.
+The pretend card has no button in the newer block checkout, so its picture says "no payment methods". The test pays through the
+same checkout address the button uses.

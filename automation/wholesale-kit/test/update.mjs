@@ -5,7 +5,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
 import { shopOn } from './lib.mjs';
+const puppeteer = createRequire(import.meta.url)('../../hyperframes-test/node_modules/puppeteer'), pics = process.argv[3]; // optional folder for pictures of the real screens
 const shop = process.argv[2], HERE = dirname(fileURLToPath(import.meta.url)), WP = join(shop, 'wordpress/wp-content'), live = join(WP, 'plugins/wholesale-order-page'), mu = join(WP, 'mu-plugins/zz-updates.php'), tmp = join(shop, 'update-test');
 const seller = shopOn('http://localhost:8865'), us = shopOn('http://localhost:8862');
 let pass = 0, fail = 0;
@@ -41,8 +43,24 @@ try {
   ok('owner: the right one works', /That works\. Version 99\.0\.0 is ready/.test(await save('#' + good, 'maker@example.test')));
   u = await us.state('updates'); ok('owner: now there is something to install', /\/file\?order=/.test(u.found?.package ?? '') && !/Add your order number/.test(u.row), u);
   ok('owner: "View details" shows what changed', /Faster\./.test(u.info?.sections?.changelog ?? ''), u.info);
-  await us.state('opt', { wop_settings: { set_size: 7 } }); const up = await us.state('upgrade');
-  ok('owner: one click installs it, and it stays on', up.ok === true && up.active && main() === next, [main(), up]);
+  await us.state('opt', { wop_settings: { set_size: 7 } }); 
+  // the real Plugins screen, clicked like an owner would
+  const b = await puppeteer.launch({ headless: true });
+  try {
+    const p = await b.newPage(), U = 'http://localhost:8862', row = 'tr.plugin-update-tr[data-slug="wholesale-order-page"]'; p.setDefaultTimeout(60000); await p.setViewport({ width: 1180, height: 800 });
+    for (const [k, v] of Object.entries(o.jar)) await p.setCookie({ name: k, value: v, url: U });
+    const shot = async (n) => { if (pics) await p.screenshot({ path: join(pics, n) }); };
+    await p.goto(U + '/wp-admin/plugins.php', { waitUntil: 'load' }); await p.waitForSelector(row);
+    ok('screen: the Plugins screen offers version 99.0.0', /version 99\.0\.0/.test(await p.$eval(row, (e) => e.textContent)), await p.$eval(row, (e) => e.textContent));
+    await p.$eval(row, (e) => e.scrollIntoView({ block: 'center' })); await shot('1-update-offered.png'); await p.click(row + ' .update-link');
+    await p.waitForFunction((r) => /Updated!|failed/i.test(document.querySelector(r)?.textContent ?? ''), {}, row);
+    await shot('2-updated.png'); const said = await p.$eval(row, (e) => e.textContent.trim());
+    await p.goto(U + '/wp-admin/plugins.php', { waitUntil: 'load' });
+    ok('screen: one click installs it, and it stays on', /Updated!/.test(said) && main() === next && !!(await p.$('tr.active[data-slug="wholesale-order-page"]')), [said, main()]);
+    await p.goto(U + '/wp-admin/options-privacy.php?tab=policyguide', { waitUntil: 'load' });
+    const policy = await p.evaluate(() => { const h = [...document.querySelectorAll('.privacy-settings-accordion-trigger')].find((x) => /Wholesale Order Page/.test(x.textContent)); if (!h) return ''; if (h.getAttribute('aria-expanded') !== 'true') h.click(); h.scrollIntoView(); return document.getElementById(h.getAttribute('aria-controls')).textContent; });
+    ok('screen: Settings, Privacy, Policy Guide has the suggested wording', /certificate/i.test(policy), policy); await shot('3-privacy-wording.png');
+  } finally { await b.close(); }
   ok('...settings stay', /name="wop\[set_size\]"[^>]*value="7"/.test(await o.html(A)));
   u = await us.state('updates'); ok('...and it stops asking', !u.found && !!u.same, u);
   await save('', ''); await us.state('opt', { wop_settings: {} });

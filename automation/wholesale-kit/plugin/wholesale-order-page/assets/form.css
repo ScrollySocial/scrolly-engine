@@ -9,7 +9,7 @@
 .wop-list>.wop-product:first-child{border-top:1px solid var(--wop-line)}
 .wop-product::before,.wop-product::marker,.wop-row::before,.wop-row::marker{content:none}
 .wop-row{display:flex;align-items:center;gap:14px;margin:0;padding:0}
-.wop-img{flex:none;width:88px;height:88px;object-fit:cover;border-radius:8px;background:var(--wop-soft)}
+.wop-img{flex:none;display:block;width:88px;height:88px;object-fit:cover;border-radius:8px;background:var(--wop-soft)}
 .wop .wop-name{flex:1;min-width:0;margin:0;font-weight:600;line-height:1.35}
 .wop-row small,.wop-grid small{display:block;font-size:max(.85em,15px);font-weight:400;margin-top:2px}
 .wop-qty{display:flex;align-items:center;gap:6px}
@@ -24,7 +24,8 @@
 .wop-state:empty{display:none}
 .wop-state.wop-need{color:#b3261e}
 .wop-options{margin:8px 0 0 102px}
-.wop-options summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.wop-options summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;text-decoration:none;list-style:none}
+.wop-link{text-decoration:underline;text-underline-offset:3px}
 .wop-options summary::-webkit-details-marker{display:none}
 .wop-options summary::before{content:"+";font-size:1.3em;line-height:1}
 .wop-options[open] summary::before{content:"\2212"}
@@ -32,12 +33,12 @@
 .wop-options .wop-row{padding:8px 0;border-bottom:1px solid var(--wop-line)}
 .wop-scroll{overflow-x:auto;padding:3px}
 .wop .wop-grid{width:auto;margin:0;border-collapse:collapse;border:0}
-.wop .wop-grid :is(th,td){padding:5px 6px;border:0;text-align:center;font-size:16px;background:transparent;color:inherit}
+.wop .wop-grid :is(th,td){padding:5px 6px;border:0;text-align:center;font-size:16px;background:transparent!important;color:inherit}
 .wop .wop-grid th:first-child{text-align:left;padding-left:0;padding-right:12px}
 .wop-grid .wop-qty{justify-content:center}
 .wop-tools{display:contents}
-.wop-look{position:sticky;top:0;z-index:3;display:flex;gap:10px;padding:8px 0;background:var(--wop-page,#fff)}
-.admin-bar .wop-look{top:32px}
+.wop-look{position:sticky;top:var(--wop-top,0px);z-index:3;display:flex;gap:10px;padding:8px 0;background:var(--wop-page,#fff)}
+.admin-bar .wop-look{top:var(--wop-top,32px)}
 .wop .wop-look>*{flex:1 1 0;min-width:0}
 .wop-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 0}
 .wop-line .wop-found{flex:1 1 auto}
@@ -58,7 +59,7 @@
 .wop .wop-chip[aria-pressed=true]{background:#1f1f1f;border-color:#1f1f1f;color:#fff}
 .wop-found{margin:0;font-weight:600}
 .wop-found:empty{display:none}
-.wop-total{display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;bottom:10px;z-index:2;margin:20px 0;padding:14px 18px;border-radius:10px;background:#1f1f1f;color:#fff;font-weight:600;line-height:1.4}
+.wop-total{display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;bottom:calc(10px + var(--wop-bottom,0px));z-index:100;margin:20px 0;padding:14px 18px;border-radius:10px;background:#1f1f1f;color:#fff;font-weight:600;line-height:1.4}
 .wop .wop-total button{flex:none;min-height:44px;margin:0;padding:8px 18px;border:0;border-radius:999px;background:#fff;color:#1f1f1f;font:inherit;font-weight:700;cursor:pointer;box-shadow:none}
 .wop .wop-total button:focus-visible{outline-color:#fff}
 .wop-kept{margin:16px 0 0}
@@ -114,5 +115,23 @@
 .wop-buy{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;font-weight:600}
 .wop .wop-shut{position:absolute;top:10px;right:10px;z-index:1;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:var(--wop-page,#fff);color:inherit;font:400 30px/1 system-ui,sans-serif;cursor:pointer;box-shadow:none}
 @media (max-width:600px){.wop-photos .wop-cat>.wop-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.wop-box[open]{grid-template-columns:1fr}.wop-shots img[data-shot]{max-height:45vh}}
-@media (max-width:782px){.admin-bar .wop-look{top:0}}
+@media (max-width:782px){.admin-bar .wop-look{top:var(--wop-top,0px)}}
 @media (max-width:480px){.wop-img{width:72px;height:72px}.wop-row{flex-wrap:wrap;gap:8px 12px}.wop-photos .wop-product:not(:has(.wop-options[open]))>.wop-row{flex-wrap:nowrap}.wop.wop-photos .wop-product:not(:has(.wop-options[open]))>.wop-row>.wop-name{flex-basis:auto}.wop-photos .wop-qty{gap:4px}.wop.wop-photos .wop-product>.wop-row>.wop-qty input{width:48px}.wop .wop-name{flex-basis:calc(100% - 90px)}.wop:not(.wop-photos) .wop-product>.wop-row .wop-qty{margin-left:84px}.wop-options .wop-row{flex-wrap:nowrap}.wop-options .wop-row .wop-name{flex-basis:auto}.wop-unit{width:auto}.wop-options{margin-left:0}.wop-state{margin-left:84px}.wop-total{font-size:16px;padding:10px 14px}}
+/* Themes style lists, headings and boxes inside a page their own way (tested: Astra, Kadence, Storefront, Twenty Twenty-Five).
+   Fonts and colors stay theirs. These keep the layout in one piece. */
+.wop{max-width:min(760px,var(--wp--style--global--content-size,760px))!important}
+.wop .wop-list{margin:0 0 16px!important;padding:0!important;list-style:none!important}
+.wop .wop-product{margin:0!important}
+.wop h2{margin:1.4em 0 .5em!important}
+.wop h3{margin:1.5em 0 .5em!important}
+.wop .wop-how h2{margin:10px 0!important}
+.wop .wop-about h3{margin:0 44px 8px 0!important}
+.wop .wop-found{margin:0!important}
+.wop .wop-hint{margin:0 0 8px!important}
+.wop .wop-state{margin-bottom:0!important}
+.wop .wop-grid{margin:0!important}
+.wop label{color:inherit;font-size:inherit!important}
+.wop input[type=file]{color:inherit!important}
+.wop select{-webkit-appearance:auto!important;appearance:auto!important;background-image:none!important}
+.wop :is(.wop-look,.wop-line) :is(input,select){color:inherit!important;background-color:var(--wop-page,#fff)!important;border:1.5px solid currentColor!important}
+.wop :is(.wop-qty,.wop-who) input{color:inherit!important;background-color:transparent!important;border:1.5px solid currentColor!important}

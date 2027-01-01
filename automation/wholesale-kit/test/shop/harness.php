@@ -34,5 +34,6 @@ add_action('wp_loaded',function(){ if(!isset($_GET['t_state']))return; $q=$_GET[
   elseif($q==='updates'){delete_site_transient('update_plugins');wp_update_plugins();$t=get_site_transient('update_plugins');ob_start();if(isset($t->response[$pl]))do_action('in_plugin_update_message-'.$pl,[],$t->response[$pl]);$row=ob_get_clean();$info=apply_filters('plugins_api',false,'plugin_information',(object)['slug'=>'wholesale-order-page']);$r=['found'=>$t->response[$pl]??null,'same'=>$t->no_update[$pl]??null,'row'=>$row,'info'=>is_wp_error($info)?$info->get_error_message():$info];}
   else{$sk=new Automatic_Upgrader_Skin();$ok=(new Plugin_Upgrader($sk))->bulk_upgrade([$pl])[$pl]??null;$r=['ok'=>is_wp_error($ok)?$ok->get_error_message():!empty($ok),'say'=>$sk->get_upgrade_messages(),'active'=>is_plugin_active($pl)];}}
  elseif($q==='lastorder'){$o=wc_get_orders(['limit'=>1,'orderby'=>'id','order'=>'DESC','status'=>'any']);$r=$o?$o[0]->get_id():0;}
+ elseif($q==='theme'){switch_theme($_GET['name']);$r=get_stylesheet();}
  elseif($q==='page'){wp_update_post(['ID'=>(int)$_GET['id'],'post_status'=>'publish']);$r=get_permalink((int)$_GET['id']);}
  wp_send_json($r);},99);
