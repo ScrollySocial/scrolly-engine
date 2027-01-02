@@ -1,6 +1,6 @@
 // Cover OPTIONS in her carousel cover style (photo, navy fade, Magic Seventies title in powder blue), for Mercedes to pick from.
 // Model: automation/carousels/posts/2026-12-17-what-you-get-chat-manager/art.mjs slide 1. Magic Seventies is a demo font: licence before posting.
-//   node cover-options.mjs final   -> her picks (2027-01-01) with the Chocolate cursive line, saved as <exports>/2027-01-01-1000-subscribers/<id>-cover.png
+//   node cover-options.mjs final   -> the rejected Chocolate cursive version (do not use), saved as <exports>/2027-01-01-1000-subscribers/<id>-cover.png
 //   node cover-options.mjs   -> <exports>/2027-01-01-1000-subscribers/cover-options/<reel><a|b|c>.png + board.jpg   (needs .work/*-bg.png from cover.mjs)
 import { readFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -30,7 +30,8 @@ const O = {
   '10b': { bg: '10-the-tool', lead: ['How a comment', 'turns into an'], big: ['{E.curl}mail {S.curl}ignu{p}'], note: 'comment CHATTY for the tool' },
   '10c': { bg: '10-the-tool', lead: ['My DMs collect'], big: ['{E.curl}mail{s.end}'], note: 'while I make soap' },
 };
-// her picks; '~' rows are Chocolate, the cursive of the carousel set. Title rows stay one colour (her rule, 2026-12-18).
+// REJECTED 2027-01-01 ("nope terrible, revert"): the covers in use are options 6a, 7c, 8c, 9a, 10a, copied as they are.
+// '~' rows are Chocolate, the cursive of the carousel set. Title rows stay one colour (her rule, 2026-12-18).
 const FINAL = {
   '06-can-i-get-1000': { lead: ['Can I get 1,000'], big: ['{E.curl}mail', '~subscribers'], note: 'in thirty days with no ads?', gap: 28 },
   '07-by-january-30': { lead: ['Growing my soap shop’s'], big: ['{E.curl}mail', '~list'], note: 'from 0 to 1,000', gap: 42 },
